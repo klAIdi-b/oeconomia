@@ -65,7 +65,7 @@ ${vieMalthus}
 <h4>1. Deux postulats</h4>
 <p><b>La question.</b> La population peut-elle croître sans limite ?</p>
 <p><b>Son raisonnement.</b> L’Essai sur le principe de population part de deux postulats. La nourriture est nécessaire à l’existence de l’homme, et la passion entre les sexes est nécessaire et restera à peu près ce qu’elle est. Malthus en tire un « principe de population », la capacité de la population à s’accroître est infiniment plus grande que celle de la terre à produire des subsistances.</p>
-<p><b>Un exemple.</b> L’Essai paraît anonymement en 1798. Il répond à Godwin et à Condorcet, qui croyaient au progrès indéfini de l’humanité. Pour Malthus, aucune réforme ne pourra supprimer la misère si la population croît plus vite que la nourriture.</p>
+<p><b>Un exemple.</b> Godwin imagine une société égalitaire où chacun mangerait à sa faim. Malthus répond que, dans une telle société, les familles s’agrandiraient, la nourriture viendrait à manquer et la misère reviendrait. Aucune réforme ne peut la supprimer si la population croît plus vite que la nourriture.</p>
 <h4>2. Les deux progressions</h4>
 <p><b>La question.</b> Pourquoi la population risque-t-elle de dépasser la nourriture ?</p>
 <p><b>Son raisonnement.</b> Sans frein, la population croît selon une progression géométrique et double tous les vingt-cinq ans, comme dans les colonies américaines. Les subsistances, au mieux, croissent selon une progression arithmétique, car les terres fertiles sont limitées et chaque nouvelle terre rapporte moins que la précédente.</p>
@@ -74,7 +74,7 @@ ${vieMalthus}
 ${progressions}
 <h4>3. Les freins</h4>
 <p><b>La question.</b> Comment l’écart entre population et nourriture se referme-t-il ?</p>
-<p><b>Son raisonnement.</b> Par des « freins ». Les freins positifs augmentent la mortalité, famines, épidémies, guerres, misère. Les freins préventifs réduisent la natalité, le vice dans la première édition, puis, à partir de 1803, la « contrainte morale », c’est-à-dire le mariage tardif et la chasteté avant le mariage. Pasteur anglican, Malthus rejette la contraception.</p>
+<p><b>Son raisonnement.</b> Par des « freins ». Les freins « positifs », un mot qui ne veut pas dire ici qu’ils sont bons, agissent sur la population déjà née et augmentent la mortalité, par les famines, les épidémies, les guerres et la misère. Les freins préventifs réduisent la natalité. En 1798, Malthus les associe surtout au vice. À partir de 1803, il ajoute la « contrainte morale », c’est-à-dire le mariage tardif et la chasteté avant le mariage. Pasteur anglican, Malthus rejette la contraception.</p>
 <p><b>Un exemple.</b> Dans l’Europe d’avant la révolution industrielle, une mauvaise récolte faisait bondir le prix du pain et la mortalité. La famine de 1693-1694 tue plus d’un million de personnes en France.</p>
 <h4>4. La critique des lois sur les pauvres</h4>
 <p><b>La question.</b> Aider les pauvres réduit-il la pauvreté ?</p>
@@ -83,8 +83,8 @@ ${progressions}
 <p><a href="#c-alea-moral">Pour aller plus loin, la notice « Aléa moral », qui étudie les effets d’une protection sur les comportements →</a></p>
 <h4>5. La rente et les Corn Laws</h4>
 <p><b>La question.</b> Faut-il protéger l’agriculture nationale ?</p>
-<p><b>Son raisonnement.</b> Malthus formule en 1815, en même temps que Ricardo et Edward West, la théorie de la rente différentielle. Mais il en tire une conclusion opposée et défend les Corn Laws, au nom de la sécurité alimentaire et de la dépense des propriétaires fonciers, qui soutient la demande.</p>
-<p><b>Un exemple.</b> Malthus a en tête le blocus continental de Napoléon, qui a coupé le Royaume-Uni d’une partie de ses fournisseurs. Un pays qui dépend du blé étranger, craint-il, est à la merci de la prochaine guerre.</p>
+<p><b>Son raisonnement.</b> Malthus formule en 1815, en même temps que Ricardo et Edward West, la théorie de la rente différentielle. Mais il en tire une conclusion opposée et défend les Corn Laws, au nom de la sécurité alimentaire. Il ajoute que les propriétaires fonciers, dont la rente est protégée, dépensent leurs revenus, ce qui soutient la demande, une idée qu’il développe ensuite.</p>
+<p><b>Un exemple.</b> Malthus pense aux guerres contre la France, pendant lesquelles les importations de blé étaient incertaines et chères. Un pays qui dépend du blé étranger, craint-il, est à la merci de la prochaine guerre.</p>
 <p><a href="#c-rente">Pour aller plus loin, la notice « Rente différentielle » →</a></p>
 <h4>6. La demande effective</h4>
 <p><b>La question.</b> Une économie peut-elle produire trop ?</p>
@@ -245,7 +245,7 @@ ${vieSay}
 <h4>1. Une science d’observation</h4>
 <p><b>La question.</b> Comment étudier l’économie ?</p>
 <p><b>Son raisonnement.</b> Say veut une économie fondée sur l’observation des faits, à la manière des sciences physiques, mais il se méfie des mathématiques, qu’il juge mal adaptées à des phénomènes trop variables. Il organise la discipline en trois parties devenues classiques, la production, la répartition et la consommation des richesses.</p>
-<p><b>Un exemple.</b> Son Traité d’économie politique (1803), clair et bien construit, devient le manuel de référence en Europe et aux États-Unis. Son plan en trois parties se retrouve encore dans bien des cours d’introduction.</p>
+<p><b>Un exemple.</b> Une baguette suit son plan. Le boulanger la produit, son prix se répartit entre le salaire du mitron, le loyer du fournil et le revenu du boulanger, puis le client la consomme.</p>
 <h4>2. La valeur fondée sur l’utilité</h4>
 <p><b>La question.</b> D’où vient la valeur d’un bien ?</p>
 <p><b>Son raisonnement.</b> Contrairement à Smith et à Ricardo, qui fondent la valeur sur le travail, Say la fonde sur l’utilité. Produire, c’est créer de l’utilité. Le prix reflète l’utilité que les acheteurs attribuent aux biens, compte tenu des frais de production. Cette approche annonce les marginalistes.</p>
@@ -259,21 +259,21 @@ ${vieSay}
 <h4>4. L’entrepreneur</h4>
 <p><b>La question.</b> Qui organise la production ?</p>
 <p><b>Son raisonnement.</b> Say distingue trois « services productifs », l’industrie humaine, le capital et la terre, rémunérés par les salaires, les intérêts et les fermages. Il met au centre l’entrepreneur, qui les combine, dirige la production et en supporte les risques. Le profit de l’entrepreneur rémunère son talent, et se distingue de l’intérêt du capitaliste.</p>
-<p><b>Un exemple.</b> Say parle d’expérience. Écarté du Tribunat par Napoléon, il fonde à la fin de 1804 une filature de coton à Auchy, dans le Pas-de-Calais, qu’il dirige plusieurs années avant de revenir à l’enseignement.</p>
+<p><b>Un exemple.</b> Dans une filature, l’entrepreneur loue le bâtiment, emprunte pour acheter les machines, embauche les ouvriers et décide quoi produire. Si le fil ne se vend pas, c’est lui qui perd, pas le propriétaire du bâtiment ni le prêteur. Say parle d’expérience, il a dirigé lui-même une filature de coton.</p>
 ${facteurs}
 <h4>5. La loi des débouchés</h4>
 <p><b>La question.</b> Peut-il y avoir trop de produits dans une économie ?</p>
 <p><b>Son raisonnement.</b> Pour Say, les produits s’échangent contre des produits. Chaque production fournit les moyens d’acheter d’autres produits. Une surabondance de certains biens est possible, mais elle correspond à une insuffisance d’autres biens, si bien qu’une surproduction générale est impossible. La prospérité d’un pays dépend donc de sa production.</p>
-<p><b>Un exemple.</b> Il en tire une conclusion favorable au commerce. Un voisin prospère est un client, et chaque pays a intérêt à la prospérité des autres. Malthus contestera la première partie de son raisonnement, en montrant qu’une épargne excessive peut faire manquer la demande. Keynes ajoutera qu’on peut garder sa monnaie au lieu de la dépenser.</p>
+<p><b>Un exemple.</b> Un cordonnier qui vend ses chaussures se sert de l’argent reçu pour acheter du pain, du cuir ou des outils. La monnaie n’est qu’un intermédiaire, et ce qu’il produit lui permet de demander d’autres produits. Say en tire une conclusion favorable au commerce. Un voisin prospère est un client. Malthus objectera qu’une épargne excessive peut faire manquer la demande. Keynes ajoutera qu’on peut garder sa monnaie au lieu de la dépenser.</p>
 <p><a href="#c-loi-debouches">Pour aller plus loin, la notice « Loi des débouchés » →</a></p>
 <h4>6. La liberté et l’instruction</h4>
 <p><b>La question.</b> D’où vient l’ingéniosité qui enrichit les nations ?</p>
 <p><b>Son raisonnement.</b> Say défend la liberté du travail, du commerce et de l’industrie, et critique les privilèges, les douanes et les dépenses de guerre. Mais il insiste aussi sur l’instruction. L’ingéniosité des entrepreneurs et l’habileté des ouvriers sont pour lui des sources essentielles de richesse.</p>
-<p><b>Un exemple.</b> Il consacre la fin de sa vie à l’enseignement, au Conservatoire des arts et métiers à partir de 1820, puis au Collège de France, où il occupe en 1831 la première chaire d’économie politique de l’établissement.</p>
+<p><b>Un exemple.</b> Une machine anglaise ne sert à rien en France si personne ne sait la construire, la régler ou la réparer. C’est pourquoi Say enseigne au Conservatoire des arts et métiers, à partir de 1820, les connaissances qui font la prospérité industrielle.</p>
 <h4>7. Les impôts et l’État</h4>
 <p><b>La question.</b> Combien l’État doit-il dépenser ?</p>
 <p><b>Son raisonnement.</b> Say se méfie des dépenses publiques, qu’il juge improductives quand elles ne créent pas d’utilité durable. Il formule un principe souvent cité, le meilleur de tous les plans de finances est de dépenser peu, et le meilleur de tous les impôts est le plus petit. Il reconnaît cependant l’utilité des dépenses pour l’instruction, les routes et la sécurité.</p>
-<p><b>Un exemple.</b> Les éditions du Traité parues à partir de 1814 s’adressent à une France qui sort de plus de vingt ans de guerres, financées par l’impôt, les assignats et les contributions imposées aux pays conquis. La sobriété budgétaire lui paraît la condition de la paix et de la prospérité.</p>
+<p><b>Un exemple.</b> Les éditions du Traité parues à partir de 1814 s’adressent à une France qui sort de plus de vingt ans de guerres, financées par l’impôt, les assignats, un papier-monnaie émis en masse pendant la Révolution, et les contributions imposées aux pays conquis. La sobriété budgétaire lui paraît la condition de la paix et de la prospérité.</p>
 <p><a href="#c-bien-public">Pour aller plus loin, la notice « Bien public », sur les dépenses que le marché ne financerait pas →</a></p>` },
       { id: "livres", titre: "Les livres qui comptent", html: `
 <p><b>Traité d’économie politique (1803).</b> Son grand ouvrage, clair et ordonné, réédité et enrichi jusqu’à la cinquième édition (1826). Traduit en anglais, en allemand et dans de nombreuses langues, il est le manuel de référence en Europe et aux États-Unis, où Thomas Jefferson le recommande.</p>

@@ -51,7 +51,7 @@ ${vieMill}
 <h4>1. L’utilitarisme revisité</h4>
 <p><b>La question.</b> Tous les plaisirs se valent-ils ?</p>
 <p><b>Son raisonnement.</b> Élevé dans l’utilitarisme de Bentham, pour qui le bien est ce qui maximise le bonheur du plus grand nombre, Mill le transforme. Il distingue des plaisirs supérieurs, intellectuels et moraux, et des plaisirs inférieurs. Le bonheur ne se mesure pas seulement à la quantité de plaisir.</p>
-<p><b>Un exemple.</b> « Il vaut mieux être un humain insatisfait qu’un porc satisfait ; mieux vaut être Socrate insatisfait qu’un imbécile satisfait », écrit-il dans L’Utilitarisme (1861). Mill parle d’expérience. À vingt ans, après une éducation tout entière tournée vers le calcul, il traverse une grave dépression, dont il sort peu à peu, notamment grâce à la poésie de Wordsworth.</p>
+<p><b>Un exemple.</b> « Il vaut mieux être un humain insatisfait qu’un porc satisfait ; mieux vaut être Socrate insatisfait qu’un imbécile satisfait », écrit-il dans L’Utilitarisme (1861). Bentham estimait qu’à plaisir égal, un simple jeu d’enfant vaut autant que la musique ou la poésie. Mill répond que celui qui a goûté aux deux sait lequel vaut le plus.</p>
 <h4>2. Une science abstraite et hypothétique</h4>
 <p><b>La question.</b> Peut-on étudier l’homme comme s’il ne voulait que s’enrichir ?</p>
 <p><b>Son raisonnement.</b> Oui, à condition de savoir ce qu’on fait. Mill définit l’économie politique comme la science qui étudie l’homme en tant qu’être qui désire posséder la richesse, en laissant de côté ses autres motivations. Ses conclusions sont donc vraies « dans l’abstrait », sous conditions, et doivent être corrigées avant d’être appliquées. C’est l’origine de l’« homo œconomicus ».</p>
@@ -71,7 +71,7 @@ ${lois}
 <h4>5. Les coopératives</h4>
 <p><b>La question.</b> Le salariat est-il la seule façon d’organiser le travail ?</p>
 <p><b>Son raisonnement.</b> Mill observe avec intérêt les associations ouvrières et les coopératives en France et en Angleterre. Il pense que l’avenir appartient à des associations de travailleurs, propriétaires ensemble de leur capital et élisant leurs dirigeants, en concurrence les unes avec les autres. C’est une voie entre le capitalisme salarial et le socialisme d’État.</p>
-<p><b>Un exemple.</b> Il cite les associations ouvrières nées à Paris après la révolution de 1848. Les coopératives de travailleurs existent toujours, comme le groupe Mondragon au Pays basque, fondé en 1956, qui emploie des dizaines de milliers de personnes, dont une grande partie sont sociétaires. Les coopératives de consommateurs, comme Migros et Coop en Suisse, appartiennent à leurs clients et non à leurs employés.</p>
+<p><b>Un exemple.</b> Il cite les associations ouvrières nées à Paris après la révolution de 1848. Les coopératives de travailleurs existent toujours, comme le groupe Mondragon au Pays basque, fondé en 1956, qui emploie des dizaines de milliers de personnes, dont une grande partie sont sociétaires. À ne pas confondre avec les coopératives de consommateurs, comme Migros et Coop en Suisse, qui appartiennent à leurs clients et non à leurs employés.</p>
 <h4>6. L’état stationnaire</h4>
 <p><b>La question.</b> Une économie doit-elle croître toujours ?</p>
 <p><b>Son raisonnement.</b> À la différence de ses prédécesseurs, qui le redoutaient, Mill accueille favorablement l’« état stationnaire », où le capital et la population cesseraient de croître. L’humanité pourrait alors se consacrer à la culture, aux relations humaines et à la nature, plutôt qu’à la course à la richesse.</p>
@@ -79,7 +79,7 @@ ${lois}
 <p><a href="#c-pib">Pour aller plus loin, la notice « PIB et ses limites » →</a></p>
 <h4>7. Le principe de non-nuisance</h4>
 <p><b>La question.</b> Jusqu’où la société peut-elle contraindre un individu ?</p>
-<p><b>Son raisonnement.</b> Dans De la liberté (1859), Mill pose un principe simple. La société ne peut contraindre un individu que pour l’empêcher de nuire à autrui. Il défend une liberté presque absolue d’opinion et d’expression, car la vérité ne s’établit que dans la confrontation des idées. En économie, il défend une présomption en faveur du laissez-faire, avec de nombreuses exceptions, l’éducation, la protection des enfants, les biens publics ou les industries naissantes.</p>
+<p><b>Son raisonnement.</b> Dans De la liberté (1859), Mill pose un principe simple. La société ne peut contraindre un individu que pour l’empêcher de nuire à autrui. Il défend une liberté presque absolue d’opinion et d’expression, car la vérité ne s’établit que dans la confrontation des idées. En économie, il penche pour le laissez-faire, avec de nombreuses exceptions. L’État doit par exemple assurer l’éducation, protéger les enfants, fournir les biens publics et soutenir pour un temps les industries naissantes, encore trop jeunes pour affronter la concurrence étrangère.</p>
 <p><b>Un exemple.</b> Selon ce principe, on peut interdire de fumer dans un restaurant, parce que la fumée gêne les autres clients, mais pas dans son propre jardin, où l’on ne nuit qu’à soi-même.</p>
 <p><a href="#c-externalite">Pour aller plus loin, la notice « Externalité » →</a></p>
 ${harm}` },
@@ -247,13 +247,13 @@ ${viePareto}
 <h4>1. L’équilibre général</h4>
 <p><b>La question.</b> Comment décrire une économie où tout dépend de tout ?</p>
 <p><b>Son raisonnement.</b> Pareto reprend et généralise le système de Walras. Il le présente de manière plus élégante et insiste sur l’interdépendance de tous les phénomènes économiques, qu’il compare aux systèmes de la mécanique, où chaque pièce agit sur toutes les autres.</p>
-<p><b>Un exemple.</b> Ingénieur des chemins de fer devenu économiste, Pareto succède à Walras en 1893 à l’université de Lausanne. À eux deux, ils forment ce qu’on appellera l’école de Lausanne.</p>
+<p><b>Un exemple.</b> Une mauvaise récolte de blé fait monter le prix du pain, mais aussi la valeur des terres à blé, le salaire des moissonneurs et la demande d’autres aliments. Comme dans une machine, on ne peut toucher une pièce sans faire bouger les autres.</p>
 <p><a href="#c-equilibre-general">Pour aller plus loin, la notice « Équilibre général » →</a></p>
 <h4>2. La loi de répartition des revenus</h4>
 <p><b>La question.</b> Les inégalités de revenus suivent-elles une loi ?</p>
-<p><b>Son raisonnement.</b> Dans le Cours d’économie politique (1896-1897), Pareto étudie les statistiques fiscales de nombreux pays et époques et observe une régularité. Les hauts revenus se répartissent selon une même forme mathématique, une loi de puissance. Il en conclut que l’inégalité dépend peu des institutions, une conclusion très contestée depuis.</p>
+<p><b>Son raisonnement.</b> Dans le Cours d’économie politique (1896-1897), Pareto étudie les statistiques fiscales de nombreux pays et époques et observe une régularité. Au-dessus d’un certain revenu, chaque fois qu’on double le seuil, le nombre de personnes qui le dépassent est divisé par un même nombre, voisin de 3. Pareto croit retrouver à peu près ce nombre dans tous les pays et à toutes les époques. Les mathématiciens parlent d’une « loi de puissance ». Il en conclut que l’inégalité dépend peu des institutions, une conclusion très contestée depuis.</p>
 <p><b>Un exemple.</b> Sa découverte a donné son nom au « principe de Pareto », popularisé dans les années 1940, selon lequel une petite partie des causes produit l’essentiel des effets, par exemple 20 % des clients qui font 80 % du chiffre d’affaires. Pareto lui-même n’a jamais énoncé cette règle.</p>
-<p><a href="#c-courbe-kuznets">Pour aller plus loin, la notice « Courbe de Kuznets », qui pense au contraire que les inégalités évoluent →</a></p>
+<p><a href="#c-courbe-kuznets">Pour aller plus loin, la notice « Courbe de Kuznets », selon laquelle les inégalités évoluent au contraire avec le développement →</a></p>
 ${loi}
 <h4>3. Les courbes d’indifférence et l’utilité ordinale</h4>
 <p><b>La question.</b> Faut-il mesurer le plaisir pour expliquer les choix ?</p>
@@ -278,7 +278,7 @@ ${optimum}
 <h4>7. La circulation des élites</h4>
 <p><b>La question.</b> Qui gouverne vraiment ?</p>
 <p><b>Son raisonnement.</b> Toute société est gouvernée par une élite, qui se renouvelle sans cesse. Les élites fondées sur la ruse et la combinaison, les « renards », alternent avec celles qui recourent à la force, les « lions ». Quand une élite cesse de se renouveler, elle est renversée. « L’histoire est un cimetière d’aristocraties », écrit-il.</p>
-<p><b>Un exemple.</b> Le fascisme italien se réclamera de cette théorie, et Mussolini fait nommer Pareto sénateur en 1923, quelques mois avant sa mort. Les historiens discutent encore de ce que Pareto pensait vraiment du régime naissant.</p>` },
+<p><b>Un exemple.</b> Une élite de « renards » gouverne par la négociation et les compromis. Si elle se ferme et refuse d’accueillir les plus capables venus d’en bas, ceux-ci finissent par la renverser, souvent par la force, et une élite de « lions » prend sa place. Le fascisme italien se réclamera de cette théorie, et Mussolini fait nommer Pareto sénateur en 1923, quelques mois avant sa mort. Les historiens discutent encore de ce que Pareto pensait vraiment du régime naissant.</p>` },
       { id: "livres", titre: "Les livres qui comptent", html: `
 <p><b>Cours d’économie politique (1896-1897).</b> Ses leçons de Lausanne, rédigées en français, qui présentent l’équilibre général et la loi de répartition des revenus.</p>
 <p><b>Les Systèmes socialistes (1902-1903).</b> Une étude critique des doctrines socialistes, qui annonce son intérêt pour les croyances et les idéologies.</p>

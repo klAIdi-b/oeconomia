@@ -82,7 +82,7 @@ ${livres}
 <p><a href="#c-optimum-pareto">Pour aller plus loin, la notice « Optimum de Pareto », qui en donne la version moderne et ses conditions →</a></p>
 <h4>6. Les prix et la répartition</h4>
 <p><b>La question.</b> Qu’est-ce qui fixe le prix d’une marchandise ?</p>
-<p><b>Son raisonnement.</b> Smith distingue le prix de marché, qui varie chaque jour avec l’offre et la demande, du prix naturel, qui paie juste les salaires, les profits et la rente à leur taux ordinaire. Le prix de marché « gravite » autour du prix naturel. Smith étudie aussi la répartition du revenu entre trois classes, les travailleurs, les capitalistes et les propriétaires fonciers.</p>
+<p><b>Son raisonnement.</b> Smith distingue le prix de marché, qui varie chaque jour avec l’offre et la demande, du prix naturel, qui paie juste les salaires, les profits et la rente à leur taux ordinaire. Le prix de marché « gravite » autour du prix naturel. Ces trois revenus, salaires, profits et rentes, sont aussi ceux des trois classes de la société, les travailleurs, les capitalistes et les propriétaires fonciers.</p>
 <p><b>Un exemple.</b> Un deuil public, note Smith, fait monter le prix du drap noir, soudain demandé par tous, et les salaires des ouvriers tailleurs. L’écart est passager. Quand des profits ou des salaires dépassent leur taux ordinaire, de nouveaux producteurs se tournent vers ce métier, et le prix revient vers son niveau naturel.</p>
 <p><a href="#c-prix-naturel">Pour aller plus loin, la notice « Prix naturel et prix de marché » →</a></p>
 <h4>7. Le système de la liberté naturelle et le rôle de l’État</h4>
@@ -236,10 +236,9 @@ ${vieRicardo}
 <p><b>La question.</b> Qui reçoit quoi dans ce que produit un pays ?</p>
 <p><b>Son raisonnement.</b> Dans la préface de ses Principes (1817), Ricardo fait de la répartition le problème principal de l’économie politique. Le produit de la terre se partage entre trois classes, les propriétaires fonciers qui touchent la rente, les capitalistes qui touchent les profits, et les travailleurs qui touchent les salaires. Ces parts ne sont pas fixes, elles changent à mesure que la société s’enrichit.</p>
 <p><b>Un exemple.</b> Après les guerres napoléoniennes, le Parlement britannique vote en 1815 les Corn Laws, qui limitent les importations de blé pour maintenir son prix. Ricardo veut montrer qui y gagne, les propriétaires fonciers, et qui y perd, les industriels et leurs ouvriers.</p>
-<p><a href="#c-rente">Pour aller plus loin, la notice « Rente différentielle » →</a></p>
 <h4>2. La valeur-travail</h4>
 <p><b>La question.</b> Qu’est-ce qui fait qu’un bien vaut plus qu’un autre ?</p>
-<p><b>Son raisonnement.</b> Ricardo cherche une mesure de la valeur qui ne dépende pas de la répartition. Il la trouve, en première approximation, dans la quantité de travail nécessaire pour produire un bien, y compris le travail contenu dans les outils et les machines. Il sait que la durée pendant laquelle le capital reste immobilisé crée des écarts, qu’il juge faibles, et cherchera jusqu’à sa mort une « mesure invariable de la valeur ».</p>
+<p><b>Son raisonnement.</b> Ricardo cherche ce qui fait vraiment varier la valeur des biens. Sa réponse, en première approximation, est la quantité de travail nécessaire pour les produire, y compris le travail qui a servi à fabriquer les outils et les machines. Il sait que ce n’est pas tout à fait exact. Un vin qui vieillit des années en cave vaut plus que ce qu’a coûté son travail, parce que le capital y reste immobilisé longtemps. Il juge ces écarts faibles, mais cherchera jusqu’à sa mort une « mesure invariable de la valeur ».</p>
 <p><b>Un exemple.</b> Il reprend l’exemple de Smith. Si chasser un castor demande deux fois plus de travail que chasser un cerf, un castor s’échangera contre deux cerfs. Ricardo précise que le travail qui a servi à fabriquer l’arme du chasseur entre aussi dans la valeur.</p>
 <p><a href="#c-valeur-travail">Pour aller plus loin, la notice « Valeur-travail » →</a></p>
 <h4>3. La rente différentielle</h4>
@@ -261,7 +260,7 @@ ${systeme}
 <h4>6. L’avantage comparatif</h4>
 <p><b>La question.</b> Un pays qui produit tout mieux que les autres a-t-il intérêt à commercer ?</p>
 <p><b>Son raisonnement.</b> Oui, répond Ricardo au chapitre 7 des Principes. Chaque pays doit se spécialiser là où son avantage relatif est le plus grand, ou son désavantage le plus petit, puis échanger. Les deux pays y gagnent. C’est l’un des résultats les plus contre-intuitifs et les plus durables de l’économie.</p>
-<p><b>Un exemple.</b> Pour produire une même quantité de vin, il faut le travail de 80 hommes pendant un an au Portugal et de 120 en Angleterre. Pour une quantité donnée de drap, 90 au Portugal et 100 en Angleterre. Le Portugal est meilleur dans les deux, mais nettement plus dans le vin. En se spécialisant, le Portugal dans le vin et l’Angleterre dans le drap, les deux pays obtiennent plus de vin et plus de drap avec le même travail.</p>
+<p><b>Un exemple.</b> Pour produire une même quantité de vin, il faut le travail de 80 hommes pendant un an au Portugal et de 120 en Angleterre. Pour une quantité donnée de drap, 90 au Portugal et 100 en Angleterre. Le Portugal est meilleur dans les deux, mais nettement plus dans le vin. En se spécialisant, le Portugal dans le vin et l’Angleterre dans le drap, les deux pays obtiennent plus de vin et plus de drap avec le même travail. Les manuels prolongent l’exemple par un calcul que Ricardo ne fait pas lui-même. Sans échange, il faut 170 hommes au Portugal et 220 en Angleterre pour produire une quantité de chaque bien. Si les 170 Portugais font tous du vin, ils en produisent 2,125 quantités. Si les 220 Anglais font tous du drap, ils en produisent 2,2.</p>
 <p><a href="#c-avantage-comparatif">Pour aller plus loin, la notice « Avantage comparatif » →</a></p>
 <h4>7. La méthode abstraite</h4>
 <p><b>La question.</b> Peut-on raisonner sur l’économie avec des cas simplifiés ?</p>

@@ -59,12 +59,12 @@ ${vieMises}
       { id: "pensee", titre: "La pensée, pas à pas", html: `
 <h4>1. La valeur de la monnaie</h4>
 <p><b>La question.</b> Pourquoi accepte-t-on des billets qui ne valent rien en eux-mêmes ?</p>
-<p><b>Son raisonnement.</b> Dans la Théorie de la monnaie et du crédit (1912), Mises applique l’utilité marginale à la monnaie. La monnaie est demandée parce qu’on s’attend à pouvoir l’échanger. Cette attente repose sur sa valeur de la veille, et ainsi de suite, en remontant jusqu’à l’époque où la monnaie était une marchandise utile en elle-même, comme l’or. C’est son « théorème de régression ».</p>
+<p><b>Son raisonnement.</b> Dans la Théorie de la monnaie et du crédit (1912), Mises cherche pourquoi la monnaie a de la valeur. La monnaie est demandée parce qu’on s’attend à pouvoir l’échanger. Cette attente repose sur sa valeur de la veille, et ainsi de suite, en remontant jusqu’à l’époque où la monnaie était une marchandise utile en elle-même, comme l’or. C’est son « théorème de régression ».</p>
 <p><b>Un exemple.</b> On accepte un billet de 20 francs aujourd’hui parce qu’il permettait d’acheter quelque chose hier. En remontant le temps, on arrive aux pièces d’or et d’argent, qui avaient une valeur comme métal avant d’en avoir une comme monnaie.</p>
 <p><a href="#c-fonctions-monnaie">Pour aller plus loin, la notice « Fonctions de la monnaie » →</a></p>
 <h4>2. Le crédit et le cycle</h4>
 <p><b>La question.</b> Pourquoi les booms finissent-ils mal ?</p>
-<p><b>Son raisonnement.</b> Quand les banques créent du crédit au-delà de l’épargne disponible, les taux d’intérêt tombent sous leur niveau naturel. Les entreprises lancent des investissements longs que l’épargne réelle ne permet pas d’achever. Le boom finit en crise, qui est la liquidation nécessaire de ces erreurs. Hayek développera cette théorie.</p>
+<p><b>Son raisonnement.</b> Quand les banques créent du crédit au-delà de l’épargne disponible, les taux d’intérêt tombent sous leur niveau naturel, celui qui égaliserait l’épargne et l’investissement. Les entreprises lancent des projets qui mettent des années à produire, comme des usines ou des mines, que l’épargne réelle ne permet pas d’achever. Le boom finit en crise, qui est la liquidation nécessaire de ces erreurs. Hayek développera cette théorie.</p>
 <p><b>Un exemple.</b> Dans L’Action humaine, Mises compare l’économie en plein boom à un maître d’œuvre qui croit disposer de plus de matériaux qu’il n’en a. Il lance une maison trop grande et découvre trop tard qu’il ne pourra pas l’achever. Ses disciples voient dans la bulle immobilière américaine des années 2000, nourrie par des taux très bas, une illustration de cette théorie, que d’autres économistes contestent.</p>
 <p><a href="#c-cycles">Pour aller plus loin, la notice « Cycles économiques » →</a></p>
 ${cycle}
@@ -91,7 +91,7 @@ ${calcul}
 <h4>7. Le libéralisme classique</h4>
 <p><b>La question.</b> Que doit faire l’État ?</p>
 <p><b>Son raisonnement.</b> Mises défend la propriété privée, le marché libre, l’étalon-or, le libre-échange et la paix comme conditions de la prospérité et de la civilisation. L’État doit se limiter à protéger la vie, la propriété et les contrats. Il est l’un des penseurs les plus intransigeants du libéralisme au XXe siècle.</p>
-<p><b>Un exemple.</b> Juif autrichien installé à Vienne et menacé par le nazisme, Mises quitte Vienne en 1934 pour enseigner à Genève, à l’Institut universitaire de hautes études internationales, puis part pour New York en 1940. Il participe en 1947 à la fondation de la Société du Mont-Pèlerin, avec Hayek et Friedman.</p>` },
+<p><b>Un exemple.</b> Pour Mises, libre-échange et paix vont ensemble. Un pays qui peut acheter librement à l’étranger le blé ou le pétrole qui lui manque n’a pas besoin de conquérir les territoires qui les produisent. Le protectionnisme, au contraire, fait de chaque frontière un enjeu de puissance.</p>` },
       { id: "livres", titre: "Les livres qui comptent", html: `
 <p><b>Théorie de la monnaie et du crédit (1912).</b> L’application de l’utilité marginale à la monnaie et la première formulation de la théorie autrichienne du cycle.</p>
 <p><b>« Le calcul économique en régime socialiste » (1920).</b> L’article qui lance le débat sur le calcul socialiste, développé en 1922 dans Le Socialisme.</p>
@@ -239,7 +239,7 @@ ${vieVeblen}
 <p><b>La question.</b> Pourquoi les habitudes changent-elles plus lentement que les techniques ?</p>
 <p><b>Son raisonnement.</b> Pour Veblen, les institutions sont des habitudes de pensée partagées, transmises et lentement transformées par les conditions matérielles, en particulier la technique. Elles retardent toujours sur les changements techniques, ce qui crée des tensions.</p>
 <p><b>Un exemple.</b> On peut penser au clavier « azerty » ou « qwerty », conçu pour les machines à écrire mécaniques et conservé sur nos téléphones, simplement parce que tout le monde l’a appris. Les habitudes survivent aux raisons qui les ont fait naître.</p>
-<p><a href="#c-institutions-inclusives">Pour aller plus loin, la notice « Institutions inclusives et extractives » →</a></p>
+<p><a href="#c-institutions-inclusives">Pour aller plus loin, la notice « Institutions inclusives et extractives », où le mot désigne plutôt les règles politiques et économiques →</a></p>
 <h4>3. La classe de loisir</h4>
 <p><b>La question.</b> Pourquoi achète-t-on des choses chères pour être vu ?</p>
 <p><b>Son raisonnement.</b> Dans La Théorie de la classe de loisir (1899), Veblen observe que, dans les sociétés fondées sur la propriété, la richesse donne le statut, mais qu’elle doit être montrée. La classe supérieure le fait par le « loisir ostentatoire », l’abstention de tout travail productif, et par la « consommation ostentatoire », la dépense visible et le gaspillage.</p>
@@ -259,11 +259,11 @@ ${industrie}
 <h4>6. L’instinct du travail bien fait</h4>
 <p><b>La question.</b> Qu’est-ce qui pousse les hommes à bien travailler ?</p>
 <p><b>Son raisonnement.</b> Veblen pense que l’homme possède un « instinct du travail bien fait », un goût pour l’efficacité et l’utile, et un « instinct parental », un souci du bien-être des autres. Ces instincts sont contrariés par les institutions prédatrices héritées des sociétés guerrières, qui valorisent l’exploit et la prise plutôt que la production.</p>
-<p><b>Un exemple.</b> Il consacre à cet instinct un livre entier en 1914. L’artisan qui soigne la finition d’un meuble, même là où personne ne la verra, en est l’image.</p>
+<p><b>Un exemple.</b> L’artisan qui soigne la finition d’un meuble, même là où personne ne la verra, illustre cet instinct, auquel Veblen consacre un livre en 1914.</p>
 <h4>7. Les ingénieurs</h4>
 <p><b>La question.</b> Qui devrait diriger la production ?</p>
 <p><b>Son raisonnement.</b> Dans Les Ingénieurs et le système des prix (1921), Veblen imagine que les ingénieurs, dépositaires de la connaissance technique, pourraient prendre le contrôle de la production et l’organiser au service de l’utilité plutôt que du profit.</p>
-<p><b>Un exemple.</b> Pendant la Grande Dépression, aux États-Unis, le mouvement « technocratique » reprend l’idée et propose de confier l’économie aux ingénieurs. Il connaît une vogue brève en 1932-1933, avant de devenir marginal.</p>` },
+<p><b>Un exemple.</b> Quand une entreprise ferme une usine en état de marche pour faire remonter les prix, le financier y voit un profit, l’ingénieur un gaspillage. Veblen appelle cela un « sabotage » de l’industrie, que la direction des ingénieurs supprimerait. Il jugeait toutefois un tel changement peu probable à court terme.</p>` },
       { id: "livres", titre: "Les livres qui comptent", html: `
 <p><b>La Théorie de la classe de loisir (1899).</b> Son livre le plus célèbre, une étude ironique des comportements de la classe aisée, de la mode au sport et à l’enseignement supérieur.</p>
 <p><b>La Théorie de l’entreprise (1904).</b> Une analyse du capitalisme financier, du crédit, des fusions et des crises, fondée sur l’opposition entre industrie et affaires.</p>

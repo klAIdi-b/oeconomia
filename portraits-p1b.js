@@ -49,8 +49,9 @@ ${vieMarx}
       { id: "pensee", titre: "La pensée, pas à pas", html: `
 <h4>1. Le matérialisme historique</h4>
 <p><b>La question.</b> Qu’est-ce qui fait avancer l’histoire ?</p>
-<p><b>Son raisonnement.</b> Pour Marx, la manière dont une société produit ses moyens d’existence, ses « forces productives » et ses « rapports de production », forme la base sur laquelle s’élèvent le droit, la politique, la religion et les idées. L’histoire est une succession de modes de production, esclavagiste, féodal, capitaliste, chacun marqué par des luttes entre classes.</p>
+<p><b>Son raisonnement.</b> Pour Marx, tout part de la manière dont une société produit de quoi vivre. Il distingue les « forces productives », c’est-à-dire les outils, les machines et le savoir-faire, et les « rapports de production », c’est-à-dire qui possède ces moyens et qui travaille pour qui. Sur cette base s’élèvent le droit, la politique, la religion et les idées. L’histoire est une succession de modes de production, esclavagiste, féodal, capitaliste, chacun marqué par des luttes entre classes.</p>
 <p><b>Un exemple.</b> « Le moulin à bras vous donnera la société avec le suzerain ; le moulin à vapeur, la société avec le capitaliste industriel », écrit-il en 1847 dans Misère de la philosophie. Un an plus tard, le Manifeste proclame que « l’histoire de toute société jusqu’à nos jours est l’histoire de luttes de classes ».</p>
+<p><a href="#c-mode-regulation">Pour aller plus loin, la notice « Mode de régulation », qui prolonge cette approche →</a></p>
 <h4>2. La marchandise et la valeur</h4>
 <p><b>La question.</b> Pourquoi des choses aussi différentes qu’un manteau et de la toile peuvent-elles s’échanger ?</p>
 <p><b>Son raisonnement.</b> Le Capital (1867) commence par la marchandise, qui a une valeur d’usage, son utilité, et une valeur d’échange. Reprenant Ricardo, Marx fonde la valeur sur le temps de travail socialement nécessaire pour la produire. Il analyse aussi le « fétichisme de la marchandise », par lequel les rapports entre des personnes apparaissent comme des rapports entre des choses.</p>
@@ -69,11 +70,11 @@ ${circuits}
 <p><a href="#c-destruction-creatrice">Pour aller plus loin, la notice « Destruction créatrice », qui porte un autre regard sur le même phénomène →</a></p>
 <h4>5. La baisse tendancielle du taux de profit</h4>
 <p><b>La question.</b> Le profit peut-il baisser à mesure que le capital grandit ?</p>
-<p><b>Son raisonnement.</b> Pour Marx, seul le travail vivant crée de la plus-value. Or la part du capital placée en machines augmente plus vite que celle consacrée aux salaires. Le taux de profit tend donc à baisser à long terme, même si des contre-tendances le freinent, comme une exploitation plus forte ou des machines moins chères. C’est, pour lui, une source profonde des crises.</p>
+<p><b>Son raisonnement.</b> Le taux de profit compare la plus-value à tout le capital engagé, machines comprises. Pour Marx, seul le travail humain, le « travail vivant », crée de la plus-value. Si les machines prennent une place croissante dans le capital, la plus-value grandit moins vite que le capital, et le rapport entre les deux baisse. Des contre-tendances freinent ce mouvement, comme une exploitation plus forte ou des machines moins chères. C’est, pour lui, une source profonde des crises.</p>
 <p><b>Un exemple.</b> Une usine qui remplace la moitié de ses ouvriers par des machines produit davantage, mais emploie moins de travail vivant pour chaque franc investi. Les économistes discutent toujours de la réalité de cette loi, que les chiffres disponibles ne permettent pas de trancher.</p>
 <h4>6. Les crises</h4>
 <p><b>La question.</b> Pourquoi le capitalisme connaît-il des crises à répétition ?</p>
-<p><b>Son raisonnement.</b> Les capitalistes produisent au-delà de ce que les travailleurs, mal payés, peuvent acheter, et la monnaie permet de suspendre les achats, ce que la loi des débouchés de Say ignore. Les crises détruisent du capital, font baisser les salaires et rétablissent pour un temps la rentabilité, avant le cycle suivant. Les commentateurs discutent du poids qu’il donne à cette sous-consommation, à côté de la baisse du taux de profit.</p>
+<p><b>Son raisonnement.</b> Les capitalistes produisent au-delà de ce que les travailleurs, mal payés, peuvent acheter. De plus, celui qui vend n’est pas obligé d’acheter aussitôt, il peut garder l’argent, ce que la loi des débouchés de Say ignore. Les crises détruisent du capital, font baisser les salaires et rétablissent pour un temps la rentabilité, avant le cycle suivant. Les commentateurs discutent du poids qu’il donne à cette sous-consommation, à côté de la baisse du taux de profit.</p>
 <p><b>Un exemple.</b> Marx suit de près la crise de 1857, partie des États-Unis et étendue à l’Europe, qu’il commente comme correspondant du New York Daily Tribune. Il y voit la preuve que les crises sont devenues mondiales.</p>
 <p><a href="#c-loi-debouches">Pour aller plus loin, la notice « Loi des débouchés » →</a></p>
 <h4>7. Le dépassement du capitalisme</h4>
@@ -228,8 +229,8 @@ ${vieHayek}
       { id: "pensee", titre: "La pensée, pas à pas", html: `
 <h4>1. La théorie autrichienne des cycles</h4>
 <p><b>La question.</b> D’où viennent les booms et les crises ?</p>
-<p><b>Son raisonnement.</b> Dans Prix et production (1931), Hayek explique les crises par le crédit. Quand les banques prêtent à des taux plus bas que le taux naturel, les entreprises lancent des projets longs que l’épargne réelle ne peut pas soutenir. Le boom est artificiel, et la crise est la liquidation nécessaire de ces erreurs. Relancer la demande ne ferait que prolonger le déséquilibre.</p>
-<p><b>Un exemple.</b> Une image de son maître Mises aide à le comprendre, celle d’un constructeur qui lance une maison trop grande en croyant avoir assez de briques. Quand il découvre qu’elles manquent, le chantier s’arrête, et une partie du travail est perdue. C’est le cœur du débat qui oppose Hayek à Keynes au début des années 1930.</p>
+<p><b>Son raisonnement.</b> Dans Prix et production (1931), Hayek explique les crises par le crédit. Quand les banques prêtent à des taux plus bas que le « taux naturel », celui qui équilibrerait l’épargne et les besoins d’investissement, les entreprises lancent des projets qui mettent des années à produire, comme des mines ou des usines. Mais l’épargne réelle ne suffit pas à les mener à bien. Le boom est artificiel, et la crise est la liquidation nécessaire de ces erreurs. Relancer la demande ne ferait que prolonger le déséquilibre.</p>
+<p><b>Un exemple.</b> Une image de son maître Mises aide à le comprendre, celle d’un maître d’œuvre qui surestime les matériaux dont il dispose. Il creuse des fondations trop grandes, puis découvre en cours de chantier que les matériaux manquent pour achever la maison. Le chantier s’arrête, et une partie du travail est perdue. C’est le cœur du débat qui oppose Hayek à Keynes au début des années 1930.</p>
 <p><a href="#c-cycles">Pour aller plus loin, la notice « Cycles économiques » →</a></p>
 <h4>2. La connaissance dispersée</h4>
 <p><b>La question.</b> Qui sait ce dont l’économie a besoin ?</p>
@@ -245,7 +246,7 @@ ${etain}
 <h4>4. La route de la servitude</h4>
 <p><b>La question.</b> La planification de l’économie menace-t-elle la liberté ?</p>
 <p><b>Son raisonnement.</b> Dans son livre de 1944, Hayek soutient que la planification, même entreprise avec de bonnes intentions démocratiques, conduit à concentrer le pouvoir. Pour réaliser un plan, il faut imposer des priorités communes, ce qui oblige à restreindre les libertés et favorise ceux qui sont prêts à user de la contrainte. Il ne rejette pas toute intervention de l’État et accepte un revenu minimum, une assurance contre certains risques ou des règles sanitaires.</p>
-<p><b>Un exemple.</b> Le livre paraît à Londres pendant la guerre, alors que le Royaume-Uni prépare l’État social de l’après-guerre. Un résumé publié en 1945 par le Reader’s Digest le fait connaître à un très large public américain.</p>
+<p><b>Un exemple.</b> Un plan doit décider combien construire de logements, de routes ou d’hôpitaux. Or les citoyens ne classent pas ces besoins dans le même ordre. Faute d’accord, il faut confier la décision à une autorité, puis l’imposer à ceux qui ne sont pas d’accord. C’est ce glissement, pas à pas, que Hayek redoute.</p>
 <h4>5. L’ordre spontané</h4>
 <p><b>La question.</b> Un ordre peut-il naître sans que personne ne l’organise ?</p>
 <p><b>Son raisonnement.</b> Hayek distingue l’ordre construit, organisé par une volonté, comme une entreprise ou une armée, et l’ordre spontané, issu des actions de nombreux individus qui suivent des règles sans plan d’ensemble, comme le langage, le droit coutumier ou le marché. Les sociétés complexes reposent sur des ordres spontanés, que la raison humaine ne peut pas maîtriser entièrement.</p>

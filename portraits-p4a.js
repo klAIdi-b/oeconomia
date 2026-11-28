@@ -66,7 +66,7 @@ ${vieAristote}
 <p><b>Un exemple.</b> Le mot « économie » vient du grec oikonomia, de oikos, la maison, et nomos, la règle. Il désignait la bonne tenue d’une maison, de ses biens, de ses esclaves et de ses provisions, bien avant de désigner l’activité d’un pays.</p>
 <h4>2. Valeur d’usage et valeur d’échange</h4>
 <p><b>La question.</b> Un objet a-t-il une seule valeur ?</p>
-<p><b>Son raisonnement.</b> Aristote remarque qu’un objet peut servir de deux façons, être utilisé ou être échangé. Les deux usages sont légitimes, mais le premier est propre à l’objet, le second non. C’est la première formulation de la distinction entre valeur d’usage et valeur d’échange, que reprendront Smith et Marx.</p>
+<p><b>Son raisonnement.</b> Aristote remarque qu’un objet peut servir de deux façons, être utilisé ou être échangé. Les deux usages sont légitimes, mais seul le premier correspond à ce pour quoi l’objet a été fait. C’est la première formulation de la distinction entre valeur d’usage et valeur d’échange, que reprendront Smith et Marx.</p>
 <p><b>Un exemple.</b> Une chaussure peut être portée ou échangée contre de la nourriture. Elle reste une chaussure dans les deux cas, mais seul le premier usage correspond à ce pour quoi elle a été faite.</p>
 <p><a href="#c-valeur-usage">Pour aller plus loin, la notice « Valeur d’usage et valeur d’échange » →</a></p>
 <h4>3. Les deux arts d’acquérir</h4>
@@ -82,7 +82,7 @@ ${deuxArts}
 <p><a href="#c-fonctions-monnaie">Pour aller plus loin, la notice « Fonctions de la monnaie » →</a></p>
 <h4>5. La justice dans l’échange</h4>
 <p><b>La question.</b> Qu’est-ce qu’un échange juste ?</p>
-<p><b>Son raisonnement.</b> Dans le livre V de l’Éthique à Nicomaque, Aristote distingue la justice distributive, qui répartit les biens communs selon le mérite, et la justice corrective, qui répare les torts dans les transactions. Dans l’échange, la justice exige une réciprocité proportionnelle, fondée sur le besoin que les hommes ont les uns des autres.</p>
+<p><b>Son raisonnement.</b> Dans le livre V de l’Éthique à Nicomaque, Aristote cherche ce qui rend un échange juste. Il faut que chacun reçoive l’équivalent de ce qu’il donne, en proportion du besoin que les hommes ont les uns des autres. La monnaie sert justement à établir cette équivalence.</p>
 <p><b>Un exemple.</b> Combien de paires de chaussures faut-il pour une maison ? Aristote cherche le rapport qui rend l’échange réciproque entre le cordonnier et le bâtisseur. La question du « juste prix » occupera ensuite les théologiens du Moyen Âge.</p>
 <p><a href="#c-prix-naturel">Pour aller plus loin, la notice « Prix naturel et prix de marché » →</a></p>
 ${justices}
@@ -91,7 +91,7 @@ ${justices}
 <p><b>Son raisonnement.</b> Pour Aristote, le prêt à intérêt est la forme la plus contre nature de la chrématistique. La monnaie, stérile par nature, y engendre de la monnaie. Le mot grec tokos désigne d’ailleurs à la fois l’intérêt et le petit d’un animal.</p>
 <p><b>Un exemple.</b> Les théologiens du Moyen Âge chrétien reprennent cet argument pour appuyer l’interdit biblique du prêt à intérêt. L’islam interdit lui aussi l’intérêt, au nom du Coran, et la finance islamique cherche encore aujourd’hui à s’en passer en partageant les profits et les pertes.</p>
 <p><a href="#c-preference-liquidite">Pour aller plus loin, la notice « Préférence pour la liquidité », sur une explication moderne de l’intérêt →</a></p>
-<h4>7. La propriété et l’esclavage</h4>
+<h4>7. La propriété privée</h4>
 <p><b>La question.</b> Faut-il mettre les biens en commun ?</p>
 <p><b>Son raisonnement.</b> Contre Platon, qui imaginait pour ses gardiens une communauté des biens, Aristote défend la propriété privée. On prend mieux soin de ce qui nous appartient, et la propriété permet la générosité. Mais il justifie aussi l’esclavage, qu’il juge naturel pour certains hommes, une position qui pèse lourdement sur sa réputation morale.</p>
 <p><b>Un exemple.</b> Ce qui est commun au plus grand nombre fait l’objet des moindres soins, observe Aristote, car chacun pense surtout à ce qui est à lui. On reconnaît là l’idée de la « tragédie des communs », que Garrett Hardin formulera en 1968 et qu’Elinor Ostrom nuancera.</p>
@@ -264,18 +264,18 @@ ${vieKhaldoun}
 <p><b>Un exemple.</b> Ibn Khaldoun pense aux dynasties berbères des Almoravides et des Almohades, parties des déserts et des montagnes pour conquérir le Maghreb et l’Espagne musulmane aux XIe et XIIe siècles, portées par une forte solidarité de tribu et par un élan religieux.</p>
 <h4>3. Le cycle des dynasties</h4>
 <p><b>La question.</b> Pourquoi les empires naissent-ils, puis meurent-ils ?</p>
-<p><b>Son raisonnement.</b> Un groupe doté d’une forte ‘asabiyya conquiert le pouvoir et fonde une dynastie. Mais ses descendants, installés en ville, s’habituent au luxe et perdent leur solidarité. Le souverain s’entoure de clients et de mercenaires, et augmente les impôts. Au bout de trois ou quatre générations, environ cent vingt ans, la dynastie s’effondre et un nouveau groupe la remplace.</p>
+<p><b>Son raisonnement.</b> Un groupe doté d’une forte ‘asabiyya conquiert le pouvoir et fonde une dynastie. Installés en ville, ses descendants prennent goût au luxe et perdent leur solidarité. Le souverain, qui ne peut plus compter sur les siens, paie des mercenaires et alourdit les impôts. La dynastie s’affaiblit, puis un groupe plus solidaire la renverse, en général au bout de trois ou quatre générations, environ cent vingt ans.</p>
 <p><b>Un exemple.</b> Ibn Khaldoun décrit trois générations. La première garde la rudesse et la solidarité du désert. La deuxième passe à la vie urbaine et au luxe, mais se souvient encore des vertus des fondateurs. La troisième a tout oublié et doit payer des mercenaires pour se défendre. Le prestige d’une famille, ajoute-t-il, ne dépasse guère quatre générations.</p>
 ${cycle}
 <h4>4. Le travail, source de la richesse</h4>
 <p><b>La question.</b> D’où vient la richesse ?</p>
-<p><b>Son raisonnement.</b> Ibn Khaldoun affirme que les gains et les richesses sont la valeur réalisée du travail humain. Même dans les biens qui semblent venir de la nature, comme les produits agricoles, le travail est la source principale de la valeur. On a vu dans ces passages une anticipation de la théorie de la valeur-travail de Smith et de Ricardo.</p>
-<p><b>Un exemple.</b> Même dans le prix du blé, dit-il, entre le travail de celui qui laboure, sème et moissonne, même si on le remarque moins que dans un objet artisanal. On y a vu une première intuition de la valeur-travail, plus de quatre siècles avant Smith.</p>
+<p><b>Son raisonnement.</b> Ibn Khaldoun affirme que les gains et les richesses sont la valeur réalisée du travail humain. Même dans les biens qui semblent venir de la nature, comme les produits agricoles, le travail est la source principale de la valeur.</p>
+<p><b>Un exemple.</b> Le blé semble venir de la terre. Pourtant, dit-il, son prix contient le travail de celui qui laboure, sème et moissonne, même si on le remarque moins que dans un objet d’artisan. On y a vu une première intuition de la valeur-travail, plus de quatre siècles avant Smith.</p>
 <p><a href="#c-valeur-travail">Pour aller plus loin, la notice « Valeur-travail » →</a></p>
 <h4>5. La division du travail et les villes</h4>
 <p><b>La question.</b> Pourquoi les villes sont-elles plus riches que les campagnes ?</p>
 <p><b>Son raisonnement.</b> Un homme seul ne peut produire tout ce dont il a besoin. La coopération et la division du travail permettent de produire bien plus que le nécessaire. Les grandes villes, où le travail est plus divisé et la population plus dense, sont plus riches, les salaires y sont plus élevés et les métiers plus raffinés.</p>
-<p><b>Un exemple.</b> Ibn Khaldoun arrive en Égypte à la fin de 1382 et s’installe au Caire et s’émerveille de cette métropole, où l’abondance de la population fait vivre des métiers inconnus des petites villes du Maghreb. Il en tire que la richesse d’une ville vient du nombre et de la variété de ceux qui y travaillent.</p>
+<p><b>Un exemple.</b> Arrivé en Égypte à la fin de 1382, Ibn Khaldoun s’installe au Caire et s’émerveille de cette métropole, où la foule des habitants fait vivre des métiers inconnus des petites villes du Maghreb. Il en tire que la richesse d’une ville vient du nombre et de la variété de ceux qui y travaillent.</p>
 <p><a href="#c-division-travail">Pour aller plus loin, la notice « Division du travail » →</a></p>
 <h4>6. L’offre, la demande et les prix</h4>
 <p><b>La question.</b> Qu’est-ce qui fait varier les prix ?</p>
@@ -285,7 +285,7 @@ ${cycle}
 <h4>7. L’impôt et l’État</h4>
 <p><b>La question.</b> Des impôts plus lourds rapportent-ils davantage ?</p>
 <p><b>Son raisonnement.</b> Au début d’une dynastie, les impôts sont légers et rapportent beaucoup, car l’activité prospère. À la fin, le luxe de la cour exige des impôts toujours plus lourds, qui découragent l’effort et réduisent les recettes. Pire, quand l’État se fait lui-même commerçant ou s’empare des biens des sujets, il ruine l’initiative. « L’injustice ruine la civilisation », écrit-il.</p>
-<p><b>Un exemple.</b> L’économiste américain Arthur Laffer popularise la même idée dans les années 1970, sous la forme d’une courbe, et le président Ronald Reagan cite Ibn Khaldoun en 1981 pour défendre ses baisses d’impôts. Le taux à partir duquel l’impôt rapporte moins reste très discuté.</p>
+<p><b>Un exemple.</b> Un impôt de 10 % sur une récolte de 100 sacs rapporte 10 sacs. Si l’impôt passe à 50 % et que les paysans, découragés, ne récoltent plus que 15 sacs, il ne rapporte plus que 7,5 sacs. Dans les années 1970, l’économiste américain Arthur Laffer dessine la même idée sous la forme d’une courbe, qui portera son nom. Le taux à partir duquel l’impôt rapporte moins reste très discuté.</p>
 <p><a href="#c-institutions-inclusives">Pour aller plus loin, la notice « Institutions inclusives et extractives » →</a></p>
 ${impot}` },
       { id: "livres", titre: "Les livres qui comptent", html: `

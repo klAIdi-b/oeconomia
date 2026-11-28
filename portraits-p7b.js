@@ -54,8 +54,8 @@ ${vieKrugman}
       { id: "pensee", titre: "La pensée, pas à pas", html: `
 <h4>1. La nouvelle théorie du commerce</h4>
 <p><b>La question.</b> Pourquoi des pays semblables s’échangent-ils les mêmes produits ?</p>
-<p><b>Son raisonnement.</b> Dans deux articles de 1979 et 1980, Krugman montre que, lorsque la production d’un bien bénéficie de rendements croissants, chaque entreprise a intérêt à produire en grande quantité un petit nombre de variétés. Comme les consommateurs aiment la variété, les pays échangent des variétés différentes d’un même produit. Le commerce existe donc même entre pays identiques, ce que l’avantage comparatif n’expliquait pas.</p>
-<p><b>Un exemple.</b> La France vend des Renault et des Peugeot à l’Allemagne, qui lui vend des Volkswagen et des BMW. Chaque constructeur produit quelques modèles en grande série, et chaque client trouve un plus grand choix. Ces travaux valent à Krugman le prix Nobel en 2008.</p>
+<p><b>Son raisonnement.</b> Dans deux articles de 1979 et 1980, Krugman part des rendements croissants, c’est-à-dire du fait que chaque unité coûte moins cher quand on en produit davantage. Chaque entreprise a alors intérêt à produire en grande quantité un petit nombre de variétés. Comme les consommateurs aiment la variété, les pays échangent des variétés différentes d’un même produit. Le commerce existe donc même entre pays identiques, ce que l’avantage comparatif n’expliquait pas.</p>
+<p><b>Un exemple.</b> La France vend des Renault et des Peugeot à l’Allemagne, qui lui vend des Volkswagen et des BMW. Chaque constructeur produit quelques modèles en grande série, ce qui abaisse ses coûts, et chaque client choisit parmi plus de modèles. Aucun des deux pays n’a besoin d’être « meilleur » que l’autre pour que l’échange profite aux deux.</p>
 <p><a href="#c-rendements-croissants">Pour aller plus loin, la notice « Rendements croissants » →</a></p>
 ${intra}
 <h4>2. Les gains du commerce</h4>
@@ -66,7 +66,7 @@ ${intra}
 <h4>3. L’effet du marché intérieur</h4>
 <p><b>La question.</b> Où une entreprise a-t-elle intérêt à s’installer ?</p>
 <p><b>Son raisonnement.</b> Avec des coûts de transport, les entreprises ont intérêt à s’installer près du plus grand marché, et à exporter de là vers les autres. Le pays qui a la plus forte demande pour un bien tend donc à en devenir exportateur. C’est l’« effet du marché intérieur ».</p>
-<p><b>Un exemple.</b> Un fabricant qui ne peut ouvrir qu’une seule usine la place près du marché où il vend le plus, pour économiser les transports sur la plus grande partie de sa production, et il exporte de là vers les marchés plus petits.</p>
+<p><b>Un exemple.</b> Imaginons un fabricant de vélos qui réalise 80 % de ses ventes en Allemagne et 20 % en Autriche. S’il ne peut ouvrir qu’une usine, il la place en Allemagne, pour économiser le transport sur la plus grande partie de sa production. L’Allemagne devient exportatrice de vélos, simplement parce que sa demande est plus grande.</p>
 <h4>4. La géographie économique</h4>
 <p><b>La question.</b> Pourquoi l’activité se concentre-t-elle dans certaines régions ?</p>
 <p><b>Son raisonnement.</b> En 1991, Krugman étend ce raisonnement aux régions. Les entreprises attirent les travailleurs, qui forment un marché, qui attire d’autres entreprises, une causalité cumulative. Deux régions identiques peuvent ainsi devenir un centre et une périphérie. L’histoire et le hasard comptent, car une petite avance peut se renforcer d’elle-même.</p>
@@ -80,13 +80,14 @@ ${centre}
 <p><a href="#c-taux-de-change">Pour aller plus loin, la notice « Taux de change » →</a></p>
 <h4>6. La trappe à liquidité</h4>
 <p><b>La question.</b> Que faire quand les taux d’intérêt sont déjà à zéro ?</p>
-<p><b>Son raisonnement.</b> En 1998, Krugman montre que le Japon est tombé dans une trappe à liquidité. Les taux d’intérêt sont à zéro, et la banque centrale ne peut plus les baisser. Il lui recommande de s’engager de façon crédible à laisser monter l’inflation, pour réduire les taux d’intérêt réels. Après 2008, il applique cette analyse aux États-Unis et à l’Europe, et plaide pour une relance budgétaire.</p>
-<p><b>Un exemple.</b> Son article de 1998 s’intitule, en anglais, « Elle est de retour », la trappe à liquidité que l’on croyait disparue avec les années 1930. En 2013, la Banque du Japon adopte enfin un objectif d’inflation de 2 %.</p>
+<p><b>Son raisonnement.</b> En 1998, Krugman montre que le Japon est tombé dans une trappe à liquidité. Les taux d’intérêt sont à zéro, et la banque centrale ne peut plus les baisser. Il reste une issue. Le coût réel d’un emprunt, c’est le taux affiché moins l’inflation. Si la banque centrale promet de façon crédible de laisser monter l’inflation, ce coût réel baisse, et emprunter pour investir devient plus attrayant. Après 2008, il applique cette analyse aux États-Unis et à l’Europe, et plaide pour une relance budgétaire.</p>
+<p><b>Un exemple.</b> Supposons que les prix baissent de 1 % par an. Un prêt à 0 % coûte alors en réalité 1 % par an, car l’argent remboursé achète plus que l’argent emprunté. Avec 2 % d’inflation, le même prêt coûte en réalité −2 % par an. C’est l’une des raisons pour lesquelles la Banque du Japon adopte en 2013 un objectif d’inflation de 2 %.</p>
 <p><a href="#c-trappe-liquidite">Pour aller plus loin, la notice « Trappe à liquidité » →</a></p>
+<p><a href="#methode-reel">Pour aller plus loin, la fiche de méthode « Passer du nominal au réel » →</a></p>
 <h4>7. La productivité et le refus de la « compétitivité »</h4>
 <p><b>La question.</b> Les pays se font-ils concurrence comme des entreprises ?</p>
-<p><b>Son raisonnement.</b> Krugman insiste sur le fait que le niveau de vie d’un pays dépend avant tout de sa productivité. Il critique l’idée que les pays se feraient concurrence comme des entreprises. Le commerce international n’est pas un jeu à somme nulle, et parler de « compétitivité » nationale est selon lui souvent trompeur.</p>
-<p><b>Un exemple.</b> « La productivité n’est pas tout, mais à long terme, c’est presque tout », écrit-il en 1990. En 1994, il qualifie la compétitivité d’« obsession dangereuse », car un pays n’est pas une entreprise qui ferait faillite parce que ses voisins prospèrent.</p>
+<p><b>Son raisonnement.</b> Krugman insiste sur le fait que le niveau de vie d’un pays dépend avant tout de sa productivité. Il critique l’idée que les pays se feraient concurrence comme des entreprises. Le commerce international n’est pas un jeu à somme nulle, où ce que l’un gagne, l’autre le perd, et parler de « compétitivité » nationale est selon lui souvent trompeur.</p>
+<p><b>Un exemple.</b> « La productivité n’est pas tout, mais à long terme, elle est presque tout », écrit-il en 1990. En 1994, il qualifie la compétitivité d’« obsession dangereuse », car un pays n’est pas une entreprise qui ferait faillite parce que ses voisins prospèrent.</p>
 <p><a href="#c-pib">Pour aller plus loin, la notice « PIB et ses limites » →</a></p>` },
       { id: "livres", titre: "Les livres qui comptent", html: `
 <p><b>« Increasing Returns, Monopolistic Competition, and International Trade » (1979) et « Scale Economies, Product Differentiation, and the Pattern of Trade » (1980).</b> Les deux articles fondateurs de la nouvelle théorie du commerce.</p>

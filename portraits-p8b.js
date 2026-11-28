@@ -60,7 +60,8 @@ ${viePiketty}
 <h4>1. Les sources fiscales</h4>
 <p><b>La question.</b> Comment mesurer ce que possèdent les plus riches ?</p>
 <p><b>Son raisonnement.</b> Piketty utilise les déclarations d’impôt sur le revenu, disponibles depuis le début du XXe siècle, et sur les successions, qui remontent parfois au XIXe siècle, pour estimer la part des revenus et des patrimoines détenue par les plus riches, les 10 %, les 1 %, les 0,1 %. Avec Emmanuel Saez, il applique cette méthode aux États-Unis en 2003, puis un vaste réseau de chercheurs l’étend à des dizaines de pays.</p>
-<p><b>Un exemple.</b> Les enquêtes auprès des ménages saisissent mal les très hauts revenus, car les plus riches y répondent peu. Les déclarations fiscales, elles, les enregistrent. Les séries obtenues sont aujourd’hui rassemblées dans une base de données mondiale en libre accès, la World Inequality Database.</p>
+<p><b>Un exemple.</b> Dans une enquête, un ménage qui gagne dix millions par an a très peu de chances d’être tiré au sort, et encore moins de répondre. Dans les déclarations d’impôt, il figure en principe, sauf fraude ou revenus exonérés. C’est pourquoi les séries fiscales, rassemblées dans une base de données mondiale en libre accès, la World Inequality Database, montrent un sommet de la distribution que les enquêtes ne voient pas.</p>
+<p><a href="#methode-proportions">Pour aller plus loin, la fiche de méthode « Parts, moyennes et médianes » →</a></p>
 <h4>2. La courbe en U</h4>
 <p><b>La question.</b> Les inégalités diminuent-elles naturellement avec le développement ?</p>
 <p><b>Son raisonnement.</b> Les séries montrent que les inégalités étaient très fortes avant 1914, ont fortement baissé entre 1914 et 1945, sont restées faibles jusqu’aux années 1970, puis ont remonté. La baisse ne vient pas d’une loi naturelle du développement, comme le pensait Kuznets, mais des chocs des guerres, de la crise de 1929 et des politiques fiscales et sociales.</p>
@@ -69,17 +70,18 @@ ${viePiketty}
 ${courbeU}
 <h4>3. Le retour du capital</h4>
 <p><b>La question.</b> Le capital pèse-t-il plus qu’autrefois ?</p>
-<p><b>Son raisonnement.</b> Piketty mesure le rapport entre le patrimoine privé total et le revenu national. En Europe, ce rapport valait six à sept années de revenu vers 1900, est tombé à deux ou trois après 1945, et est remonté à cinq ou six. Le capital, surtout immobilier et financier, retrouve un poids proche de celui de la Belle Époque.</p>
+<p><b>Son raisonnement.</b> Piketty mesure le rapport entre le patrimoine privé total et le revenu national. En Europe, ce rapport valait six à sept années de revenu vers 1900, est tombé à deux ou trois après 1945, et est remonté à cinq ou six. Un rapport de six signifie qu’il faudrait six années de tout le revenu du pays pour racheter tout le patrimoine privé. Le capital, surtout immobilier et financier, retrouve un poids proche de celui de la Belle Époque.</p>
 <p><b>Un exemple.</b> La hausse des prix de l’immobilier explique une grande partie de ce retour. Un appartement acheté dans une grande ville européenne dans les années 1990 vaut souvent aujourd’hui plusieurs fois son prix d’achat, bien plus que les salaires n’ont augmenté.</p>
 <h4>4. r > g</h4>
 <p><b>La question.</b> Pourquoi les fortunes héritées pèsent-elles de plus en plus ?</p>
-<p><b>Son raisonnement.</b> Le rendement moyen du capital, r, a toujours été de l’ordre de 4 à 5 % par an, alors que la croissance, g, dépasse rarement 1 à 2 % sur longue période. Quand r est supérieur à g, les patrimoines existants croissent plus vite que l’économie, et l’héritage prend de plus en plus d’importance. Le XXe siècle, avec sa forte croissance et ses destructions, a été une exception.</p>
+<p><b>Son raisonnement.</b> Le rendement moyen du capital, r, c’est-à-dire ce que rapporte chaque année un patrimoine en loyers, dividendes et intérêts, a toujours été de l’ordre de 4 à 5 % par an. La croissance, g, dépasse rarement 1 à 2 % sur longue période. Quand r est supérieur à g et que les propriétaires réinvestissent une bonne part de leurs revenus, les patrimoines existants croissent plus vite que l’économie, et l’héritage pèse de plus en plus. Le XXe siècle, avec sa forte croissance et ses destructions, a été une exception.</p>
 <p><b>Un exemple.</b> Avec un rendement de 5 % réinvesti, un patrimoine double en quatorze ans environ. Avec une croissance de 1 %, l’économie met environ soixante-dix ans à doubler. Il suffit de quelques générations pour que les héritiers prennent une place croissante.</p>
 <p><a href="#c-r-g">Pour aller plus loin, la notice « r > g » →</a></p>
+<p><a href="#methode-interets">Pour aller plus loin, la fiche de méthode « Intérêts composés, actualisation, règle de 70 » →</a></p>
 ${rg}
 <h4>5. Les « super-cadres »</h4>
 <p><b>La question.</b> Pourquoi les très hauts salaires ont-ils explosé ?</p>
-<p><b>Son raisonnement.</b> Aux États-Unis, la hausse des inégalités depuis 1980 vient d’abord des très hauts salaires des dirigeants. Piketty l’explique par la baisse des taux marginaux d’imposition, qui a encouragé les dirigeants à négocier des rémunérations plus élevées, plutôt que par une hausse de leur productivité.</p>
+<p><b>Son raisonnement.</b> Aux États-Unis, la hausse des inégalités depuis 1980 vient d’abord des très hauts salaires des dirigeants. Piketty l’explique par la baisse du taux marginal supérieur, c’est-à-dire l’impôt prélevé sur chaque dollar gagné au-delà d’un seuil très élevé, qui a encouragé les dirigeants à négocier des rémunérations plus élevées, plutôt que par une hausse de leur productivité.</p>
 <p><b>Un exemple.</b> Le taux marginal supérieur de l’impôt fédéral sur le revenu dépasse 90 % aux États-Unis dans les années 1950. Il tombe à 28 % en 1988. Pour Piketty, quand un dollar de plus est presque entièrement taxé, personne ne se bat pour l’obtenir. Quand il ne l’est presque plus, la négociation en vaut la peine.</p>
 <h4>6. L’impôt mondial sur le capital</h4>
 <p><b>La question.</b> Comment limiter la concentration des patrimoines ?</p>
@@ -87,7 +89,7 @@ ${rg}
 <p><b>Un exemple.</b> L’idée progresse. En 2024, sous présidence brésilienne, le G20 discute d’un impôt minimum d’environ 2 % sur le patrimoine des milliardaires, sur la base d’un rapport de l’économiste Gabriel Zucman, proche de Piketty.</p>
 <h4>7. Les idéologies</h4>
 <p><b>La question.</b> Pourquoi les sociétés acceptent-elles leurs inégalités ?</p>
-<p><b>Son raisonnement.</b> Dans Capital et idéologie (2019), Piketty élargit l’analyse. Chaque société justifie ses inégalités par une idéologie, sociétés d’ordres, sociétés propriétaristes, colonialisme, communisme, hypercapitalisme. Ces idéologies peuvent changer, et les inégalités avec elles. Dans Une brève histoire de l’égalité (2021), il souligne la tendance de long terme vers plus d’égalité, obtenue par des luttes politiques.</p>
+<p><b>Son raisonnement.</b> Dans Capital et idéologie (2019), Piketty élargit l’analyse. Chaque société justifie ses inégalités par un récit. Sous l’Ancien Régime, c’est l’ordre voulu entre clergé, noblesse et tiers état. Au XIXe siècle, c’est le caractère sacré de la propriété. Ces récits changent, et les inégalités avec eux. Dans Une brève histoire de l’égalité (2021), il souligne la tendance de long terme vers plus d’égalité, obtenue par des luttes politiques.</p>
 <p><b>Un exemple.</b> Lorsque le Royaume-Uni abolit l’esclavage dans ses colonies en 1833, il indemnise largement les propriétaires d’esclaves, et non les esclaves libérés. Pour Piketty, l’épisode montre jusqu’où peut aller la sacralisation de la propriété.</p>` },
       { id: "livres", titre: "Les livres qui comptent", html: `
 <p><b>Les Hauts Revenus en France au XXe siècle (2001).</b> Le premier grand travail sur les séries fiscales, qui fonde sa méthode.</p>
@@ -248,14 +250,14 @@ ${vieDuflo}
 <p>En 1997, le gouvernement mexicain a évalué par tirage au sort son grand programme de transferts sociaux, Progresa. Michael Kremer a mené au Kenya des essais sur l’éducation. Duflo s’inscrit dans ce mouvement et le transforme en programme de recherche mondial.</p>` },
       { id: "pensee", titre: "La pensée, pas à pas", html: `
 <h4>1. Découper la pauvreté en questions</h4>
-<p><b>La question.</b> Comment faire reculer la pauvreté ?</p>
+<p><b>La question.</b> Faut-il chercher une grande solution à la pauvreté ?</p>
 <p><b>Son raisonnement.</b> Pour Duflo, la lutte contre la pauvreté avance par une multitude de petites questions concrètes, auxquelles on peut répondre rigoureusement. Ces petits progrès, accumulés, finissent par faire une grande différence.</p>
-<p><b>Un exemple.</b> Plutôt que de se demander si « l’aide au développement marche », on peut se demander si des moustiquaires distribuées gratuitement sont autant utilisées que des moustiquaires vendues. La réponse, établie au Kenya par Jessica Cohen et Pascaline Dupas, est oui. Duflo reçoit le prix Nobel en 2019 avec Abhijit Banerjee et Michael Kremer.</p>
-<p><a href="#c-capabilites">Pour aller plus loin, la notice « Capabilités » →</a></p>
+<p><b>Un exemple.</b> Plutôt que de se demander si « l’aide au développement marche », on peut se demander si une moustiquaire distribuée gratuitement est aussi bien utilisée qu’une moustiquaire payée. Une telle question admet une réponse nette, qu’une expérience peut établir. Au Kenya, Jessica Cohen et Pascaline Dupas ont montré que oui.</p>
 <h4>2. L’essai randomisé</h4>
 <p><b>La question.</b> Comment savoir si un programme fonctionne vraiment ?</p>
 <p><b>Son raisonnement.</b> Pour mesurer l’effet d’un programme, on tire au sort, parmi des villages, des écoles ou des personnes comparables, ceux qui en bénéficieront. Le hasard garantit que les deux groupes sont semblables en moyenne. La différence de résultats mesure donc l’effet du programme.</p>
 <p><b>Un exemple.</b> À la fin des années 1990, le Mexique lance Progresa, qui verse de l’argent aux familles pauvres à condition que les enfants aillent à l’école et chez le médecin. Les villages qui en bénéficient en premier sont tirés au sort, ce qui permet de prouver que le programme augmente la scolarisation. Il est ensuite étendu à tout le pays et imité ailleurs.</p>
+<p><a href="#methode-documents">Pour aller plus loin, la fiche de méthode « Analyser un document et exercer son esprit critique », sur la différence entre corrélation et causalité →</a></p>
 ${essai}
 <h4>3. Les petites incitations</h4>
 <p><b>La question.</b> Pourquoi de petits détails changent-ils beaucoup les comportements ?</p>
@@ -270,12 +272,12 @@ ${vaccins}
 <h4>5. Le microcrédit réévalué</h4>
 <p><b>La question.</b> Le microcrédit sort-il les gens de la pauvreté ?</p>
 <p><b>Son raisonnement.</b> Le microcrédit était présenté dans les années 2000 comme une solution miracle. Les essais randomisés menés à Hyderabad, en Inde, et dans plusieurs autres pays montrent des effets réels mais modestes. Il aide certains entrepreneurs, sans sortir massivement les ménages de la pauvreté.</p>
-<p><b>Un exemple.</b> En 2006, le prix Nobel de la paix est attribué à Muhammad Yunus et à la Grameen Bank, pionniers du microcrédit au Bangladesh. Les évaluations publiées ensuite, dont celle de Duflo et Banerjee à Hyderabad, invitent à des attentes plus réalistes.</p>
+<p><b>Un exemple.</b> En 2006, le prix Nobel de la paix récompense Muhammad Yunus et la Grameen Bank, pionniers du microcrédit au Bangladesh. À Hyderabad, Banerjee, Duflo, Rachel Glennerster et Cynthia Kinnan comparent 104 quartiers, dont la moitié, tirée au sort, reçoit une agence de microcrédit. Les ménages qui avaient déjà une petite entreprise y investissent davantage. Mais il ne se crée pas plus d’entreprises, et la consommation des ménages ne change pas nettement, ni après un an et demi ni après trois ans.</p>
 <p><a href="#c-asymetrie-information">Pour aller plus loin, la notice « Asymétrie d’information », sur les difficultés du crédit aux pauvres →</a></p>
 <h4>6. Du laboratoire à la politique</h4>
 <p><b>La question.</b> Comment passer d’une expérience réussie à une politique ?</p>
-<p><b>Son raisonnement.</b> Les programmes qui réussissent peuvent être étendus. L’approche « enseigner au bon niveau » de l’ONG indienne Pratham, qui regroupe les élèves selon leur niveau réel, a été évaluée par le laboratoire J-PAL, fondé en 2003 par Duflo, Banerjee et Sendhil Mullainathan, puis adoptée dans plusieurs pays.</p>
-<p><b>Un exemple.</b> Duflo compare l’économiste à un « plombier », qui doit régler les détails concrets de la mise en œuvre. Une bonne idée échoue souvent pour une raison pratique, des cahiers qui n’arrivent pas ou des enseignants absents, que seul le terrain révèle.</p>
+<p><b>Son raisonnement.</b> Une expérience réussie dans quelques villages ne garantit pas le succès à l’échelle d’un pays. Duflo compare l’économiste à un « plombier », qui doit régler les détails concrets de la mise en œuvre. Une bonne idée échoue souvent pour une raison pratique, des cahiers qui n’arrivent pas ou des enseignants absents, que seul le terrain révèle.</p>
+<p><b>Un exemple.</b> L’ONG indienne Pratham regroupe les élèves selon leur niveau réel de lecture et de calcul, et non selon leur âge. C’est l’approche « enseigner au bon niveau ». Évaluée à plusieurs reprises par le laboratoire J-PAL, fondé en 2003 par Duflo, Banerjee et Sendhil Mullainathan, elle a été ajustée jusqu’à fonctionner dans les écoles publiques, puis adoptée dans plusieurs pays.</p>
 <h4>7. Une économie utile</h4>
 <p><b>La question.</b> L’économie peut-elle éclairer les grands débats des pays riches ?</p>
 <p><b>Son raisonnement.</b> Dans Économie utile pour des temps difficiles (2019), Duflo et Banerjee appliquent cette démarche à l’immigration, au commerce, à la croissance, aux inégalités et au climat. Ils plaident pour une économie modeste, attentive aux données et à la dignité des personnes.</p>

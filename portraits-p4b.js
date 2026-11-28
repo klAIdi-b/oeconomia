@@ -59,7 +59,7 @@ ${vieMun}
 <h4>1. La règle d’or</h4>
 <p><b>La question.</b> Comment un pays s’enrichit-il ?</p>
 <p><b>Son raisonnement.</b> Pour Mun, le moyen ordinaire d’accroître la richesse et le trésor du royaume est le commerce extérieur, à une condition. Il faut vendre chaque année aux étrangers plus, en valeur, que l’on consomme de leurs produits. La différence entre dans le royaume sous forme d’or et d’argent.</p>
-<p><b>Un exemple.</b> Mun est l’un des directeurs de la Compagnie anglaise des Indes orientales. Son livre, Le Trésor de l’Angleterre par le commerce extérieur, écrit vers 1630, n’est publié qu’en 1664 par son fils, et devient le bréviaire des mercantilistes anglais.</p>
+<p><b>Un exemple.</b> Mun donne lui-même un exemple chiffré. Si l’Angleterre vend chaque année aux étrangers pour 2,2 millions de livres de marchandises et ne leur en achète que pour 2 millions, la différence, 200 000 livres, doit lui être payée en or et en argent.</p>
 <h4>2. La balance générale</h4>
 <p><b>La question.</b> Faut-il juger le commerce échange par échange ?</p>
 <p><b>Son raisonnement.</b> Non, répond Mun. Il raisonne sur la balance de l’ensemble du commerce. Une sortie de métaux précieux peut être bénéfique si elle permet, par la revente de marchandises à d’autres pays, d’en faire revenir davantage. Son raisonnement d’ensemble compte aussi les services, comme le transport et les assurances.</p>
@@ -67,12 +67,12 @@ ${vieMun}
 ${circuit}
 <h4>3. Contre les mesures monétaires</h4>
 <p><b>La question.</b> Peut-on retenir l’argent dans le pays par décret ?</p>
-<p><b>Son raisonnement.</b> Contre Gerard Malynes, qui voulait contrôler les changes, Mun soutient que ce n’est pas la manipulation des monnaies qui fait entrer ou sortir les métaux, mais l’état du commerce. Interdire la sortie de l’argent ne sert à rien si la balance est défavorable.</p>
+<p><b>Son raisonnement.</b> Contre Gerard Malynes, qui voulait fixer par la loi le cours des monnaies étrangères, Mun soutient que ce n’est pas la manipulation des monnaies qui fait entrer ou sortir les métaux, mais l’état du commerce. Interdire la sortie de l’argent ne sert à rien si la balance est défavorable.</p>
 <p><b>Un exemple.</b> Le débat naît de la crise commerciale qui frappe l’Angleterre au début des années 1620. Le gouvernement charge une commission d’en chercher les causes, et Mun y défend que le mal vient du commerce, non des taux de change.</p>
 <p><a href="#c-taux-de-change">Pour aller plus loin, la notice « Taux de change » →</a></p>
 <h4>4. Les moyens</h4>
 <p><b>La question.</b> Comment vendre plus qu’on n’achète ?</p>
-<p><b>Son raisonnement.</b> Mun recommande de cultiver les terres et de développer la pêche, pour moins importer, de réduire la consommation de produits de luxe étrangers, de vendre cher ce dont l’étranger a besoin et bon marché ce qu’il pourrait acheter ailleurs, d’utiliser ses propres navires, et de faire de l’Angleterre un entrepôt où l’on importe pour réexporter.</p>
+<p><b>Son raisonnement.</b> Mun recommande plusieurs moyens. Cultiver les terres et développer la pêche, pour moins importer. Réduire la consommation de luxe étranger. Vendre cher ce dont l’étranger a besoin, et bon marché ce qu’il pourrait acheter ailleurs. Transporter sur ses propres navires. Faire de l’Angleterre un entrepôt où l’on importe pour réexporter.</p>
 <p><b>Un exemple.</b> Le vocabulaire de Mun n’a pas disparu. Les débats actuels sur les déficits commerciaux, par exemple entre les États-Unis et la Chine, le reprennent souvent, comme si un excédent était une victoire et un déficit une défaite.</p>
 <p><a href="#c-avantage-comparatif">Pour aller plus loin, la notice « Avantage comparatif », qui montre pourquoi l’échange profite même sans excédent →</a></p>
 ${outils}
@@ -250,7 +250,7 @@ ${vieQuesnay}
 <h4>4. Le Tableau économique</h4>
 <p><b>La question.</b> Peut-on représenter toute une économie sur une seule page ?</p>
 <p><b>Son raisonnement.</b> Le Tableau économique représente les flux de dépenses entre les trois classes au cours d’une année, et montre comment la production se reproduit d’une année sur l’autre. C’est la première représentation de l’économie comme un circuit, ancêtre de la comptabilité nationale et des tableaux entrée-sortie de Wassily Leontief.</p>
-<p><b>Un exemple.</b> Le Tableau est imprimé à Versailles en 1758. Le marquis de Mirabeau, disciple de Quesnay, le met au rang des trois grandes inventions de l’humanité, avec l’écriture et la monnaie. Deux siècles plus tard, Leontief reçoit le prix Nobel (1973) pour des tableaux qui en sont les héritiers.</p>
+<p><b>Un exemple.</b> Les fermiers versent la rente aux propriétaires. Ceux-ci la dépensent, en partie en nourriture achetée aux fermiers, en partie en objets achetés aux artisans. Les artisans achètent à leur tour aux fermiers leur nourriture et leurs matières premières. Les fermiers, de leur côté, achètent aux artisans des outils et des vêtements. L’argent revient ainsi aux fermiers, qui pourront payer la rente l’année suivante.</p>
 <p><a href="#c-equilibre-general">Pour aller plus loin, la notice « Équilibre général » →</a></p>
 ${tableau}
 <h4>5. La liberté du commerce des grains</h4>
@@ -260,7 +260,7 @@ ${tableau}
 <p><a href="#c-offre-demande">Pour aller plus loin, la notice « Offre et demande » →</a></p>
 <h4>6. L’impôt unique</h4>
 <p><b>La question.</b> Qui paie vraiment l’impôt ?</p>
-<p><b>Son raisonnement.</b> Puisque seul le produit net est un surplus, tous les impôts retombent finalement sur lui. Les physiocrates proposent donc de remplacer la multitude des taxes par un impôt unique sur le revenu des terres, payé par les propriétaires, nobles compris. C’est une proposition révolutionnaire dans une France où la noblesse est largement exemptée.</p>
+<p><b>Son raisonnement.</b> Puisque seul le produit net est un surplus, tous les impôts retombent finalement sur lui. Un impôt payé par le fermier ou par l’artisan finit en effet par réduire la rente que le propriétaire peut toucher. Les physiocrates proposent donc de remplacer la multitude des taxes par un impôt unique sur le revenu des terres, payé par les propriétaires, nobles compris. C’est une proposition révolutionnaire dans une France où la noblesse est largement exemptée.</p>
 <p><b>Un exemple.</b> L’Américain Henry George reprend l’idée en 1879 dans Progrès et pauvreté, avec un impôt unique sur la valeur du sol. Des économistes de toutes les écoles jugent encore qu’un impôt sur la valeur des terrains décourage moins l’activité que les autres.</p>
 <p><a href="#c-rente">Pour aller plus loin, la notice « Rente différentielle » →</a></p>
 <h4>7. Le despotisme légal</h4>

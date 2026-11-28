@@ -60,7 +60,7 @@ ${vieWalras}
 ${trois}
 <h4>2. La rareté</h4>
 <p><b>La question.</b> Qu’est-ce qui fait la valeur d’un bien ?</p>
-<p><b>Son raisonnement.</b> Reprenant une idée de son père, Walras fonde la valeur d’échange sur la « rareté », qu’il définit comme l’intensité du dernier besoin satisfait par la quantité consommée, ce qu’on appelle aujourd’hui l’utilité marginale. À l’équilibre, chaque consommateur répartit ses dépenses de façon que les raretés soient proportionnelles aux prix.</p>
+<p><b>Son raisonnement.</b> Reprenant une idée de son père, Walras fonde la valeur d’échange sur la « rareté », qu’il définit comme l’intensité du dernier besoin satisfait par la quantité consommée, ce qu’on appelle aujourd’hui l’utilité marginale. À l’équilibre, chaque consommateur répartit son budget de façon que la dernière pièce de monnaie dépensée lui apporte la même satisfaction, quel que soit le bien acheté.</p>
 <p><b>Un exemple.</b> Le premier verre d’eau d’un randonneur assoiffé vaut beaucoup pour lui, le dixième presque rien. C’est le dernier verre qui compte pour le prix. Walras arrive à cette idée au début des années 1870, en même temps que Jevons et Menger, sans les connaître.</p>
 <p><a href="#c-utilite-marginale">Pour aller plus loin, la notice « Utilité marginale » →</a></p>
 <h4>3. L’interdépendance des marchés</h4>
@@ -86,7 +86,7 @@ ${inconnues}
 <p><a href="#c-theorie-quantitative">Pour aller plus loin, la notice « Théorie quantitative de la monnaie » →</a></p>
 <h4>7. Le socialisme libéral</h4>
 <p><b>La question.</b> Comment concilier la concurrence et la justice ?</p>
-<p><b>Son raisonnement.</b> Walras se dit « socialiste scientifique ». Il veut que l’État rachète peu à peu les terres pour en percevoir la rente, ce qui permettrait de supprimer les impôts sur le travail, puisque la valeur du sol, due au progrès de toute la société, appartient à la collectivité. Il défend la libre concurrence là où elle est possible, et le monopole public là où elle ne l’est pas, par exemple pour les chemins de fer.</p>
+<p><b>Son raisonnement.</b> Walras se dit « socialiste scientifique », mais son socialisme garde le marché. Il veut que l’État rachète peu à peu les terres pour en percevoir la rente, ce qui permettrait de supprimer les impôts sur le travail, puisque la valeur du sol, due au progrès de toute la société, appartient à la collectivité. Il défend la libre concurrence là où elle est possible, et le monopole public là où elle ne l’est pas, par exemple pour les chemins de fer.</p>
 <p><b>Un exemple.</b> Quand une ville grandit, les terrains du centre prennent de la valeur sans que leurs propriétaires aient rien fait. Pour Walras, ce gain revient à la collectivité qui l’a créé. L’idée inspire encore les impôts sur la plus-value foncière.</p>
 <p><a href="#c-rente">Pour aller plus loin, la notice « Rente différentielle » →</a></p>` },
       { id: "livres", titre: "Les livres qui comptent", html: `
@@ -252,7 +252,7 @@ ${vieMarshall}
 <h4>2. Les ciseaux de l’offre et de la demande</h4>
 <p><b>La question.</b> Le prix dépend-il du coût de production ou de l’utilité ?</p>
 <p><b>Son raisonnement.</b> Des deux, répond Marshall. Se demander si c’est l’offre ou la demande qui fixe le prix, c’est comme se demander laquelle des deux lames de ciseaux coupe le papier. La demande dépend de l’utilité, l’offre dépend du coût, et le prix naît de leur rencontre.</p>
-<p><b>Un exemple.</b> Les fraises coûtent moins cher en juin qu’en mars. Leur utilité n’a pas changé, mais en pleine saison, l’offre est abondante et le coût de production faible. Le prix descend jusqu’à ce que les acheteurs absorbent toute la récolte.</p>
+<p><b>Un exemple.</b> Les fraises coûtent moins cher en juin qu’en mars. En pleine saison, l’offre est abondante et le coût de production faible. Mais le prix ne descend que jusqu’au point où les acheteurs absorbent toute la récolte, et une vague de chaleur qui donne envie de fruits le ferait remonter. Le coût et la demande coupent ensemble.</p>
 <p><a href="#c-offre-demande">Pour aller plus loin, la notice « Offre et demande » →</a></p>
 <h4>3. Toutes choses égales par ailleurs</h4>
 <p><b>La question.</b> Comment étudier un problème où tout dépend de tout ?</p>
@@ -267,8 +267,8 @@ ${vieMarshall}
 ${periodes}
 <h4>5. L’élasticité et le surplus</h4>
 <p><b>La question.</b> Comment mesurer l’effet d’une hausse de prix ou d’une taxe ?</p>
-<p><b>Son raisonnement.</b> Marshall formalise l’élasticité de la demande, qui mesure la sensibilité de la quantité demandée au prix, et le surplus du consommateur, la différence entre ce qu’on serait prêt à payer et ce qu’on paie. Ces outils permettent d’analyser les taxes et les monopoles.</p>
-<p><b>Un exemple.</b> Une taxe sur un bien dont on se passe difficilement, comme le carburant pour qui doit prendre sa voiture, réduit peu les achats et rapporte beaucoup. Sur un bien facile à remplacer, elle fait fuir les acheteurs et rapporte peu. Le surplus perdu par ceux qui renoncent à acheter ne profite alors à personne.</p>
+<p><b>Son raisonnement.</b> Marshall formalise l’élasticité de la demande, qui mesure la sensibilité de la quantité demandée au prix, et reprend, après l’ingénieur français Jules Dupuit, le surplus du consommateur, la différence entre ce qu’on serait prêt à payer et ce qu’on paie. Ces outils permettent d’analyser les taxes et les monopoles.</p>
+<p><b>Un exemple.</b> Une taxe sur un bien dont on se passe difficilement, comme le carburant pour qui doit prendre sa voiture, réduit peu les achats et rapporte beaucoup. Sur un bien facile à remplacer, elle fait fuir les acheteurs et rapporte peu. Dans les deux cas, les acheteurs et les vendeurs qui renoncent à l’échange perdent un surplus que l’État ne récupère pas en impôt. C’est la « perte sèche » de la taxe.</p>
 <p><a href="#c-surplus">Pour aller plus loin, la notice « Surplus du consommateur et perte sèche » →</a></p>
 ${outils}
 <h4>6. Les économies externes et les districts industriels</h4>

@@ -47,8 +47,8 @@ ${vieWaring}
 <p><a href="#c-pib">Pour aller plus loin, la notice « PIB et ses limites » →</a></p>
 <h4>2. Ce qu’il oublie</h4>
 <p><b>La question.</b> Quel travail le PIB ignore-t-il ?</p>
-<p><b>Son raisonnement.</b> Cuisiner, nettoyer, élever des enfants, soigner un parent malade, ce travail, souvent plus long que le travail payé, n’entre pas dans les comptes quand il est fait gratuitement pour sa famille. Il est assuré en majorité par des femmes. Quand Waring écrit, aller chercher l’eau et le bois en était aussi exclu en pratique. Les règles de 1993 l’ont intégré, mais il reste souvent mal mesuré.</p>
-<p><b>Un exemple.</b> Waring découvre ce problème comme députée en Nouvelle-Zélande, élue en 1975 à 23 ans, en examinant le budget national. En Suisse, l’Office fédéral de la statistique compte en 2020 plus d’heures de travail non rémunéré que de travail rémunéré.</p>
+<p><b>Son raisonnement.</b> Cuisiner, nettoyer, élever des enfants, soigner un parent malade, ce travail, souvent plus long que le travail payé, n’entre pas dans les comptes quand il est fait gratuitement pour sa famille. Il est assuré en majorité par des femmes. Quand Waring écrit, aller chercher l’eau et le bois en était aussi exclu en pratique. La révision des comptes nationaux de l’ONU, en 1993, l’a intégré, mais il reste souvent mal mesuré.</p>
+<p><b>Un exemple.</b> En Suisse, l’Office fédéral de la statistique compte en 2020 plus d’heures de travail non rémunéré que de travail rémunéré.</p>
 <p><a href="#c-travail-non-remunere">Pour aller plus loin, la notice « Travail non rémunéré » →</a></p>
 ${compte}
 <h4>3. Ce qu’il compte à tort</h4>
@@ -200,7 +200,7 @@ ${vieKelton}
       { id: "pensee", titre: "La pensée, pas à pas", html: `
 <h4>1. L’État n’est pas un ménage</h4>
 <p><b>La question.</b> Un État doit-il gagner de l’argent avant de le dépenser ?</p>
-<p><b>Son raisonnement.</b> Un ménage doit gagner de l’argent avant de le dépenser. Un État qui émet sa propre monnaie, avec un taux de change flottant et une dette dans cette monnaie, est dans une situation différente, il crée la monnaie en dépensant. Il n’est donc jamais obligé de faire défaut dans sa propre monnaie, même si certains États l’ont fait par choix politique, comme la Russie en 1998, contrairement à la Grèce dans la zone euro ou à un pays endetté en dollars.</p>
+<p><b>Son raisonnement.</b> Un ménage doit gagner de l’argent avant de le dépenser. Pour Kelton, un État qui émet sa propre monnaie est dans une autre situation. Il crée la monnaie au moment où il dépense, et l’impôt la reprend ensuite. Il ne peut donc pas être forcé de faire défaut, c’est-à-dire de cesser de rembourser, sur une dette dans sa propre monnaie. Il faut pour cela que sa monnaie ne soit pas attachée à une autre et que sa dette soit libellée dans cette monnaie. La Grèce dans la zone euro, ou un pays endetté en dollars, ne remplit pas ces conditions. Un État peut toutefois choisir de faire défaut, comme la Russie en 1998.</p>
 <p><b>Un exemple.</b> Le Japon, dont la dette publique dépasse depuis des années deux fois sa production annuelle (environ 207 % en 2025 selon le FMI), emprunte à des taux très bas, car sa dette est en yens. La Grèce, endettée en euros qu’elle ne pouvait pas créer, a dû restructurer sa dette en 2012.</p>
 ${circuit}
 <h4>2. L’inflation, vraie limite</h4>
@@ -215,8 +215,8 @@ ${circuit}
 <p><a href="#c-externalite">Pour aller plus loin, la notice « Externalité » →</a></p>
 <h4>4. Leur déficit est notre excédent</h4>
 <p><b>La question.</b> Le déficit public appauvrit-il le pays ?</p>
-<p><b>Son raisonnement.</b> Quand l’État dépense plus qu’il ne prélève, la différence reste dans les mains des ménages et des entreprises. Le déficit public est donc, en comptabilité, l’excédent du secteur privé, avec celui du reste du monde. Réduire le déficit, c’est réduire l’épargne financière du privé.</p>
-<p><b>Un exemple.</b> De 1998 à 2001, le budget fédéral américain est en excédent. Les mêmes années, les ménages américains s’endettent fortement. Pour Kelton, les deux faits sont liés.</p>
+<p><b>Son raisonnement.</b> Quand l’État dépense plus qu’il ne prélève, la différence reste dans les poches des ménages et des entreprises. En comptabilité, le déficit public a donc pour contrepartie un excédent ailleurs, dans le secteur privé ou chez les partenaires étrangers. Réduire le déficit réduit l’épargne que le secteur privé peut accumuler.</p>
+<p><b>Un exemple.</b> De 1998 à 2001, le budget fédéral américain est en excédent. Les mêmes années, les ménages américains s’endettent fortement. Pour Kelton, les deux faits sont liés. L’État retirait plus d’argent qu’il n’en injectait, et les ménages ont emprunté pour maintenir leurs dépenses.</p>
 <p><a href="#c-equivalence-ricardienne">Pour aller plus loin, la notice « Équivalence ricardienne », qui propose une tout autre lecture du déficit →</a></p>
 <h4>5. La garantie d’emploi</h4>
 <p><b>La question.</b> L’État peut-il garantir un emploi à chacun ?</p>
@@ -225,7 +225,7 @@ ${circuit}
 <p><a href="#c-hysterese">Pour aller plus loin, la notice « Hystérèse du chômage », sur le coût du chômage de longue durée →</a></p>
 <h4>6. La monnaie créée par le crédit</h4>
 <p><b>La question.</b> Qui crée la monnaie ?</p>
-<p><b>Son raisonnement.</b> Comme les post-keynésiens, Kelton considère que la monnaie est créée quand l’État dépense et quand les banques prêtent, et non fixée par la banque centrale.</p>
+<p><b>Son raisonnement.</b> Dans la vision des manuels anciens, la banque centrale fixe la quantité de monnaie, et les banques prêtent l’épargne qu’on leur a confiée. Comme les post-keynésiens, Kelton soutient l’inverse. La monnaie naît quand l’État dépense et quand les banques accordent des crédits. La banque centrale fixe le prix de la monnaie, le taux d’intérêt, plutôt que sa quantité.</p>
 <p><b>Un exemple.</b> En 2014, la Banque d’Angleterre l’a écrit noir sur blanc dans un article de son bulletin. Quand une banque accorde un prêt, elle crée en même temps un dépôt sur le compte de l’emprunteur, c’est-à-dire de la monnaie nouvelle.</p>
 <p><a href="#c-monnaie-endogene">Pour aller plus loin, la notice « Monnaie endogène » →</a></p>` },
       { id: "livres", titre: "Les livres et articles qui comptent", html: `

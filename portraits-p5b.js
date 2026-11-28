@@ -62,7 +62,7 @@ ${vieRobinson}
       { id: "pensee", titre: "La pensée, pas à pas", html: `
 <h4>1. La concurrence imparfaite</h4>
 <p><b>La question.</b> Que se passe-t-il quand une entreprise peut fixer son prix ?</p>
-<p><b>Son raisonnement.</b> En 1933, en même temps que l’Américain Edward Chamberlin, Robinson rompt avec le modèle de la concurrence parfaite. Dans L’Économie de la concurrence imparfaite, elle étudie les entreprises qui ont un pouvoir sur leurs prix, avec des outils comme la recette marginale, et montre qu’elles produisent moins et vendent plus cher qu’en concurrence.</p>
+<p><b>Son raisonnement.</b> En 1933, en même temps que l’Américain Edward Chamberlin, Robinson rompt avec le modèle de la concurrence parfaite. Dans L’Économie de la concurrence imparfaite, elle étudie les entreprises qui ont un pouvoir sur leurs prix, avec des outils comme la recette marginale, ce que rapporte une unité vendue en plus, et montre qu’elles produisent moins et vendent plus cher qu’en concurrence.</p>
 <p><b>Un exemple.</b> Une entreprise qui vend une marque connue n’a pas de concurrent exactement identique. Si elle augmente un peu son prix, elle perd quelques clients, pas tous. Elle a donc intérêt à vendre moins, mais plus cher, que sur un marché parfaitement concurrentiel.</p>
 <p><a href="#c-concurrence-imparfaite">Pour aller plus loin, la notice « Monopole, oligopole et monopsone » →</a></p>
 <h4>2. Le monopsone</h4>
@@ -71,24 +71,24 @@ ${vieRobinson}
 <p><b>Un exemple.</b> L’idée a pris une grande importance depuis les années 1990. En 1994, David Card et Alan Krueger montrent qu’une hausse du salaire minimum au New Jersey n’a pas réduit l’emploi dans la restauration rapide. Le monopsone peut expliquer ce résultat, qui reste discuté, d’autres études trouvant avec d’autres données un léger recul de l’emploi.</p>
 ${monopsone}
 <h4>3. Avec Keynes</h4>
-<p><b>La question.</b> Comment faire comprendre une théorie difficile ?</p>
+<p><b>La question.</b> Qu’est-ce que la synthèse a oublié de Keynes ?</p>
 <p><b>Son raisonnement.</b> Membre du « cirque » de Cambridge, le petit groupe de jeunes économistes qui discute les idées de Keynes, Robinson participe à la critique et à la relecture des épreuves de la Théorie générale. Elle en devient ensuite l’une des grandes vulgarisatrices, avec son Introduction à la théorie de l’emploi (1937). Elle insiste sur ce que la synthèse oubliera, l’incertitude, les anticipations et le temps historique irréversible.</p>
-<p><b>Un exemple.</b> Le cirque, avec Richard Kahn, Piero Sraffa, James Meade et Austin Robinson, se réunit en 1931 pour discuter le Traité sur la monnaie. Ses objections poussent Keynes vers la Théorie générale.</p>
+<p><b>Un exemple.</b> Une entreprise qui hésite à construire une usine ne connaît pas ses ventes des dix prochaines années, et aucun calcul ne peut les lui donner. Sa décision dépend de la confiance du moment. C’est pourquoi l’investissement peut s’effondrer d’un coup.</p>
 <p><a href="#c-demande-effective">Pour aller plus loin, la notice « Demande effective » →</a></p>
 <h4>4. Keynes et Marx</h4>
 <p><b>La question.</b> Que peut retenir une keynésienne de Marx ?</p>
 <p><b>Son raisonnement.</b> Dans son Essai sur l’économie marxiste (1942), Robinson lit Marx en économiste keynésienne. Elle rejette la théorie de la valeur-travail, qu’elle juge métaphysique, mais retient l’analyse de l’accumulation, de la répartition et des crises. Pour elle, Marx et Keynes posent les mêmes questions sur la dynamique du capitalisme.</p>
-<p><b>Un exemple.</b> Cette ouverture a aussi ses angles morts. Dans les années 1960 et 1970, Robinson se montre très indulgente envers la Chine de Mao et la Corée du Nord, ce qui pèsera sur sa réputation.</p>
+<p><b>Un exemple.</b> Marx avance plusieurs explications des crises. Robinson retient surtout celle-ci, une économie peut produire plus qu’elle ne vend. Les entreprises cessent alors d’investir et le chômage monte. Elle y voit une première version de l’insuffisance de la demande chez Keynes.</p>
 <p><a href="#c-plus-value">Pour aller plus loin, la notice « Plus-value » →</a></p>
 <h4>5. L’accumulation du capital</h4>
-<p><b>La question.</b> Comment la croissance détermine-t-elle le partage entre salaires et profits ?</p>
+<p><b>La question.</b> De quoi dépendent les profits ?</p>
 <p><b>Son raisonnement.</b> Dans L’Accumulation du capital (1956), elle cherche à étendre l’analyse de Keynes au long terme, en étudiant la croissance, l’investissement, la répartition entre salaires et profits et le progrès technique. Elle développe avec Nicholas Kaldor une théorie post-keynésienne de la répartition, où le taux de profit dépend du rythme d’accumulation.</p>
-<p><b>Un exemple.</b> Une formule venue de Michał Kalecki résume cette école. Les travailleurs, qui n’épargnent pas, dépensent ce qu’ils gagnent, et les capitalistes gagnent ce qu’ils dépensent. Plus les entreprises investissent, plus les profits sont élevés.</p>
+<p><b>Un exemple.</b> Une formule venue de Michał Kalecki résume cette école. Les travailleurs, qui n’épargnent pas, dépensent ce qu’ils gagnent, et les capitalistes gagnent ce qu’ils dépensent. Plus les entreprises investissent, plus les profits sont élevés. En effet, ce qu’une entreprise dépense pour investir devient le chiffre d’affaires d’autres entreprises.</p>
 <p><a href="#c-r-g">Pour aller plus loin, la notice « r > g », sur le partage entre capital et travail →</a></p>
 <h4>6. La controverse sur le capital</h4>
 <p><b>La question.</b> Qu’est-ce que « le capital », et comment le mesurer ?</p>
-<p><b>Son raisonnement.</b> Robinson pose en 1953 une question simple en apparence. En quelle unité mesure-t-on le capital dans les fonctions de production néoclassiques ? Pour additionner des machines différentes, il faut leurs prix, qui dépendent du taux de profit, que le capital est censé expliquer. Ce raisonnement circulaire ouvre la controverse des deux Cambridge, celle d’Angleterre contre celle du Massachusetts.</p>
-<p><b>Un exemple.</b> En 1966, Paul Samuelson reconnaît dans un article que la critique est fondée sur un point technique, le « retour des techniques », une méthode de production peut redevenir la plus rentable quand le taux de profit change. Les modèles de croissance n’en continuent pas moins d’utiliser un capital agrégé.</p>
+<p><b>Son raisonnement.</b> Robinson pose en 1953 une question simple en apparence. Les manuels décrivent la production avec une quantité de « capital ». Mais comment additionner des tracteurs, des ordinateurs et des usines ? Il faut passer par leurs prix. Or ces prix dépendent du taux de profit, que le capital est justement censé expliquer. On tourne en rond. Ce raisonnement circulaire ouvre la controverse des deux Cambridge, celle d’Angleterre contre celle du Massachusetts.</p>
+<p><b>Un exemple.</b> En 1966, Paul Samuelson reconnaît dans un article que la critique est fondée sur un point technique. Une méthode de production abandonnée quand le taux de profit monte peut redevenir la plus rentable s’il monte encore. Les modèles de croissance n’en continuent pas moins de traiter le capital comme une seule grandeur.</p>
 <p><a href="#c-modele-solow">Pour aller plus loin, la notice « Croissance et modèle de Solow » →</a></p>
 ${cambridges}
 <h4>7. Le temps historique</h4>
@@ -268,14 +268,14 @@ ${vieGalbraith}
 <p><a href="#c-asymetrie-information">Pour aller plus loin, la notice « Asymétrie d’information » →</a></p>
 <h4>6. La filière inversée</h4>
 <p><b>La question.</b> Est-ce le consommateur qui décide ce qu’on produit ?</p>
-<p><b>Son raisonnement.</b> Pour sécuriser des investissements lourds et longs, la grande entreprise planifie. Elle contrôle ses prix, ses approvisionnements et sa demande, et la publicité façonne les goûts des consommateurs. La souveraineté du consommateur est en partie une fiction, et la décision remonte de l’entreprise vers le client, c’est la « filière inversée ».</p>
+<p><b>Son raisonnement.</b> Pour sécuriser des investissements lourds et longs, la grande entreprise planifie. Elle contrôle ses prix, ses approvisionnements et ses ventes. La décision ne part plus du client vers l’entreprise, mais de l’entreprise vers le client. C’est la « filière inversée ».</p>
 <p><b>Un exemple.</b> Une entreprise qui investit des milliards dans un nouveau produit ne laisse pas sa demande au hasard. Études de marché, campagnes publicitaires, contrats à long terme avec ses fournisseurs, tout est organisé bien avant la mise en vente.</p>
 <p><a href="#c-concurrence-imparfaite">Pour aller plus loin, la notice « Monopole, oligopole et monopsone » →</a></p>
 ${sequence}
 <h4>7. Le rôle de l’État</h4>
 <p><b>La question.</b> Que doit faire l’État dans une société riche ?</p>
 <p><b>Son raisonnement.</b> Galbraith en tire un programme keynésien et social, l’investissement public dans l’éducation, la santé, les transports et l’environnement, le contrôle des prix et des salaires dans les secteurs concentrés pour lutter contre l’inflation, et la réglementation de la grande entreprise. Il défend une économie mixte, où l’État équilibre le pouvoir des grandes organisations.</p>
-<p><b>Un exemple.</b> Galbraith parle d’expérience. Pendant la Seconde Guerre mondiale, il dirige une partie du contrôle des prix aux États-Unis. Il conseille plus tard John F. Kennedy, qui le nomme ambassadeur en Inde de 1961 à 1963.</p>
+<p><b>Un exemple.</b> Galbraith parle d’expérience. Pendant la Seconde Guerre mondiale, il dirige une partie du contrôle des prix aux États-Unis.</p>
 <p><a href="#c-bien-public">Pour aller plus loin, la notice « Bien public » →</a></p>` },
       { id: "livres", titre: "Les livres qui comptent", html: `
 <p><b>Le Capitalisme américain : le concept de pouvoir compensateur (1952).</b> Une description de l’économie américaine dominée par de grandes organisations qui se font contrepoids.</p>

@@ -43,27 +43,27 @@ ${viePolanyi}
       { id: "pensee", titre: "La pensée, pas à pas", html: `
 <h4>1. Une économie encastrée</h4>
 <p><b>La question.</b> Le marché a-t-il toujours organisé l’économie ?</p>
-<p><b>Son raisonnement.</b> En s’appuyant sur l’histoire et l’anthropologie, Polanyi distingue, dans ses travaux de 1957, trois grandes manières d’organiser l’économie, la réciprocité, des dons qui appellent des contre-dons, la redistribution, par un centre qui collecte et répartit, et l’échange marchand. Pendant la plus grande partie de l’histoire, le marché a existé, mais à la marge, et l’économie restait « encastrée » dans la société.</p>
+<p><b>Son raisonnement.</b> En s’appuyant sur l’histoire et l’anthropologie, Polanyi distingue, dans ses travaux de 1957, trois grandes manières d’organiser l’économie. La réciprocité repose sur des dons qui appellent des contre-dons. La redistribution passe par un centre qui collecte puis répartit. L’échange marchand se fait à un prix. Pendant la plus grande partie de l’histoire, le marché a existé, mais à la marge, et l’économie restait « encastrée » dans la société.</p>
 <p><b>Un exemple.</b> Polanyi s’appuie sur la « kula » des îles Trobriand, décrite par l’anthropologue Bronisław Malinowski, où des colliers et des bracelets circulent d’île en île sans rien rapporter, pour créer des liens. Dans l’Égypte des pharaons, les récoltes étaient collectées dans des greniers puis redistribuées.</p>
 <p><a href="#c-encastrement">Pour aller plus loin, la notice « Encastrement » →</a></p>
 <h4>2. Le marché autorégulateur, une invention</h4>
 <p><b>La question.</b> Le marché libre est-il né tout seul ?</p>
-<p><b>Son raisonnement.</b> Le XIXe siècle veut un système où tous les prix, y compris les salaires et les loyers de la terre, se fixent librement, et où la société s’adapte au marché. Polanyi souligne que ce système n’est pas né spontanément. Il a fallu des lois pour supprimer les protections anciennes, enclore les terres et créer un marché national du travail. D’où sa formule, « le laissez-faire était planifié ; la planification ne l’était pas ».</p>
+<p><b>Son raisonnement.</b> Le XIXe siècle veut un système où tous les prix, y compris les salaires et les loyers de la terre, se fixent librement, et où la société s’adapte au marché. Polanyi souligne que ce système n’est pas né spontanément. Il a fallu des lois pour supprimer les protections anciennes, clôturer les terres communes, où chacun pouvait faire paître ses bêtes, et créer un marché national du travail. D’où sa formule, « le laissez-faire était planifié ; la planification ne l’était pas ».</p>
 <p><b>Un exemple.</b> En Angleterre, le système de Speenhamland, en place depuis 1795, complétait les salaires trop bas par une aide de la paroisse. La réforme de 1834 le supprime, et oblige les pauvres valides à vendre leur travail au prix du marché. C’est, pour Polanyi, la vraie naissance du marché du travail.</p>
 <h4>3. Les marchandises fictives</h4>
 <p><b>La question.</b> Peut-on tout acheter et tout vendre ?</p>
-<p><b>Son raisonnement.</b> Le travail, la terre et la monnaie ne sont pas produits pour être vendus. Les traiter comme des marchandises, c’est accepter que des salaires tombent sous le minimum vital, que la nature soit épuisée et que la monnaie manque au pire moment. Aucune société ne le supporte longtemps.</p>
+<p><b>Son raisonnement.</b> Le travail, la terre et la monnaie ne sont pas produits pour être vendus. Les traiter comme des marchandises, c’est accepter que des salaires tombent sous le minimum vital, que la nature soit épuisée et que la monnaie, gérée comme une marchandise rare, se raréfie justement quand l’économie en a le plus besoin, ce qui multiplie les faillites. Aucune société ne le supporte longtemps.</p>
 <p><b>Un exemple.</b> Une marchandise invendue peut attendre en stock. Un travailleur qui ne trouve pas d’acheteur pour son travail ne peut pas attendre, il doit manger et loger sa famille. C’est pourquoi le travail ne se comporte pas comme du blé ou du fer.</p>
 <p><a href="#c-externalite">Pour aller plus loin, la notice « Externalité », sur les dommages faits à la nature que le marché ne fait pas payer →</a></p>
 <h4>4. Le double mouvement</h4>
 <p><b>La question.</b> Pourquoi chaque avancée du marché suscite-t-elle une protection ?</p>
-<p><b>Son raisonnement.</b> Chaque avancée du marché provoque une réaction de protection, souvent sans plan d’ensemble, lois sur le travail des enfants, syndicats, tarifs agricoles, banques centrales. Ce ne sont pas des complots contre le marché, mais des réflexes d’autodéfense de la société.</p>
+<p><b>Son raisonnement.</b> Chaque avancée du marché provoque une réaction de protection, souvent sans plan d’ensemble. Ce sont par exemple des lois sur le travail des enfants, des syndicats, des tarifs agricoles ou des banques centrales. Ce ne sont pas des complots contre le marché, mais des réflexes d’autodéfense de la société.</p>
 <p><b>Un exemple.</b> En 1833, le Parlement britannique interdit le travail des enfants de moins de neuf ans dans presque toutes les usines textiles, limite celui des plus âgés et crée des inspecteurs chargés de faire appliquer la loi. Les mêmes années qui créent le marché du travail créent aussi ses premières protections.</p>
 <p><a href="#c-mode-regulation">Pour aller plus loin, la notice « Mode de régulation », sur la façon dont les sociétés encadrent le marché →</a></p>
 ${double}
 <h4>5. De l’étalon-or au fascisme</h4>
 <p><b>La question.</b> Comment une crise économique peut-elle mener à la dictature ?</p>
-<p><b>Son raisonnement.</b> Dans les années 1920 et 1930, les deux mouvements deviennent incompatibles. L’étalon-or exige de baisser les salaires pour défendre la monnaie, et les démocraties ne le peuvent plus. Le blocage ouvre la voie à des solutions autoritaires. Pour Polanyi, le fascisme est l’une des issues, la pire, à la crise d’une société de marché.</p>
+<p><b>Son raisonnement.</b> Dans les années 1920 et 1930, les deux mouvements deviennent incompatibles. L’étalon-or, qui fixe la valeur de chaque monnaie en or, oblige un pays qui perd de l’or à baisser ses prix et ses salaires pour défendre sa monnaie, et les démocraties ne le peuvent plus. Le blocage ouvre la voie à des solutions autoritaires. Pour Polanyi, le fascisme est l’une des issues, la pire, à la crise d’une société de marché.</p>
 <p><b>Un exemple.</b> De 1930 à 1932, le chancelier allemand Heinrich Brüning baisse les salaires et les dépenses pour défendre le mark. Le chômage dépasse six millions de personnes, et Hitler arrive au pouvoir en janvier 1933.</p>
 <p><a href="#c-taux-de-change">Pour aller plus loin, la notice « Taux de change » →</a></p>
 <h4>6. Après le marché autorégulateur</h4>
@@ -205,16 +205,16 @@ ${vieKalecki}
 <h4>1. L’investissement commande l’activité</h4>
 <p><b>La question.</b> Qu’est-ce qui détermine le niveau de la production et de l’emploi ?</p>
 <p><b>Son raisonnement.</b> Dès 1933, Kalecki montre que la production et l’emploi dépendent de la dépense, et surtout de l’investissement, qui en est la partie la plus instable. Quand les entreprises cessent d’investir, les revenus et l’emploi chutent, sans retour automatique à l’équilibre.</p>
-<p><b>Un exemple.</b> Kalecki publie ces idées en polonais, trois ans avant la Théorie générale de Keynes. Dans les récessions, l’investissement des entreprises chute en général bien plus fortement que la consommation des ménages, et entraîne le reste de l’économie.</p>
+<p><b>Un exemple.</b> Dans les récessions, l’investissement des entreprises chute en général bien plus fortement que la consommation des ménages. Une entreprise peut repousser l’achat d’une machine, un ménage doit continuer à se nourrir et à se loger. Les usines qui fabriquent des machines licencient, et leurs salariés réduisent à leur tour leurs dépenses.</p>
 <p><a href="#c-demande-effective">Pour aller plus loin, la notice « Demande effective » →</a></p>
 <h4>2. Les profits viennent des dépenses des capitalistes</h4>
 <p><b>La question.</b> D’où viennent les profits ?</p>
-<p><b>Son raisonnement.</b> Dans une économie simplifiée où les salariés dépensent tout leur salaire, les profits sont égaux aux dépenses des capitalistes, leurs investissements et leur consommation. Ce ne sont pas les profits qui permettent d’investir, mais l’investissement qui crée les profits. Le déficit public et l’excédent commercial s’y ajoutent.</p>
+<p><b>Son raisonnement.</b> Dans une économie simplifiée où les salariés dépensent tout leur salaire, les profits sont égaux aux dépenses des capitalistes, leurs investissements et leur consommation. Ce qu’un capitaliste dépense pour une machine devient en effet la recette d’une autre entreprise. Ce ne sont pas les profits qui permettent d’investir, mais l’investissement qui crée les profits. Le déficit public et l’excédent commercial s’y ajoutent.</p>
 <p><b>Un exemple.</b> La formule devenue célèbre résume l’idée. Les travailleurs dépensent ce qu’ils gagnent, les capitalistes gagnent ce qu’ils dépensent. Elle aide à comprendre pourquoi, en 2021, les profits des entreprises américaines ont atteint un record alors que l’économie sortait d’une récession, portés par des déficits publics énormes.</p>
 <h4>3. Des prix fixés par une marge</h4>
 <p><b>La question.</b> Comment les grandes entreprises fixent-elles leurs prix ?</p>
 <p><b>Son raisonnement.</b> Dans l’industrie, les grandes entreprises fixent leurs prix en ajoutant une marge à leurs coûts. Cette marge dépend de leur « degré de monopole ». Moins il y a de concurrence, plus elle est forte, et plus la part des profits dans le revenu national est élevée. La répartition des revenus devient ainsi une question de pouvoir de marché.</p>
-<p><b>Un exemple.</b> Pendant la poussée d’inflation de 2021-2023, des études de la BCE et du FMI montrent que la hausse des marges des entreprises a contribué de façon importante à la hausse des prix dans la zone euro, une idée que Kalecki n’aurait pas trouvée surprenante.</p>
+<p><b>Un exemple.</b> Pendant la poussée d’inflation de 2021-2023, des études de la Banque centrale européenne (BCE) et du FMI montrent que la hausse des marges des entreprises a contribué de façon importante à la hausse des prix dans la zone euro, une idée que Kalecki n’aurait pas trouvée surprenante.</p>
 <p><a href="#c-concurrence-imparfaite">Pour aller plus loin, la notice « Monopole, oligopole et monopsone » →</a></p>
 <h4>4. Le cycle</h4>
 <p><b>La question.</b> Pourquoi l’investissement monte-t-il et descend-il ?</p>
@@ -223,8 +223,8 @@ ${vieKalecki}
 <p><a href="#c-cycles">Pour aller plus loin, la notice « Cycles économiques » →</a></p>
 <h4>5. Les aspects politiques du plein emploi</h4>
 <p><b>La question.</b> Pourquoi le plein emploi n’est-il pas toujours recherché ?</p>
-<p><b>Son raisonnement.</b> En 1943, alors que tout le monde parle de plein emploi pour l’après-guerre, Kalecki prévient. L’État sait le réaliser, en dépensant, mais les chefs d’entreprise s’y opposeront. Ils se méfient de l’intervention publique, des dépenses qui ne passent pas par eux, et surtout d’un plein emploi durable qui retire au licenciement son pouvoir de discipline. La politique économique suivra donc un « cycle politique », relance en récession, austérité quand le plein emploi s’installe.</p>
-<p><b>Un exemple.</b> L’article paraît dans la revue britannique The Political Quarterly. Il inspire plus tard les travaux sur le « cycle électoral », comme celui de William Nordhaus en 1975, qui le cite et observe des relances avant les élections. Chez Nordhaus, la cause n’est plus le patronat, mais la recherche de voix.</p>
+<p><b>Son raisonnement.</b> En 1943, alors que tout le monde parle de plein emploi pour l’après-guerre, Kalecki prévient. L’État sait le réaliser, en dépensant. Mais les chefs d’entreprise s’y opposeront. Ils se méfient des dépenses qui ne passent pas par eux. Surtout, si chacun est sûr de retrouver un emploi, la menace du licenciement ne fait plus peur, et les salariés deviennent plus exigeants. La politique économique suivra donc un « cycle politique », avec une relance en récession et l’austérité dès que le plein emploi s’installe.</p>
+<p><b>Un exemple.</b> Cette idée inspire plus tard les travaux sur le « cycle électoral », comme celui de William Nordhaus en 1975, qui le cite et observe des relances avant les élections. Chez Nordhaus, la cause n’est plus le patronat, mais la recherche de voix.</p>
 <p><a href="#c-choix-public">Pour aller plus loin, la notice « Théorie des choix publics » →</a></p>
 ${cycle}
 <h4>6. Le développement</h4>
@@ -367,11 +367,11 @@ ${vieAglietta}
 <h4>1. Pas d’équilibre naturel</h4>
 <p><b>La question.</b> Le capitalisme tend-il naturellement vers l’équilibre ?</p>
 <p><b>Son raisonnement.</b> Pour Aglietta, le capitalisme est traversé de conflits, entre salariés et employeurs, entre entreprises concurrentes, entre créanciers et débiteurs. Rien ne garantit qu’ils se résolvent d’eux-mêmes en un équilibre. La stabilité, quand elle existe, doit être expliquée.</p>
-<p><b>Un exemple.</b> Sa thèse, publiée en 1976 sous le titre Régulation et crises du capitalisme, étudie un siècle d’économie américaine. Elle fonde ce qu’on appellera l’école de la régulation, très présente en France.</p>
+<p><b>Un exemple.</b> Chaque année, salariés et employeurs négocient les salaires. S’ils montent trop, les profits et l’investissement baissent. S’ils montent trop peu, les entreprises manquent de clients. Rien ne garantit que la négociation tombe d’elle-même sur le bon niveau.</p>
 <p><a href="#c-equilibre-general">Pour aller plus loin, la notice « Équilibre général », qui part au contraire de l’équilibre →</a></p>
 <h4>2. Le mode de régulation</h4>
 <p><b>La question.</b> Qu’est-ce qui rend une économie stable pendant des décennies ?</p>
-<p><b>Son raisonnement.</b> Un ensemble d’institutions qui se tiennent, la manière de fixer les salaires, les formes de la concurrence, le régime monétaire, le rôle de l’État et la place dans l’économie mondiale. Ensemble, elles forment un « mode de régulation ».</p>
+<p><b>Son raisonnement.</b> Pour Aglietta, la stabilité vient d’un ensemble d’institutions qui se tiennent. Elles règlent la manière de fixer les salaires, les formes de la concurrence, la monnaie et le crédit, le rôle de l’État et la place du pays dans l’économie mondiale. Quand ces pièces sont compatibles, elles forment un « mode de régulation ».</p>
 <p><b>Un exemple.</b> En France après 1945, la Sécurité sociale, les conventions collectives et un salaire minimum indexé sur les prix, puis sur la croissance, forment un tel ensemble. Chaque pièce soutient les autres.</p>
 <p><a href="#c-mode-regulation">Pour aller plus loin, la notice « Mode de régulation » →</a></p>
 <h4>3. Le fordisme</h4>
@@ -388,7 +388,7 @@ ${fordisme}
 <h4>5. La monnaie, institution sociale</h4>
 <p><b>La question.</b> Sur quoi repose la confiance dans la monnaie ?</p>
 <p><b>Son raisonnement.</b> Avec André Orléan, Aglietta soutient que la monnaie n’est ni une marchandise ni un simple outil technique. Elle repose sur la confiance de tous dans le fait que les autres l’accepteront. Cette confiance est fragile. Elle peut se rompre dans les crises, les hyperinflations ou les paniques bancaires. La monnaie est donc liée à la souveraineté politique.</p>
-<p><b>Un exemple.</b> Leur livre commun s’intitule La Violence de la monnaie (1982). Quand la confiance disparaît, comme au Zimbabwe en 2008, la monnaie nationale est abandonnée début 2009 au profit surtout du dollar américain et du rand sud-africain.</p>
+<p><b>Un exemple.</b> Au Zimbabwe, en novembre 2008, les prix doublent environ chaque jour, et plus personne ne veut garder la monnaie nationale. Elle est abandonnée début 2009 au profit surtout du dollar américain et du rand sud-africain.</p>
 <p><a href="#c-fonctions-monnaie">Pour aller plus loin, la notice « Fonctions de la monnaie » →</a></p>
 <h4>6. Le capitalisme financiarisé</h4>
 <p><b>La question.</b> Que change le pouvoir pris par la finance ?</p>

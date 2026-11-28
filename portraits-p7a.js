@@ -244,8 +244,8 @@ ${vieSen}
       { id: "pensee", titre: "La pensée, pas à pas", html: `
 <h4>1. Le choix social</h4>
 <p><b>La question.</b> Peut-on additionner les préférences de chacun pour prendre une décision collective ?</p>
-<p><b>Son raisonnement.</b> Kenneth Arrow avait montré en 1951 qu’aucune règle de vote ne peut respecter à la fois quelques conditions simples et raisonnables. Dans Choix collectif et bien-être social (1970), Sen montre qu’on peut sortir de cette impasse si l’on accepte de comparer le bien-être entre personnes, en utilisant davantage d’informations. Il démontre aussi le « paradoxe du libéral parétien », respecter à la fois le critère de Pareto et des libertés individuelles minimales peut être impossible.</p>
-<p><b>Un exemple.</b> Sen illustre son paradoxe avec un livre jugé scandaleux, L’Amant de Lady Chatterley, et deux lecteurs, un prude et un libertin. Respecter la liberté de chacun de lire ou non et respecter leurs préférences communes conduit à une contradiction.</p>
+<p><b>Son raisonnement.</b> Kenneth Arrow avait montré en 1951 qu’aucune règle de vote ne respecte à la fois quelques conditions simples et raisonnables. Dans Choix collectif et bien-être social (1970), Sen montre qu’on peut sortir de l’impasse si l’on accepte de comparer le bien-être entre personnes. Il découvre aussi un autre paradoxe. Le critère de Pareto, selon lequel la société doit préférer ce que tout le monde préfère, peut contredire le respect de libertés individuelles minimales.</p>
+<p><b>Un exemple.</b> Sen prend un seul exemplaire d’un livre jugé scandaleux, L’Amant de Lady Chatterley, et deux lecteurs, un prude et un libertin. Le prude préfère que personne ne le lise, mais plutôt lui que le libertin. Le libertin veut avant tout que le prude le lise, sinon le lire lui-même. Tous deux préfèrent donc que le prude le lise plutôt que le libertin. Mais la liberté du prude fait préférer « personne » à « le prude », et celle du libertin « le libertin » à « personne ». Aucune solution ne l’emporte.</p>
 <p><a href="#c-optimum-pareto">Pour aller plus loin, la notice « Optimum de Pareto » →</a></p>
 <h4>2. La mesure de la pauvreté</h4>
 <p><b>La question.</b> Suffit-il de compter les pauvres ?</p>
@@ -253,7 +253,7 @@ ${vieSen}
 <p><b>Un exemple.</b> Un gouvernement qui aide seulement ceux qui sont juste sous le seuil de pauvreté fait baisser le nombre de pauvres, alors que les plus démunis ne reçoivent rien. L’indice de Sen évite ce piège, car il compte aussi l’écart au seuil.</p>
 <h4>3. Les famines et les droits d’accès</h4>
 <p><b>La question.</b> Les famines viennent-elles d’un manque de nourriture ?</p>
-<p><b>Son raisonnement.</b> Dans Pauvreté et famines (1981), Sen étudie les famines du Bengale (1943), d’Éthiopie (1973-1974), du Sahel et du Bangladesh (1974). Il montre qu’elles surviennent souvent sans baisse majeure de la nourriture disponible. Ce qui change, c’est la capacité de certains groupes à obtenir de la nourriture, par leur travail, leur production ou leurs échanges.</p>
+<p><b>Son raisonnement.</b> Dans Pauvreté et famines (1981), Sen étudie les famines du Bengale (1943), d’Éthiopie (1973-1974), du Sahel et du Bangladesh (1974). Il montre qu’elles surviennent souvent sans baisse majeure de la nourriture disponible. Ce qui change, c’est la capacité de certains groupes à obtenir de la nourriture, par leur travail, leur production ou leurs échanges. Sen appelle « droits d’accès » ces moyens d’obtenir de la nourriture.</p>
 <p><b>Un exemple.</b> Au Bengale en 1943, la récolte n’est pas catastrophique, mais l’inflation de guerre fait flamber le prix du riz. Les ouvriers agricoles et les pêcheurs, dont les revenus ne suivent pas, ne peuvent plus en acheter. La famine tue entre deux et trois millions de personnes. Sen, alors âgé de neuf ans, en a été le témoin.</p>
 ${famine}
 <h4>4. La démocratie contre la famine</h4>
@@ -273,7 +273,7 @@ ${famine}
 <h4>7. Le développement comme liberté</h4>
 <p><b>La question.</b> À quoi sert le développement ?</p>
 <p><b>Son raisonnement.</b> Dans Un nouveau modèle économique (1999), Sen fait de la liberté à la fois la fin et le moyen du développement. Il insiste sur l’éducation, la santé, la démocratie et l’égalité des femmes comme moteurs du progrès. Dans L’Idée de justice (2009), il propose une approche comparative, qui cherche à réduire les injustices manifestes plutôt qu’à définir une société parfaitement juste.</p>
-<p><b>Un exemple.</b> Le prix Nobel lui est attribué en 1998 pour ses travaux sur l’économie du bien-être. Son approche se lit aujourd’hui dans les objectifs de développement durable de l’ONU, qui mesurent la santé, l’éducation et l’égalité autant que le revenu.</p>
+<p><b>Un exemple.</b> Deux pays au même revenu par habitant peuvent offrir des vies très différentes. Dans l’un, les filles vont à l’école et l’on se soigne. Dans l’autre, non. Pour Sen, le premier est plus développé. Cette approche se lit aujourd’hui dans les objectifs de développement durable de l’ONU, qui mesurent la santé, l’éducation et l’égalité autant que le revenu.</p>
 <p><a href="#c-pib">Pour aller plus loin, la notice « PIB et ses limites » →</a></p>
 ${idh}` },
       { id: "livres", titre: "Les livres qui comptent", html: `

@@ -58,18 +58,19 @@ ${vieStiglitz}
 <h4>1. L’information n’est jamais parfaite</h4>
 <p><b>La question.</b> Les deux parties d’un échange savent-elles la même chose ?</p>
 <p><b>Son raisonnement.</b> Dans la plupart des échanges, l’un des partenaires en sait plus que l’autre. Le vendeur connaît mieux son produit, l’emprunteur son projet, l’assuré ses habitudes, le salarié son effort. Stiglitz en fait le point de départ de toute son œuvre, ce n’est pas un détail, c’est la situation normale.</p>
-<p><b>Un exemple.</b> George Akerlof avait montré en 1970, avec le marché des voitures d’occasion, que le doute sur la qualité peut chasser les bonnes voitures du marché. Stiglitz, Akerlof et Michael Spence reçoivent ensemble le prix Nobel en 2001 pour leurs travaux sur l’information.</p>
+<p><b>Un exemple.</b> Quand vous achetez une voiture d’occasion, le vendeur sait si elle a déjà eu des pannes, vous non. Quand une banque prête à une entreprise, le patron connaît mieux qu’elle les risques de son projet. Dans les deux cas, celui qui en sait moins se méfie, et l’échange se fait moins bien, ou pas du tout.</p>
 <p><a href="#c-asymetrie-information">Pour aller plus loin, la notice « Asymétrie d’information » →</a></p>
 ${asym}
-<h4>2. Trier les clients, l’assurance</h4>
+<h4>2. L’assurance, ou comment trier ses clients</h4>
 <p><b>La question.</b> Comment un assureur reconnaît-il les clients risqués ?</p>
-<p><b>Son raisonnement.</b> Avec Michael Rothschild, Stiglitz montre en 1976 comment un assureur peut amener ses clients à révéler eux-mêmes leur risque. Il propose deux contrats, l’un complet et cher, l’autre bon marché avec une franchise élevée. Les personnes prudentes choisissent le second, les autres le premier. Mais cet équilibre est fragile, et il peut ne pas exister du tout.</p>
+<p><b>Son raisonnement.</b> Avec Michael Rothschild, Stiglitz montre en 1976 comment un assureur peut amener ses clients à révéler eux-mêmes leur risque. Il propose deux contrats, l’un complet et cher, l’autre bon marché avec une franchise élevée. Les personnes prudentes choisissent le second, les autres le premier. Mais ce tri est fragile. Si les clients prudents sont nombreux, un concurrent peut leur offrir un contrat unique plus avantageux, et aucun ensemble de contrats ne reste stable.</p>
 <p><b>Un exemple.</b> C’est la logique des franchises en assurance automobile ou maladie. Un conducteur qui se sait prudent accepte une franchise élevée pour payer moins cher, un conducteur qui craint l’accident préfère une couverture complète.</p>
 <p><a href="#c-asymetrie-information">Pour aller plus loin, la notice « Asymétrie d’information », qui présente la sélection adverse →</a></p>
 <h4>3. Le rationnement du crédit</h4>
 <p><b>La question.</b> Pourquoi une banque refuse-t-elle un prêt au lieu d’augmenter son taux ?</p>
-<p><b>Son raisonnement.</b> Avec Andrew Weiss, Stiglitz explique en 1981 qu’un taux élevé fait fuir les emprunteurs prudents et n’attire que ceux qui prennent de gros risques. La banque préfère donc un taux modéré et sélectionne ses clients. Une partie des demandeurs, même sérieux, n’obtient rien, à aucun prix.</p>
+<p><b>Son raisonnement.</b> Avec Andrew Weiss, Stiglitz explique en 1981 qu’un taux élevé fait fuir les emprunteurs prudents. Seuls restent ceux qui ont des projets très risqués, car s’ils échouent, ils ne rembourseront pas de toute façon. La banque préfère donc un taux modéré et sélectionne ses clients. Une partie des demandeurs, même sérieux, n’obtient rien, à aucun prix.</p>
 <p><b>Un exemple.</b> Une jeune entreprise sans historique, même avec un bon projet, se voit souvent refuser un crédit, alors qu’elle accepterait de payer un taux plus élevé. Pendant la crise de 2008-2009, de nombreuses petites entreprises ont été privées de crédit de cette façon.</p>
+<p><a href="#c-alea-moral">Pour aller plus loin, la notice « Aléa moral », sur les risques que l’emprunteur peut prendre une fois le prêt obtenu →</a></p>
 ${credit}
 <h4>4. Les salaires d’efficience</h4>
 <p><b>La question.</b> Pourquoi un employeur paierait-il plus que le salaire du marché ?</p>
@@ -82,14 +83,14 @@ ${credit}
 <p><b>Un exemple.</b> Les banques et les fonds paient des milliers d’analystes pour étudier les entreprises. Ils ne le feraient pas si tout ce qu’ils trouvent était déjà dans les prix. Il faut un peu d’inefficience pour que l’information soit produite.</p>
 <h4>6. La main invisible en question</h4>
 <p><b>La question.</b> Le marché libre conduit-il toujours à un résultat efficace ?</p>
-<p><b>Son raisonnement.</b> Avec Bruce Greenwald, Stiglitz montre en 1986 que, dès que l’information est imparfaite ou que certains marchés manquent, l’équilibre de marché n’est en général pas efficace. Il existe en principe des interventions publiques, des taxes ou des subventions, qui amélioreraient le sort de tous. La « main invisible » n’est donc pas le cas général, mais un cas particulier.</p>
+<p><b>Son raisonnement.</b> Avec Bruce Greenwald, Stiglitz montre en 1986 que, dès que l’information est imparfaite, ou qu’il est impossible de s’assurer contre certains risques, l’équilibre de marché n’est en général pas efficace. Il existe en principe des interventions publiques, des taxes ou des subventions, qui amélioreraient le sort de tous. La « main invisible » n’est donc pas le cas général, mais un cas particulier.</p>
 <p><b>Un exemple.</b> Si l’assurance maladie était facultative, les personnes en bonne santé seraient tentées de s’en passer, les primes monteraient pour les autres, et le marché pourrait s’effondrer. C’est l’une des raisons de l’assurance maladie obligatoire, introduite en Suisse en 1996.</p>
 <p><a href="#c-optimum-pareto">Pour aller plus loin, la notice « Optimum de Pareto » →</a></p>
 <h4>7. La mondialisation et les inégalités</h4>
 <p><b>La question.</b> La mondialisation profite-t-elle à tous ?</p>
-<p><b>Son raisonnement.</b> Stiglitz reproche au FMI d’avoir imposé aux pays en crise une austérité et une ouverture financière qui les ont fragilisés. Il soutient aussi que les inégalités américaines ne récompensent pas seulement le talent, mais des rentes, positions de monopole, avantages fiscaux, influence politique. Selon lui, ces inégalités affaiblissent la croissance elle-même.</p>
-<p><b>Un exemple.</b> Économiste en chef de la Banque mondiale de 1997 à 2000, il assiste de près à la crise asiatique. Il en tire La Grande Désillusion (2002), une critique sévère des recettes du FMI, contestée par l’institution.</p>
-<p><a href="#c-courbe-kuznets">Pour aller plus loin, la notice « Courbe de Kuznets », sur le lien entre croissance et inégalités →</a></p>` },
+<p><b>Son raisonnement.</b> Stiglitz reproche au FMI d’avoir imposé aux pays en crise une austérité et une ouverture financière qui les ont fragilisés. Il soutient aussi que les fortes inégalités américaines ne récompensent pas seulement le talent. Elles viennent en partie de rentes, c’est-à-dire de revenus tirés d’un monopole, d’avantages fiscaux ou de l’influence politique. Selon lui, ces inégalités affaiblissent la croissance elle-même.</p>
+<p><b>Un exemple.</b> Économiste en chef de la Banque mondiale de 1997 à 2000, Stiglitz assiste de près à la crise asiatique. Le FMI exige alors de la Thaïlande, de l’Indonésie et de la Corée du Sud des hausses de taux et des coupes budgétaires. Pour Stiglitz, ces mesures ont aggravé la récession au lieu de rassurer. Il en tire La Grande Désillusion (2002), une critique sévère des recettes du FMI, contestée par l’institution.</p>
+<p><a href="#c-concurrence-imparfaite">Pour aller plus loin, la notice « Monopole, oligopole et monopsone », sur les revenus tirés du pouvoir de marché →</a></p>` },
       { id: "livres", titre: "Les livres et articles qui comptent", html: `
 <p><b>« Equilibrium in Competitive Insurance Markets » (1976), avec Michael Rothschild.</b> Comment un assureur trie ses clients en leur proposant plusieurs contrats.</p>
 <p><b>« Credit Rationing in Markets with Imperfect Information » (1981), avec Andrew Weiss.</b> L’article fondateur sur le rationnement du crédit.</p>
@@ -250,12 +251,12 @@ ${vieMazzucato}
       { id: "pensee", titre: "La pensée, pas à pas", html: `
 <h4>1. L’innovation est incertaine, longue et collective</h4>
 <p><b>La question.</b> Pourquoi les investisseurs privés financent-ils si peu les grandes découvertes ?</p>
-<p><b>Son raisonnement.</b> Une innovation majeure demande des décennies de recherche dont personne ne connaît l’issue. Mazzucato reprend la distinction de Frank Knight et de Keynes entre le risque, qu’on peut calculer, et l’incertitude, qu’on ne peut pas. Les investisseurs privés, même le capital-risque, veulent un retour en quelques années. Ils arrivent quand le plus dur est fait.</p>
+<p><b>Son raisonnement.</b> Une innovation majeure demande des décennies de recherche dont personne ne connaît l’issue. Mazzucato reprend la distinction de Frank Knight et de Keynes entre le risque, qu’on peut calculer, comme la probabilité qu’une maison brûle, et l’incertitude, qu’on ne peut pas calculer, comme les chances qu’une recherche aboutisse dans vingt ans. Les investisseurs privés, même le capital-risque, ces fonds qui misent sur les jeunes entreprises, veulent un retour en quelques années. Ils arrivent quand le plus dur est fait.</p>
 <p><b>Un exemple.</b> Un fonds de capital-risque cherche en général à revendre ses parts au bout de cinq à dix ans. Le séquençage du génome humain, lui, a demandé treize ans de travail, de 1990 à 2003, dans un programme international largement public.</p>
 <h4>2. L’État, premier investisseur</h4>
 <p><b>La question.</b> Qui a financé Internet, le GPS ou l’écran tactile ?</p>
 <p><b>Son raisonnement.</b> Ce sont des agences publiques qui financent les premières étapes, l’agence de recherche du Pentagone pour l’informatique et Internet, les instituts nationaux de santé américains pour les médicaments, les programmes spatiaux pour les satellites. Dans L’État entrepreneur (2013), Mazzucato montre que l’État n’y répare pas un marché existant, il fait exister des marchés qui n’existaient pas.</p>
-<p><b>Un exemple.</b> Elle démonte un téléphone intelligent. Internet, le GPS, l’écran tactile et l’assistant vocal reposent tous sur des recherches financées par l’argent public, que les entreprises ont ensuite assemblées avec talent.</p>
+<p><b>Un exemple.</b> Elle démonte un téléphone intelligent. Toutes ses technologies clés reposent sur des recherches publiques, que la figure ci-dessous détaille. Il en va de même pour beaucoup de médicaments vraiment nouveaux, issus de travaux financés par les instituts nationaux de santé américains.</p>
 <p><a href="#c-bien-public">Pour aller plus loin, la notice « Bien public » →</a></p>
 ${iphone}
 <h4>3. Créer des marchés, pas seulement les corriger</h4>

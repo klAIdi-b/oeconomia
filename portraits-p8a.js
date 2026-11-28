@@ -66,24 +66,24 @@ ${vieSummers}
       { id: "pensee", titre: "La pensée, pas à pas", html: `
 <h4>1. Les marchés financiers ne sont pas toujours efficients</h4>
 <p><b>La question.</b> Les cours de Bourse reflètent-ils toujours la valeur des entreprises ?</p>
-<p><b>Son raisonnement.</b> Dans les années 1980, Summers montre avec d’autres que les prix des actifs peuvent s’écarter durablement de leur valeur fondamentale, à cause d’investisseurs mal informés qui suivent les rumeurs, et parce que les investisseurs avisés ne peuvent pas toujours corriger ces écarts. Il plaide même pour une petite taxe sur les transactions financières.</p>
+<p><b>Son raisonnement.</b> Dans les années 1980, Summers montre avec d’autres que les cours peuvent s’écarter durablement de la valeur fondamentale d’une entreprise, c’est-à-dire de ce que valent ses bénéfices futurs. Des investisseurs mal informés suivent les rumeurs, et les investisseurs avisés ne peuvent pas toujours parier contre eux assez longtemps pour corriger l’écart. Il plaide même pour une petite taxe sur les transactions financières, afin de freiner la spéculation à très court terme.</p>
 <p><b>Un exemple.</b> Pendant la bulle internet de la fin des années 1990, des entreprises sans bénéfices valaient des milliards. L’indice Nasdaq perd ensuite près de 80 % de sa valeur entre 2000 et 2002, ce qui, pour Summers et d’autres, s’explique mal par la seule évolution des perspectives des entreprises.</p>
-<p><a href="#c-instabilite-financiere">Pour aller plus loin, la notice « Hypothèse d’instabilité financière » →</a></p>
+<p><a href="#c-instabilite-financiere">Pour aller plus loin, la notice « Hypothèse d’instabilité financière », une autre explication des bulles →</a></p>
 <h4>2. L’hystérèse du chômage</h4>
 <p><b>La question.</b> Le chômage peut-il s’installer durablement ?</p>
-<p><b>Son raisonnement.</b> Avec Olivier Blanchard, Summers montre en 1986 que le chômage peut devenir persistant. Les salaires sont négociés par les salariés en place, qui ne tiennent guère compte des chômeurs. Les chômeurs de longue durée, qui perdent aussi leurs compétences, pèsent donc peu sur les salaires. Le taux de chômage naturel dépend donc de l’histoire.</p>
+<p><b>Son raisonnement.</b> Avec Olivier Blanchard, Summers montre en 1986 que le chômage peut devenir persistant. Les salaires sont négociés par les salariés en place, qui ne tiennent guère compte des chômeurs. Les chômeurs de longue durée, qui perdent aussi leurs compétences, pèsent donc peu sur les salaires. Le taux de chômage « naturel », celui vers lequel l’économie revient d’elle-même, dépend alors de l’histoire. Une longue récession peut le relever durablement.</p>
 <p><b>Un exemple.</b> En Europe, dans les années 1970 et 1980, le chômage monte à chaque récession et ne redescend presque pas à la reprise. C’est cette énigme que Blanchard et Summers cherchent à expliquer.</p>
 <p><a href="#c-hysterese">Pour aller plus loin, la notice « Hystérèse du chômage » →</a></p>
 ${cicatrices}
 <h4>3. La politique budgétaire en temps de crise</h4>
 <p><b>La question.</b> Quand l’État doit-il dépenser pour soutenir l’économie ?</p>
-<p><b>Son raisonnement.</b> Summers défend une relance budgétaire « opportune, ciblée et temporaire ». Quand les taux d’intérêt sont à zéro, les dépenses publiques sont plus efficaces, car la banque centrale ne les neutralise pas en remontant ses taux, et elles évitent les cicatrices de l’hystérèse.</p>
+<p><b>Son raisonnement.</b> Summers défend une relance budgétaire « opportune, ciblée et temporaire ». En temps normal, la banque centrale répond à une relance en remontant ses taux, ce qui freine l’investissement privé et annule une partie de l’effet. Quand les taux sont à zéro et que l’économie est faible, elle n’a aucune raison de le faire. La dépense publique agit alors pleinement, et elle évite les cicatrices de l’hystérèse.</p>
 <p><b>Un exemple.</b> En 2009, Summers dirige le Conseil économique national de Barack Obama. Le Congrès adopte alors un plan de relance d’environ 800 milliards de dollars. Beaucoup d’économistes jugeront plus tard qu’un plan plus important aurait été justifié.</p>
 <p><a href="#c-multiplicateur">Pour aller plus loin, la notice « Multiplicateur » →</a></p>
 <h4>4. La stagnation séculaire</h4>
 <p><b>La question.</b> Pourquoi la croissance reste-t-elle faible alors que les taux d’intérêt sont nuls ?</p>
-<p><b>Son raisonnement.</b> En novembre 2013, lors d’une conférence au Fonds monétaire international, Summers reprend l’idée de l’économiste Alvin Hansen. Les économies riches souffriraient d’un excès chronique d’épargne par rapport à l’investissement. Le taux d’intérêt d’équilibre serait devenu négatif, et la banque centrale, bloquée près de zéro, ne pourrait plus assurer le plein emploi.</p>
-<p><b>Un exemple.</b> Hansen avait lancé l’expression en 1938, à la fin de la Grande Dépression. Dans les années 2010, les taux d’intérêt réels sont négatifs dans la plupart des pays riches, et la BNS fixe même son taux directeur à −0,75 % de 2015 à 2022.</p>
+<p><b>Son raisonnement.</b> En novembre 2013, lors d’une conférence au Fonds monétaire international, Summers reprend une idée lancée par Alvin Hansen en 1938, à la fin de la Grande Dépression. Dans les économies riches, les ménages et les entreprises voudraient épargner plus qu’ils n’investissent. Pour que l’épargne et l’investissement s’équilibrent, le taux d’intérêt devrait descendre sous zéro. Or la banque centrale ne peut guère aller plus bas que zéro. Elle ne peut donc plus ramener le plein emploi.</p>
+<p><b>Un exemple.</b> Dans les années 2010, les taux d’intérêt à court terme corrigés de l’inflation sont négatifs dans la plupart des pays riches. Certaines banques centrales vont même sous zéro. La Banque nationale suisse applique un taux d’intérêt négatif de −0,75 % de 2015 à 2022.</p>
 <p><a href="#c-stagnation-seculaire">Pour aller plus loin, la notice « Stagnation séculaire » →</a></p>
 ${stagnation}
 <h4>5. Bulles et investissement public</h4>
@@ -93,7 +93,7 @@ ${stagnation}
 <p><a href="#c-bien-public">Pour aller plus loin, la notice « Bien public » →</a></p>
 <h4>6. Le retour de l’inflation</h4>
 <p><b>La question.</b> Une relance peut-elle être trop forte ?</p>
-<p><b>Son raisonnement.</b> En 2021, Summers juge le plan de relance de Joe Biden, 1 900 milliards de dollars, trop important face à l’écart réel entre la production et son potentiel. Il prédit une inflation forte. La suite lui donne largement raison, même s’il prévoyait aussi qu’une forte hausse du chômage serait nécessaire pour la réduire, ce qui ne s’est pas produit.</p>
+<p><b>Son raisonnement.</b> En 2021, Summers juge le plan de relance de Joe Biden, 1 900 milliards de dollars, trop important par rapport à l’écart entre ce que l’économie produisait et ce qu’elle pouvait produire sans faire monter les prix. Il prédit une inflation forte. La suite lui donne largement raison, même s’il prévoyait aussi qu’une forte hausse du chômage serait nécessaire pour la réduire, ce qui ne s’est pas produit.</p>
 <p><b>Un exemple.</b> L’inflation américaine atteint 9,1 % sur un an en juin 2022, son plus haut niveau depuis quarante ans, puis redescend sans récession. Le débat avec Krugman, qui jugeait l’inflation passagère, est reconstitué dans la rubrique Controverses.</p>
 <p><a href="#c-courbe-phillips">Pour aller plus loin, la notice « Courbe de Phillips » →</a></p>` },
       { id: "livres", titre: "Les livres et articles qui comptent", html: `
@@ -248,8 +248,8 @@ ${vieAcemoglu}
       { id: "pensee", titre: "La pensée, pas à pas", html: `
 <h4>1. Les origines coloniales</h4>
 <p><b>La question.</b> Pourquoi certaines anciennes colonies sont-elles riches et d’autres pauvres ?</p>
-<p><b>Son raisonnement.</b> Dans un article de 2001, Acemoglu, Simon Johnson et James Robinson utilisent la mortalité des premiers colons européens. Là où les colons mouraient en masse de maladies, ils ont créé des institutions extractives pour exploiter les ressources à distance. Là où ils pouvaient s’installer, ils ont importé des institutions qui protégeaient les droits de propriété. Ces institutions ont persisté et expliquent une grande partie des écarts de revenu actuels.</p>
-<p><b>Un exemple.</b> En Afrique de l’Ouest, le paludisme et la fièvre jaune tuaient chaque année une forte proportion des Européens, qui ne venaient que pour prélever. En Amérique du Nord ou en Australie, ils se sont installés avec leurs familles et ont exigé des droits. Les données de mortalité utilisées sont toutefois contestées par l’économiste David Albouy.</p>
+<p><b>Son raisonnement.</b> Dans un article de 2001, Acemoglu, Simon Johnson et James Robinson utilisent la mortalité des premiers colons européens. Là où les colons mouraient en masse de maladies, ils ont créé des institutions extractives, conçues pour qu’une petite élite prélève les richesses à distance. Là où ils pouvaient s’installer, ils ont importé des institutions qui protégeaient les droits de propriété du plus grand nombre. Ces institutions ont persisté et expliquent une grande partie des écarts de revenu actuels.</p>
+<p><b>Un exemple.</b> En Afrique de l’Ouest, le paludisme et la fièvre jaune tuaient chaque année une forte proportion des Européens, qui ne venaient que pour prélever. En Amérique du Nord ou en Australie, ils se sont installés avec leurs familles et ont exigé des droits.</p>
 <p><a href="#c-institutions-inclusives">Pour aller plus loin, la notice « Institutions inclusives et extractives » →</a></p>
 <h4>2. Le renversement de fortune</h4>
 <p><b>La question.</b> Les régions riches d’hier sont-elles les riches d’aujourd’hui ?</p>
@@ -270,15 +270,15 @@ ${cercles}
 <h4>5. Le couloir étroit</h4>
 <p><b>La question.</b> Comment un État peut-il être fort sans écraser la liberté ?</p>
 <p><b>Son raisonnement.</b> Dans Le Couloir étroit (2019), Acemoglu et Robinson décrivent la liberté comme un équilibre fragile entre un État fort et une société forte, capable de le contrôler. Trop d’État mène au despotisme, pas assez à l’anarchie ou à la domination des coutumes et des clans.</p>
-<p><b>Un exemple.</b> Ils parlent d’un « effet Reine rouge », d’après le personnage de Lewis Carroll qui court pour rester à la même place. L’État et la société doivent se renforcer ensemble, sans cesse, pour que l’un ne prenne pas le dessus sur l’autre.</p>
+<p><b>Un exemple.</b> Ils opposent plusieurs situations. En Chine, un État puissant n’est guère contrôlé par la société, c’est le despotisme. Là où l’État est absent, les clans et les coutumes font la loi. Ailleurs, un État « de papier » a l’apparence de la force sans en avoir les moyens. Entre ces écueils, quelques pays avancent dans un « couloir étroit » où l’État et la société se renforcent ensemble, sans cesse, comme la Reine rouge de Lewis Carroll qui court pour rester à la même place.</p>
 <h4>6. La technologie et le travail</h4>
 <p><b>La question.</b> Le progrès technique profite-t-il à tout le monde ?</p>
-<p><b>Son raisonnement.</b> Avec Pascual Restrepo, Acemoglu étudie l’automatisation. Dans Pouvoir et progrès (2023), avec Simon Johnson, il soutient que la technologie ne profite pas automatiquement à tous, tout dépend de qui décide de son orientation et de la façon dont les gains sont partagés.</p>
+<p><b>Son raisonnement.</b> Avec Pascual Restrepo, Acemoglu distingue deux sortes de techniques. Certaines remplacent les travailleurs dans des tâches qu’ils faisaient. D’autres créent des tâches nouvelles où le travail humain reste utile. Si les premières l’emportent, la productivité monte mais les salaires stagnent. Dans Pouvoir et progrès (2023), avec Simon Johnson, il en conclut que tout dépend de qui oriente la technique et de la façon dont les gains sont partagés.</p>
 <p><b>Un exemple.</b> Acemoglu et Restrepo estiment en 2020 que, dans les régions américaines concernées, chaque robot industriel supplémentaire pour mille travailleurs a réduit le taux d’emploi d’environ 0,2 point et les salaires d’environ 0,4 %.</p>
 <h4>7. L’intelligence artificielle</h4>
 <p><b>La question.</b> L’intelligence artificielle va-t-elle enrichir tout le monde ?</p>
 <p><b>Son raisonnement.</b> Acemoglu s’inquiète d’une intelligence artificielle tournée vers l’automatisation et la surveillance plutôt que vers l’aide aux travailleurs. En 2024, il estime que ses effets sur la productivité seront plus modestes que ce qu’annoncent ses promoteurs, du moins pendant la décennie à venir.</p>
-<p><b>Un exemple.</b> Selon son estimation, l’IA telle qu’elle est orientée n’augmenterait la productivité globale de l’économie américaine que d’au plus 0,7 % environ en dix ans. La même année, il reçoit le prix Nobel avec Simon Johnson et James Robinson pour leurs travaux sur les institutions.</p>` },
+<p><b>Un exemple.</b> Selon son estimation, l’IA telle qu’elle est orientée n’augmenterait la productivité globale de l’économie américaine que d’au plus 0,66 % au total en dix ans, soit environ 0,06 % par an. On est loin des promesses de révolution.</p>` },
       { id: "livres", titre: "Les livres et articles qui comptent", html: `
 <p><b>« The Colonial Origins of Comparative Development » (2001), avec Simon Johnson et James Robinson.</b> L’article fondateur, l’un des plus cités de l’économie contemporaine.</p>
 <p><b>Economic Origins of Dictatorship and Democracy (2006), avec James Robinson.</b> Une théorie des transitions démocratiques.</p>

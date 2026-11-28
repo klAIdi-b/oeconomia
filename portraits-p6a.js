@@ -55,8 +55,8 @@ ${vieSamuelson}
       { id: "pensee", titre: "La pensée, pas à pas", html: `
 <h4>1. L’économie comme science mathématique</h4>
 <p><b>La question.</b> Peut-on écrire toute l’économie avec les mêmes outils ?</p>
-<p><b>Son raisonnement.</b> Dans les Fondements de l’analyse économique (1947), Samuelson montre que des problèmes en apparence différents, le comportement du consommateur, celui de l’entreprise, l’équilibre des marchés, peuvent tous être formulés comme des problèmes de maximisation sous contrainte. Il en tire une méthode générale et des prédictions vérifiables.</p>
-<p><b>Un exemple.</b> Le livre est tiré de sa thèse de Harvard. Son manuel, L’Économique (1948), se vend à des millions d’exemplaires et forme des générations d’étudiants. En 1970, Samuelson devient le premier Américain à recevoir le prix Nobel d’économie.</p>
+<p><b>Son raisonnement.</b> Dans les Fondements de l’analyse économique (1947), Samuelson montre que des problèmes en apparence différents, le comportement du consommateur, celui de l’entreprise, l’équilibre des marchés, peuvent tous être formulés comme des problèmes de maximisation sous contrainte, c’est-à-dire la recherche du meilleur résultat possible avec des moyens limités. Il en tire une méthode générale et des prédictions vérifiables.</p>
+<p><b>Un exemple.</b> Un ménage qui partage son budget entre loyer, nourriture et loisirs, et une entreprise qui choisit combien de machines et d’ouvriers employer, résolvent au fond le même problème. Samuelson l’écrit une fois en équations et l’applique partout.</p>
 <h4>2. Les préférences révélées</h4>
 <p><b>La question.</b> Comment connaître les goûts de quelqu’un sans le lui demander ?</p>
 <p><b>Son raisonnement.</b> En 1938, Samuelson propose de déduire les préférences des consommateurs de leurs choix observés, sans supposer une utilité mesurable. Si un consommateur choisit un panier alors qu’un autre lui était accessible, il « révèle » qu’il le préfère. Cette approche fonde l’analyse empirique de la demande.</p>
@@ -64,13 +64,13 @@ ${vieSamuelson}
 <p><a href="#c-utilite-marginale">Pour aller plus loin, la notice « Utilité marginale » →</a></p>
 <h4>3. Le multiplicateur-accélérateur</h4>
 <p><b>La question.</b> Pourquoi l’activité économique oscille-t-elle ?</p>
-<p><b>Son raisonnement.</b> En 1939, Samuelson combine le multiplicateur de Keynes et l’accélérateur, selon lequel l’investissement dépend de la croissance des ventes. Il montre que leur interaction peut produire des oscillations, amorties ou amplifiées, une des premières explications mathématiques des cycles. Le modèle lui est suggéré par son professeur Alvin Hansen.</p>
+<p><b>Son raisonnement.</b> En 1939, Samuelson combine le multiplicateur de Keynes, selon lequel une dépense en entraîne d’autres en cascade, et l’accélérateur, selon lequel l’investissement dépend de la croissance des ventes. Il montre que leur interaction peut produire des oscillations, amorties ou amplifiées, une des premières explications mathématiques des cycles. Le modèle lui est suggéré par son professeur Alvin Hansen.</p>
 <p><b>Un exemple.</b> Quand les ventes de voitures augmentent, les constructeurs commandent des machines pour produire plus. Si les ventes cessent simplement d’augmenter, même à un niveau élevé, les commandes de machines s’effondrent, ce qui réduit les revenus et les ventes, et le cycle s’inverse.</p>
 <p><a href="#c-cycles">Pour aller plus loin, la notice « Cycles économiques » →</a></p>
 ${apports}
 <h4>4. Le commerce international</h4>
 <p><b>La question.</b> Le libre-échange profite-t-il à tout le monde ?</p>
-<p><b>Son raisonnement.</b> Avec Wolfgang Stolper, en 1941, Samuelson montre que le libre-échange peut nuire au facteur de production relativement rare dans un pays. Dans un pays riche en capital, les travailleurs peu qualifiés peuvent perdre au commerce avec des pays riches en main-d’œuvre. En 1948, il montre que le commerce tend à rapprocher les rémunérations des facteurs entre pays.</p>
+<p><b>Son raisonnement.</b> Avec Wolfgang Stolper, en 1941, Samuelson montre que le libre-échange peut nuire au facteur de production relativement rare dans un pays. Dans un pays riche en capital, les travailleurs peu qualifiés peuvent perdre au commerce avec des pays riches en main-d’œuvre.</p>
 <p><b>Un exemple.</b> En 2004, à 89 ans, il publie un article remarqué où il montre que les progrès de la Chine dans les secteurs où les États-Unis sont forts peuvent faire baisser durablement le revenu moyen des Américains. Les études sur le « choc chinois », publiées à partir de 2013, montreront de fortes pertes d’emplois dans les régions industrielles américaines concurrencées.</p>
 <p><a href="#c-avantage-comparatif">Pour aller plus loin, la notice « Avantage comparatif » →</a></p>
 <h4>5. Les biens publics</h4>
@@ -85,8 +85,8 @@ ${apports}
 <p><a href="#c-courbe-phillips">Pour aller plus loin, la notice « Courbe de Phillips » →</a></p>
 ${synthese}
 <h4>7. La finance et les générations</h4>
-<p><b>La question.</b> Comment les générations s’échangent-elles des ressources, et peut-on prévoir la Bourse ?</p>
-<p><b>Son raisonnement.</b> En 1958, Samuelson crée le modèle des « générations imbriquées », qui étudie les échanges entre jeunes et vieux et éclaire le financement des retraites. En 1965, il démontre que des prix correctement anticipés fluctuent de manière imprévisible, une base de la théorie des marchés efficients.</p>
+<p><b>La question.</b> Comment les générations s’échangent-elles des ressources ?</p>
+<p><b>Son raisonnement.</b> En 1958, Samuelson crée le modèle des « générations imbriquées », qui étudie les échanges entre jeunes et vieux et éclaire le financement des retraites.</p>
 <p><b>Un exemple.</b> Un système de retraite par répartition, comme l’AVS en Suisse, paie les rentes des retraités surtout avec les cotisations des actifs. Le modèle de Samuelson montre qu’un tel système peut profiter à toutes les générations tant que la population augmente assez vite. Henry Aaron montre en 1966 que la croissance des revenus joue le même rôle, à condition de dépasser le taux d’intérêt.</p>` },
       { id: "livres", titre: "Les livres qui comptent", html: `
 <p><b>Fondements de l’analyse économique (1947).</b> Sa thèse de doctorat, qui fait de l’économie une discipline mathématique unifiée. C’est l’un des livres les plus influents de l’histoire de l’économie au XXe siècle.</p>
@@ -247,7 +247,7 @@ ${vieMinsky}
 <p><a href="#c-instabilite-financiere">Pour aller plus loin, la notice « Hypothèse d’instabilité financière » →</a></p>
 <h4>2. Les trois postures de financement</h4>
 <p><b>La question.</b> Tous les emprunteurs prennent-ils le même risque ?</p>
-<p><b>Son raisonnement.</b> Un emprunteur « en couverture » peut rembourser intérêts et capital avec ses revenus. Un emprunteur « spéculatif » ne peut payer que les intérêts et doit refinancer le capital. Un emprunteur « Ponzi » ne peut même pas payer les intérêts, il compte sur la hausse de la valeur de ses biens pour rembourser.</p>
+<p><b>Son raisonnement.</b> Un emprunteur « en couverture » peut rembourser intérêts et capital avec ses revenus. Un emprunteur « spéculatif » ne peut payer que les intérêts et doit refinancer le capital. Un emprunteur « Ponzi » ne peut même pas payer les intérêts, il compte sur la hausse de la valeur de ses biens pour rembourser. Le nom vient de Charles Ponzi, escroc des années 1920, qui payait ses anciens clients avec l’argent des nouveaux.</p>
 <p><b>Un exemple.</b> Un ménage qui rembourse son crédit immobilier avec son salaire est en couverture. Un promoteur qui compte emprunter à nouveau pour rembourser est spéculatif. Un acheteur qui ne peut payer ses intérêts qu’en revendant plus cher est en position Ponzi, comme bien des emprunteurs « subprime » américains vers 2006.</p>
 ${regimes}
 <h4>3. La stabilité est déstabilisante</h4>
@@ -258,7 +258,7 @@ ${regimes}
 <h4>4. Le moment Minsky</h4>
 <p><b>La question.</b> Comment une crise financière se déclenche-t-elle ?</p>
 <p><b>Son raisonnement.</b> Il suffit alors d’un choc modeste, une hausse des taux ou une baisse du prix des actifs, pour que les emprunteurs Ponzi ne puissent plus payer. Ils doivent vendre, ce qui fait baisser les prix, met en difficulté d’autres emprunteurs et déclenche une spirale de ventes forcées et de faillites.</p>
-<p><b>Un exemple.</b> L’expression « moment Minsky » est lancée en 1998 par l’investisseur Paul McCulley, à propos de la crise russe. Elle devient célèbre en 2007-2008, quand la baisse des prix immobiliers américains déclenche exactement ce type de spirale.</p>
+<p><b>Un exemple.</b> Un acheteur qui comptait revendre son appartement plus cher découvre que les prix ont baissé de 10 %. Il vend en hâte, ce qui fait encore baisser les prix. Son voisin, dans la même situation, doit vendre à son tour. En 2007-2008, ce mécanisme touche des millions d’emprunteurs américains, et l’on parle alors de « moment Minsky », une expression lancée en 1998 par l’investisseur Paul McCulley.</p>
 <p><a href="#c-instabilite-financiere">Pour aller plus loin, la notice « Hypothèse d’instabilité financière » →</a></p>
 ${cycleMinsky}
 <h4>5. La grande banque et le grand État</h4>
@@ -268,7 +268,7 @@ ${cycleMinsky}
 <p><a href="#c-preteur-dernier-ressort">Pour aller plus loin, la notice « Prêteur en dernier ressort » →</a></p>
 <h4>6. Le revers des sauvetages</h4>
 <p><b>La question.</b> Sauver les banques prépare-t-il la crise suivante ?</p>
-<p><b>Son raisonnement.</b> En évitant les faillites, les interventions valident après coup les comportements risqués et encouragent de nouveaux endettements. C’est une forme d’aléa moral. Chaque crise évitée prépare la suivante, à une échelle plus grande, et l’innovation financière, qui contourne sans cesse les règles, accentue ce processus.</p>
+<p><b>Son raisonnement.</b> En évitant les faillites, les interventions valident après coup les comportements risqués et encouragent de nouveaux endettements. C’est une forme d’aléa moral. Celui qui se sait protégé prend plus de risques. Chaque crise évitée prépare la suivante, à une échelle plus grande, et l’innovation financière, qui contourne sans cesse les règles, accentue ce processus.</p>
 <p><b>Un exemple.</b> En 1998, la Réserve fédérale de New York organise le sauvetage du fonds LTCM par ses créanciers. Pour beaucoup d’observateurs, l’épisode a conforté l’idée que les grands acteurs de la finance seraient toujours secourus.</p>
 <p><a href="#c-alea-moral">Pour aller plus loin, la notice « Aléa moral » →</a></p>
 <h4>7. Stabiliser une économie instable</h4>

@@ -65,7 +65,7 @@ ${vieLucas}
 <p><b>Son raisonnement.</b> Lucas applique à la macroéconomie l’hypothèse proposée par John Muth en 1961. Les individus utilisent toute l’information disponible et ne se trompent pas systématiquement. Ils ne peuvent donc pas être durablement abusés par une politique prévisible.</p>
 <p><b>Un exemple.</b> Si une banque centrale relance l’économie avant chaque élection, les syndicats et les entreprises finissent par le prévoir. Ils augmentent salaires et prix à l’avance, et la relance ne produit plus que de l’inflation.</p>
 <p><a href="#c-anticipations-rationnelles">Pour aller plus loin, la notice « Anticipations rationnelles » →</a></p>
-<h4>2. La neutralité de la monnaie</h4>
+<h4>2. La surprise monétaire</h4>
 <p><b>La question.</b> Pourquoi une hausse surprise de la monnaie fait-elle produire davantage, pour un temps ?</p>
 <p><b>Son raisonnement.</b> Dans son article de 1972, reprenant une image d’Edmund Phelps, Lucas imagine des producteurs dispersés sur des « îles », qui ne voient que le prix de leur propre produit. Quand ce prix monte, ils ne savent pas si c’est leur produit qui est plus demandé ou si tous les prix montent. Une création monétaire imprévue les pousse à produire davantage, une création monétaire anticipée n’a pas d’effet réel.</p>
 <p><b>Un exemple.</b> Un vigneron voit le prix de son vin monter. S’il croit que son vin est plus apprécié, il en produit davantage. S’il découvre ensuite que tous les prix ont monté d’autant, il comprend qu’il s’est trompé et revient à sa production habituelle.</p>
@@ -73,13 +73,13 @@ ${vieLucas}
 ${iles}
 <h4>3. La critique de Lucas</h4>
 <p><b>La question.</b> Peut-on prévoir l’effet d’une nouvelle politique à partir des données du passé ?</p>
-<p><b>Son raisonnement.</b> En 1976, Lucas montre que les grands modèles de l’époque estiment des relations observées dans le passé et les utilisent pour prévoir l’effet de nouvelles politiques. Mais ces relations dépendent des politiques suivies. Si la politique change, les comportements changent, et les prévisions sont fausses. Il faut des modèles fondés sur des paramètres « profonds », les préférences et les techniques, qui ne changent pas avec la politique.</p>
+<p><b>Son raisonnement.</b> En 1976, Lucas montre que les grands modèles de l’époque estiment des relations observées dans le passé et les utilisent pour prévoir l’effet de nouvelles politiques. Mais ces relations dépendent des politiques suivies. Si la politique change, les comportements changent, et les prévisions sont fausses. Il faut des modèles fondés sur ce qui ne change pas avec la politique, les goûts des ménages et les techniques de production.</p>
 <p><b>Un exemple.</b> Dans les années 1960, on croyait pouvoir « acheter » moins de chômage avec un peu plus d’inflation, en s’appuyant sur la courbe de Phillips observée. Dès que les gouvernements ont tenté de l’exploiter, la relation s’est déplacée, et les années 1970 ont connu à la fois plus d’inflation et plus de chômage.</p>
 <p><a href="#c-courbe-phillips">Pour aller plus loin, la notice « Courbe de Phillips » →</a></p>
 <h4>4. Les fondements microéconomiques</h4>
 <p><b>La question.</b> La macroéconomie doit-elle partir des choix individuels ?</p>
-<p><b>Son raisonnement.</b> Lucas en tire un programme, construire la macroéconomie à partir des choix optimaux de ménages et d’entreprises, en équilibre. Ce programme a été développé par Finn Kydland et Edward Prescott dans la théorie des cycles réels, puis par les modèles néokeynésiens d’équilibre général dynamique.</p>
-<p><b>Un exemple.</b> Les banques centrales, dont la BCE, la Réserve fédérale et la BNS, utilisent aujourd’hui de tels modèles pour préparer leurs décisions. Kydland et Prescott reçoivent le prix Nobel en 2004.</p>
+<p><b>Son raisonnement.</b> Lucas en tire un programme. La macroéconomie doit partir des choix de ménages et d’entreprises qui font au mieux avec ce qu’ils savent. Finn Kydland et Edward Prescott l’appliquent aux cycles, puis les modèles qu’utilisent les banques centrales le généralisent.</p>
+<p><b>Un exemple.</b> Pour juger l’effet d’une hausse de taux, un tel modèle ne prolonge pas les courbes du passé. Il calcule comment des ménages qui anticipent la hausse vont modifier leur épargne et leurs achats. La Banque centrale européenne, la Réserve fédérale américaine et la Banque nationale suisse utilisent aujourd’hui des modèles de ce type, à côté d’autres outils.</p>
 <p><a href="#c-cycles">Pour aller plus loin, la notice « Cycles économiques » →</a></p>
 <h4>5. Les règles plutôt que la discrétion</h4>
 <p><b>La question.</b> L’État doit-il intervenir à chaque ralentissement ?</p>
@@ -93,8 +93,8 @@ ${iles}
 <p><a href="#c-hysterese">Pour aller plus loin, la notice « Hystérèse du chômage » →</a></p>
 <h4>7. La croissance et le capital humain</h4>
 <p><b>La question.</b> Pourquoi certains pays croissent-ils plus vite que d’autres ?</p>
-<p><b>Son raisonnement.</b> Dans « Sur la mécanique du développement économique » (1988), Lucas insiste sur le capital humain, l’éducation et les compétences, et sur ses effets externes, chacun étant plus productif entouré de personnes qualifiées. En 1990, il pose le « paradoxe de Lucas », le capital ne va pas des pays riches vers les pays pauvres autant que la théorie le prévoit.</p>
-<p><b>Un exemple.</b> Une fois qu’on commence à penser aux écarts de croissance entre pays, écrit-il, il est difficile de penser à autre chose. Selon la théorie simple, le capital devrait rapporter des dizaines de fois plus en Inde qu’aux États-Unis, et pourtant il n’y afflue pas.</p>
+<p><b>Son raisonnement.</b> Dans « Sur la mécanique du développement économique » (1988), Lucas insiste sur le capital humain, l’éducation et les compétences, et sur ses effets externes, chacun étant plus productif entouré de personnes qualifiées. En 1990, il pose le « paradoxe de Lucas ». Le capital ne va pas des pays riches vers les pays pauvres autant que la théorie le prévoit.</p>
+<p><b>Un exemple.</b> Un ingénieur formé en Inde gagne souvent bien plus aux États-Unis, à compétences égales, parce qu’il y travaille entouré d’autres personnes qualifiées. Selon la théorie simple, le capital devrait rapporter des dizaines de fois plus en Inde qu’aux États-Unis, et pourtant il n’y afflue pas.</p>
 <p><a href="#c-modele-solow">Pour aller plus loin, la notice « Croissance et modèle de Solow » →</a></p>
 ${paradoxe}` },
       { id: "livres", titre: "Les livres qui comptent", html: `
@@ -255,7 +255,7 @@ ${vieKahneman}
       { id: "pensee", titre: "La pensée, pas à pas", html: `
 <h4>1. Les heuristiques</h4>
 <p><b>La question.</b> Comment jugeons-nous quand nous ne savons pas ?</p>
-<p><b>Son raisonnement.</b> Face à l’incertitude, nous utilisons des raccourcis. L’heuristique de disponibilité nous fait juger un événement plus probable quand des exemples nous viennent facilement à l’esprit. L’heuristique de représentativité nous fait juger d’après la ressemblance à un stéréotype, en négligeant les probabilités de base. L’ancrage nous fait rester trop près d’un chiffre initial, même arbitraire.</p>
+<p><b>Son raisonnement.</b> Face à l’incertitude, nous utilisons des raccourcis. L’heuristique de disponibilité nous fait juger un événement plus probable quand des exemples nous viennent facilement à l’esprit. L’heuristique de représentativité nous fait juger d’après la ressemblance à un stéréotype, en négligeant la fréquence réelle des cas. L’ancrage nous fait rester trop près d’un chiffre initial, même arbitraire.</p>
 <p><b>Un exemple.</b> Dans une expérience de 1974, Kahneman et Tversky font tourner une roue truquée qui s’arrête sur 10 ou sur 65, puis demandent quelle part des pays de l’ONU est africaine. Ceux qui ont vu 10 répondent typiquement 25 %, ceux qui ont vu 65 répondent 45 %. Un chiffre tiré au hasard a pesé sur leur estimation.</p>
 <h4>2. Le problème de Linda</h4>
 <p><b>La question.</b> Nos intuitions respectent-elles les règles des probabilités ?</p>
@@ -263,8 +263,8 @@ ${vieKahneman}
 <p><b>Un exemple.</b> Dans les premières expériences, environ 85 % des étudiants interrogés choisissent la seconde réponse, y compris des étudiants qui connaissent la théorie des probabilités.</p>
 <h4>3. La théorie des perspectives</h4>
 <p><b>La question.</b> Pourquoi refusons-nous des paris pourtant favorables ?</p>
-<p><b>Son raisonnement.</b> En 1979, Kahneman et Amos Tversky proposent une alternative à la théorie de l’utilité espérée. Nous évaluons les résultats comme des gains ou des pertes par rapport à un point de référence, nous sommes plus sensibles aux pertes qu’aux gains de même montant, et nous surestimons le poids des faibles probabilités.</p>
-<p><b>Un exemple.</b> La plupart des gens refusent de jouer à pile ou face s’ils peuvent perdre 100 francs et gagner 150. Il faut en général promettre un gain d’environ 200 francs pour qu’ils acceptent, signe qu’une perte pèse à peu près deux fois plus qu’un gain. Ces travaux valent à Kahneman le prix Nobel en 2002, Tversky étant mort en 1996.</p>
+<p><b>Son raisonnement.</b> En 1979, Kahneman et Amos Tversky proposent une alternative à la théorie de l’utilité espérée, selon laquelle chacun pèse froidement chaque gain par sa probabilité. Nous évaluons les résultats comme des gains ou des pertes par rapport à un point de référence, nous sommes plus sensibles aux pertes qu’aux gains de même montant, et nous surestimons le poids des faibles probabilités.</p>
+<p><b>Un exemple.</b> La plupart des gens refusent de jouer à pile ou face s’ils peuvent perdre 100 francs et gagner 150. Il faut en général promettre un gain d’environ 200 francs pour qu’ils acceptent, signe qu’une perte pèse à peu près deux fois plus qu’un gain.</p>
 <p><a href="#c-aversion-pertes">Pour aller plus loin, la notice « Aversion aux pertes » →</a></p>
 <h4>4. L’effet de cadrage</h4>
 <p><b>La question.</b> La façon de présenter un choix change-t-elle la décision ?</p>
@@ -273,13 +273,13 @@ ${vieKahneman}
 ${cadrage}
 <h4>5. Les deux systèmes</h4>
 <p><b>La question.</b> Pourquoi faisons-nous confiance à des réponses fausses ?</p>
-<p><b>Son raisonnement.</b> Dans Système 1, Système 2 (2011), Kahneman distingue deux modes de pensée, un système rapide et intuitif, qui produit l’essentiel de nos jugements, et un système lent et délibéré, qui ne les vérifie que rarement. Les biais naissent de la confiance que nous accordons aux réponses du premier.</p>
+<p><b>Son raisonnement.</b> Dans Système 1, Système 2 (2011), Kahneman distingue deux modes de pensée. Le Système 1, rapide et intuitif, produit l’essentiel de nos jugements. Le Système 2, lent et délibéré, ne les vérifie que rarement. Les biais naissent de la confiance que nous accordons aux réponses du premier.</p>
 <p><b>Un exemple.</b> Ce problème imaginé par le psychologue Shane Frederick est devenu célèbre. Une batte et une balle coûtent ensemble 1,10 franc, et la batte coûte 1 franc de plus que la balle. Combien coûte la balle ? La réponse qui vient spontanément est 10 centimes, la bonne est 5 centimes. Beaucoup d’étudiants de grandes universités se trompent, faute d’avoir vérifié.</p>
 ${systemes}
 <h4>6. Le bien-être vécu et le bien-être remémoré</h4>
 <p><b>La question.</b> Nous souvenons-nous fidèlement de ce que nous avons vécu ?</p>
-<p><b>Son raisonnement.</b> Kahneman distingue l’expérience vécue, moment par moment, et le souvenir qu’on en garde. Le souvenir est dominé par le moment le plus intense et par la fin de l’épisode, la « règle du pic et de la fin », et néglige la durée. Il a aussi étudié la relation entre revenu et satisfaction, en distinguant le bonheur au quotidien et l’évaluation de sa vie.</p>
-<p><b>Un exemple.</b> Des patients qui subissent un examen médical douloureux gardent un meilleur souvenir d’un examen plus long, si les dernières minutes sont moins pénibles. Sur le revenu, Kahneman et Angus Deaton concluent en 2010 que le bien-être quotidien cesse de progresser au-delà d’un certain revenu, avant de nuancer ce résultat en 2023 avec Matthew Killingsworth.</p>
+<p><b>Son raisonnement.</b> Kahneman distingue l’expérience vécue, moment par moment, et le souvenir qu’on en garde. Le souvenir est dominé par le moment le plus intense et par la fin de l’épisode, la « règle du pic et de la fin », et néglige la durée.</p>
+<p><b>Un exemple.</b> Des patients qui subissent un examen médical douloureux gardent un meilleur souvenir d’un examen plus long, si les dernières minutes sont moins pénibles.</p>
 <p><a href="#c-pib">Pour aller plus loin, la notice « PIB et ses limites » →</a></p>
 <h4>7. Le bruit</h4>
 <p><b>La question.</b> Deux experts face au même dossier rendent-ils le même jugement ?</p>
