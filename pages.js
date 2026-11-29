@@ -323,6 +323,25 @@
   const qCardBig = (q) => `<a class="qcard" href="#q-${q.id}"><span class="k">${q.court} · ${minutes(words(q.html))} min ${readPill("q-" + q.id)}</span><b>${q.titre}</b><p>${q.chapo}</p><span class="faces">${q.auteurs.slice(0, 7).map((id) => `<img src="${A.portrait(id)}" alt="" width="30" height="30" title="${ECO[id].nom}">`).join("")}</span></a>`;
 
   /* Sommaire : numérote les intertitres et produit la liste */
+  /* Découpe le texte d’un dossier en blocs repliables, un par chapitre (titre h3).
+     Ce qui précède le premier chapitre (encadré « L’essentiel ») reste visible. */
+  function dossierBlocs(html) {
+    const t = document.createElement("template"); t.innerHTML = html;
+    const tete = [], chap = [];
+    [...t.content.childNodes].forEach((n) => {
+      if (n.nodeType === 1 && n.tagName === "H3") chap.push({ titre: n.innerHTML, nodes: [] });
+      else if (chap.length) chap[chap.length - 1].nodes.push(n);
+      else tete.push(n);
+    });
+    if (chap.length < 3) return html;
+    const out = (nodes) => nodes.map((n) => (n.nodeType === 1 ? n.outerHTML : n.nodeType === 3 ? n.textContent.replace(/&/g, "&amp;").replace(/</g, "&lt;") : "")).join("");
+    return `${out(tete)}<p class="muted" style="font-size:14px">Ouvrez les chapitres dans l’ordre que vous voulez. Chacun indique son temps de lecture.</p>
+      <div class="blocs">${chap.map((c, i) => { const h = out(c.nodes); return `
+        <details class="bloc" id="bloc-ch${i + 1}">
+          <summary><span class="bnum">${String(i + 1).padStart(2, "0")}</span><span class="btxt"><b>${c.titre}</b><small>${minutes(words(h))} min</small></span><span class="bchev" aria-hidden="true"></span></summary>
+          <div class="bbody">${h}</div>
+        </details>`; }).join("")}</div>`;
+  }
   function toc(container, label) {
     const hs = $$("h3", container);
     hs.forEach((h, i) => (h.id = `${label}-s${i + 1}`));
@@ -400,18 +419,28 @@
           <p class="qexpl" hidden>${x.e}</p></div>`).join("")}
         <p class="qscore" hidden></p></div>
         <p class="dq-train"><a class="btn small" href="#ex-${DQ.theme}-1">S’entraîner sur ce thème →</a></p>` : "";
+    /* Chapitres en blocs repliables (présentation par défaut, comme les notices en mode Approfondir) */
+    const blocs = pref("oec-blocs", "blocs") === "blocs";
+    const corps = blocs ? dossierBlocs(q.html) : q.html;
+    const pres = `<div class="ncontrols"><div class="seg" role="group" aria-label="Présentation">
+          <span class="seg-l">Présentation</span>
+          <button class="${!blocs ? "on" : ""}" aria-pressed="${!blocs}" data-set="oec-blocs" data-val="continu">Page continue</button>
+          <button class="${blocs ? "on" : ""}" aria-pressed="${blocs}" data-set="oec-blocs" data-val="blocs">Blocs repliables</button>
+        </div>${blocs ? `<div class="seg"><button data-allblocs="1">Tout ouvrir</button><button data-allblocs="0">Tout fermer</button></div>` : ""}</div>`;
     inner.innerHTML = `
       <nav class="crumb"><a href="#accueil">Accueil</a><span>/</span><a href="#questions">Grandes questions</a></nav>
-      <header class="article-head"><p class="eyebrow">Grande question · ${q.court} · ${minutes(words(q.html))} min de lecture ${readPill("q-" + id)}</p><h1>${q.titre}</h1><p class="chapo">${q.chapo}</p></header>
+      <header class="article-head"><p class="eyebrow">Grande question · ${q.court} · ${minutes(words(q.html))} min de lecture ${readPill("q-" + id)}</p><h1>${q.titre}</h1><p class="chapo">${q.chapo}</p>${pres}</header>
       <div class="article-layout">
-        <article class="prose">${q.html}${quizDossier}</article>
+        <article class="prose">${corps}${quizDossier}</article>
         <aside class="aside" id="qAside"></aside>
       </div>
       <nav class="pager">
         ${prev ? `<a href="#q-${prev.id}"><small>← Question précédente</small><b>${prev.titre}</b></a>` : `<a href="#questions"><small>← Retour</small><b>Toutes les questions</b></a>`}
         ${next ? `<a href="#q-${next.id}"><small>Question suivante →</small><b>${next.titre}</b></a>` : `<a href="#concepts"><small>Et maintenant →</small><b>Explorer les concepts</b></a>`}
       </nav>`;
-    $("#qAside").innerHTML = `${toc($(".prose", inner), "q")}
+    $$("[data-set]", inner).forEach((b) => b.addEventListener("click", () => { setPref(b.dataset.set, b.dataset.val); renderQuestion(id); window.scrollTo(0, 0); }));
+    $$("[data-allblocs]", inner).forEach((b) => b.addEventListener("click", () => $$("details.bloc", inner).forEach((d) => (d.open = b.dataset.allblocs === "1"))));
+    $("#qAside").innerHTML = `${blocs ? "" : toc($(".prose", inner), "q")}
       <div><h4>Les auteurs</h4>${faceList(q.auteurs)}</div>
       ${keys.length ? `<div><h4>Concepts clés</h4>${conceptChips(keys)}</div>` : ""}
       <div><h4>Pour continuer</h4><div class="stack">${more.join("")}</div></div>`;
