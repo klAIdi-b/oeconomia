@@ -596,7 +596,10 @@ table.positions td:last-child{color:var(--ink-soft); width:26%}
   .chat-btn{padding:6px 10px 6px 8px; font-size:12.5px; gap:5px}
   .top .wrap{column-gap:6px}
   .top .brand{font-size:13.5px; letter-spacing:.06em}
-  .top .theme-btn{width:32px; height:32px}
+  .top .theme-btn{width:44px; height:44px}
+  .top .brand{overflow:hidden; display:flex; align-items:center; min-height:44px}
+  .menu-btn{height:44px}
+  .chat-btn{min-height:44px}
   .ex-tabs{grid-template-columns:repeat(3, minmax(0,1fr)); gap:6px}
   .ex-tab{padding:10px 8px}
   .ex-tab b{font-size:13.5px}
@@ -665,8 +668,9 @@ main, footer{zoom:var(--oec-zoom, 1)}
 .home-search span{flex:1}
 .home-search kbd{font:600 12px var(--f-mono); padding:2px 7px; border:1px solid var(--line); border-radius:5px}
 @media (max-width: 720px){ .home-search kbd{display:none} }
-@media (max-width: 380px){ .chat-btn{padding:6px 9px 6px 7px; font-size:12px} .menu-btn{padding:0 9px} }
-@media (max-width: 350px){ .chat-btn svg{display:none} .menu-btn span{display:none} }
+@media (max-width: 400px){ .menu-btn{width:44px; padding:0; justify-content:center} .menu-btn span{display:none} }
+@media (max-width: 380px){ .chat-btn{padding:6px 9px 6px 7px; font-size:12px} }
+@media (max-width: 350px){ .chat-btn svg{display:none} .top .wrap{column-gap:4px} .top .theme-btn, .menu-btn{width:40px} .top .brand{letter-spacing:.03em} }
 .openq{margin:8px 0 24px; padding:18px 20px; border-radius:var(--r); background:var(--paper-2)}
 .openq span{display:block; font:600 11px/1 var(--f-engr); letter-spacing:.16em; text-transform:uppercase; color:var(--gold); margin-bottom:8px}
 .lvltag{display:inline-block; font:700 10px/1 var(--f-mono); text-transform:uppercase; letter-spacing:.06em; padding:3px 6px; border-radius:4px; background:var(--paper-2); color:var(--ink-soft); margin-right:4px}
@@ -1097,7 +1101,7 @@ footer .brand{font-size:22px}
     <button class="theme-btn" id="themeBtn" aria-label="Changer de thème" title="Changer de thème">
       <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg>
     </button>
-    <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mnav"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4h11M2.5 8h11M2.5 12h11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Menu</span></button>
+    <button type="button" class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4h11M2.5 8h11M2.5 12h11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Menu</span></button>
   </div>
   <div class="nav-menu" id="navMenu" hidden>
     <a href="#labo" data-nav="labo"><b>Simulateurs</b><small><span data-total="simulateurs:L">Six</span> modèles à manipuler, avec des expériences guidées</small></a>
