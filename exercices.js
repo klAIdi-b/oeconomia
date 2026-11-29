@@ -336,10 +336,12 @@
     const b = $(".ex-body", card);
     const fig = it.fig ? (typeof it.fig === "function" ? it.fig() : it.fig) : "";
     if (it.type === "qcm" || it.type === "graphique" || it.type === "document") {
-      b.innerHTML = `${it.enonce}${fig}<div class="qopts">${order(it, true).map((j) => `<button type="button" class="qopt" data-j="${j}">${it.options[j]}</button>`).join("")}</div><div class="ex-feedback" hidden></div>`;
+      b.innerHTML = `${it.enonce}${fig}<div class="qopts">${order(it, true).map((j) => `<button type="button" class="qopt" data-j="${j}">${it.options[j]}</button>`).join("")}</div><div class="ex-feedback" role="status" hidden></div>`;
       $$(".qopt", b).forEach((btn) => btn.addEventListener("click", () => {
+        if (btn.getAttribute("aria-disabled") === "true") return;
         const j = +btn.dataset.j, ok = j === it.c;
-        $$(".qopt", b).forEach((x) => { x.disabled = true; if (+x.dataset.j === it.c) x.classList.add("right"); });
+        /* aria-disabled plutôt que disabled : les options restent lisibles au clavier et au lecteur d’écran */
+        $$(".qopt", b).forEach((x) => { x.setAttribute("aria-disabled", "true"); if (+x.dataset.j === it.c) x.classList.add("right"); });
         if (!ok) btn.classList.add("wrong");
         const f = $(".ex-feedback", b); f.hidden = false;
         const pq = !ok && it.pourquoi && it.pourquoi[j] ? `<p class="ex-pourquoi"><b>Votre réponse :</b> ${it.pourquoi[j]}</p>` : "";

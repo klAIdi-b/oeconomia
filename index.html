@@ -465,8 +465,12 @@ section.block[id]{scroll-margin-top:64px}
 .quizq .qq{margin:0 0 10px}
 .qopts{display:grid; gap:6px}
 .qopt{text-align:left; border:1px solid var(--line); background:transparent; border-radius:8px; padding:10px 12px; font-size:15px; cursor:pointer}
-.qopt:hover:not(:disabled){background:var(--note-soft); border-color:var(--note)}
-.qopt:disabled{cursor:default; opacity:.75}
+.qopt:hover:not(:disabled):not([aria-disabled="true"]){background:var(--note-soft); border-color:var(--note)}
+.qopt:disabled, .qopt[aria-disabled="true"]{cursor:default; opacity:.75}
+/* Juste ou faux se lit aussi sans les couleurs, et s’entend avec un lecteur d’écran */
+.qopt.right::before{content:"✓ "; content:"✓ " / "Bonne réponse : "; font-weight:700; color:var(--note)}
+.qopt.wrong::before{content:"✗ "; content:"✗ " / "Votre réponse, fausse : "; font-weight:700; color:var(--serial)}
+.qverdict{font-weight:700; color:var(--ink)}
 .qopt.right{opacity:1; border-color:var(--note); background:var(--note-soft); font-weight:600}
 .qopt.wrong{opacity:1; border-color:var(--serial); background:color-mix(in srgb, var(--serial) 12%, transparent)}
 .qexpl{margin:10px 0 0!important; font-size:15px; color:var(--ink-soft)}

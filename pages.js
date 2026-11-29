@@ -593,9 +593,13 @@
     qs.forEach((q) => q.addEventListener("click", (e) => {
       const b = e.target.closest(".qopt"); if (!b || q.dataset.done) return;
       q.dataset.done = b.dataset.j === q.dataset.c ? "ok" : "ko";
-      $$(".qopt", q).forEach((o) => { o.disabled = true; if (o.dataset.j === q.dataset.c) o.classList.add("right"); });
+      /* aria-disabled plutôt que disabled : les options restent lisibles au clavier et au lecteur d’écran */
+      $$(".qopt", q).forEach((o) => { o.setAttribute("aria-disabled", "true"); if (o.dataset.j === q.dataset.c) o.classList.add("right"); });
       if (q.dataset.done === "ko") b.classList.add("wrong");
-      $(".qexpl", q).hidden = false;
+      const ex = $(".qexpl", q), verdict = q.dataset.done === "ok" ? "Bonne réponse." : "Ce n’est pas la bonne réponse.";
+      if (!ex.querySelector(".qverdict")) ex.insertAdjacentHTML("afterbegin", `<span class="qverdict">${verdict}</span> `);
+      ex.hidden = false;
+      live.textContent = ex.textContent;
       const done = qs.filter((x) => x.dataset.done);
       if (done.length === qs.length) {
         const ok = done.filter((x) => x.dataset.done === "ok").length, s = $(".qscore", root);
