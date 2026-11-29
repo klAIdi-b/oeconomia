@@ -130,7 +130,7 @@
     for (let i = 0; i < 10 && !(window.claude && claude.use); i++) await new Promise((r) => setTimeout(r, 300));
     if (!window.claude || !claude.use) return;         /* hors de claude.ai (aperçu local) : rien à faire */
     db = await claude.use("db");
-    if (!db) return;                                   /* visiteur non connecté : textes d’origine */
+    if (!db) { document.documentElement.classList.add("oec-invite"); return; }  /* visiteur non connecté : textes d’origine ; la classe laisse la place à la carte de connexion de claude.ai */
     /* La surveillance de la page ne sert qu’à la propriétaire, ou s’il existe des modifications à appliquer.
        Les zones qui changent sans cesse (simulateurs, ŒconoChat, exercices, débats) sont ignorées. */
     const DYN = "#labo, #tutorat, #exRoot, #chat, #quiz, .ticker";

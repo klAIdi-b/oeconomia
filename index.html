@@ -643,10 +643,17 @@ body.oec-loading .top::after{content:""; position:absolute; left:0; bottom:-1px;
 .pg-cat a{color:var(--note)}
 .pg-note, .pg-vide{color:var(--ink-soft); font-size:14px; max-width:760px}
 /* Outils de lecture */
-.lect-btns{position:fixed; left:16px; bottom:16px; z-index:55; display:flex; flex-direction:column; align-items:flex-start; gap:8px}
-.lect-btns button{border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:99px; padding:9px 14px; font:600 14px var(--f-body); box-shadow:0 4px 14px rgba(0,0,0,.12); cursor:pointer}
+.lect-btns{position:fixed; left:max(16px, env(safe-area-inset-left,0px)); bottom:calc(16px + env(safe-area-inset-bottom,0px)); z-index:55; display:flex; flex-direction:column; align-items:flex-start; gap:8px; transition:transform .2s, opacity .2s}
+.lect-btns.cache{transform:translateY(calc(100% + 24px)); opacity:0; pointer-events:none}
+.lect-btns button{min-height:44px; border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:99px; padding:0 16px; font:600 14px var(--f-body); box-shadow:0 4px 14px rgba(0,0,0,.12); cursor:pointer}
 .lect-btns button[hidden]{display:none}
-.lect-btns .lect-top{width:42px; height:42px; padding:0; font-size:18px}
+.lect-btns .lect-top{width:44px; height:44px; padding:0; font-size:18px}
+/* claude.ai sans compte : la carte « Connectez-vous » de claude.ai occupe le bas de l’écran (environ 110 px) */
+html.oec-invite body{padding-bottom:112px}
+html.oec-invite .lect-btns{bottom:calc(128px + env(safe-area-inset-bottom,0px))}
+body .pc-bar{bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+html.oec-invite body .pc-bar{bottom:calc(128px + env(safe-area-inset-bottom,0px))}
+@media (prefers-reduced-motion: reduce){ .lect-btns{transition:none} }
 .lect-sheet{position:fixed; inset:0; z-index:80; background:rgba(0,0,0,.35); display:flex; align-items:flex-end}
 .lect-sheet-in{background:var(--paper); width:100%; max-height:70vh; overflow:auto; border-radius:14px 14px 0 0; padding:16px 18px 20px}
 .lect-sheet ol{margin:8px 0 12px; padding-left:22px; display:grid; gap:2px}

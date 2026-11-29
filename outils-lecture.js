@@ -26,29 +26,43 @@
     const h3 = [...root.querySelectorAll(".prose h3, article h3")];
     return h3.length > 2 ? h3.map((h) => ({ label: h.textContent, el: h })) : [];
   }
+  /* Un seul bouton à la fois : quand le sommaire est proposé, « Revenir en haut » passe dans le sommaire.
+     Les boutons s’effacent quand on descend dans la page ou qu’on saisit une réponse, et reviennent quand on remonte. */
+  let lastY = window.scrollY, saisie = false;
   function update() {
-    bTop.hidden = window.scrollY < 700;
     bSom.hidden = !(window.innerWidth < 900 && window.scrollY > 300 && sections().length > 2);
+    bTop.hidden = window.scrollY < 700 || !bSom.hidden;
   }
+  function onScroll() {
+    const y = window.scrollY;
+    if (y > lastY + 8) box.classList.add("cache");
+    else if (y < lastY - 8 || y < 300) { if (!saisie) box.classList.remove("cache"); }
+    if (Math.abs(y - lastY) > 8) lastY = y;
+    update();
+  }
+  const champ = (t) => t && t.matches && t.matches("input:not([type=button]):not([type=submit]):not([type=checkbox]):not([type=radio]):not([type=range]), textarea, select, [contenteditable=true]");
+  document.addEventListener("focusin", (e) => { if (champ(e.target)) { saisie = true; box.classList.add("cache"); } });
+  document.addEventListener("focusout", (e) => { if (champ(e.target)) { saisie = false; box.classList.remove("cache"); } });
   function closeSheet() { if (sheet) { sheet.remove(); sheet = null; } }
   bTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "instant" }));
   bSom.addEventListener("click", () => {
     if (sheet) { closeSheet(); return; }
     const list = sections();
     sheet = document.createElement("div"); sheet.className = "lect-sheet";
-    sheet.innerHTML = `<div class="lect-sheet-in"><p class="eyebrow">Sommaire</p><ol>${list.map((s, i) => `<li><button type="button" data-i="${i}"><span>${i + 1}.</span> ${s.label}</button></li>`).join("")}</ol><button type="button" class="btn small ghost lect-close">Fermer</button></div>`;
+    sheet.innerHTML = `<div class="lect-sheet-in"><p class="eyebrow">Sommaire</p><ol>${list.map((s, i) => `<li><button type="button" data-i="${i}"><span>${i + 1}.</span> ${s.label}</button></li>`).join("")}</ol><div class="btn-row"><button type="button" class="btn small ghost lect-haut">↑ Haut de la page</button><button type="button" class="btn small ghost lect-close">Fermer</button></div></div>`;
     document.body.appendChild(sheet);
     sheet.addEventListener("click", (e) => {
       if (e.target === sheet || e.target.closest(".lect-close")) { closeSheet(); return; }
+      if (e.target.closest(".lect-haut")) { closeSheet(); window.scrollTo({ top: 0, behavior: "instant" }); return; }
       const b = e.target.closest("[data-i]"); if (!b) return;
       const s = list[+b.dataset.i]; closeSheet();
       if (s.bloc) s.el.open = true;
       goTo(s.el);
     });
   });
-  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", update);
-  window.addEventListener("hashchange", () => { closeSheet(); stopReading(); setTimeout(update, 300); });
+  window.addEventListener("hashchange", () => { closeSheet(); stopReading(); box.classList.remove("cache"); setTimeout(() => { lastY = window.scrollY; update(); }, 300); });
 
   /* ---------- 3 : écouter ---------- */
   let tts = null, reading = null;
