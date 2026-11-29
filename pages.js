@@ -236,11 +236,13 @@
     if (!a) return;
     const d = a.dataset;
     let fn = null;
-    if (d.lab != null) fn = () => window.OECLABS && window.OECLABS.show(+d.lab);
-    else if (d.crisis) fn = () => A.showCrisis(d.crisis);
-    else if (d.debat) fn = () => A.selectDebate(d.debat);
+    /* Après la sélection, on amène l’élément choisi sous l’en-tête s’il est hors de vue (sur téléphone, il est souvent deux écrans plus bas) */
+    const vers = (sel) => { const t = document.querySelector(sel); if (!t || !t.offsetParent) return; const top = t.getBoundingClientRect().top; if (top < A.headH() || top > window.innerHeight * 0.6) window.scrollTo({ top: top + window.scrollY - A.headH() - 8, behavior: "instant" }); };
+    if (d.lab != null) fn = () => { if (window.OECLABS) window.OECLABS.show(+d.lab); vers("#labTabs"); };
+    else if (d.crisis) fn = () => { A.showCrisis(d.crisis); vers("#crisisTabs"); };
+    else if (d.debat) fn = () => { A.selectDebate(d.debat); vers("#arena"); };
     else if (d.map) fn = () => setTimeout(() => { document.getElementById("genealogie").scrollIntoView(); A.mapFocus && A.mapFocus(d.map); }, 220);
-    else if (d.tl != null) fn = () => A.selectTimeline(+d.tl);
+    else if (d.tl != null) fn = () => { A.selectTimeline(+d.tl); vers("#tlDetail"); };
     else if (d.tutor) fn = () => window.OECTUTOR && window.OECTUTOR.pick(d.tutor);
     pending = fn;
     const href = a.getAttribute("href");
