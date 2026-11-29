@@ -119,4 +119,32 @@
     });
   });
   update();
+
+  /* ---------- 4 : typographie française à l’affichage ----------
+     Les textes sont saisis avec une espace ordinaire avant « ? ! ; : » et après « « » : sur un écran étroit, le signe peut alors
+     passer seul à la ligne. On la remplace à l’affichage par une espace insécable (fine avant ? ! ; », normale avant :).
+     Les fichiers sources ne changent pas, et l’empreinte des blocs du mode édition non plus (elle ramène toutes les espaces à une seule). */
+  const TYPO_SKIP = "script, style, code, pre, textarea, input, select, svg, .mono, [contenteditable=true]";
+  const TYPO_TEST = / [?!;:»]|« /;
+  function typo(root) {
+    if (!root || !root.ownerDocument) return;
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), todo = []; let n;
+    while ((n = w.nextNode())) { if (TYPO_TEST.test(n.nodeValue) && n.parentElement && !n.parentElement.closest(TYPO_SKIP)) todo.push(n); }
+    todo.forEach((t) => { t.nodeValue = t.nodeValue.replace(/ ([?!;»])/g, " $1").replace(/ :/g, " :").replace(/« /g, "« "); });
+  }
+  /* ---------- 5 : niveaux des titres pour les lecteurs d’écran ----------
+     Dans les notices, portraits et dossiers, les intertitres sont des h3 placés directement sous le h1 de la page :
+     on les annonce comme titres de niveau 2 (et leurs sous-titres h4 de niveau 3), sans changer leur apparence. */
+  function niveaux(root) {
+    if (!root.querySelectorAll) return;
+    root.querySelectorAll(".prose h3, .article-layout aside h4").forEach((h) => { if (!h.hasAttribute("aria-level")) { h.setAttribute("role", "heading"); h.setAttribute("aria-level", "2"); } });
+    root.querySelectorAll(".prose h4").forEach((h) => { if (!h.hasAttribute("aria-level")) { h.setAttribute("role", "heading"); h.setAttribute("aria-level", "3"); } });
+  }
+  let typoFile = new Set(), typoPrevu = false;
+  const typoPlus = () => { typoPrevu = false; const l = [...typoFile]; typoFile = new Set(); l.forEach((e) => { if (e.isConnected) { typo(e); niveaux(e.parentElement || e); } }); };
+  new MutationObserver((muts) => {
+    muts.forEach((m) => m.addedNodes.forEach((a) => { if (a.nodeType === 1) typoFile.add(a); else if (a.nodeType === 3 && a.parentElement) typoFile.add(a.parentElement); }));
+    if (typoFile.size && !typoPrevu) { typoPrevu = true; requestAnimationFrame(typoPlus); }
+  }).observe(document.body, { childList: true, subtree: true });
+  (window.requestIdleCallback || ((f) => setTimeout(f, 200)))(() => { typo(document.body); niveaux(document.body); });
 })();

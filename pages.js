@@ -704,9 +704,13 @@
       return { it, s };
     }).filter(Boolean).sort((a, b) => b.s - a.s).slice(0, 30);
     if (!scored.length) { out.innerHTML = `<p class="muted" style="padding:14px 4px">Aucun résultat pour « ${q.replace(/[<>&]/g, "")} ».</p>`; return; }
-    const groups = {};
-    scored.forEach(({ it }) => (groups[it.t] = groups[it.t] || []).push(it));
-    out.innerHTML = Object.entries(groups).map(([t, items]) => `<div class="sgroup"><h4>${t}</h4>${items.slice(0, 6).map((it) =>
+    const groups = {}, meilleur = {};
+    scored.forEach(({ it, s }) => { (groups[it.t] = groups[it.t] || []).push(it); meilleur[it.t] = Math.max(meilleur[it.t] || 0, s); });
+    /* Ordre des groupes : d’abord ceux dont un titre contient le mot cherché, puis les autres ; dans chaque cas,
+       notions, économistes, dossiers et parcours avant les controverses, la frise et le reste */
+    const RANG = ["Concepts", "Économistes", "Grandes questions", "Parcours guidés"];
+    const rang = (t) => (meilleur[t] >= 25 ? 0 : 1) * 100 + (RANG.includes(t) ? RANG.indexOf(t) : RANG.length);
+    out.innerHTML = Object.entries(groups).sort((a, b) => rang(a[0]) - rang(b[0])).map(([t, items]) => `<div class="sgroup"><h4>${t}</h4>${items.slice(0, 6).map((it) =>
       `<a class="sres" href="${it.href}" ${it.attr || ""}>${it.img ? `<img src="${A.portrait(it.img)}" alt="" width="30" height="30">` : ""}<span><b>${it.label}</b><small>${it.sub.replace(/<[^>]+>/g, "").slice(0, 110)}${it.sub.length > 110 ? "…" : ""}</small></span></a>`).join("")}</div>`).join("");
   }
   function searchUI() {

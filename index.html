@@ -373,7 +373,8 @@ html.mnav-open{overflow:hidden}
 /* Bande défilante de citations */
 .ticker{border-block:1px solid var(--line); background:var(--paper-2); overflow:hidden; position:relative}
 .ticker-track{display:flex; gap:56px; width:max-content; padding-block:14px; animation:tick 320s linear infinite}
-.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker:hover .ticker-track, .ticker.paused .ticker-track{animation-play-state:paused}
+.ticker-pause{position:absolute; right:max(8px, env(safe-area-inset-right,0px)); top:50%; transform:translateY(-50%); width:44px; height:44px; border-radius:99px; border:1px solid var(--line); background:var(--paper-2); color:var(--ink); font:600 13px/1 var(--f-body); cursor:pointer; box-shadow:-14px 0 14px var(--paper-2)}
 .ticker-item{white-space:nowrap; font:500 16px/1.4 var(--f-body); color:var(--ink); letter-spacing:.005em}
 .ticker-item b{font:600 11px/1 var(--f-engr); font-style:normal; letter-spacing:.16em; color:var(--gold); margin-left:12px}
 @keyframes tick{to{transform:translateX(-50%)}}
@@ -1079,6 +1080,13 @@ input[type=range]{width:100%; accent-color:var(--note)}
 
 /* Boussole */
 .compass-layout{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:20px; align-items:start}
+.compass-liste{display:none}
+@media (max-width: 720px){
+  .compass-liste{display:grid; gap:12px; margin-top:14px; font-size:15px}
+  .compass-liste h4{font:700 14px/1.3 var(--f-body); margin:0 0 4px}
+  .compass-liste p{margin:0; line-height:2}
+  .compass-liste a{color:var(--note); padding:6px 0}
+}
 .quiz{background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:24px}
 .quiz .progress{height:4px; background:var(--paper-2); border-radius:99px; overflow:hidden; margin-bottom:20px}
 .quiz .progress i{display:block; height:100%; background:var(--gold); transition:width .3s}

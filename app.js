@@ -207,6 +207,14 @@
     const items = OEC.economists.filter((e) => e.citation && e.type !== "formule" && e.citation.length < 140);
     const html = items.map((e) => `<span class="ticker-item">« ${e.citation} »<b>${e.nom}</b></span>`).join("");
     $("#ticker").innerHTML = html + html;
+    /* Bouton pause : le bandeau défile sans fin, et le survol qui l’arrête n’existe pas au doigt (WCAG 2.2.2) */
+    const box = $("#ticker").parentNode;
+    if (!box.querySelector(".ticker-pause")) {
+      const b = document.createElement("button"); b.type = "button"; b.className = "ticker-pause";
+      const maj = () => { const p = box.classList.contains("paused"); b.setAttribute("aria-pressed", String(p)); b.setAttribute("aria-label", p ? "Reprendre le défilement des citations" : "Mettre en pause le défilement des citations"); b.title = b.getAttribute("aria-label"); b.textContent = p ? "▶" : "❚❚"; };
+      b.addEventListener("click", () => { box.classList.toggle("paused"); maj(); });
+      maj(); box.appendChild(b);
+    }
   }
 
   /* ---------- Frise ---------- */
@@ -682,6 +690,15 @@
     }
     svg.innerHTML = s;
     $$(".cdot", svg).forEach((g) => g.addEventListener("click", () => openEco(g.dataset.id)));
+    /* Sur téléphone, les noms de la carte sont trop petits et se chevauchent : la même carte en liste, par quart, sous le dessin */
+    if (!$("#compassListe")) {
+      const Q = [["Marché, théorie et modèles", (e) => e.x < 0 && e.y <= 0], ["Marché, terrain et institutions", (e) => e.x < 0 && e.y > 0],
+        ["État, théorie et modèles", (e) => e.x >= 0 && e.y <= 0], ["État, terrain et institutions", (e) => e.x >= 0 && e.y > 0]];
+      const d = document.createElement("div"); d.id = "compassListe"; d.className = "compass-liste";
+      d.innerHTML = `<p class="eyebrow">La carte en liste</p>` + Q.map(([t, f]) => { const l = OEC.economists.filter((e) => e.x != null && f(e));
+        return l.length ? `<div><h4>${t}</h4><p>${l.map((e) => (e.idees ? `<a href="#eco-${e.id}">${e.nom}</a>` : e.nom)).join(", ")}</p></div>` : ""; }).join("");
+      svg.parentNode.appendChild(d);
+    }
   }
   function renderQuiz() {
     const box = $("#quiz");
