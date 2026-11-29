@@ -61,7 +61,7 @@
      Les règles et les calculs viennent de jeux.js (OEC.jeux) ; ici, seulement la fiche, la feuille de score et le tableau de classe. */
   const JEUX = [
     { id: "dilemme", titre: "Le dilemme du prisonnier répété", duree: "45 minutes, ou 30 minutes en une seule partie", niveau: "Dès 14 ans, sans prérequis",
-      notice: "#c-dilemme-prisonnier", lab: 6,
+      notice: "#c-dilemme-prisonnier", lab: 6, fiche: "oeconomia-fiche-dilemme.docx",
       objectif: "À la fin, les élèves expliquent pourquoi deux joueurs qui gagneraient à coopérer finissent souvent par se trahir, et ce qui permet à la coopération de tenir.",
       materiel: "Une feuille de score par paire (à imprimer ci-dessous, ou une simple feuille quadrillée). Pour chaque élève, deux petits papiers marqués « C » et « T », ou un bout de papier qu’on cache sous la main. Un vidéoprojecteur pour le tableau de classe, si vous en avez un.",
       organisation: "<b>Nombre impair.</b> L’élève qui reste tient le tableau de classe, compte les mains et saisit les chiffres. Il peut aussi jouer contre vous. Jouez alors donnant-donnant sans le dire, et révélez-le au débriefing. <b>Grande classe.</b> Au-delà de quinze paires, désignez un responsable par rangée, qui compte les mains de sa rangée et vous donne les trois nombres.",
@@ -206,7 +206,7 @@
       <p><b>Objectif.</b> ${j.objectif}</p>
       <p><b>Matériel.</b> ${j.materiel}</p>
       <p>${j.organisation}</p>
-      <div class="ens-dl"><button type="button" class="btn small" data-jeu-feuille="${j.id}">Imprimer la feuille de score</button><button type="button" class="btn small" data-jeu-tableau="${j.id}">Ouvrir le tableau de classe</button><small>Le tableau de classe se projette au vidéoprojecteur. Les chiffres saisis restent dans ce navigateur.</small></div>
+      <div class="ens-dl"><button type="button" class="btn small" data-jeu-feuille="${j.id}">Imprimer la feuille de score</button><button type="button" class="btn small" data-jeu-tableau="${j.id}">Ouvrir le tableau de classe</button>${j.fiche ? `<button type="button" class="btn small" data-fiche="${j.fiche}">Télécharger la fiche élève (Word)</button>` : ""}<small>Le tableau de classe se projette au vidéoprojecteur. Les chiffres saisis restent dans ce navigateur.${j.fiche ? " La fiche élève Word, modifiable, reprend les règles, les deux feuilles de score et les questions de réflexion." : ""}</small></div>
       <div class="ens-conseil"><b>Ce qui marche en classe</b>${j.conseil}</div>
       <p><b>Les consignes à lire aux élèves</b></p>
       <ol class="ens-consignes">${j.consignes.map((c) => `<li>${c}</li>`).join("")}</ol>
