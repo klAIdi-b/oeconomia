@@ -196,6 +196,19 @@ ${e.citation ? (e.type === "formule" ? `- Formule qui résume ta pensée, rédig
     s.hidden = !s.textContent;
     const off = kind === "absent" || kind === "denied";
     $("#tutoInput").disabled = off; $("#tutoSend").disabled = off;
+    ["#tutoArticleToggle", "#tutoReset"].forEach((sel) => { const b = $(sel); if (b) b.disabled = off; });
+    /* Hors de claude.ai (version hébergée) : ŒconoChat ne peut pas fonctionner ici. On le dit en tête de page, avec le lien
+       vers la version claude.ai, et on masque le formulaire plutôt que de le laisser paraître utilisable. */
+    if (kind === "absent" && !window.claude) {
+      const sec = $("#tutorat");
+      if (sec && !sec.querySelector(".tuto-ailleurs")) {
+        const d = document.createElement("div"); d.className = "tuto-ailleurs";
+        d.innerHTML = `<p><b>Ici, ŒconoChat ne peut pas répondre.</b> Il fonctionne sur la version claude.ai d’Œconomia, avec un compte Claude connecté ; vos questions utilisent votre propre accès à Claude.</p><a class="btn" href="https://claude.ai/artifact/7cm6THQkHe7xCzbPEPxpsH#tutorat" target="_blank" rel="noopener">Ouvrir ŒconoChat sur claude.ai ↗</a>`;
+        const head = sec.querySelector(".sec-head"); if (head) head.appendChild(d);
+        sec.classList.add("tuto-hors");
+      }
+      s.hidden = true;
+    }
   }
 
   const ERR = {

@@ -748,6 +748,13 @@ main, footer{zoom:var(--oec-zoom, 1)}
 .tmsg.tutor .clap{align-self:flex-start}
 .tstatus{margin-top:10px; font-size:14px; color:var(--ink-soft); background:var(--paper-2); border-radius:8px; padding:10px 14px}
 .tform{margin-top:12px; display:flex; flex-direction:column; gap:8px}
+.tform textarea:disabled, .tform .btn:disabled{opacity:.5; cursor:not-allowed}
+/* Carte « ŒconoChat sur claude.ai » : sous le titre et l’introduction sur grand écran, entre les deux sur téléphone */
+.sec-head > .tuto-ailleurs{grid-column:1/-1; order:3}
+@media (max-width: 720px){ .sec-head > .tuto-ailleurs{order:1} .sec-head > p{order:2} }
+.tuto-ailleurs{display:flex; flex-wrap:wrap; align-items:center; gap:12px 20px; margin:0; padding:16px 18px; border-radius:var(--r); border:1px solid var(--gold); background:color-mix(in srgb, var(--gold) 10%, var(--card))}
+.tuto-ailleurs p{margin:0; flex:1 1 320px}
+.tuto-hors #tutoForm{display:none}
 .tform textarea{width:100%; resize:vertical; border:1px solid var(--line); border-radius:10px; background:var(--card); color:var(--ink); font:inherit; font-size:15px; padding:12px 14px}
 .tform textarea:focus{outline:2px solid var(--gold); outline-offset:1px}
 .tform-row{display:flex; gap:8px; flex-wrap:wrap; align-items:center}
