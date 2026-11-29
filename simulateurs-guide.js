@@ -188,7 +188,43 @@
           reponse: "Il ne bouge pas : la monnaie supplémentaire reste sur les comptes au lieu de circuler. C’est en partie ce qui s’est passé après la crise de 2008 : les grandes banques centrales ont créé énormément de monnaie sans provoquer d’inflation forte pendant des années." }],
       retenir: "À production et vitesse égales, plus de monnaie signifie des prix plus élevés. Mais la production et la vitesse de circulation ne sont pas toujours fixes : c’est tout l’enjeu du débat entre monétaristes et keynésiens.",
       limites: "L’égalité M × V = P × Q est toujours vraie par construction ; c’est l’hypothèse que V et Q ne bougent pas qui en fait une théorie de l’inflation. Le modèle ignore les anticipations, les taux d’intérêt et les délais, souvent longs, entre la création de monnaie et la hausse des prix.",
-      liens: ["c:theorie-quantitative", "c:fonctions-monnaie", "eco:friedman", "debat:summers-krugman", "parcours:inflation"] }
+      liens: ["c:theorie-quantitative", "c:fonctions-monnaie", "eco:friedman", "debat:summers-krugman", "parcours:inflation"] },
+
+    /* ---------- 7. Dilemme du prisonnier ---------- */
+    { question: "Pourquoi deux personnes qui gagneraient à coopérer finissent-elles souvent par se trahir, et quand la coopération résiste-t-elle ?",
+      intro: "Vous jouez plusieurs tours contre un adversaire. À chaque tour, chacun choisit en même temps de coopérer ou de trahir. Trahir rapporte toujours plus sur un tour, quoi que fasse l’autre. Mais si les deux trahissent, ils gagnent moins que s’ils avaient coopéré. Votre adversaire suit une stratégie simple, que vous découvrez à la fin.",
+      voir: [
+        "<b>Les deux grands chiffres</b> : votre total de points et celui de votre adversaire.",
+        "<b>Les cases colorées</b> : l’historique des coups, en vert « C » pour coopérer, en rouge « T » pour trahir. La ligne du haut est la vôtre.",
+        "<b>Le tableau des gains</b> : le premier chiffre de chaque case est votre gain, le second le sien. Coopérer tous les deux rapporte 3 chacun, trahir tous les deux 1 chacun. Un traître face à un coopérateur gagne 5, le coopérateur 0.",
+        "<b>À la fin</b> : la stratégie de l’adversaire est révélée, avec ce que vous auriez gagné en jouant autrement face à lui."],
+      comment: "lancez une expérience ci-contre, ou cliquez sur « Coopérer » ou « Trahir » à chaque tour. La liste « Adversaire » permet de choisir sa stratégie pour s’entraîner. Pour finir, jouez sans annoncer le nombre de tours, contre un adversaire caché, et essayez de deviner sa stratégie.",
+      mots: [
+        ["Stratégie", "Une règle qui dit quoi jouer selon ce qui s’est passé avant, par exemple « je copie ton dernier coup »."],
+        ["Stratégie dominante", "Un choix meilleur que les autres quoi que fasse l’adversaire. Sur un seul tour, trahir est une stratégie dominante."],
+        ["Donnant-donnant", "Coopérer au premier tour, puis faire ce que l’autre a fait au tour précédent. Proposée par Anatol Rapoport, c’est la stratégie qui a remporté les deux tournois organisés par Robert Axelrod. Sa victoire dépend toutefois des stratégies en présence, et une seule erreur peut l’entraîner dans une suite de représailles."],
+        ["Rancunier", "Coopérer jusqu’à la première trahison de l’autre, puis trahir jusqu’à la fin."],
+        ["Donnant-donnant généreux", "Comme donnant-donnant, mais pardonner une trahison une fois sur trois. Une telle indulgence évite qu’une seule erreur déclenche une suite de représailles sans fin. Avec ces gains, un pardon sur trois est le plus généreux possible sans encourager la trahison (Nowak et Sigmund, 1992)."],
+        ["Fin annoncée ou non", "Si l’on sait quel tour est le dernier, la tentation de trahir à ce tour-là est forte, puisque l’autre ne pourra plus répondre."]],
+      exps: [
+        { titre: "Coopérer face à donnant-donnant", pred: {"q": "Vous coopérez à chaque tour face à donnant-donnant. À la fin, vous aurez…", "o": ["moins de points que votre adversaire", "autant de points que votre adversaire", "plus de points que votre adversaire"], "c": 1},
+          consigne: "Votre adversaire joue donnant-donnant. La partie dure 10 tours, et vous coopérez à chaque tour.",
+          faire: [["set", "pdAdv", "donnant"], ["check", "pdAnnonce", true], ["click", "#pdC", 10]],
+          question: "Combien de points chacun gagne-t-il ? Est-ce le maximum possible pour vous deux ensemble ?",
+          reponse: "Chacun gagne 30 points, 3 par tour. Ensemble, vous obtenez 60 points, le plus que deux joueurs puissent gagner ensemble en dix tours. Personne n’a battu l’autre, et pourtant c’est le meilleur résultat collectif." },
+        { titre: "Trahir face à donnant-donnant", pred: {"q": "Vous trahissez à chaque tour face à donnant-donnant. Vous gagnerez…", "o": ["plus que les 30 points de la coopération", "moins que les 30 points de la coopération", "exactement les 30 points de la coopération"], "c": 1},
+          consigne: "Même adversaire, même durée. Cette fois, vous trahissez à chaque tour.",
+          faire: [["set", "pdAdv", "donnant"], ["check", "pdAnnonce", true], ["click", "#pdT", 10]],
+          question: "Votre trahison a-t-elle payé ?",
+          reponse: "Vous gagnez 14 points, contre 9 pour votre adversaire. Vous l’avez battu, mais vous avez gagné bien moins que les 30 points de la coopération. Le premier tour vous rapporte 5, puis donnant-donnant riposte, et vous ne gagnez plus que 1 par tour. Quand le jeu se répète, trahir rapporte sur le moment et coûte ensuite." },
+        { titre: "Trahir au dernier tour", pred: {"q": "Vous coopérez neuf tours, puis trahissez au dixième, annoncé comme le dernier. Vous gagnerez…", "o": ["un peu plus que les 30 points de la coopération", "moins que les 30 points, car il riposte aussitôt", "beaucoup plus, environ 50 points"], "c": 0},
+          consigne: "Le nombre de tours est annoncé, 10. Vous coopérez pendant neuf tours, puis vous trahissez au dernier, quand l’adversaire ne peut plus répondre.",
+          faire: [["set", "pdAdv", "donnant"], ["check", "pdAnnonce", true], ["click", "#pdC", 9], ["click", "#pdT", 1]],
+          question: "Pourquoi ce dernier tour pose-t-il problème à la coopération ?",
+          reponse: "Vous gagnez 32 points, votre adversaire 27. Au dernier tour, plus personne ne peut punir une trahison, et trahir devient tentant. Mais si chacun le prévoit, l’avant-dernier tour devient à son tour le dernier où la coopération compte, et le raisonnement peut remonter jusqu’au premier tour. En laboratoire, quand la fin est connue, la coopération chute souvent dans les derniers tours, rarement dès le premier (Selten et Stoecker, 1986). C’est pourquoi la fin incertaine des relations réelles aide à coopérer." }],
+      retenir: "Sur un seul tour, trahir rapporte toujours plus, et deux joueurs qui raisonnent ainsi finissent moins bien lotis que s’ils avaient coopéré. Quand le jeu se répète sans fin connue, coopérer peut devenir rentable si la relation a de bonnes chances de continuer, car une trahison appelle des représailles.",
+      limites: "Les adversaires suivent des règles fixes et ne se parlent pas. Les gains sont des points, pas de l’argent ni de la prison. Dans la réalité, on choisit aussi avec qui jouer, on peut se parler, se promettre, se fâcher ou pardonner, et la confiance compte autant que le calcul.",
+      liens: ["c:dilemme-prisonnier", "c:jeux-repetes", "c:equilibre-nash", "q:cooperation"] }
   ];
 
   /* ---------- Affichage ---------- */

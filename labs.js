@@ -522,13 +522,88 @@
     return () => { alive = false; cancelAnimationFrame(raf); };
   }
 
+  /* ========== 7. Dilemme du prisonnier répété ==========
+     Les règles, les stratégies et les scores viennent du moteur jeux.js (OEC.jeux.dilemme) ; ici, seulement l’affichage et la saisie. */
+  function labPD(stage) {
+    const D = OEC.jeux && OEC.jeux.dilemme;
+    if (!D) { stage.innerHTML = `<p class="explain">Le jeu n’a pas pu se charger.</p>`; return null; }
+    const S = D.STRATEGIES;
+    stage.innerHTML = `<div class="lab pd">
+      <div class="stage">
+        <div class="pd-score"><div><small>Vous</small><b id="pdSv">0</b></div><div class="pd-tour" id="pdTour">Tour 1</div><div><small>Adversaire</small><b id="pdSl">0</b></div></div>
+        <div class="pd-hist" id="pdHist" role="group" aria-label="Historique des coups"></div>
+        <div class="pd-btns" id="pdBtns"><button type="button" class="pd-b pd-c" id="pdC">Coopérer</button><button type="button" class="pd-b pd-t" id="pdT">Trahir</button></div>
+        <p class="sr-only" role="status" id="pdLive"></p>
+        <div class="pd-fin" id="pdFin" tabindex="-1" hidden></div>
+        <div class="pd-matw"><table class="pd-mat" aria-label="Rappel des gains, en points"><tr><th></th><th>Il coopère</th><th>Il trahit</th></tr>
+          <tr><th>Vous coopérez</th><td>3 et 3</td><td>0 et 5</td></tr><tr><th>Vous trahissez</th><td>5 et 0</td><td>1 et 1</td></tr></table></div>
+      </div>
+      <div class="side">
+        <div><p class="eyebrow">Flood et Dresher, 1950 · Axelrod, 1984</p><h3 style="margin-top:8px">Coopérer ou trahir ?</h3></div>
+        <p class="explain">Vous jouez plusieurs tours contre un adversaire dont vous ignorez la stratégie. À chaque tour, vous choisissez en même temps que lui, sans connaître son coup. Le premier chiffre de chaque case du tableau est votre gain, le second le sien.</p>
+        <div class="ctrl"><label for="pdAdv">Adversaire</label><select id="pdAdv" class="pd-sel"><option value="">Tiré au sort et caché</option>${Object.keys(S).map((k) => `<option value="${k}">${S[k].nom}</option>`).join("")}</select></div>
+        <label class="explain" style="display:flex; gap:8px; align-items:center; cursor:pointer"><input type="checkbox" id="pdAnnonce"> <span>Annoncer le nombre de tours (10). Sinon, le nombre de tours reste caché jusqu’à la fin.</span></label>
+        <button class="btn" id="pdNew">Nouvelle partie</button>
+        <div class="explain" id="pdTxt"></div>
+      </div></div>`;
+    const $ = (s) => stage.querySelector(s);
+    let etat;
+    const mot = (c) => (c === "C" ? "coopère" : "trahit");
+    const tuile = (c, vous) => `<span class="pd-x ${c === "C" ? "c" : "t"}" title="${vous ? "Vous" : "Adversaire"} : ${mot(c)}" aria-hidden="true">${c === "C" ? "C" : "T"}</span>`;
+    function nouvelle() {
+      etat = D.nouvellePartie({ adversaire: $("#pdAdv").value || null, annonce: $("#pdAnnonce").checked, tours: $("#pdAnnonce").checked ? 10 : null });
+      render();
+    }
+    function render(apresCoup) {
+      const n = etat.moi.length, total = etat.annonce || etat.fini ? " sur " + etat.tours : "";
+      $("#pdSv").textContent = etat.scoreMoi; $("#pdSl").textContent = etat.scoreLui;
+      $("#pdTour").textContent = etat.fini ? "Partie terminée" : `Tour ${n + 1}${total}`;
+      $("#pdHist").innerHTML = n ? `<div><small>Vous</small>${etat.moi.map((c) => tuile(c, true)).join("")}<span class="sr-only">${etat.moi.map((c, i) => `tour ${i + 1}, vous ${mot(c) === "coopère" ? "coopérez" : "trahissez"}`).join(", ")}</span></div>
+        <div><small>Lui</small>${etat.lui.map((c) => tuile(c, false)).join("")}<span class="sr-only">${etat.lui.map((c, i) => `tour ${i + 1}, il ${mot(c)}`).join(", ")}</span></div>`
+        : `<p class="muted" style="margin:0; font-size:14px">Vos coups et les siens s’afficheront ici, tour après tour.</p>`;
+      $("#pdBtns").hidden = etat.fini;
+      const choisi = $("#pdAdv").value;
+      if (!n) { $("#pdFin").hidden = true; $("#pdLive").textContent = ""; $("#pdTxt").innerHTML = choisi ? `Votre adversaire joue « ${S[choisi].nom.toLowerCase()} ». Il ${S[choisi].court}.` : "Votre adversaire suit l’une de six stratégies simples. À vous de la deviner en jouant."; return; }
+      const d = etat.lui[n - 1], m = etat.moi[n - 1];
+      const dernier = `Au dernier tour, vous avez ${m === "C" ? "coopéré" : "trahi"} et votre adversaire a ${d === "C" ? "coopéré" : "trahi"}.`;
+      if (!etat.fini) {
+        $("#pdTxt").innerHTML = dernier;
+        $("#pdLive").textContent = `${dernier} Vous avez ${etat.scoreMoi} points, lui ${etat.scoreLui}.`;
+        return;
+      }
+      const s = S[etat.adversaire], alt = D.sinon(etat), max = etat.tours * 3, pt = (x) => x + (x > 1 ? " points" : " point");
+      $("#pdTxt").innerHTML = dernier;
+      $("#pdLive").textContent = "";
+      $("#pdFin").innerHTML = `<p><b>Partie terminée.</b> Votre adversaire jouait « <b>${s.nom.toLowerCase()}</b> ». Il ${s.court}. Vous avez gagné <b>${pt(etat.scoreMoi)}</b>, lui <b>${etat.scoreLui}</b>. Si vous aviez coopéré tous les deux à chaque tour, chacun aurait eu ${max}.</p>
+        <p>Face au même adversaire, avec le même hasard :</p>
+        <ul class="pd-alt">${alt.map((a) => `<li>${a.label}, vous ${pt(a.vous)}, lui ${a.lui}</li>`).join("")}</ul>
+        <p>Comparez votre total à ces trois conduites, pas à celui de votre adversaire. Ce qui compte, c’est ce que vous avez gagné, pas de l’avoir battu.</p>
+        <button type="button" class="btn pd-rejouer" id="pdAgain">Rejouer</button>`;
+      $("#pdFin").hidden = false;
+      $("#pdAgain").onclick = () => { nouvelle(); const b = $("#pdC"); if (b) b.focus({ preventScroll: true }); const st = $(".stage"); if (st && st.getBoundingClientRect().top < 0) st.scrollIntoView({ block: "start", behavior: "instant" }); };
+      if (apresCoup) {
+        const fin = $("#pdFin"), r = fin.getBoundingClientRect();
+        if (r.top < 60 || r.top > window.innerHeight - 80) fin.scrollIntoView({ block: "start", behavior: "instant" });
+        fin.focus({ preventScroll: true });
+      }
+    }
+    $("#pdC").onclick = () => { etat = D.jouer(etat, "C"); render(true); };
+    $("#pdT").onclick = () => { etat = D.jouer(etat, "T"); render(true); };
+    $("#pdNew").onclick = nouvelle;
+    $("#pdAdv").addEventListener("change", nouvelle); $("#pdAdv").addEventListener("input", nouvelle);   /* « input » sert aux expériences guidées */
+    $("#pdAnnonce").onchange = nouvelle;
+    nouvelle();
+    return null;
+  }
+
   const LABS = [
     { t: "Offre et demande", s: "Pourquoi les prix bougent", f: labSD },
     { t: "Multiplicateur", s: "L’effet d’une dépense publique", f: labMult },
     { t: "Avantage comparatif", s: "Pourquoi commercer", f: labRicardo },
     { t: "Marché émergent", s: "Un marché sans chef d’orchestre", f: labMarket },
     { t: "Tragédie des communs", s: "Le lac partagé", f: labCommons },
-    { t: "Planche à billets", s: "Monnaie et inflation", f: labMoney }
+    { t: "Planche à billets", s: "Monnaie et inflation", f: labMoney },
+    { t: "Dilemme du prisonnier", s: "Coopérer ou trahir ?", f: labPD }
   ];
   let courant = 0;
   function show(i) {

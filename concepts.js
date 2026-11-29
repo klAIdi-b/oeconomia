@@ -320,13 +320,13 @@ OEC.concepts = [
     court: "Une situation où chacun a intérêt à ne pas coopérer, quoi que fassent les autres, alors que tous gagneraient à coopérer.",
     texte: "Imaginé en 1950 par Merrill Flood et Melvin Dresher à la RAND Corporation, le jeu doit son nom à l’histoire racontée par Albert Tucker. Deux suspects interrogés séparément ont chacun intérêt à dénoncer l’autre, quoi que l’autre fasse. Les deux finissent par se dénoncer, et prennent une peine plus lourde que s’ils s’étaient tus. L’intérêt de chacun conduit à un résultat mauvais pour tous. On retrouve cette structure dans les guerres de prix, la course aux armements, le dopage, la surpêche ou le climat. Pour en sortir, il faut changer les gains du jeu, par un contrat, une sanction, la répétition des rencontres ou la confiance.",
     exemple: "Deux marques concurrentes dépensent des fortunes en publicité surtout pour ne pas perdre de clients au profit de l’autre. Si elles en faisaient moins toutes les deux, elles gagneraient davantage.",
-    auteurs: ["ostrom", "kahneman"], questions: ["cooperation", "etat"], voir: ["equilibre-nash", "jeux-repetes", "biens-communs", "bien-public"], lab: 4 },
+    auteurs: ["ostrom", "kahneman"], questions: ["cooperation", "etat"], voir: ["equilibre-nash", "jeux-repetes", "biens-communs", "bien-public"], lab: 6 },
 
   { id: "jeux-repetes", nom: "Jeux répétés et coopération", cat: "institutions",
     court: "Quand les mêmes joueurs se retrouvent souvent, la crainte d’être puni demain peut rendre la coopération stable aujourd’hui.",
     texte: "Joué une seule fois, le dilemme du prisonnier pousse à trahir. Quand il se répète sans fin connue, celui qui trahit sait qu’il pourra être puni lors des tours suivants. Si l’avenir compte assez, coopérer devient le meilleur calcul. En 1979 et 1980, Robert Axelrod organise deux tournois où des programmes s’affrontent au dilemme répété. La stratégie la plus simple, donnant-donnant, proposée par Anatol Rapoport, les remporte. Elle est bienveillante, riposte à chaque trahison, pardonne aussitôt et reste claire. La répétition rend la coopération possible sans la garantir, et elle s’affaiblit quand les joueurs sont nombreux, anonymes ou proches de la fin du jeu.",
     exemple: "Sur les plateformes de vente entre particuliers, les notes transforment des rencontres uniques en une forme de jeu répété. Un vendeur qui triche perd ses futurs clients.",
-    auteurs: ["ostrom"], questions: ["cooperation"], voir: ["dilemme-prisonnier", "equilibre-nash", "menace-credible", "concurrence-imparfaite"] },
+    auteurs: ["ostrom"], questions: ["cooperation"], voir: ["dilemme-prisonnier", "equilibre-nash", "menace-credible", "concurrence-imparfaite"], lab: 6 },
 
   { id: "coordination", nom: "Coordination et point focal", cat: "institutions",
     court: "Des situations où chacun veut surtout faire comme les autres, et où le problème est de s’accorder sur l’une des bonnes solutions.",

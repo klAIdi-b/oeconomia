@@ -1019,6 +1019,34 @@ input[type=range]{width:100%; accent-color:var(--note)}
 .btn-row{display:flex; gap:8px; flex-wrap:wrap}
 .pill{display:inline-block; font:600 11px/1 var(--f-mono); padding:5px 8px; border-radius:6px; background:var(--note-soft); color:var(--note)}
 .pill.bad{background:color-mix(in srgb, var(--serial) 14%, transparent); color:var(--serial)}
+/* Dilemme du prisonnier (simulateur 7) */
+.pd-score{display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:10px; text-align:center}
+.pd-score small{display:block; font-size:14px; color:var(--ink-soft); font-weight:600}
+.pd-score b{font:400 clamp(40px,7vw,60px)/1 var(--f-display); color:var(--ink)}
+.pd-tour{font:600 14px var(--f-mono); color:var(--ink-soft)}
+.pd-hist{display:grid; gap:6px; margin:12px 0; min-height:62px}
+.pd-hist > div{display:flex; flex-wrap:wrap; gap:4px; align-items:center}
+.pd-hist small{width:72px; font-size:14px; color:var(--ink-soft); font-weight:600}
+.pd-x{display:inline-grid; place-items:center; width:26px; height:26px; border-radius:6px; font:700 13px var(--f-mono); color:#fff}
+.pd-x.c{background:var(--note)} .pd-x.t{background:var(--serial)}
+.pd-btns{display:grid; grid-template-columns:1fr 1fr; gap:10px} .pd-btns[hidden]{display:none}
+.pd-b{min-height:52px; border-radius:12px; border:0; font:700 17px var(--f-body); color:#fff; cursor:pointer}
+.pd-c{background:var(--note)} .pd-t{background:var(--serial)}
+.pd-b:focus-visible{outline:3px solid var(--gold); outline-offset:2px}
+/* En sombre, les fonds vert et rouge sont clairs : texte foncé pour garder le contraste */
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .pd-b, :root:not([data-theme="light"]) .pd-x{color:var(--paper)} }
+:root[data-theme="dark"] .pd-b, :root[data-theme="dark"] .pd-x{color:var(--paper)}
+.pd-fin{margin-top:14px; padding:14px 16px; border-radius:14px; background:var(--paper-2); border:1px solid var(--line); font-size:16px; line-height:1.55}
+.pd-fin p{margin:0 0 8px} .pd-fin:focus{outline:none} .pd-fin:focus-visible{outline:3px solid var(--gold); outline-offset:2px}
+.pd-rejouer{min-height:48px; margin-top:6px}
+.pd-matw{overflow-x:auto}
+.pd-mat{width:100%; border-collapse:collapse; margin-top:12px; font-size:15px; text-align:center}
+.pd-mat th, .pd-mat td{border:1px solid var(--line); padding:6px 4px}
+.pd-mat th{font-weight:600; color:var(--ink-soft)}
+.pd-sel{width:100%; min-height:44px; border:1px solid var(--line); border-radius:10px; background:var(--card); color:var(--ink); font:500 15px var(--f-body); padding:0 10px}
+.pd-alt{margin:6px 0 8px; padding-left:18px} .pd-alt li{margin:3px 0}
+@media (max-width: 720px){ .pd-hist small{width:64px} .lab.pd .stage{position:static !important; box-shadow:none} }
+@media (max-width: 300px){ .pd-btns{grid-template-columns:minmax(0,1fr)} .pd-score b{font-size:34px} .pd-mat{min-width:220px} }
 .chart-txt{fill:var(--ink-soft); font:500 11px var(--f-mono)}
 .chart-ttl{fill:var(--ink); font:600 12px var(--f-body)}
 /* Simulateurs sur téléphone : le graphique, réduit à la moitié de sa taille, garde des textes lisibles ; il reste en vue
@@ -1160,7 +1188,7 @@ footer .brand{font-size:22px}
     <button type="button" class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4h11M2.5 8h11M2.5 12h11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Menu</span></button>
   </div>
   <div class="nav-menu" id="navMenu" hidden>
-    <a href="#labo" data-nav="labo"><b>Simulateurs</b><small><span data-total="simulateurs:L">Six</span> modèles à manipuler, avec des expériences guidées</small></a>
+    <a href="#labo" data-nav="labo"><b>Simulateurs</b><small><span data-total="simulateurs:L">Sept</span> modèles à manipuler, avec des expériences guidées</small></a>
     <a href="#entrainement" data-nav="entrainement"><b>Entraînement</b><small><span data-total="exercices">324</span> exercices corrigés, sur trois niveaux</small></a>
     <a href="#methode" data-nav="methode"><b>Méthode</b><small><span data-total="fiches:L">Douze</span> fiches pour calculer, lire des données et argumenter</small></a>
   </div>
@@ -1184,7 +1212,7 @@ footer .brand{font-size:22px}
     <a href="#boussole"><b>Quel économiste êtes-vous ?</b><small>Dix situations, environ cinq minutes</small></a>
   </div>
   <div class="mnav-fam"><p class="eyebrow">S’exercer</p>
-    <a href="#labo" data-nav="labo"><b>Simulateurs</b><small><span data-total="simulateurs:L">Six</span> modèles à manipuler</small></a>
+    <a href="#labo" data-nav="labo"><b>Simulateurs</b><small><span data-total="simulateurs:L">Sept</span> modèles à manipuler</small></a>
     <a href="#entrainement" data-nav="entrainement"><b>Entraînement</b><small><span data-total="exercices">324</span> exercices corrigés</small></a>
     <a href="#methode" data-nav="methode"><b>Méthode</b><small><span data-total="fiches:L">Douze</span> fiches pour calculer et argumenter</small></a>
     <a href="#progression" data-nav="progression"><b>Ma progression</b><small>Le chemin parcouru</small></a>
@@ -1216,7 +1244,7 @@ footer .brand{font-size:22px}
         <div class="stats">
           <div><b id="stEco" data-total="economistes">39</b><small>économistes</small></div>
           <div><b id="stDeb" data-total="debats">10</b><small>débats</small></div>
-          <div><b data-total="simulateurs">6</b><small>simulateurs</small></div>
+          <div><b data-total="simulateurs">7</b><small>simulateurs</small></div>
           <div><b data-total="krachs">5</b><small>krachs</small></div>
         </div>
       </div>
@@ -1794,6 +1822,7 @@ footer .brand{font-size:22px}
 <script src="bienvenue.js"></script>
 <script src="editeur.js"></script>
 <script src="app.js"></script>
+<script src="jeux.js"></script>
 <script src="labs.js"></script>
 <script src="tutorat.js"></script>
 <script src="pages.js"></script>
