@@ -1,5 +1,8 @@
 <title>Œconomia</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<!-- Police des grands titres demandée tout de suite : sans cela, elle arrive après les scripts, et le titre de l’accueil se recompose (saut de mise en page) -->
+<link rel="preload" href="polices/instrument-serif-latin-4.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="polices/instrument-serif-latin-2.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="description" content="L’histoire des idées économiques à vivre : frise, débats entre économistes, simulateurs, généalogie des idées et grandes crises.">
 <style>
 /* Polices hébergées avec le site (Cinzel, Instrument Serif, JetBrains Mono, Manrope ; licence SIL Open Font License). Aucune requête vers Google : rien n’est transmis à un tiers. */
@@ -378,6 +381,11 @@ html.mnav-open{overflow:hidden}
 /* ---------- Sections ---------- */
 section.block{padding-block:56px 24px}
 main [data-view]{display:none}
+#searchInput::-webkit-search-cancel-button{display:none}   /* une seule croix dans la recherche : celle qui ferme */
+/* Téléphone en paysage : l’en-tête ne reste plus collé en haut, pour laisser la hauteur au contenu */
+@media (max-height: 450px) and (orientation: landscape){ .top{position:relative} }
+#statique:not([data-accueil]) ~ [data-view]{display:none !important}   /* version hébergée : rien sous le texte statique tant qu’il est affiché */
+.js #statique[data-accueil]{display:none}   /* accueil : l’accroche de l’application est déjà là */
 body:not([data-view]) [data-view="accueil"]{display:block}
 body[data-view="accueil"] [data-view="accueil"], body[data-view="histoire"] [data-view="histoire"], body[data-view="questions"] [data-view="questions"],
 body[data-view="question"] [data-view="question"], body[data-view="eco"] [data-view="eco"], body[data-view="controverses"] [data-view="controverses"],
@@ -534,10 +542,10 @@ table.positions td:last-child{color:var(--ink-soft); width:26%}
 .ex-fig svg{min-width:0; max-width:560px}
 .ex-fields{display:flex; flex-wrap:wrap; gap:12px 20px; margin:12px 0}
 .ex-fields label{display:flex; align-items:center; gap:8px; font-size:15px}
-.ex-fields input{width:120px; padding:8px 10px; border-radius:8px; border:1px solid var(--line); background:var(--paper); color:var(--ink); font:600 15px var(--f-mono)}
+.ex-fields input{width:120px; padding:8px 10px; border-radius:8px; border:1px solid var(--line); background:var(--paper); color:var(--ink); font:600 16px var(--f-mono)}   /* 16 px : en dessous, iOS agrandit la page à chaque saisie */
 .ex-fields input.ok{border-color:var(--note); box-shadow:0 0 0 2px var(--note-soft)}
 .ex-fields input.ko{border-color:var(--serial)}
-.ex-fields select{padding:8px 10px; border-radius:8px; border:1px solid var(--line); background:var(--paper); color:var(--ink); font:600 15px var(--f-body, inherit)}
+.ex-fields select{padding:8px 10px; border-radius:8px; border:1px solid var(--line); background:var(--paper); color:var(--ink); font:600 16px var(--f-body, inherit)}
 .ex-fields select.ok{border-color:var(--note); box-shadow:0 0 0 2px var(--note-soft)}
 .ex-fields select.ko{border-color:var(--serial)}
 .ex-fields em{font-style:normal; color:var(--ink-soft)}
@@ -610,12 +618,21 @@ table.positions td:last-child{color:var(--ink-soft); width:26%}
   .ex-tab b{font-size:13.5px}
   .ex-tab span{font-size:11.5px}
   .schema figcaption{position:sticky; left:0; max-width:calc(100vw - 72px)}
-  .schema::before{content:"↔ Faites glisser le schéma pour le voir en entier"; display:block; position:sticky; left:0; width:max-content; font-size:12px; color:var(--ink-soft); margin-bottom:8px}
+  .schema::before{content:"↔ Faites glisser le schéma, ou tournez le téléphone, pour le voir en entier"; display:block; position:sticky; left:0; max-width:100%; font-size:12px; line-height:1.4; color:var(--ink-soft); margin-bottom:8px}
+  /* Schémas plus larges que l’écran : cadre plus étroit, et une ombre sur le bord indique qu’il reste du schéma à voir */
+  .schema{padding:14px 12px; background:
+    linear-gradient(to right, var(--card) 30%, transparent) left / 36px 100% no-repeat local,
+    linear-gradient(to left, var(--card) 30%, transparent) right / 36px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, color-mix(in srgb, var(--ink) 22%, transparent), transparent) left / 14px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, color-mix(in srgb, var(--ink) 22%, transparent), transparent) right / 14px 100% no-repeat scroll,
+    var(--card)}
 }
 .sources-page{max-width:820px}
 .sources-page table.positions td:first-child{width:30%}
 .journal{list-style:none; padding-left:0}
 .foot-link{color:var(--note); font-weight:600}
+.foot-links{display:flex; flex-wrap:wrap; gap:4px 18px}
+.foot-links .foot-link{display:inline-flex; align-items:center; min-height:44px}
 /* Barre de chargement (pendant le chargement d’une notice, d’un portrait ou d’exercices) */
 body.oec-loading .top::after{content:""; position:absolute; left:0; bottom:-1px; height:2px; width:40%; background:var(--gold); animation:oecload 1s ease-in-out infinite}
 @keyframes oecload{0%{left:-40%}100%{left:100%}}
@@ -954,6 +971,7 @@ dialog::backdrop{background:rgba(5,12,9,.6); backdrop-filter:blur(3px)}
 .msg.a .who{color:var(--note)} .msg.b .who{color:var(--plum)}
 .msg.a .clap{align-self:flex-start}
 .clap{border:1px solid var(--line); background:transparent; border-radius:99px; font-size:12px; font-weight:600; padding:4px 10px; cursor:pointer; color:var(--ink-soft)}
+@media (max-width: 720px){ .clap{min-height:44px; padding:4px 14px; font-size:13px} .auto-lbl{min-height:44px} .auto-lbl input{width:20px; height:20px} }
 .clap.done{background:var(--ink); color:var(--paper); border-color:var(--ink)}
 .typing{align-self:flex-start; display:flex; gap:4px; padding:12px 16px; border-radius:16px; background:var(--paper-2)}
 .typing.b{align-self:flex-end}
@@ -1002,6 +1020,16 @@ input[type=range]{width:100%; accent-color:var(--note)}
 .pill.bad{background:color-mix(in srgb, var(--serial) 14%, transparent); color:var(--serial)}
 .chart-txt{fill:var(--ink-soft); font:500 11px var(--f-mono)}
 .chart-ttl{fill:var(--ink); font:600 12px var(--f-body)}
+/* Simulateurs sur téléphone : le graphique, réduit à la moitié de sa taille, garde des textes lisibles ; il reste en vue
+   sous l’en-tête pendant qu’on règle les curseurs (si l’écran est assez haut) ; les curseurs ont une zone d’appui de 44 px. */
+@media (max-width: 720px){
+  .lab .chart-txt{font-size:15px}
+  .lab .chart-ttl{font-size:16px}
+  .lab input[type=range]{height:44px; margin:-8px 0}
+}
+@media (max-width: 720px) and (min-height: 600px){
+  .lab .stage{position:sticky !important; top:calc(58px + env(safe-area-inset-top,0px)); z-index:3; background:var(--card); padding-bottom:8px; box-shadow:0 10px 12px -10px color-mix(in srgb, var(--ink) 25%, transparent)}
+}
 
 /* Généalogie */
 .map-wrap{position:relative; background:var(--card); border:1px solid var(--line); border-radius:var(--r); overflow:hidden}

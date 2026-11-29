@@ -25,6 +25,7 @@
 .bv-go a b, .bv-go button b{font-size:15px}
 .bv-go a small, .bv-go button small{font-size:13px; color:var(--ink-soft); line-height:1.4}
 .bv-go .main{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+.bv-go .main:hover{background:var(--ink); border-color:var(--note)}   /* survol (et appui sur téléphone) : le fond reste sombre, le texte lisible */
 .bv-go .main small{color:color-mix(in srgb, var(--paper) 75%, transparent)}
 .bv-foot{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-top:20px; padding-top:14px; border-top:1px solid var(--line); font-size:13px; color:var(--ink-soft)}
 /* claude.ai sans compte : la carte de connexion occupe le bas de l’écran (environ 110 px) */

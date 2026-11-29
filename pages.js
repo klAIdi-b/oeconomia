@@ -53,7 +53,7 @@
   let navClick = false;
   /* Retour arrière : chaque entrée de l’historique garde sa position de lecture et ses blocs ouverts (history.state),
      rétablis quand on y revient avec Précédent ou Suivant. */
-  let fromPop = null, saveT = 0;
+  let fromPop = null, saveT = 0, routeN = 0;
   const saveState = () => {
     try {
       const blocs = $$(`section[data-view="${document.body.dataset.view}"] details.bloc`).map((d, i) => (d.open ? i : -1)).filter((i) => i >= 0);
@@ -61,7 +61,12 @@
     } catch (e) {}
   };
   window.addEventListener("scroll", () => { clearTimeout(saveT); saveT = setTimeout(saveState, 150); }, { passive: true });
-  window.addEventListener("popstate", () => { clearTimeout(saveT); fromPop = history.state || {}; });
+  window.addEventListener("popstate", () => {
+    clearTimeout(saveT); fromPop = history.state || {};
+    /* Version hébergée : quand l’adresse change aussi de page (notion-….html vers economiste-….html), le navigateur
+       n’émet pas toujours hashchange ; on affiche alors la page nous-mêmes. */
+    const n = routeN; setTimeout(() => { if (routeN === n) route(); }, 50);
+  });
   document.addEventListener("click", (e) => { if (e.target.closest && e.target.closest('a[href^="#"]')) { navClick = true; clearTimeout(saveT); saveState(); } }, true);
   const live = document.createElement("div"); live.className = "sr-only"; live.setAttribute("aria-live", "polite"); document.body.appendChild(live);
   /* Contenu chargé à la demande introuvable : on le dit, avec un bouton pour réessayer */
@@ -74,6 +79,7 @@
     w.prepend(d);
   }
   function route() {
+    routeN++;
     const r = parse(location.hash);
     /* notice ou portrait complet pas encore chargé : on le charge, puis on affiche */
     const wait = !retrying && OEC.lazy && OEC.lazy.ready(r);
@@ -105,6 +111,10 @@
     }
     document.title = titleFor(r);
     live.textContent = document.title.replace(/ · Œconomia$/, "");
+    adressePropre();
+    /* Version hébergée : le texte statique de la page reste affiché jusqu’ici, puis laisse la place à la page rendue,
+       en une seule fois (sans que l’accueil ne s’intercale ni que la mise en page ne saute). */
+    const stat = document.getElementById("statique"); if (stat) stat.remove();
     if (navClick) {
       navClick = false;
       const sec = $$(`section[data-view="${r.v}"]`).find((s) => s.offsetParent !== null);
@@ -118,6 +128,22 @@
       if (fn) setTimeout(fn, 60);
     });
   }
+  /* Version hébergée : l’adresse affichée et l’adresse canonique suivent la page lue (notion-multiplicateur.html et non
+     la page d’entrée economiste-keynes.html), pour qu’une adresse copiée ou partagée ouvre directement la bonne page. */
+  function adressePropre() {
+    if (!window.OEC_HORS_CLAUDE || !OEC.pageDe) return;
+    try {
+      const h = location.hash.slice(1); if (!h) return;
+      const pg = OEC.pageDe(h).split("#")[0], dir = location.pathname.replace(/[^/]*$/, "");
+      const chemin = dir + (pg === "index.html" ? "" : pg);
+      if (location.pathname !== chemin) history.replaceState(history.state, "", chemin + location.hash);
+      const canon = location.origin + chemin;
+      const c = document.querySelector('link[rel="canonical"]'); if (c) c.href = canon;
+      const og = document.querySelector('meta[property="og:url"]'); if (og) og.content = canon;
+    } catch (e) {}
+  }
+  /* Clé de la page lue (eco-keynes, c-multiplicateur, q-crises), pour le bouton « Partager » */
+  A.pageLue = () => readKey;
   /* Page des familles : les puces d’auteurs viennent du champ « famille » de chaque économiste */
   function familles() {
     const cartes = $$("#familles [data-famille]"), connues = new Set(cartes.map((c) => c.dataset.famille));
@@ -458,13 +484,13 @@
       <div class="ncontrols">
         <div class="seg" role="group" aria-label="Niveau de lecture">
           <span class="seg-l">Niveau</span>
-          <button class="${level === "decouvrir" ? "on" : ""}" data-set="oec-niveau" data-val="decouvrir">Découvrir <small>${shortLen} min</small></button>
-          <button class="${level === "approfondir" ? "on" : ""}" data-set="oec-niveau" data-val="approfondir">Approfondir <small>${fullLen} min</small></button>
+          <button class="${level === "decouvrir" ? "on" : ""}" aria-pressed="${level === "decouvrir"}" data-set="oec-niveau" data-val="decouvrir">Découvrir <small>${shortLen} min</small></button>
+          <button class="${level === "approfondir" ? "on" : ""}" aria-pressed="${level === "approfondir"}" data-set="oec-niveau" data-val="approfondir">Approfondir <small>${fullLen} min</small></button>
         </div>
         ${level === "approfondir" ? `<div class="seg" role="group" aria-label="Présentation">
           <span class="seg-l">Présentation</span>
-          <button class="${!blocs ? "on" : ""}" data-set="oec-blocs" data-val="continu">Page continue</button>
-          <button class="${blocs ? "on" : ""}" data-set="oec-blocs" data-val="blocs">Blocs repliables</button>
+          <button class="${!blocs ? "on" : ""}" aria-pressed="${!blocs}" data-set="oec-blocs" data-val="continu">Page continue</button>
+          <button class="${blocs ? "on" : ""}" aria-pressed="${blocs}" data-set="oec-blocs" data-val="blocs">Blocs repliables</button>
         </div>` : ""}
         ${blocs ? `<div class="seg"><button data-allblocs="1">Tout ouvrir</button><button data-allblocs="0">Tout fermer</button></div>` : ""}
       </div>`;
@@ -518,13 +544,13 @@
       <div class="ncontrols">
         <div class="seg" role="group" aria-label="Niveau de lecture">
           <span class="seg-l">Niveau</span>
-          <button class="${level === "decouvrir" ? "on" : ""}" data-set="oec-niveau" data-val="decouvrir">Découvrir <small>${shortLen} min</small></button>
-          <button class="${level === "approfondir" ? "on" : ""}" data-set="oec-niveau" data-val="approfondir">Approfondir <small>${fullLen} min</small></button>
+          <button class="${level === "decouvrir" ? "on" : ""}" aria-pressed="${level === "decouvrir"}" data-set="oec-niveau" data-val="decouvrir">Découvrir <small>${shortLen} min</small></button>
+          <button class="${level === "approfondir" ? "on" : ""}" aria-pressed="${level === "approfondir"}" data-set="oec-niveau" data-val="approfondir">Approfondir <small>${fullLen} min</small></button>
         </div>
         ${level === "approfondir" ? `<div class="seg" role="group" aria-label="Présentation">
           <span class="seg-l">Présentation</span>
-          <button class="${!blocs ? "on" : ""}" data-set="oec-blocs" data-val="continu">Page continue</button>
-          <button class="${blocs ? "on" : ""}" data-set="oec-blocs" data-val="blocs">Blocs repliables</button>
+          <button class="${!blocs ? "on" : ""}" aria-pressed="${!blocs}" data-set="oec-blocs" data-val="continu">Page continue</button>
+          <button class="${blocs ? "on" : ""}" aria-pressed="${blocs}" data-set="oec-blocs" data-val="blocs">Blocs repliables</button>
         </div>` : ""}
         ${blocs ? `<div class="seg"><button data-allblocs="1">Tout ouvrir</button><button data-allblocs="0">Tout fermer</button></div>` : ""}
       </div>` : "";

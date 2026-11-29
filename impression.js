@@ -59,7 +59,7 @@
 `;
   const style = document.createElement("style");
   style.textContent = `#printArea{display:none}
-.pr-btn{margin-left:8px}
+.pr-btn, .pr-partage{margin-left:8px}
 .pr-panel{position:fixed; left:50%; bottom:18px; transform:translateX(-50%); z-index:70; display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; max-width:calc(100% - 32px); padding:10px 14px; border-radius:var(--r); background:var(--card); border:1px solid var(--gold); box-shadow:0 8px 24px rgba(0,0,0,.18); font-size:14px}
 .pr-panel button{font:inherit}
 .pr-panel .pr-x{border:0; background:transparent; cursor:pointer; font-size:18px; color:var(--ink-soft)}
@@ -151,12 +151,24 @@ ${DOC_CSS.replace(/\.pr-/g, "#printArea .pr-").replace(/#printArea \.pr-doc \.pr
         const b = document.createElement("button"); b.type = "button"; b.className = "btn small ghost pr-btn pr-page"; b.textContent = "Imprimer";
         b.title = "Imprimer cette page, ou l’enregistrer en PDF";
         const t = head.querySelector("h1, h2"); (t || head).insertAdjacentElement(t ? "afterend" : "beforeend", b);
+        /* « Partager » : le menu de partage du téléphone, sinon le lien copié */
+        const s = document.createElement("button"); s.type = "button"; s.className = "btn small ghost pr-partage"; s.textContent = "Partager";
+        s.title = "Partager le lien de cette page";
+        b.insertAdjacentElement("afterend", s);
       }
     });
   }
   ["#cpageInner", "#qpageInner", "#ecopageInner"].forEach((sel) => { const n = document.querySelector(sel); if (n) new MutationObserver(decorate).observe(n, { childList: true }); });
   document.addEventListener("click", (e) => {
     if (e.target.closest(".pr-page")) { printPage(); return; }
+    const sh = e.target.closest(".pr-partage");
+    if (sh) {
+      const cle = (window.OECAPP && OECAPP.pageLue && OECAPP.pageLue()) || location.hash.slice(1);
+      const copier = () => OEC.copyLink && OEC.copyLink(cle, sh);
+      if (navigator.share && OEC.linkTo) navigator.share({ title: document.title, url: OEC.linkTo(cle) }).catch((err) => { if (!err || err.name !== "AbortError") copier(); });
+      else copier();
+      return;
+    }
     const f = e.target.closest(".pr-fiche"); if (f) { printFiche(f.dataset.id); return; }
     const x = e.target.closest(".ex-print"); if (x && OEC.exo && OEC.exo.printable) { const r = OEC.exo.printable(x.dataset.mode); if (r) print(r.title, r.html); }
   });

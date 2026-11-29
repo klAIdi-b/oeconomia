@@ -79,9 +79,40 @@
   }
   function hash(s) { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
   function rng(seed) { let s = seed || 1; return () => ((s = Math.imul(s ^ (s >>> 15), 2246822507) ^ Math.imul(s ^ (s >>> 13), 3266489909)) >>> 0) / 4294967296; }
+  /* Les rosaces sont dessinées sur un canevas puis encodées en PNG : c’est coûteux (plus d’une seconde sur un téléphone moyen
+     pour toutes celles d’une page). On affiche d’abord une version légère (cercle et initiales, en SVG), et la vraie rosace
+     est dessinée quand le navigateur est inoccupé, puis remplace la version légère partout où elle est affichée. */
+  const aDessiner = []; let dessinPrevu = false;
+  const attendre = window.requestIdleCallback ? (f) => window.requestIdleCallback(f, { timeout: 2000 }) : (f) => setTimeout(() => f({ timeRemaining: () => 10, didTimeout: true }), 80);
+  function planifier() {
+    if (dessinPrevu) return; dessinPrevu = true;
+    attendre(function etape(dl) {
+      do { const key = aDessiner.shift(); if (key) finir(key); } while (aDessiner.length && !dl.didTimeout && dl.timeRemaining() > 8);
+      if (aDessiner.length) attendre(etape); else dessinPrevu = false;
+    });
+  }
+  function remplacer(a, b) { document.querySelectorAll("img").forEach((im) => { if (im.getAttribute("src") === a) im.setAttribute("src", b); }); }
+  function finir(key) {
+    if (!key.endsWith(isDark() ? "d" : "l") || !/^data:image\/svg/.test(portraitCache[key] || "")) return;   /* thème changé, ou déjà dessinée */
+    const id = key.slice(0, -1), leger = portraitCache[key], c = dessiner(id);
+    const poser = (url) => { if (portraitCache[key] !== leger) return; URL_ID[url] = id; portraitCache[key] = url; remplacer(leger, url); };
+    /* toBlob encode l’image en arrière-plan, sans bloquer la page ; à défaut, l’ancienne méthode */
+    if (BLOB && c.toBlob) c.toBlob((b) => poser(b ? URL.createObjectURL(b) : toUrl(c)), "image/png");
+    else poser(toUrl(c));
+  }
+  function esquisse(id) {
+    const e = ECO[id], col = schoolColor(id), card = cssVar("--card"), ink = cssVar("--ink");
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240"><!--${id}--><circle cx="120" cy="120" r="112" fill="none" stroke="${col}" stroke-width="1.4"/><circle cx="120" cy="120" r="86" fill="none" stroke="${col}" stroke-opacity=".3" stroke-width="10"/><circle cx="120" cy="120" r="50" fill="${card}" stroke="${col}" stroke-width="2"/><text x="120" y="132" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-weight="700" font-size="34" fill="${ink}">${e.ini}</text></svg>`;
+    return "data:image/svg+xml," + encodeURIComponent(svg);
+  }
   function portrait(id) {
     const key = id + (isDark() ? "d" : "l");
     if (portraitCache[key]) return portraitCache[key];
+    const leger = esquisse(id); URL_ID[leger] = id; portraitCache[key] = leger;
+    aDessiner.push(key); planifier();
+    return leger;
+  }
+  function dessiner(id) {
     const e = ECO[id];
     const S = 240, c = document.createElement("canvas");
     c.width = c.height = S;
@@ -118,8 +149,7 @@
     g.fillStyle = ink; g.textAlign = "center"; g.textBaseline = "middle";
     g.font = "700 34px Cinzel, Georgia, serif";
     g.fillText(e.ini, cx, cy + 2);
-    const url = toUrl(c); URL_ID[url] = id;
-    return (portraitCache[key] = url);
+    return c;
   }
   window.OECAPP.portrait = portrait;
 

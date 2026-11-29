@@ -31,6 +31,7 @@
     if (h.startsWith("ex-")) return "exercices.html#" + h;
     return VUES[h] ? VUES[h] + ".html" : "index.html#" + h;
   };
+  OEC.pageDe = pageDe;
   OEC.linkTo = (path) => window.OEC_HORS_CLAUDE
     ? location.origin + location.pathname.replace(/[^/]*$/, "") + pageDe(path)
     : (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? location.href.split("#")[0] : PUBLIC) + "#" + path;
