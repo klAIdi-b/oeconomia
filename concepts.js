@@ -289,13 +289,13 @@ OEC.concepts = [
     court: "Bien non rival et non excluable, que le marché ne peut fournir correctement.",
     texte: "Samuelson en donne en 1954 une définition rigoureuse. Un bien est non rival si son usage par l’un ne diminue pas celui des autres, non excluable si l’on ne peut empêcher personne d’en profiter. La défense nationale, l’éclairage public, la recherche fondamentale ou un phare en sont des exemples. Chacun a intérêt à laisser les autres payer : c’est le problème du passager clandestin. Le marché en fournit donc trop peu, ce qui justifie leur financement par l’impôt. Les économistes distinguent aussi les biens de club, excluables mais non rivaux (une autoroute à péage peu fréquentée), et les biens communs, rivaux mais non excluables (une pêcherie).",
     exemple: "Ronald Coase a montré en 1974 que des phares anglais avaient longtemps été financés par des péages portuaires privés, nuançant l’exemple classique.",
-    auteurs: ["samuelson", "smith"], questions: ["etat"], voir: ["externalite", "biens-communs"] },
+    auteurs: ["samuelson", "smith"], questions: ["etat"], voir: ["externalite", "biens-communs", "dilemme-prisonnier"] },
 
   { id: "biens-communs", nom: "Biens communs", cat: "repartition",
     court: "Ressources rivales mais difficilement excluables, exposées à la surexploitation en l’absence de règles.",
     texte: "Une pêcherie, une nappe phréatique, un pâturage : chaque usager réduit ce qui reste pour les autres, mais il est difficile d’en interdire l’accès. Garrett Hardin conclut en 1968 à une « tragédie » inévitable, sauf à privatiser ou à étatiser. Elinor Ostrom montre en 1990 que des communautés d’usagers ont souvent su s’organiser durablement, et dégage huit principes communs à leurs réussites. Le concept s’est étendu aux communs de la connaissance, comme Wikipédia ou les logiciels libres, et aux communs mondiaux, comme l’atmosphère et les océans, pour lesquels l’auto-organisation est plus difficile.",
     exemple: "Les bisses du Valais, canaux d’irrigation séculaires, sont gérés par des consortages d’usagers qui fixent les tours d’eau et les corvées d’entretien.",
-    auteurs: ["ostrom", "aristote"], questions: ["etat"], voir: ["equilibre-nash", "externalite", "bien-public"], lab: 4 },
+    auteurs: ["ostrom", "aristote"], questions: ["etat"], voir: ["equilibre-nash", "externalite", "bien-public", "dilemme-prisonnier", "jeux-repetes"], lab: 4 },
 
   /* ---------- Institutions et comportements ---------- */
   { id: "aversion-pertes", nom: "Aversion aux pertes", cat: "institutions",
@@ -308,13 +308,49 @@ OEC.concepts = [
     court: "Situation où une partie à l’échange en sait davantage que l’autre sur la qualité de ce qui est échangé.",
     texte: "George Akerlof publie en 1970 « The Market for Lemons » sur le marché des voitures d’occasion. Le vendeur connaît l’état de sa voiture, l’acheteur non. Celui-ci paie donc un prix moyen, qui décourage les propriétaires de bonnes voitures de vendre ; il ne reste que les « citrons », et le marché peut disparaître : c’est la sélection adverse. Michael Spence montre que les diplômes peuvent servir de signal de compétence ; Joseph Stiglitz analyse le rationnement du crédit et de l’assurance. Tous trois reçoivent le Nobel en 2001. L’asymétrie d’information explique les garanties, les marques, les réputations, la réglementation financière et sanitaire.",
     exemple: "Les plateformes de location entre particuliers reposent sur les notes et commentaires, qui réduisent l’asymétrie entre hôte et voyageur.",
-    auteurs: ["stiglitz", "hayek"], questions: ["etat"], voir: ["alea-moral"] },
+    auteurs: ["stiglitz", "hayek"], questions: ["etat"], voir: ["alea-moral", "encheres"] },
 
   { id: "equilibre-nash", nom: "Équilibre de Nash", cat: "institutions",
     court: "Une situation où personne ne peut améliorer son sort en changeant seul de stratégie, compte tenu de ce que font les autres.",
     texte: "La théorie des jeux étudie les situations où le résultat de chacun dépend aussi des choix des autres. John Nash définit en 1950 l’équilibre qui porte son nom : chacun joue la meilleure réponse aux stratégies des autres, et personne n’a intérêt à changer seul. Cet équilibre n’est pas forcément bon pour tous : dans le dilemme du prisonnier, chacun a intérêt à trahir, et tous finissent moins bien lotis que s’ils avaient coopéré. Certains jeux ont plusieurs équilibres, que départagent les conventions ; quand le jeu se répète, la coopération peut devenir stable. L’outil éclaire les cartels, les guerres de prix, les négociations climatiques ou les enchères. Les expériences montrent toutefois que l’équité et la confiance comptent davantage que ne le prévoit la théorie.",
     exemple: "Depuis 2004, la loi suisse sur les cartels offre l’immunité à la première entreprise qui dénonce un cartel : chaque membre a alors intérêt à parler avant les autres.",
-    auteurs: ["ostrom", "kahneman"], questions: ["etat", "valeur"], voir: ["concurrence-imparfaite", "biens-communs", "externalite", "optimum-pareto"] },
+    auteurs: ["ostrom", "kahneman"], questions: ["etat", "valeur", "cooperation"], voir: ["concurrence-imparfaite", "biens-communs", "externalite", "optimum-pareto", "dilemme-prisonnier", "coordination", "jeux-repetes"] },
+
+  { id: "dilemme-prisonnier", nom: "Dilemme du prisonnier", cat: "institutions",
+    court: "Une situation où chacun a intérêt à ne pas coopérer, quoi que fassent les autres, alors que tous gagneraient à coopérer.",
+    texte: "Imaginé en 1950 par Merrill Flood et Melvin Dresher à la RAND Corporation, le jeu doit son nom à l’histoire racontée par Albert Tucker. Deux suspects interrogés séparément ont chacun intérêt à dénoncer l’autre, quoi que l’autre fasse. Les deux finissent par se dénoncer, et prennent une peine plus lourde que s’ils s’étaient tus. L’intérêt de chacun conduit à un résultat mauvais pour tous. On retrouve cette structure dans les guerres de prix, la course aux armements, le dopage, la surpêche ou le climat. Pour en sortir, il faut changer les gains du jeu, par un contrat, une sanction, la répétition des rencontres ou la confiance.",
+    exemple: "Deux marques concurrentes dépensent des fortunes en publicité surtout pour ne pas perdre de clients au profit de l’autre. Si elles en faisaient moins toutes les deux, elles gagneraient davantage.",
+    auteurs: ["ostrom", "kahneman"], questions: ["cooperation", "etat"], voir: ["equilibre-nash", "jeux-repetes", "biens-communs", "bien-public"], lab: 4 },
+
+  { id: "jeux-repetes", nom: "Jeux répétés et coopération", cat: "institutions",
+    court: "Quand les mêmes joueurs se retrouvent souvent, la crainte d’être puni demain peut rendre la coopération stable aujourd’hui.",
+    texte: "Joué une seule fois, le dilemme du prisonnier pousse à trahir. Quand il se répète sans fin connue, celui qui trahit sait qu’il pourra être puni lors des tours suivants. Si l’avenir compte assez, coopérer devient le meilleur calcul. En 1979 et 1980, Robert Axelrod organise deux tournois où des programmes s’affrontent au dilemme répété. La stratégie la plus simple, donnant-donnant, proposée par Anatol Rapoport, les remporte. Elle est bienveillante, riposte à chaque trahison, pardonne aussitôt et reste claire. La répétition rend la coopération possible sans la garantir, et elle s’affaiblit quand les joueurs sont nombreux, anonymes ou proches de la fin du jeu.",
+    exemple: "Sur les plateformes de vente entre particuliers, les notes transforment des rencontres uniques en une forme de jeu répété. Un vendeur qui triche perd ses futurs clients.",
+    auteurs: ["ostrom"], questions: ["cooperation"], voir: ["dilemme-prisonnier", "equilibre-nash", "menace-credible", "concurrence-imparfaite"] },
+
+  { id: "coordination", nom: "Coordination et point focal", cat: "institutions",
+    court: "Des situations où chacun veut surtout faire comme les autres, et où le problème est de s’accorder sur l’une des bonnes solutions.",
+    texte: "Rouler à droite ou à gauche, choisir une prise électrique ou se retrouver au même endroit. Dans un jeu de coordination, il existe plusieurs équilibres, et la théorie ne dit pas lequel s’impose. Thomas Schelling montre en 1960 que les gens s’accordent souvent sans se parler, sur un point focal qui paraît évident à tous. Les conventions, les lois et les normes techniques jouent ce rôle. Certains jeux ont un équilibre meilleur et un autre plus sûr, comme la chasse au cerf de Rousseau, et la confiance décide alors du résultat. Les anticipations peuvent aussi se réaliser d’elles-mêmes, comme lors d’une panique bancaire.",
+    exemple: "Le 3 septembre 1967, toute la Suède passe en une nuit de la conduite à gauche à la conduite à droite. Personne n’aurait eu intérêt à changer seul.",
+    auteurs: ["keynes"], questions: ["cooperation", "crises"], voir: ["equilibre-nash", "dilemme-prisonnier", "preteur-dernier-ressort"] },
+
+  { id: "menace-credible", nom: "Menace crédible et induction à rebours", cat: "institutions",
+    court: "Une menace ne compte que si son auteur aura intérêt à l’exécuter. Pour le savoir, on raisonne en partant de la fin du jeu.",
+    texte: "Quand les décisions se suivent, chacun peut anticiper la réaction des autres. On résout le jeu en partant de la dernière décision et en remontant, c’est l’induction à rebours. Reinhard Selten montre en 1965 qu’il faut écarter les équilibres qui reposent sur des menaces que personne n’exécuterait, puis définit en 1975 l’équilibre parfait en sous-jeux. Une entreprise installée qui menace de ruiner tout nouveau concurrent n’est pas crue si la guerre des prix lui coûterait trop. Pour rendre une menace ou une promesse crédible, il faut parfois se lier les mains. Finn Kydland et Edward Prescott appliquent l’idée à la politique économique en 1977, et d’autres économistes en tirent un argument en faveur des banques centrales indépendantes.",
+    exemple: "Un parent qui menace d’annuler les vacances de toute la famille est rarement cru, car il y perdrait aussi. Une sanction plus petite mais sûre est souvent plus efficace.",
+    auteurs: ["friedman"], questions: ["cooperation", "monnaie"], voir: ["equilibre-nash", "jeux-repetes", "politique-monetaire", "concurrence-imparfaite"] },
+
+  { id: "encheres", nom: "Enchères", cat: "institutions",
+    court: "Une façon de vendre en faisant rivaliser les acheteurs, dont les règles changent la manière dont chacun a intérêt à enchérir.",
+    texte: "Enchère anglaise où le prix monte, hollandaise où il descend, offres secrètes sous pli scellé. William Vickrey montre en 1961 que si le gagnant paie la deuxième offre, chacun a intérêt à offrir sa vraie valeur. Sous certaines conditions, les différents formats rapportent en moyenne autant au vendeur. Quand personne ne connaît bien la valeur du bien, comme un champ de pétrole, le gagnant est souvent celui qui l’a le plus surestimée, c’est la malédiction du vainqueur. Paul Milgrom et Robert Wilson, avec Preston McAfee, conçoivent les enchères de fréquences de téléphonie mobile, utilisées aux États-Unis dès 1994, et reçoivent le prix Nobel en 2020.",
+    exemple: "Au marché aux fleurs d’Aalsmeer, aux Pays-Bas, une horloge géante affiche un prix qui descend, et le premier acheteur qui appuie sur son bouton emporte le lot.",
+    auteurs: ["walras", "stiglitz"], questions: ["cooperation", "valeur"], voir: ["asymetrie-information", "offre-demande", "equilibre-nash"] },
+
+  { id: "ultimatum", nom: "Jeux de l’ultimatum et du dictateur", cat: "institutions",
+    court: "Deux jeux de partage qui montrent que l’équité et la réciprocité comptent dans les décisions économiques, à côté du gain personnel.",
+    texte: "Dans le jeu de l’ultimatum, étudié en laboratoire en 1982 par Werner Güth, Rolf Schmittberger et Bernd Schwarze, un joueur propose de partager une somme et l’autre accepte ou refuse, auquel cas personne ne gagne rien. La théorie prédit une offre minuscule, acceptée faute de mieux. En réalité, les offres les plus fréquentes se situent entre 40 et 50 %, et les offres basses sont souvent refusées. Dans le jeu du dictateur, où l’autre ne peut rien refuser, beaucoup donnent encore une part. En 2001, Joseph Henrich et ses collègues montrent dans quinze petites sociétés de douze pays que ces comportements varient selon les normes de partage de chaque culture.",
+    exemple: "En 1986, une grande majorité d’habitants de Toronto et de Vancouver jugent injuste qu’un magasin augmente le prix des pelles à neige le lendemain d’une tempête.",
+    auteurs: ["kahneman"], questions: ["cooperation", "valeur"], voir: ["aversion-pertes", "dilemme-prisonnier", "menace-credible"] },
 
   { id: "consommation-ostentatoire", nom: "Consommation ostentatoire", cat: "institutions",
     court: "Chez Veblen, la dépense destinée à afficher son rang social plutôt qu’à satisfaire un besoin.",
