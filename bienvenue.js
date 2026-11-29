@@ -7,10 +7,11 @@
   const KEY = "oec-bienvenue";
   const css = document.createElement("style");
   css.textContent = `
-.bv{border:0; padding:0; background:transparent; max-width:min(760px, calc(100vw - 24px)); width:100%; max-height:calc(100vh - 24px)}
+.bv{border:0; padding:0; background:transparent; max-width:min(760px, calc(100vw - 24px)); width:100%; max-height:calc(100vh - 24px); max-height:calc(100dvh - 24px)}
 .bv::backdrop{background:rgba(10,20,15,.45); backdrop-filter:blur(2px)}
-.bv-in{position:relative; overflow:auto; max-height:calc(100vh - 24px); border-radius:16px; background:var(--paper); color:var(--ink); border:1px solid var(--line); box-shadow:0 24px 60px rgba(0,0,0,.3); padding:30px 32px 26px}
-.bv-x{position:absolute; top:12px; right:14px; border:0; background:transparent; font-size:26px; line-height:1; color:var(--ink-soft); cursor:pointer}
+.bv-in{position:relative; overflow:auto; max-height:calc(100vh - 24px); max-height:calc(100dvh - 24px); border-radius:16px; background:var(--paper); color:var(--ink); border:1px solid var(--line); box-shadow:0 24px 60px rgba(0,0,0,.3); padding:30px 32px 26px}
+.bv-x{position:absolute; top:6px; right:6px; width:44px; height:44px; display:grid; place-items:center; border:0; border-radius:99px; background:transparent; font-size:26px; line-height:1; color:var(--ink-soft); cursor:pointer}
+.bv-x:hover{background:var(--card)}
 .bv h2{font:400 clamp(30px, 4vw, 42px)/1.05 var(--f-display); margin:6px 0 10px}
 .bv-lede{color:var(--ink-soft); margin:0 0 20px; font-size:16px; line-height:1.55}
 .bv-fams{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:10px; margin-bottom:22px}
@@ -26,7 +27,10 @@
 .bv-go .main{background:var(--ink); color:var(--paper); border-color:var(--ink)}
 .bv-go .main small{color:color-mix(in srgb, var(--paper) 75%, transparent)}
 .bv-foot{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-top:20px; padding-top:14px; border-top:1px solid var(--line); font-size:13px; color:var(--ink-soft)}
-@media (max-width: 640px){ .bv-in{padding:24px 18px 18px} .bv-fams, .bv-go{grid-template-columns:minmax(0,1fr)} .bv-fam{padding:10px 12px} .bv-fam p{font-size:13px} }`;
+/* claude.ai sans compte : la carte de connexion occupe le bas de l’écran (environ 110 px) */
+html.oec-invite .bv{margin:12px auto auto; max-height:calc(100dvh - 136px)}
+html.oec-invite .bv-in{max-height:calc(100dvh - 136px)}
+@media (max-width: 640px){ .bv-in{padding:24px 18px 0} .bv-foot{position:sticky; bottom:0; margin-top:16px; padding:12px 0 14px; background:var(--paper)} .bv h2{padding-right:30px} .bv-fams, .bv-go{grid-template-columns:minmax(0,1fr)} .bv-fam{padding:10px 12px} .bv-fam p{font-size:13px} }`;
   document.head.appendChild(css);
 
   function show() {
