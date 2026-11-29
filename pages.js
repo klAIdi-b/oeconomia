@@ -51,7 +51,18 @@
   let retrying = false;
   /* Navigation au clavier et lecteurs d’écran : on note les clics sur un lien interne pour déplacer le focus sur le titre de la page ouverte */
   let navClick = false;
-  document.addEventListener("click", (e) => { if (e.target.closest && e.target.closest('a[href^="#"]')) navClick = true; }, true);
+  /* Retour arrière : chaque entrée de l’historique garde sa position de lecture et ses blocs ouverts (history.state),
+     rétablis quand on y revient avec Précédent ou Suivant. */
+  let fromPop = null, saveT = 0;
+  const saveState = () => {
+    try {
+      const blocs = $$(`section[data-view="${document.body.dataset.view}"] details.bloc`).map((d, i) => (d.open ? i : -1)).filter((i) => i >= 0);
+      history.replaceState(Object.assign({}, history.state, { oecY: Math.round(window.scrollY), oecBlocs: blocs }), "");
+    } catch (e) {}
+  };
+  window.addEventListener("scroll", () => { clearTimeout(saveT); saveT = setTimeout(saveState, 150); }, { passive: true });
+  window.addEventListener("popstate", () => { clearTimeout(saveT); fromPop = history.state || {}; });
+  document.addEventListener("click", (e) => { if (e.target.closest && e.target.closest('a[href^="#"]')) { navClick = true; clearTimeout(saveT); saveState(); } }, true);
   const live = document.createElement("div"); live.className = "sr-only"; live.setAttribute("aria-live", "polite"); document.body.appendChild(live);
   /* Contenu chargé à la demande introuvable : on le dit, avec un bouton pour réessayer */
   function loadError(r) {
@@ -67,6 +78,7 @@
     /* notice ou portrait complet pas encore chargé : on le charge, puis on affiche */
     const wait = !retrying && OEC.lazy && OEC.lazy.ready(r);
     if (wait) { wait.then(() => route(), () => { retrying = true; route(); retrying = false; loadError(r); }); return; }
+    const retour = fromPop && typeof fromPop.oecY === "number" ? fromPop : null; fromPop = null;
     document.body.dataset.view = r.v;
     readKey = null;
     if (r.v === "eco") { renderEco(r.id); readKey = "eco-" + r.id; }
@@ -82,8 +94,15 @@
     navFade();
     const target = r.anchor && document.getElementById(r.anchor);
     const toTarget = () => window.scrollTo({ top: target ? target.getBoundingClientRect().top + window.scrollY - A.headH() : 0, behavior: "instant" });
-    toTarget();
-    if (target) setTimeout(toTarget, 150);
+    if (retour) {
+      const blocs = $$(`section[data-view="${r.v}"] details.bloc`);
+      (retour.oecBlocs || []).forEach((i) => { if (blocs[i]) blocs[i].open = true; });
+      const back = () => window.scrollTo({ top: retour.oecY, behavior: "instant" });
+      back(); setTimeout(back, 150); setTimeout(back, 500);
+    } else {
+      toTarget();
+      if (target) setTimeout(toTarget, 150);
+    }
     document.title = titleFor(r);
     live.textContent = document.title.replace(/ · Œconomia$/, "");
     if (navClick) {
@@ -147,6 +166,7 @@
     return names[r.v] ? `${names[r.v]} · Œconomia` : "Œconomia";
   }
   function go(hash, fn) {
+    clearTimeout(saveT); saveState();
     pending = fn || null;
     if (location.hash === "#" + hash) route(); else location.hash = hash;
   }
