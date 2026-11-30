@@ -30,6 +30,7 @@
 .pr-doc figcaption{font-size:9pt; color:var(--ink-soft)}
 .pr-doc .essentiel, .pr-doc .suisse, .pr-doc .openq, .pr-doc .fiche-ex, .pr-doc .fiche-formule{border:1px solid var(--line); border-radius:6px; padding:6pt 9pt; margin:8pt 0; break-inside:avoid}
 .pr-doc .essentiel > span, .pr-doc .suisse > span, .pr-doc .openq > span{display:block; font:600 9pt var(--f-body); letter-spacing:.12em; text-transform:uppercase; color:var(--gold); margin-bottom:4pt}
+/* doublée pour passer devant la règle des petits tableaux insécables */ .pr-doc table.tab-coupable.tab-coupable{break-inside:auto; page-break-inside:auto} .pr-doc table.tab-coupable tr{break-inside:avoid; page-break-inside:avoid}
 .pr-doc details > summary{list-style:none; font:700 13pt var(--f-display); margin:12pt 0 4pt}
 .pr-doc details > summary::-webkit-details-marker{display:none}
 .pr-doc .bnum{color:var(--gold); margin-right:6pt; font:600 9pt var(--f-mono)}

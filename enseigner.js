@@ -57,7 +57,7 @@
         "Il n’y a pas de bonne position : j’évalue l’argument, pas le camp."] },
   ];
 
-  /* ----- Jeux en classe : un jeu pour l’instant, la structure accueille les suivants.
+  /* ----- Jeux en classe : la structure accueille les huit jeux du plan.
      Les règles et les calculs viennent de jeux.js (OEC.jeux) ; ici, seulement la fiche, la feuille de score et le tableau de classe. */
   const JEUX = [
     { id: "dilemme", titre: "Le dilemme du prisonnier répété", duree: "45 minutes, ou 30 minutes en une seule partie", niveau: "Dès 14 ans, sans prérequis",
@@ -90,7 +90,105 @@
         ["Que s’est-il passé dans les dernières manches de la deuxième partie, quand on connaissait la fin ?", "Plus personne ne peut punir une trahison au dernier tour, et la tentation est forte. Si chacun le prévoit, le raisonnement remonte de manche en manche. En laboratoire, quand la fin est connue, la coopération chute souvent dans les derniers tours, un peu plus tôt quand on rejoue souvent, mais rarement dès le premier tour (Selten et Stoecker, 1986)."],
         ["Où retrouve-t-on ce dilemme dans la vie réelle ?", "Deux pays qui s’arment chacun par peur de l’autre, deux entreprises qui se livrent une guerre des prix ou de la publicité, les pays qui négocient sur le climat, des sportifs tentés par le dopage."],
         ["Qu’est-ce qui aide à coopérer ?", "Se retrouver souvent, sans savoir quand la relation s’arrêtera. Tant que l’avenir compte, une trahison aujourd’hui se paie demain. Les économistes parlent de « l’ombre du futur ». Une réputation à garder joue le même rôle, car les autres sauront si vous avez trahi. Pouvoir se parler aide aussi, tout comme des règles avec des sanctions décidées ensemble, ainsi que l’a montré Elinor Ostrom pour les ressources partagées."]],
-      observe: "Beaucoup de paires coopèrent au début. Une trahison entraîne souvent une riposte, puis une série de trahisons, que certaines paires parviennent à interrompre. Quand le nombre de manches est connu, la coopération chute souvent dans les dernières, car une trahison ne peut plus être punie (Selten et Stoecker, 1986). Chaque classe est différente, et c’est justement ce qui rend la discussion intéressante." }
+      observe: "Beaucoup de paires coopèrent au début. Une trahison entraîne souvent une riposte, puis une série de trahisons, que certaines paires parviennent à interrompre. Quand le nombre de manches est connu, la coopération chute souvent dans les dernières, car une trahison ne peut plus être punie (Selten et Stoecker, 1986). Chaque classe est différente, et c’est justement ce qui rend la discussion intéressante.",
+      liens: [["#c-dilemme-prisonnier", "La notice « Dilemme du prisonnier »"], ["#c-jeux-repetes", "La notice « Jeux répétés et coopération »"]],
+      feuilleLabel: "Imprimer la feuille de score", ficheNote: "La fiche élève Word, modifiable, reprend les règles, les deux feuilles de score et les questions de réflexion." },
+
+    { id: "beaute", titre: "Le concours de beauté des deux tiers", duree: "20 à 25 minutes", niveau: "Dès 14 ans, sans prérequis",
+      lab: 7, fiche: "oeconomia-fiche-beaute.docx",
+      objectif: "À la fin, les élèves expliquent pourquoi il faut anticiper ce que les autres anticipent, et pourquoi le résultat d’une vraie classe s’éloigne de ce que prévoit la théorie.",
+      materiel: "Des bulletins à découper (à imprimer ci-dessous) ou de petits papiers, un par élève et par manche. Une page donne douze bulletins, comptez trois pages par manche pour 25 élèves. Un vidéoprojecteur pour le tableau de classe, si vous en avez un. La fiche élève Word se distribue après le jeu.",
+      organisation: "<b>Nombre impair.</b> Aucun problème, chacun joue pour soi. <b>Grande classe.</b> Deux élèves ramassent les bulletins et vous dictent les nombres, ou les tapent eux-mêmes dans le tableau de classe. Une liste collée depuis un tableur fonctionne aussi.",
+      conseil: "Je ne dis rien de la stratégie avant la première manche. Je projette seulement la moyenne, la cible et le nombre gagnant, puis on rejoue aussitôt. En général, les nombres descendent à la manche suivante, et la classe découvre d’elle-même qu’il faut anticiper les autres.",
+      consignes: [
+        "Écrivez un nombre entier entre 0 et 100, sans le montrer à personne.",
+        "Je calcule la moyenne de tous les nombres de la classe, puis les deux tiers de cette moyenne. C’est la cible.",
+        "Gagne celui ou celle dont le nombre est le plus près de la cible. En cas d’égalité, les gagnants se partagent la victoire.",
+        "Écrivez votre prénom et votre nombre sur le bulletin, pliez-le et rendez-le."],
+      deroule: [
+        ["3 min", "Mise en place", "Je lis les consignes et je distribue les bulletins. Je vérifie avec un exemple que tout le monde a compris le calcul de la cible, sans rien dire de la stratégie."],
+        ["6 min", "Première manche", "Chacun écrit son nombre en secret. Je ramasse les bulletins et je saisis les nombres dans le tableau de classe. J’annonce la moyenne, la cible et le nombre gagnant, sans commentaire."],
+        ["5 min", "Deuxième manche", "On rejoue tout de suite, avec de nouveaux bulletins. Je saisis et j’annonce de la même façon."],
+        ["4 min", "Troisième manche, si le temps le permet", "Même déroulement. Le graphique montre les manches côte à côte."],
+        ["7 min", "Débriefing", "Je distribue la fiche élève maintenant, pas avant, pour que ses questions ne soufflent pas la réponse. Puis les questions ci-dessous, en commençant par « Pourquoi écrire plus de 67 ne peut-il jamais gagner ? »."]],
+      variantes: [
+        ["La moitié au lieu des deux tiers", "La cible devient la moitié de la moyenne. Le raisonnement mène plus vite vers 0. Comparez avec la version des deux tiers."],
+        ["Par équipes", "Des groupes de trois discutent avant d’écrire un seul nombre. Comparez les nombres des équipes avec ceux des élèves seuls."],
+        ["Le lien avec la Bourse", "Avant le débriefing, lisez la comparaison de Keynes entre la Bourse et un concours de beauté de journal, puis demandez ce qu’elle a de commun avec le jeu."]],
+      debrief: [
+        ["Pourquoi écrire plus de 67 ne peut-il jamais gagner ?", "Même si tous écrivaient 100, la moyenne serait de 100 et la cible ne dépasserait pas 67. C’est la première étape du raisonnement."],
+        ["Quel nombre auriez-vous écrit si les autres choisissaient au hasard ?", "Au hasard, la moyenne serait proche de 50, et la cible de 33. C’est le raisonnement d’un joueur qui fait une étape, que les chercheurs appellent le niveau 1."],
+        ["Et si tout le monde faisait ce calcul ?", "La cible tomberait à 22, puis à 15, et ainsi de suite. Poussé jusqu’au bout, le raisonnement mène à 0. C’est le seul équilibre du jeu, la seule situation où personne n’a intérêt à changer seul de nombre."],
+        ["Voyez-vous des pics vers 33 et vers 22 dans le graphique ?", "Ce sont souvent les traces des joueurs qui ont fait une étape de raisonnement, puis deux. Une classe mélange en général plusieurs niveaux."],
+        ["Pourquoi le gagnant n’a-t-il pas écrit 0 ?", "Parce que les autres ne raisonnent pas jusqu’au bout. Être trop malin fait perdre autant qu’être naïf. Il faut deviner jusqu’où les autres vont, ni plus ni moins."],
+        ["Pourquoi les nombres baissent-ils d’une manche à l’autre ?", "Chacun voit la cible de la manche précédente et ajuste son raisonnement. Sans qu’on leur explique rien, les joueurs se rapprochent peu à peu de l’équilibre en rejouant."],
+        ["Quel rapport avec la Bourse ?", "Dans la Théorie générale (1936, chapitre 12), Keynes compare l’investisseur au lecteur d’un concours de journal qui doit choisir, non les visages qu’il trouve les plus jolis, mais ceux que les autres choisiront. Acheter une action parce qu’on pense que les autres l’achèteront peut faire monter un prix bien au-delà de ce que vaut l’entreprise."]],
+      observe: "La première manche est en général loin de 0, avec souvent des nombres autour de 33 et de 22 et quelques-uns au-dessus de 50. Dans les expériences de Rosemarie Nagel (1995), la moyenne de la première manche était autour de 37. Les manches suivantes descendent. Chaque classe est différente.",
+      liens: [["#c-equilibre-nash", "La notice « Équilibre de Nash »"], ["#eco-keynes", "Le portrait de Keynes"]],
+      feuilleLabel: "Imprimer les bulletins à découper", ficheNote: "La fiche élève Word, modifiable, reprend la règle, un tableau pour trois manches et les questions de réflexion. À distribuer après le jeu." },
+
+    { id: "ultimatum", titre: "Le jeu de l’ultimatum", duree: "25 à 30 minutes", niveau: "Dès 14 ans, sans prérequis",
+      lab: 7, fiche: "oeconomia-fiche-ultimatum.docx",
+      objectif: "À la fin, les élèves expliquent pourquoi des offres basses sont refusées alors que la théorie fondée sur le seul gain prévoit le contraire, et ce que cela dit du rôle de l’équité.",
+      materiel: "Une feuille de jeu par table (à imprimer ci-dessous). Un vidéoprojecteur pour le tableau de classe, si vous en avez un. La fiche élève Word se distribue après le jeu.",
+      organisation: "<b>Nombre impair.</b> L’élève qui reste joue avec vous. Ne saisissez pas votre ligne dans le tableau de classe, pour ne pas fausser les chiffres. Quand vous proposez, faites une offre basse sans rien dire, et revenez-y au débriefing. <b>Grande classe.</b> Un responsable par rangée relève les offres et les réponses de sa rangée et vous les dicte.",
+      conseil: "Je fais jouer une manche sans rien commenter, puis je saisis toutes les offres et les réponses. Le moment fort arrive quand la classe voit des offres de 1 ou 2 points refusées. Je demande alors qui accepterait de dire pourquoi il a préféré ne rien gagner. Si personne n’a fait d’offre basse, je demande à chacun quelle offre il aurait refusée.",
+      consignes: [
+        "Vous jouez par deux. L’un propose, l’autre répond. Les rôles sont tirés au sort.",
+        "Pendant la manche, vous ne vous parlez pas.",
+        "Le proposeur dispose de 10 points. Il écrit sur la feuille combien il en offre au répondant, de 0 à 10, et la passe au répondant sans rien dire.",
+        "Le répondant coche « J’accepte » ou « Je refuse ». Si le répondant accepte, chacun garde sa part. S’il refuse, personne ne gagne rien.",
+        "Le but est de gagner le plus de points possible pour vous-même.",
+        "Pour la deuxième manche, chaque répondant se lève, va à la table voisine et devient proposeur. La feuille reste sur la table, on remplit la ligne 2."],
+      deroule: [
+        ["3 min", "Mise en place", "Les élèves se mettent par deux, tirent les rôles au sort et reçoivent une feuille par table. Je lis les consignes."],
+        ["7 min", "Première manche", "Chaque proposeur écrit son offre sans parler, le répondant coche sa réponse. Puis, table par table, j’entre l’offre et la réponse dans le tableau de classe, en manche 1."],
+        ["7 min", "Deuxième manche", "Les répondants changent de table et deviennent proposeurs. Je passe le tableau de classe en manche 2 et je saisis de la même façon."],
+        ["3 min", "Regarder le graphique", "Pour chaque offre, combien ont été acceptées et combien refusées, manche par manche. L’offre moyenne et la part de refus des offres de 0 à 2 points."],
+        ["8 min", "Débriefing", "Je distribue la fiche élève maintenant, pas avant, pour que ses questions ne soufflent pas la réponse. Puis les questions ci-dessous, en commençant par « Si le répondant ne pense qu’à son gain, que doit-il accepter ? »."]],
+      variantes: [
+        ["Le jeu du dictateur", "Le répondant n’a plus le droit de refuser. Les dons baissent en général, sans disparaître. En laboratoire, plus d’un tiers des dictateurs ne donnent rien, mais les autres donnent souvent quelque chose."],
+        ["Le seuil écrit d’avance", "Avant de voir l’offre, chaque répondant écrit l’offre la plus basse qu’il accepterait. On découvre ainsi les exigences de toute la classe, même celles que personne n’a mises à l’épreuve."],
+        ["L’anonymat", "Les feuilles passent d’une rangée à l’autre, et personne ne sait avec qui il joue. Les offres changent-elles quand on ne voit plus son partenaire ?"]],
+      debrief: [
+        ["Si le répondant ne pense qu’à son gain, que doit-il accepter ?", "Toute offre d’au moins 1 point, puisque c’est mieux que rien. Le proposeur, qui le sait, devrait offrir le minimum. C’est ce que prévoit la théorie qui ne retient que le gain personnel."],
+        ["Qu’ont fait les répondants face aux offres basses ?", "Beaucoup refusent. Ils préfèrent ne rien gagner plutôt que d’accepter un partage qu’ils jugent injuste, et ils punissent le proposeur, même si cela leur coûte. Quand la somme en jeu devient très grande, les refus se font toutefois plus rares (Andersen et ses collègues, 2011). L’équité a un prix, que chacun ne paie pas à n’importe quel montant."],
+        ["Comment les proposeurs ont-ils choisi leur offre ?", "Souvent par sens de l’équité, mais aussi par prudence, pour ne pas être refusés. Le jeu du dictateur, où le refus est impossible, aide à distinguer les deux raisons."],
+        ["Où retrouve-t-on ce jeu dans la vie réelle ?", "Une négociation salariale où une grève coûte aux deux camps, un prix « à prendre ou à laisser », le partage d’une prime ou d’un héritage."],
+        ["Les résultats sont-ils les mêmes partout ?", "Non. Dans l’étude de Joseph Henrich et ses collègues (2001) sur quinze petites sociétés de douze pays, les offres moyennes allaient d’environ un quart à plus de la moitié de la somme. Les normes de partage de chaque société comptent."]],
+      observe: "Les offres sont souvent de 4 ou 5 points sur 10, et les offres de 1 ou 2 points sont souvent refusées. En laboratoire, les offres les plus fréquentes se situent entre 40 et 50 % de la somme, comme dans les expériences de Werner Güth et de ses collègues (1982) et de nombreuses autres depuis. Chaque classe est différente.",
+      liens: [["#c-ultimatum", "La notice « Jeux de l’ultimatum et du dictateur »"]],
+      feuilleLabel: "Imprimer les feuilles de jeu", ficheNote: "La fiche élève Word, modifiable, reprend la règle, un tableau pour deux manches et les questions de réflexion. À distribuer après le jeu." },
+
+    { id: "coordination", titre: "Se retrouver sans se parler", duree: "20 minutes", niveau: "Dès 12 ans, sans prérequis",
+      lab: 7, fiche: "oeconomia-fiche-coordination.docx",
+      objectif: "À la fin, les élèves expliquent comment des personnes peuvent s’accorder sans se parler, et le rôle des conventions dans la vie économique.",
+      materiel: "Un bulletin de réponses par élève (à imprimer ci-dessous), ou une simple feuille. Un vidéoprojecteur pour le tableau de classe, si vous en avez un. La fiche élève Word se distribue après le jeu.",
+      organisation: "<b>Nombre impair.</b> Aucun problème, les bulletins font le tour de la classe. <b>Grande classe.</b> Deux élèves trient les bulletins par réponse pendant que vous commencez le débriefing, puis vous dictent les nombres.",
+      conseil: "Je fais répondre chacun par écrit, sans un mot, avant tout comptage. La surprise vient quand une grande partie de la classe se retrouve sur la même réponse sans s’être concertée.",
+      consignes: [
+        "Pour chaque question, écrivez une seule réponse, sans parler à personne.",
+        "Vous ne gagnez pas en ayant raison. Vous gagnez si vous répondez comme votre partenaire, l’élève qui recevra votre bulletin.",
+        "À la question du partage des 100 points, il suffit que vos deux demandes ne dépassent pas 100.",
+        "Pour l’heure et le lieu, imaginez que vous devez retrouver quelqu’un demain dans une ville que vous connaissez mal, sans pouvoir vous joindre."],
+      deroule: [
+        ["2 min", "Consignes", "Je lis les consignes et je distribue les bulletins."],
+        ["4 min", "Réponses", "Chacun répond seul aux cinq questions, sans parler, puis plie son bulletin."],
+        ["7 min", "Comptage", "Chacun passe son bulletin plié à son voisin de droite, en faisant le tour de la classe. Question par question, je lis chaque réponse possible, chacun lève la main pour le bulletin qu’il tient, puis dit s’il aurait gagné avec ce partenaire. Je reporte les nombres dans le tableau de classe."],
+        ["7 min", "Débriefing", "Je distribue la fiche élève maintenant, pas avant, pour que ses questions ne soufflent pas la réponse. Puis les questions ci-dessous, en commençant par « Pourquoi tant d’élèves ont-ils donné la même réponse ? »."]],
+      variantes: [
+        ["Votre propre ville", "Remplacez la ville inconnue par la vôtre. Les réponses se concentrent en général encore plus, parce que la classe partage les mêmes repères."],
+        ["Une question sans repère", "Ajoutez une question où aucune réponse ne saute aux yeux, par exemple choisir un mot parmi quatre mots inventés. L’accord retombe près du hasard."],
+        ["Le jour où la Suède a changé de côté", "Racontez que le 3 septembre 1967, toute la Suède est passée en une nuit de la conduite à gauche à la conduite à droite. Pourquoi personne n’aurait-il eu intérêt à changer seul ?"]],
+      debrief: [
+        ["Pourquoi tant d’élèves ont-ils donné la même réponse ?", "Certaines réponses paraissent évidentes à tous, parce qu’elles se distinguent des autres. Thomas Schelling les appelle des points focaux (1960). Chacun choisit ce qu’il pense que les autres choisiront."],
+        ["Pourquoi celle-là plutôt qu’une autre ?", "Midi est au milieu de la journée, la gare est connue de tous. Chez Schelling, qui posait la question en anglais, « face » se disait « heads » et venait en premier dans « heads or tails ». En français, on dit « pile ou face ». Une culture commune, une position remarquable ou une habitude suffisent à faire émerger un choix."],
+        ["Que montre la question du partage des 100 points ?", "Demander plus que 50 est tentant, mais si l’autre fait de même, personne ne reçoit rien. Demander 30 ou 40 est plus sûr, mais rapporte moins. Le partage égal sert de point focal, parce que chacun pense que l’autre y pensera aussi. On retrouve le partage moitié-moitié du jeu de l’ultimatum, où l’équité sert aussi de repère commun."],
+        ["Où trouve-t-on des problèmes de coordination ?", "Le côté de la route, les formats de prises et de chargeurs, la langue utilisée dans une réunion, la monnaie acceptée dans un pays. Une fois une convention en place, personne n’a intérêt à en changer seul."],
+        ["Comment savoir si la classe a fait mieux que le hasard ?", "Le tableau de classe indique la chance que deux élèves pris au hasard soient tombés d’accord, et la compare à ce que donneraient des réponses au hasard."]],
+      observe: "Une réponse domine souvent nettement, surtout pour l’heure, le lieu et le partage des 100 points. Dans les petites enquêtes de Thomas Schelling, menées en anglais, la plupart choisissaient « face », presque tous midi. Chaque classe est différente.",
+      liens: [["#c-coordination", "La notice « Coordination et point focal »"]],
+      feuilleLabel: "Imprimer les bulletins de réponses", ficheNote: "La fiche élève Word, modifiable, reprend les cinq questions et les questions de réflexion. À distribuer après le jeu." }
   ];
 
   const IDEES = [
@@ -182,10 +280,23 @@
 .jc-svg .val{fill:var(--ink); font-weight:700}
 .jc-leg{display:flex; flex-wrap:wrap; gap:6px 18px; font-size:.8em; color:var(--ink-soft)} .jc-leg i{display:inline-block; width:.9em; height:.9em; border-radius:3px; margin-right:6px; vertical-align:-.1em}
 .jc-obs{border-left:4px solid var(--gold); background:var(--paper-2); border-radius:0 12px 12px 0; padding:12px 16px; font-size:.9em; line-height:1.55; margin:14px 0}
-.jc-obs b{display:block; font:600 .6em/1 var(--f-engr); letter-spacing:.14em; text-transform:uppercase; color:var(--gold); margin-bottom:6px}
+.jc-obs b{display:block; font:600 max(12px,.6em)/1 var(--f-engr); letter-spacing:.14em; text-transform:uppercase; color:var(--gold); margin-bottom:6px}
 .jc-deb{margin-top:24px} .jc-deb ol{padding-left:1.3em} .jc-deb li{margin:14px 0; font-size:1.05em; line-height:1.5}
 .jc-deb details{margin-top:6px; font-size:.85em} .jc-deb summary{cursor:pointer; color:var(--ink-soft); min-height:44px; display:flex; align-items:center; font-size:max(15px,1em)}
+.jc-lab{display:grid; gap:8px; font-weight:600; font-size:1em}
+.jc-txt{width:100%; min-height:5em; border:1px solid var(--line); border-radius:12px; background:var(--card); color:var(--ink); font:400 1.1em/1.4 var(--f-mono); padding:10px 12px; resize:vertical}
+.jc-aide{margin:0; font-size:max(14px,.75em); color:var(--ink-soft)}
+.jc-sel{width:100%; min-height:max(48px,2.2em); border:1px solid var(--line); border-radius:12px; background:var(--card); color:var(--ink); font:500 max(15px,.8em) var(--f-body); padding:0 10px}
+.jc-offres{display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); gap:8px}
+.jc-offres button{min-height:max(52px,2.4em); border-radius:12px; border:1px solid var(--line); background:var(--card); color:var(--ink); font:700 1.2em var(--f-body); cursor:pointer}
+.jc-offres button[aria-pressed="true"]{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+.jc-svg[hidden]{display:none}
+.jc-rep{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px}
+.jc-rep .btn{min-height:max(52px,2.4em); font-size:max(16px,.9em); border:0; color:var(--paper)}
+.jc-rep #jc-acc{background:var(--note)} .jc-rep #jc-ref{background:var(--serial)}
+.jc-leg.jc-noms{display:grid; gap:2px} .jc-leg.jc-noms b{color:var(--ink)}
 @media (max-width: 820px){ .jc-grid{grid-template-columns:minmax(0,1fr)} .jc-top h2{font-size:1.25em} #jc-grand{display:none} }
+@media (max-width: 380px){ .jc-offres{grid-template-columns:repeat(4, minmax(0,1fr))} }
 @media (max-width: 300px){ .jc-cpt{grid-template-columns:minmax(0,1fr)} .jc-panel{padding-left:10px; padding-right:10px} }`;
   document.head.appendChild(css);
 
@@ -206,7 +317,7 @@
       <p><b>Objectif.</b> ${j.objectif}</p>
       <p><b>Matériel.</b> ${j.materiel}</p>
       <p>${j.organisation}</p>
-      <div class="ens-dl"><button type="button" class="btn small" data-jeu-feuille="${j.id}">Imprimer la feuille de score</button><button type="button" class="btn small" data-jeu-tableau="${j.id}">Ouvrir le tableau de classe</button>${j.fiche ? `<button type="button" class="btn small" data-fiche="${j.fiche}">Télécharger la fiche élève (Word)</button>` : ""}<small>Le tableau de classe se projette au vidéoprojecteur. Les chiffres saisis restent dans ce navigateur.${j.fiche ? " La fiche élève Word, modifiable, reprend les règles, les deux feuilles de score et les questions de réflexion." : ""}</small></div>
+      <div class="ens-dl"><button type="button" class="btn small" data-jeu-feuille="${j.id}">${j.feuilleLabel}</button><button type="button" class="btn small" data-jeu-tableau="${j.id}">Ouvrir le tableau de classe</button>${j.fiche ? `<button type="button" class="btn small" data-fiche="${j.fiche}">Télécharger la fiche élève (Word)</button>` : ""}<small>Le tableau de classe se projette au vidéoprojecteur. Les chiffres saisis restent dans ce navigateur.${j.fiche ? " " + j.ficheNote : ""}</small></div>
       <div class="ens-conseil"><b>Ce qui marche en classe</b>${j.conseil}</div>
       <p><b>Les consignes à lire aux élèves</b></p>
       <ol class="ens-consignes">${j.consignes.map((c) => `<li>${c}</li>`).join("")}</ol>
@@ -216,11 +327,12 @@
       <dl class="ens-var">${j.variantes.map(([t, d]) => `<dt>${t}</dt><dd>${d}</dd>`).join("")}</dl>
       <details class="ens-rep"><summary>Questions de débriefing, avec des éléments de réponse</summary><ol>${j.debrief.map(([q, r]) => `<li><b>${q}</b> ${r}</li>`).join("")}</ol>
         <div class="ens-conseil"><b>Ce qu’on observe souvent</b>${j.observe}</div></details>
-      <p class="foot-links">${L(j.notice, "La notice « Dilemme du prisonnier »")}${L("#c-jeux-repetes", "La notice « Jeux répétés et coopération »")}${L("#q-cooperation", "Le dossier sur la coopération")}${L("#labo", "Le simulateur, pour jouer seul", `data-lab="${j.lab}"`)}</p>
+      <p class="foot-links">${j.liens.map(([h, t]) => L(h, t)).join("")}${L("#q-cooperation", "Le dossier sur la coopération")}${L("#labo", "Le simulateur, pour jouer seul", `data-lab="${j.lab}"`)}</p>
     </div></details>`;
 
   /* ----- Feuille de score à imprimer (une par paire). Plus de lignes que de manches, pour ne pas révéler la fin. ----- */
   function feuille(id) {
+    if (id !== "dilemme") { feuilleAutre(id); return; }
     const j = JEUX.find((x) => x.id === id), D = OEC.jeux && OEC.jeux.dilemme; if (!j || !D || !OEC.print) return;
     const box = `<span style="font-size:15pt; line-height:1">☐</span>`;
     const cases = `${box} C&nbsp;&nbsp;&nbsp; ${box} T`;
@@ -250,6 +362,7 @@
   const NOMS = { cc: "Les deux coopèrent", ct: "Un seul coopère", tt: "Les deux trahissent" };
   const NOMS_BTN = { cc: "paire où les deux coopèrent", ct: "paire où un seul coopère", tt: "paire où les deux trahissent" };
   function tableau(id) {
+    if (id !== "dilemme") { tableauAutre(id); return; }
     const j = JEUX.find((x) => x.id === id), D = OEC.jeux && OEC.jeux.dilemme; if (!j || !D) return;
     const retour = document.activeElement;
     let brut = lire(id);
@@ -320,7 +433,7 @@
       graphique();
     }
     function sauver() { ecrire(id, seance.donnees); dessiner(); }
-    function fermer() { p.remove(); document.body.style.overflow = ""; fond.forEach((e) => (e.inert = false)); document.removeEventListener("keydown", clavier); window.removeEventListener("resize", graphique); if (retour && retour.focus) retour.focus(); }
+    function fermer() { p.dispatchEvent(new Event("jc-ferme")); p.remove(); document.body.style.overflow = ""; fond.forEach((e) => (e.inert = false)); document.removeEventListener("keydown", clavier); window.removeEventListener("resize", graphique); if (retour && retour.focus) retour.focus(); }
     function clavier(e) { if (e.key === "Escape") fermer(); }
     document.addEventListener("keydown", clavier);
     window.addEventListener("resize", graphique);
@@ -340,12 +453,243 @@
       }
       if (b.id === "jc-annul") { seance.courante().retirerManche(cour().length - 1); reprendre(); change = true; sauver(); etat("Dernière manche annulée."); return; }
       if (b.id === "jc-grand") { const on = p.classList.toggle("jc-grand"); b.setAttribute("aria-pressed", String(on)); b.textContent = on ? "Revenir à la saisie" : "Agrandir les résultats"; graphique(); return; }
-      if (b.id === "jc-deb") { const d = $("#jc-debrief"); d.hidden = !d.hidden; b.textContent = d.hidden ? "Débriefing" : "Masquer le débriefing"; if (!d.hidden) d.scrollIntoView({ block: "start", behavior: "instant" }); return; }
+      if (b.id === "jc-deb") { const d = $("#jc-debrief"); d.hidden = !d.hidden; b.textContent = d.hidden ? "Débriefing" : "Masquer le débriefing"; if (!d.hidden) p.scrollTo({ top: Math.max(0, d.offsetTop - $(".jc-top").offsetHeight - 8), behavior: "instant" }); return; }
       if (b.id === "jc-new") {
         const vide = !seance.donnees.parties.some((x) => x.manches.length);
         if (!vide && !b.dataset.sur) { b.dataset.sur = "1"; b.textContent = "Confirmer l’effacement des deux parties"; return; }
         delete b.dataset.sur; b.textContent = "Nouvelle séance";
         seance.donnees.parties.forEach((x) => (x.manches.length = 0)); seance.changerPartie(0); reprendre(); change = true; sauver(); etat("Nouvelle séance. Les deux parties sont vides.");
+      }
+    });
+    dessiner();
+    $(".jc-x").focus();
+  }
+
+  /* ----- Bulletins et feuilles des autres jeux. Les choix secrets se font sur des bulletins individuels, à découper. ----- */
+  function feuilleAutre(id) {
+    const j = JEUX.find((x) => x.id === id), JJ = OEC.jeux || {}; if (!j || !OEC.print) return;
+    const box = `<span style="font-size:14pt; line-height:1">☐</span>`;
+    const coupe = "border:1.5px dashed #888; padding:4mm 5mm; vertical-align:top";
+    let html = "";
+    if (id === "beaute") {
+      const b = `<td style="${coupe}; height:34mm; width:50%"><b>Concours des deux tiers</b><br>Manche ……<br><br>Prénom : ………………………………<br><br>Mon nombre, de 0 à 100<br><span style="display:inline-block; width:30mm; height:11mm; border:1px solid #333; margin-top:2mm"></span></td>`;
+      html = `<p>Découpez les bulletins. Un bulletin par élève et par manche.</p><table class="tab-coupable" style="width:100%; border-collapse:collapse">${Array.from({ length: 6 }, () => `<tr>${b}${b}</tr>`).join("")}</table>`;
+    } else if (id === "ultimatum") {
+      const f = `<div style="${coupe}; margin-bottom:6mm">
+        <p><b>Jeu de l’ultimatum.</b> Le proposeur partage 10 points. Si le répondant accepte, chacun garde sa part. S’il refuse, personne ne gagne rien. Pendant la manche, on ne se parle pas.</p>
+        <table style="width:100%"><thead><tr><th style="width:12%">Manche</th><th>Proposeur (prénom)</th><th>Répondant (prénom)</th><th style="width:16%">Offre, sur 10</th><th>Réponse</th></tr></thead><tbody>
+        ${[1, 2].map((m) => `<tr><td style="height:12mm">${m}</td><td></td><td></td><td></td><td>${box} J’accepte<br>${box} Je refuse</td></tr>`).join("")}</tbody></table></div>`;
+      html = `<p>Une feuille par table. Le proposeur écrit son offre sans parler, puis passe la feuille au répondant, qui coche sa réponse. En deuxième manche, le répondant va à la table voisine et devient proposeur, la feuille reste sur la table.</p>${f}${f}`;
+    } else if (id === "coordination") {
+      const Q = JJ.coordination ? JJ.coordination.QUESTIONS : [];
+      const b = `<div style="${coupe}; margin-bottom:6mm"><p><b>Se retrouver sans se parler.</b> Prénom : ……………………………… Une seule réponse par question, sans parler.</p>
+        <ol style="margin:0; padding-left:6mm">${Q.map((q) => `<li style="margin:2mm 0">${q.q}<br>${q.o.map((o) => `<span style="white-space:nowrap">${box}&nbsp;${o}</span>`).join(" &nbsp; ")}</li>`).join("")}</ol></div>`;
+      html = `<p>Un bulletin par élève. Découpez le long des pointillés. Après les réponses, chacun passe son bulletin plié à son voisin de droite, qui devient son partenaire.</p>${b}${b}`;
+    }
+    OEC.print.print(j.feuilleLabel.replace(/^Imprimer les? /, "").replace(/^./, (c) => c.toUpperCase()) + ", " + j.titre.charAt(0).toLowerCase() + j.titre.slice(1), html);
+  }
+
+  /* ----- Tableau de classe des autres jeux : même panneau, même accessibilité, saisie propre à chaque jeu ----- */
+  function tableauAutre(id) {
+    const j = JEUX.find((x) => x.id === id), JJ = OEC.jeux || {}; if (!j || !JJ[id]) return;
+    const G = JJ[id], retour = document.activeElement;
+    const cl = G.classe(lire(id));
+    const p = document.createElement("div"); p.className = "jc-panel"; p.setAttribute("role", "dialog"); p.setAttribute("aria-modal", "true"); p.setAttribute("aria-label", "Tableau de classe, " + j.titre.toLowerCase());
+    const num = (x, d) => (x == null ? "–" : x.toLocaleString("fr-CH", { maximumFractionDigits: d == null ? 1 : d }));
+    let saisie = "", chiffres = "";
+    if (id === "beaute") {
+      saisie = `<p class="jc-manche" id="jc-num"></p>
+        <label class="jc-lab" for="jc-txt">Les nombres des élèves<textarea id="jc-txt" class="jc-txt" rows="4" inputmode="numeric" placeholder="12 35 50 7 …"></textarea></label>
+        <p class="jc-aide">Séparez les nombres par des espaces ou des retours à la ligne. Vous pouvez coller une colonne depuis un tableur. Une virgule entre deux chiffres, comme 33,5, fait un nombre à virgule. Vérifiez que le nombre de bulletins saisis correspond à celui de la classe.</p>
+        <p class="jc-etat" id="jc-etat" role="status"></p>
+        <div class="jc-actions"><button type="button" class="btn" id="jc-ok">Enregistrer la manche</button><button type="button" class="btn ghost" id="jc-annul">Annuler la dernière manche</button></div>`;
+      chiffres = `<div><b id="jc-a">–</b><small>élèves dans la dernière manche</small></div><div><b id="jc-b">–</b><small>moyenne</small></div><div><b id="jc-c">–</b><small>cible, les deux tiers de la moyenne</small></div><div><b id="jc-d">–</b><small>nombre gagnant</small></div>`;
+    } else if (id === "ultimatum") {
+      saisie = `<div class="jc-parts" role="group" aria-label="Manche saisie"><button type="button" data-um="1" aria-pressed="true">Manche 1</button><button type="button" data-um="2" aria-pressed="false">Manche 2 · rôles inversés</button></div>
+        <p class="jc-manche" id="jc-num"></p>
+        <div class="jc-offres" role="group" aria-label="Offre faite par le proposeur, sur 10">${Array.from({ length: 11 }, (_, o) => `<button type="button" data-of="${o}" aria-pressed="false" aria-label="Offre de ${o} sur 10">${o}</button>`).join("")}</div>
+        <div class="jc-rep"><button type="button" class="btn" id="jc-acc">Offre acceptée</button><button type="button" class="btn" id="jc-ref">Offre refusée</button></div>
+        <p class="jc-etat" id="jc-etat" role="status"></p>
+        <div class="jc-actions"><button type="button" class="btn ghost" id="jc-annul">Annuler la dernière paire</button></div>`;
+      chiffres = `<div><b id="jc-a">–</b><small>paires saisies</small></div><div><b id="jc-b">–</b><small>offre moyenne, sur 10</small></div><div><b id="jc-c">–</b><small>offre la plus fréquente</small></div><div><b id="jc-d">–</b><small>des offres de 0 à 2 points refusées</small></div>`;
+    } else if (id === "coordination") {
+      saisie = `<label class="jc-lab" for="jc-q">Question<select id="jc-q" class="jc-sel">${G.QUESTIONS.map((q, i) => `<option value="${q.id}">${i + 1}. ${q.q.length > 60 ? q.q.slice(0, 57) + "…" : q.q}</option>`).join("")}</select></label>
+        <div id="jc-opts" class="jc-saisie"></div>
+        <p class="jc-etat" id="jc-etat" role="status"></p>
+        <div class="jc-actions"><button type="button" class="btn" id="jc-ok">Enregistrer cette question</button><button type="button" class="btn ghost" id="jc-annul">Effacer cette question</button></div>`;
+      chiffres = `<div><b id="jc-a">–</b><small>réponses à cette question</small></div><div><b id="jc-b">–</b><small>ont choisi la réponse la plus fréquente</small></div><div><b id="jc-c">–</b><small id="jc-cl">chance que deux élèves pris au hasard soient d’accord</small></div><div><b id="jc-d">–</b><small>la même chance si chacun répondait au hasard</small></div>`;
+    }
+    p.innerHTML = `<div class="jc-top"><h2>${j.titre}</h2><button type="button" class="jc-x" aria-label="Fermer le tableau de classe">×</button></div>
+      <div class="jc-topb"><button type="button" class="btn ghost small" id="jc-grand" aria-pressed="false">Agrandir les résultats</button></div>
+      <div class="jc-grid">
+        <div class="jc-saisie">${saisie}
+          <div class="jc-actions"><button type="button" class="btn ghost" id="jc-deb">Débriefing</button><button type="button" class="btn ghost" id="jc-new">Nouvelle séance</button></div>
+        </div>
+        <div class="jc-res">
+          <div class="jc-chiffres">${chiffres}</div>
+          <svg class="jc-svg" id="jc-svg" role="img"></svg>
+          <svg class="jc-svg" id="jc-svg2" role="img" hidden></svg>
+          <p class="jc-leg" id="jc-leg"></p>
+        </div>
+      </div>
+      <div class="jc-deb" id="jc-debrief" hidden><h2 style="font:400 1.6em/1.1 var(--f-display)">Débriefing</h2><ol>${j.debrief.map(([q, r]) => `<li>${q}<details><summary>Éléments de réponse</summary>${r}</details></li>`).join("")}</ol>
+        <div class="jc-obs"><b>Ce qu’on observe souvent</b>${j.observe}</div></div>`;
+    const fond = [...document.body.children].filter((e) => e !== p && !e.inert);
+    document.body.appendChild(p); document.body.style.overflow = "hidden";
+    fond.forEach((e) => (e.inert = true));
+    const $ = (s) => p.querySelector(s);
+    const etat = (t) => ($("#jc-etat").textContent = t);
+    const sauver = () => { ecrire(id, cl.donnees); dessiner(); };
+    /* Repère commun des graphiques en barres : la taille du texte suit l’écran et ne descend pas sous 13 px */
+    function barres(svg, items, opt) {
+      const fs = parseFloat(getComputedStyle(p).fontSize) || 16;
+      const VW = Math.round(Math.min(1600, Math.max(280, svg.clientWidth || 600))), f = Math.max(13, fs * 0.8);
+      const haut = svg.getBoundingClientRect().top - p.getBoundingClientRect().top, reste = window.innerHeight - haut - f * 4;
+      const VH = Math.round(Math.max(200, Math.min(VW * 0.5, window.innerWidth >= 900 && reste > 200 ? reste : window.innerHeight * 0.45)));
+      const max = Math.max(opt.max || 0, ...items.map((it) => it.v.reduce((a, b) => a + b, 0)), 1);
+      const X0 = Math.round(f * 2.4), X1 = VW - 8, Yb = VH - f * (opt.titreX ? 3.2 : 2), H = Yb - f * 1.8, w = (X1 - X0) / Math.max(1, items.length);
+      const y = (v) => Yb - (v / max) * H;
+      let out = `<line x1="${X0}" x2="${X1}" y1="${Yb}" y2="${Yb}" style="stroke:var(--line)"/>`;
+      /* un libellé plus large que sa colonne est remplacé par son numéro, la légende donne le texte entier */
+      const numeros = items.some((it) => String(it.label).length * f * 0.62 > w * 0.95);
+      items.forEach((it, i) => {
+        const groupe = opt.cote, n = it.v.length, bw = groupe ? (w * 0.76) / n : w * 0.6;
+        let base = 0;
+        it.v.forEach((v, k) => {
+          const x = X0 + i * w + w * (groupe ? 0.12 : 0.2) + (groupe ? k * bw : 0), top = groupe ? y(v) : y(base + v);
+          const hgt = Math.max(v ? 1 : 0, ((v / max) * H));
+          out += `<rect x="${x}" y="${top}" width="${bw}" height="${hgt}" rx="3" style="fill:${opt.couleurs[k]}"/>`;
+          if (v && (groupe || n === 1) && bw > f * 1.1) out += `<text class="val" x="${x + bw / 2}" y="${top - 5}" text-anchor="middle" style="font-size:${f}px">${opt.fmt ? opt.fmt(v) : v}</text>`;
+          base += v;
+        });
+        if (!opt.cote && n > 1) { const tot = it.v.reduce((a, b) => a + b, 0); if (tot) out += `<text class="val" x="${X0 + i * w + w / 2}" y="${y(tot) - 5}" text-anchor="middle" style="font-size:${f}px">${tot}</text>`; }
+        out += `<text x="${X0 + i * w + w / 2}" y="${Yb + f * 1.3}" text-anchor="middle" style="font-size:${f}px">${numeros ? i + 1 : it.label}</text>`;
+      });
+      if (opt.titreX) out += `<text x="${(X0 + X1) / 2}" y="${Yb + f * 2.7}" text-anchor="middle" style="font-size:${f}px">${opt.titreX}</text>`;
+      if (opt.vide) out += `<text x="${(X0 + X1) / 2}" y="${Yb - H / 2}" text-anchor="middle" style="font-size:${f}px">${opt.vide}</text>`;
+      svg.setAttribute("viewBox", `0 0 ${VW} ${VH}`); svg.innerHTML = out;
+      return numeros;
+    }
+    let dessiner = () => {}, dernier = { cle: "", t: 0 };
+    const doublon = (cle) => { const now = Date.now(); if (cle === dernier.cle && now - dernier.t < 1500) return true; dernier = { cle, t: now }; return false; };
+
+    if (id === "beaute") {
+      dessiner = () => {
+        const M = cl.stats().parManche, n = M.length, s = M[n - 1];
+        $("#jc-num").textContent = `Manche ${n + 1}. Tapez ou collez les nombres des élèves.`;
+        $("#jc-a").textContent = s ? s.n : "–"; $("#jc-b").textContent = s ? num(s.moyenne) : "–"; $("#jc-c").textContent = s ? num(s.cible) : "–";
+        $("#jc-d").textContent = s ? s.gagnant + (s.nbGagnants > 1 ? ` (${s.nbGagnants} élèves)` : "") : "–";
+        $("#jc-annul").disabled = !n;
+        const svg = $("#jc-svg"); svg.setAttribute("aria-label", "Moyenne et cible de chaque manche");
+        barres(svg, Array.from({ length: Math.max(3, n) }, (_, i) => ({ label: "Manche " + (i + 1), v: M[i] ? [M[i].moyenne, M[i].cible] : [0, 0] })), { cote: true, max: 100, couleurs: ["var(--note)", "var(--gold)"], fmt: (v) => num(v), vide: n ? "" : "Les barres apparaîtront après la première manche." });
+        const svg2 = $("#jc-svg2"); svg2.hidden = !s;
+        if (s) { svg2.setAttribute("aria-label", "Répartition des nombres de la dernière manche, par tranches de 10"); barres(svg2, s.tranches.map((c, i) => ({ label: i * 10 + "", v: [c] })), { couleurs: ["var(--note)"], titreX: `nombres de la manche ${n}, par tranches de 10` }); }
+        $("#jc-leg").innerHTML = `<span><i style="background:var(--note)"></i>Moyenne</span><span><i style="background:var(--gold)"></i>Cible, les deux tiers de la moyenne</span>`;
+      };
+      p.addEventListener("click", (e) => {
+        const b = e.target.closest("button"); if (!b) return;
+        if (b.id === "jc-ok") {
+          const t = $("#jc-txt").value, L = G.lireListe(t), l = L.nombres;
+          const ign = L.ignores.length ? ` ${L.ignores.length} valeur${L.ignores.length > 1 ? "s" : ""} ignorée${L.ignores.length > 1 ? "s" : ""}, ${L.ignores.slice(0, 5).join(", ")}${L.ignores.length > 5 ? "…" : ""}, hors de 0 à 100 ou illisible${L.ignores.length > 1 ? "s" : ""}.` : "";
+          if (!l.length) { etat("Tapez d’abord au moins un nombre entre 0 et 100." + ign); return; }
+          if (doublon(t)) { etat("Manche déjà enregistrée."); return; }
+          cl.ajouterManche(l); sauver(); $("#jc-txt").value = "";
+          const s = cl.stats().parManche.slice(-1)[0];
+          etat(`Manche ${cl.donnees.manches.length} enregistrée, ${s.n} nombres. Moyenne ${num(s.moyenne)}, cible ${num(s.cible)}, nombre gagnant ${num(s.gagnant)}.${ign}`);
+        }
+        if (b.id === "jc-annul") {
+          if (!b.dataset.sur) { b.dataset.sur = "1"; b.textContent = "Confirmer l’annulation de la manche"; etat("Touchez encore une fois pour annuler la dernière manche."); return; }
+          delete b.dataset.sur; b.textContent = "Annuler la dernière manche";
+          cl.retirerManche(cl.donnees.manches.length - 1); sauver(); etat("Dernière manche annulée.");
+        }
+      });
+      /* sur téléphone, garder « Enregistrer la manche » visible au-dessus du clavier */
+      const garder = () => { if (document.activeElement === $("#jc-txt")) $("#jc-ok").scrollIntoView({ block: "nearest", behavior: "instant" }); };
+      $("#jc-txt").addEventListener("focus", () => setTimeout(garder, 300));
+      if (window.visualViewport) { window.visualViewport.addEventListener("resize", garder); p.addEventListener("jc-ferme", () => window.visualViewport.removeEventListener("resize", garder)); }
+    }
+    if (id === "ultimatum") {
+      let offre = null, um = 1;
+      dessiner = () => {
+        const s = cl.stats(um), autre = cl.stats(um === 1 ? 2 : 1);
+        p.querySelectorAll("[data-um]").forEach((x) => x.setAttribute("aria-pressed", String(+x.dataset.um === um)));
+        $("#jc-num").textContent = `Manche ${um}, paire ${s.n + 1}. Touchez l’offre, puis la réponse.`;
+        $("#jc-a").textContent = s.n || "–"; $("#jc-b").textContent = num(s.offreMoyenne); $("#jc-c").textContent = !s.offresFrequentes.length ? "–" : s.offresFrequentes.length > 3 ? "plusieurs" : (s.offresFrequentes.length > 1 ? s.offresFrequentes.slice(0, -1).join(", ") + " et " + s.offresFrequentes.slice(-1) : s.offresFrequentes[0]);
+        $("#jc-d").textContent = s.refusBas == null ? "–" : Math.round(s.refusBas * 100) + " %";
+        $("#jc-annul").disabled = !s.n;
+        p.querySelectorAll("[data-of]").forEach((x) => x.setAttribute("aria-pressed", String(+x.dataset.of === offre)));
+        const svg = $("#jc-svg"); svg.setAttribute("aria-label", "Pour chaque offre, nombre de paires où elle a été acceptée ou refusée");
+        barres(svg, s.parOffre.map((x) => ({ label: x.offre + "", v: [x.n - x.refus, x.refus] })), { couleurs: ["var(--note)", "var(--serial)"], titreX: `offre faite en manche ${um}, en points sur 10`, vide: s.n ? "" : "Les barres apparaîtront après la première paire." });
+        $("#jc-leg").innerHTML = `<span><i style="background:var(--note)"></i>Acceptée</span><span><i style="background:var(--serial)"></i>Refusée</span><span>Manche ${um}${autre.n ? `. Offre moyenne de l’autre manche, ${num(autre.offreMoyenne)}` : ""}</span>`;
+      };
+      p.addEventListener("click", (e) => {
+        const b = e.target.closest("button"); if (!b) return;
+        if (b.dataset.um) { um = +b.dataset.um; offre = null; dessiner(); etat(`Manche ${um}. Les chiffres et le graphique montrent cette manche.`); return; }
+        if (b.dataset.of) { offre = +b.dataset.of; dessiner(); etat(`Offre de ${offre} sur 10 choisie. Touchez « acceptée » ou « refusée ».`); return; }
+        if (b.id === "jc-acc" || b.id === "jc-ref") {
+          if (offre == null) { etat("Touchez d’abord l’offre faite par le proposeur."); return; }
+          const acc = b.id === "jc-acc";
+          cl.ajouter({ offre, accepte: acc, manche: um }); const of = offre; offre = null; sauver();
+          etat(`Manche ${um}, paire ${cl.stats(um).n} enregistrée, offre de ${of}, ${acc ? "acceptée" : "refusée"}. Touchez l’offre de la paire suivante.`);
+        }
+        if (b.id === "jc-annul") { cl.retirerDerniere(); sauver(); etat("Dernière paire annulée."); }
+      });
+    }
+    if (id === "coordination") {
+      const cpt = {};
+      const qCour = () => G.QUESTIONS.find((q) => q.id === $("#jc-q").value);
+      const charger = () => { const q = qCour(), r = cl.donnees.reponses[q.id]; cpt.v = q.o.map((_, i) => (r ? r[i] : 0)); };
+      const options = () => { const q = qCour(); $("#jc-opts").innerHTML = q.o.map((o, i) => `<div class="jc-cpt"><span>${o}</span><div class="jc-pm"><button type="button" data-m="${i}" aria-label="Retirer un élève qui a répondu ${o}">−</button><output id="jc-o${i}">0</output><button type="button" data-p="${i}" aria-label="Ajouter un élève qui a répondu ${o}">+</button></div></div>`).join(""); };
+      dessiner = () => {
+        const q = qCour(), st = cl.stats().find((x) => x.id === q.id), enr = st.n > 0;
+        cpt.v.forEach((v, i) => { const o = $("#jc-o" + i); if (o) o.textContent = v; });
+        const n = cpt.v.reduce((a, b) => a + b, 0), max = Math.max(...cpt.v);
+        /* même calcul que le moteur : pour le partage des 100 points, il suffit que les demandes soient compatibles */
+        const sim = G.classe({ reponses: {} }).fixer(q.id, cpt.v).stats().find((x) => x.id === q.id);
+        const accord = sim.n > 1 ? sim.chanceAccord : null, hasard = q.compatible ? (() => { const k = q.o.length; let h = 0; for (let i = 0; i < k; i++) for (let j = 0; j < k; j++) if (+q.o[i] + +q.o[j] <= 100) h++; return h / (k * k); })() : 1 / q.o.length;
+        $("#jc-a").textContent = n || "–"; $("#jc-b").textContent = n ? Math.round((max / n) * 100) + " %" : "–";
+        $("#jc-cl").textContent = q.compatible ? "chance que deux élèves pris au hasard aient des demandes compatibles" : "chance que deux élèves pris au hasard soient d’accord";
+        $("#jc-c").textContent = accord == null ? "–" : Math.round(accord * 100) + " %"; $("#jc-d").textContent = Math.round(hasard * 100) + " %";
+        $("#jc-annul").disabled = !enr;
+        const svg = $("#jc-svg"); svg.setAttribute("aria-label", "Nombre d’élèves par réponse, pour la question choisie");
+        const nums = barres(svg, q.o.map((o) => ({ label: o, v: [cpt.v[q.o.indexOf(o)]] })), { couleurs: ["var(--note)"], vide: n ? "" : "Les barres apparaîtront dès les premières réponses." });
+        const leg = $("#jc-leg"); leg.classList.toggle("jc-noms", nums);
+        leg.innerHTML = (nums ? q.o.map((o, i) => `<span><b>${i + 1}.</b> ${o}</span>`).join("") : "") + `<span>${enr ? "Question enregistrée." : "Question pas encore enregistrée."}</span>`;
+      };
+      $("#jc-q").addEventListener("change", () => { options(); charger(); dessiner(); etat(""); });
+      options(); charger();
+      p.addEventListener("click", (e) => {
+        const b = e.target.closest("button"); if (!b) return;
+        if (b.dataset.p || b.dataset.m) {
+          const i = +(b.dataset.p || b.dataset.m); cpt.v[i] = b.dataset.p ? cpt.v[i] + 1 : Math.max(0, cpt.v[i] - 1);
+          dessiner(); etat(`${qCour().o[i]}, ${cpt.v[i]} élève${cpt.v[i] > 1 ? "s" : ""}`); return;
+        }
+        if (b.id === "jc-ok") {
+          if (!cpt.v.some(Boolean)) { etat("Comptez d’abord les réponses."); return; }
+          cl.fixer(qCour().id, cpt.v); sauver(); etat(`Question enregistrée, ${cpt.v.reduce((a, x) => a + x, 0)} réponses.`);
+        }
+        if (b.id === "jc-annul") { cl.effacer(qCour().id); charger(); sauver(); etat("Réponses de cette question effacées."); }
+      });
+    }
+
+    function fermer() { p.dispatchEvent(new Event("jc-ferme")); p.remove(); document.body.style.overflow = ""; fond.forEach((e) => (e.inert = false)); document.removeEventListener("keydown", clavier); window.removeEventListener("resize", redessiner); if (retour && retour.focus) retour.focus(); }
+    function clavier(e) { if (e.key === "Escape") fermer(); }
+    function redessiner() { dessiner(); }
+    document.addEventListener("keydown", clavier);
+    window.addEventListener("resize", redessiner);
+    p.addEventListener("click", (e) => {
+      const b = e.target.closest("button"); if (!b) return;
+      if (b.classList.contains("jc-x")) { fermer(); return; }
+      if (b.id === "jc-grand") { const on = p.classList.toggle("jc-grand"); b.setAttribute("aria-pressed", String(on)); b.textContent = on ? "Revenir à la saisie" : "Agrandir les résultats"; dessiner(); return; }
+      if (b.id === "jc-deb") { const d = $("#jc-debrief"); d.hidden = !d.hidden; b.textContent = d.hidden ? "Débriefing" : "Masquer le débriefing"; if (!d.hidden) p.scrollTo({ top: Math.max(0, d.offsetTop - $(".jc-top").offsetHeight - 8), behavior: "instant" }); return; }
+      if (b.id === "jc-new") {
+        const vide = id === "beaute" ? !cl.donnees.manches.length : id === "ultimatum" ? !cl.donnees.paires.length : !Object.keys(cl.donnees.reponses).length;
+        if (!vide && !b.dataset.sur) { b.dataset.sur = "1"; b.textContent = "Confirmer l’effacement de la séance"; return; }
+        delete b.dataset.sur; b.textContent = "Nouvelle séance";
+        if (id === "beaute") cl.donnees.manches.length = 0;
+        if (id === "ultimatum") cl.donnees.paires.length = 0;
+        if (id === "coordination") { Object.keys(cl.donnees.reponses).forEach((k) => delete cl.donnees.reponses[k]); $("#jc-q").dispatchEvent(new Event("change")); }
+        sauver(); etat("Nouvelle séance. Le tableau est vide.");
       }
     });
     dessiner();

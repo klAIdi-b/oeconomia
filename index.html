@@ -298,7 +298,7 @@ html.mnav-open{overflow:hidden}
 .test-cta b{display:block; font:400 24px/1.15 var(--f-display); color:var(--ink)}
 .test-cta > span > span{font-size:14.5px; color:var(--ink-soft)}
 .test-cta:hover b{color:var(--note)}
-@media (max-width: 1180px) and (min-width: 721px){ .nav a, .nav-drop{padding:5px 4px; font-size:12.5px} .top .brand{font-size:15px; letter-spacing:.1em} .chat-btn{padding:5px 10px 5px 8px; font-size:12.5px; gap:5px} .top .wrap{gap:5px} .top .theme-btn{width:32px; height:32px} }
+@media (max-width: 1210px) and (min-width: 721px){ .nav a, .nav-drop{padding:5px 4px; font-size:12.5px} .top .brand{font-size:15px; letter-spacing:.1em} .chat-btn{padding:5px 10px 5px 8px; font-size:12.5px; gap:5px} .top .wrap{gap:5px} .top .theme-btn{width:32px; height:32px} }
 .theme-btn{border:1px solid var(--line); background:transparent; border-radius:99px; width:36px; height:36px; cursor:pointer; flex:none; display:grid; place-items:center}
 
 /* ---------- Héros ---------- */
@@ -735,6 +735,23 @@ main, footer{zoom:var(--oec-zoom, 1)}
 .tuto-banner b{display:block; font:400 26px/1.1 var(--f-display)}
 .tuto-banner p{font-size:14px; opacity:.8; margin-top:4px}
 .tuto-banner .go{font-weight:700; white-space:nowrap}
+.ens-banner{display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:18px; align-items:center; margin-top:28px; padding:18px 22px; border-radius:var(--r); border:1.5px solid var(--gold); background:var(--card); color:var(--ink); text-decoration:none}
+.ens-banner:hover{background:var(--note-soft)}
+.ens-banner .ens-ico{display:grid; place-items:center; width:48px; height:48px; border-radius:50%; background:var(--gold); color:var(--paper)}
+.ens-banner b{display:block; font:400 24px/1.15 var(--f-display)}
+.ens-banner p{font-size:14.5px; color:var(--ink-soft); margin-top:4px}
+.ens-banner .go{font-weight:700; white-space:nowrap; color:var(--gold)}
+@media (max-width: 720px){ .ens-banner{grid-template-columns:auto minmax(0,1fr); padding:16px} .ens-banner .go{grid-column:1 / -1; min-height:44px; display:flex; align-items:center} }
+@media (max-width: 380px){ .ens-banner{grid-template-columns:minmax(0,1fr)} .ens-banner .ens-ico{width:40px; height:40px} }
+.ens-link{flex:none; display:inline-flex; align-items:center; padding:6px 12px; border:1.5px solid var(--gold); border-radius:99px; color:var(--ink); font:700 13.5px var(--f-body); text-decoration:none; white-space:nowrap}
+.ens-link:hover, .ens-link.on{background:var(--gold); color:var(--paper)}
+@media (max-width: 1210px) and (min-width: 721px){ .ens-link{padding:5px 9px; font-size:12.5px} }
+/* de 721 à 1080 px, ŒconoChat se réduit à son icône pour laisser la place à toutes les rubriques et à « Enseigner » */
+@media (max-width: 1080px) and (min-width: 721px){ .chat-btn span{display:none} .chat-btn{padding:6px 9px} }
+/* de 721 à 1000 px (téléphone en paysage, tablette, petite fenêtre) : les rubriques passent dans le menu, comme sur téléphone,
+   pour qu’aucune ne soit cachée hors de la barre. « Enseigner » et ŒconoChat restent dans l’en-tête. */
+@media (min-width: 721px) and (max-width: 1000px){ .top .nav, .nav-menu, .top #sizeBtn, .top #themeBtn{display:none!important} .menu-btn{display:inline-flex; height:44px} .top .brand{flex:1; min-width:0} .chat-btn, .ens-link{min-height:44px} .top .theme-btn{width:44px; height:44px} }
+@media (max-width: 720px){ .ens-link{display:none} }
 .tuto-layout{display:grid; grid-template-columns:300px minmax(0,1fr); gap:22px; align-items:start}
 .tuto-side{display:flex; flex-direction:column; gap:18px; position:sticky; top:calc(env(safe-area-inset-top,0px) + 76px); min-width:0}
 .tuto-side h4{margin:0 0 10px; font:600 11px/1 var(--f-engr); letter-spacing:.18em; text-transform:uppercase; color:var(--gold)}
@@ -1047,6 +1064,32 @@ input[type=range]{width:100%; accent-color:var(--note)}
 .pd-alt{margin:6px 0 8px; padding-left:18px} .pd-alt li{margin:3px 0}
 @media (max-width: 720px){ .pd-hist small{width:64px} .lab.pd .stage{position:static !important; box-shadow:none} }
 @media (max-width: 300px){ .pd-btns{grid-template-columns:minmax(0,1fr)} .pd-score b{font-size:34px} .pd-mat{min-width:220px} }
+/* Jeux de stratégie (concours de beauté, ultimatum, coordination) : mêmes codes que le dilemme */
+.sg-seg{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:6px; margin-bottom:14px}
+.sg-seg button{min-height:48px; padding:6px 8px; border-radius:12px; border:1px solid var(--line); background:var(--card); color:var(--ink); font:600 14.5px/1.2 var(--f-body); cursor:pointer}
+.sg-seg button[aria-pressed="true"]{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+.sg-q{font-size:17px; line-height:1.5; margin:4px 0 12px}
+.sg-saisie{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:10px; align-items:end}
+.sg-saisie label{font-size:15px; font-weight:600; display:grid; gap:6px}
+.sg-num{min-height:52px; width:100%; border:1px solid var(--line); border-radius:12px; background:var(--card); color:var(--ink); font:400 28px var(--f-display); padding:0 14px}
+.sg-go{min-height:52px; padding:0 18px; border-radius:12px; border:0; background:var(--note); color:#fff; font:700 17px var(--f-body); cursor:pointer}
+.sg-offres{display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); gap:6px}
+.sg-offres button, .sg-opts button{min-height:48px; border-radius:12px; border:1px solid var(--line); background:var(--card); color:var(--ink); font:600 16px var(--f-body); cursor:pointer}
+.sg-opts{display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,140px),1fr)); gap:8px}
+.sg-offres button:focus-visible, .sg-opts button:focus-visible, .sg-seg button:focus-visible, .sg-go:focus-visible{outline:3px solid var(--gold); outline-offset:2px}
+.sg-hist{display:grid; gap:4px; margin:12px 0 0; font-size:15px}
+.sg-hist p{margin:0}
+.sg-dots{display:block; width:100%; height:auto; margin-top:8px}
+.sg-dots text{fill:var(--ink-soft); font-family:var(--f-mono)}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .sg-go{color:var(--paper)} }
+:root[data-theme="dark"] .sg-go{color:var(--paper)}
+.sg-seg button{overflow-wrap:anywhere; hyphens:auto}
+.sg-go:disabled{opacity:.45; cursor:not-allowed}
+.sg-err{color:var(--serial); font-size:14px; margin:6px 0 0}
+@media (max-width: 420px){ .sg-offres{grid-template-columns:repeat(4, minmax(0,1fr))} .sg-seg button{font-size:13px; padding:6px 4px} }
+@media (max-width: 380px){ .sg-seg:not(.sg-roles){grid-template-columns:minmax(0,1fr)} .sg-seg:not(.sg-roles) button{min-height:44px} }
+@media (max-width: 720px){ .lab.sg .stage{padding-bottom:64px} }
+@media (max-width: 300px){ .sg-saisie, .sg-seg, .sg-seg.sg-roles{grid-template-columns:minmax(0,1fr) !important} .sg-offres{grid-template-columns:repeat(3, minmax(0,1fr))} }
 .chart-txt{fill:var(--ink-soft); font:500 11px var(--f-mono)}
 .chart-ttl{fill:var(--ink); font:600 12px var(--f-body)}
 /* Simulateurs sur téléphone : le graphique, réduit à la moitié de sa taille, garde des textes lisibles ; il reste en vue
@@ -1178,7 +1221,8 @@ footer .brand{font-size:22px}
       <a href="#actualite" data-nav="actualite" title="Un fait économique récent expliqué, avec trois questions pour réfléchir">Actualité</a>
       <button type="button" class="nav-drop" id="navDrop" aria-expanded="false" aria-controls="navMenu">S’exercer<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5L5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </nav>
-    <a class="chat-btn" href="#tutorat" data-nav="tutorat" title="Posez vos questions à Keynes, Smith, Hayek ou Ostrom : Claude vous répond en s’inspirant de leurs écrits. Nécessite un compte Claude connecté."><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v7h-6l-3.2 2.6v-2.6H2.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="5.6" cy="7" r=".9" fill="currentColor"/><circle cx="8" cy="7" r=".9" fill="currentColor"/><circle cx="10.4" cy="7" r=".9" fill="currentColor"/></svg><span>ŒconoChat</span></a>
+    <a href="#enseigner" data-nav="enseigner" class="ens-link" title="Séquences prêtes à l’emploi, jeux en classe, fiches élèves Word et exercices corrigés">Enseigner</a>
+    <a class="chat-btn" href="#tutorat" data-nav="tutorat" aria-label="ŒconoChat, interroger un économiste" title="Posez vos questions à Keynes, Smith, Hayek ou Ostrom : Claude vous répond en s’inspirant de leurs écrits. Nécessite un compte Claude connecté."><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v7h-6l-3.2 2.6v-2.6H2.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="5.6" cy="7" r=".9" fill="currentColor"/><circle cx="8" cy="7" r=".9" fill="currentColor"/><circle cx="10.4" cy="7" r=".9" fill="currentColor"/></svg><span>ŒconoChat</span></a>
     <button class="theme-btn" id="searchBtn" aria-label="Rechercher (raccourci : /)" title="Rechercher (raccourci : /)">
       <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
     </button>
@@ -1188,7 +1232,7 @@ footer .brand{font-size:22px}
     <button type="button" class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4h11M2.5 8h11M2.5 12h11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Menu</span></button>
   </div>
   <div class="nav-menu" id="navMenu" hidden>
-    <a href="#labo" data-nav="labo"><b>Simulateurs</b><small><span data-total="simulateurs:L">Sept</span> modèles à manipuler, avec des expériences guidées</small></a>
+    <a href="#labo" data-nav="labo"><b>Simulateurs</b><small><span data-total="simulateurs:L">Huit</span> modèles à manipuler, avec des expériences guidées</small></a>
     <a href="#entrainement" data-nav="entrainement"><b>Entraînement</b><small><span data-total="exercices">324</span> exercices corrigés, sur trois niveaux</small></a>
     <a href="#methode" data-nav="methode"><b>Méthode</b><small><span data-total="fiches:L">Douze</span> fiches pour calculer, lire des données et argumenter</small></a>
   </div>
@@ -1212,13 +1256,16 @@ footer .brand{font-size:22px}
     <a href="#boussole"><b>Quel économiste êtes-vous ?</b><small>Dix situations, environ cinq minutes</small></a>
   </div>
   <div class="mnav-fam"><p class="eyebrow">S’exercer</p>
-    <a href="#labo" data-nav="labo"><b>Simulateurs</b><small><span data-total="simulateurs:L">Sept</span> modèles à manipuler</small></a>
+    <a href="#labo" data-nav="labo"><b>Simulateurs</b><small><span data-total="simulateurs:L">Huit</span> modèles à manipuler</small></a>
     <a href="#entrainement" data-nav="entrainement"><b>Entraînement</b><small><span data-total="exercices">324</span> exercices corrigés</small></a>
     <a href="#methode" data-nav="methode"><b>Méthode</b><small><span data-total="fiches:L">Douze</span> fiches pour calculer et argumenter</small></a>
     <a href="#progression" data-nav="progression"><b>Ma progression</b><small>Le chemin parcouru</small></a>
   </div>
+  <div class="mnav-fam"><p class="eyebrow">Enseigner</p>
+    <a href="#enseigner" data-nav="enseigner"><b>Enseigner avec Œconomia</b><small>Séquences, jeux en classe, fiches Word</small></a>
+  </div>
   <div class="mnav-tools"><button type="button" class="btn small ghost" data-click="sizeBtn">Taille du texte</button><button type="button" class="btn small ghost" data-click="themeBtn">Thème clair ou sombre</button></div>
-  <p class="mnav-foot"><a href="#apropos">À propos</a><a href="#sources">Sources et méthode</a><a href="#enseigner">Enseigner avec Œconomia</a></p>
+  <p class="mnav-foot"><a href="#apropos">À propos</a><a href="#sources">Sources et méthode</a></p>
 </div>
 
 <main id="top">
@@ -1244,7 +1291,7 @@ footer .brand{font-size:22px}
         <div class="stats">
           <div><b id="stEco" data-total="economistes">39</b><small>économistes</small></div>
           <div><b id="stDeb" data-total="debats">10</b><small>débats</small></div>
-          <div><b data-total="simulateurs">7</b><small>simulateurs</small></div>
+          <div><b data-total="simulateurs">8</b><small>simulateurs</small></div>
           <div><b data-total="krachs">5</b><small>krachs</small></div>
         </div>
       </div>
@@ -1277,6 +1324,7 @@ footer .brand{font-size:22px}
       <div id="homeActu"></div>
       <div class="qstrip-head"><p class="eyebrow">Dix notions pour commencer</p><a href="#concepts" class="more">Tout le dictionnaire →</a></div>
       <div class="cchips big" id="homeConcepts"></div>
+      <a class="ens-banner" href="#enseigner" aria-labelledby="ensBanT ensBanGo"><span class="ens-ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M3 9l9-5 9 5-9 5-9-5z M7 11.5v4.5c0 1.5 2.5 3 5 3s5-1.5 5-3v-4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><div><b id="ensBanT">Vous enseignez l’économie ?</b><p>Des séquences prêtes à l’emploi, des jeux à mener en classe avec un tableau à projeter, des fiches élèves Word à modifier, et <span data-total="exercices">324</span> exercices corrigés.</p></div><span class="go" id="ensBanGo">Enseigner avec Œconomia →</span></a>
     </div>
   </section>
 

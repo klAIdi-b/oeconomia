@@ -332,7 +332,7 @@ OEC.concepts = [
     court: "Des situations où chacun veut surtout faire comme les autres, et où le problème est de s’accorder sur l’une des bonnes solutions.",
     texte: "Rouler à droite ou à gauche, choisir une prise électrique ou se retrouver au même endroit. Dans un jeu de coordination, il existe plusieurs équilibres, et la théorie ne dit pas lequel s’impose. Thomas Schelling montre en 1960 que les gens s’accordent souvent sans se parler, sur un point focal qui paraît évident à tous. Les conventions, les lois et les normes techniques jouent ce rôle. Certains jeux ont un équilibre meilleur et un autre plus sûr, comme la chasse au cerf de Rousseau, et la confiance décide alors du résultat. Les anticipations peuvent aussi se réaliser d’elles-mêmes, comme lors d’une panique bancaire.",
     exemple: "Le 3 septembre 1967, toute la Suède passe en une nuit de la conduite à gauche à la conduite à droite. Personne n’aurait eu intérêt à changer seul.",
-    auteurs: ["keynes"], questions: ["cooperation", "crises"], voir: ["equilibre-nash", "dilemme-prisonnier", "preteur-dernier-ressort"] },
+    auteurs: ["keynes"], questions: ["cooperation", "crises"], voir: ["equilibre-nash", "dilemme-prisonnier", "preteur-dernier-ressort"], lab: 7 },
 
   { id: "menace-credible", nom: "Menace crédible et induction à rebours", cat: "institutions",
     court: "Une menace ne compte que si son auteur aura intérêt à l’exécuter. Pour le savoir, on raisonne en partant de la fin du jeu.",
@@ -350,7 +350,7 @@ OEC.concepts = [
     court: "Deux jeux de partage qui montrent que l’équité et la réciprocité comptent dans les décisions économiques, à côté du gain personnel.",
     texte: "Dans le jeu de l’ultimatum, étudié en laboratoire en 1982 par Werner Güth, Rolf Schmittberger et Bernd Schwarze, un joueur propose de partager une somme et l’autre accepte ou refuse, auquel cas personne ne gagne rien. La théorie prédit une offre minuscule, acceptée faute de mieux. En réalité, les offres les plus fréquentes se situent entre 40 et 50 %, et les offres basses sont souvent refusées. Dans le jeu du dictateur, où l’autre ne peut rien refuser, beaucoup donnent encore une part. En 2001, Joseph Henrich et ses collègues montrent dans quinze petites sociétés de douze pays que ces comportements varient selon les normes de partage de chaque culture.",
     exemple: "En 1986, une grande majorité d’habitants de Toronto et de Vancouver jugent injuste qu’un magasin augmente le prix des pelles à neige le lendemain d’une tempête.",
-    auteurs: ["kahneman"], questions: ["cooperation", "valeur"], voir: ["aversion-pertes", "dilemme-prisonnier", "menace-credible"] },
+    auteurs: ["kahneman"], questions: ["cooperation", "valeur"], voir: ["aversion-pertes", "dilemme-prisonnier", "menace-credible"], lab: 7 },
 
   { id: "consommation-ostentatoire", nom: "Consommation ostentatoire", cat: "institutions",
     court: "Chez Veblen, la dépense destinée à afficher son rang social plutôt qu’à satisfaire un besoin.",

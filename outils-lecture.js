@@ -32,6 +32,11 @@
   function update() {
     bSom.hidden = !(window.innerWidth < 900 && window.scrollY > 300 && sections().length > 2);
     bTop.hidden = window.scrollY < 700 || !bSom.hidden;
+    /* au-dessus d’un simulateur, le bouton cacherait des commandes du jeu : on le retire tant que le plateau est dessous */
+    if (!bTop.hidden) {
+      const z = bTop.getBoundingClientRect();
+      if ([...document.querySelectorAll(".lab .stage")].some((e) => { const r = e.getBoundingClientRect(); return r.width && r.top < z.bottom && r.bottom > z.top && r.left < z.right && r.right > z.left; })) bTop.hidden = true;
+    }
   }
   function onScroll() {
     const y = window.scrollY;

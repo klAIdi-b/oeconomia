@@ -162,4 +162,4 @@ OEC.lecturesGenerales = [
 
 /* Liens vers le laboratoire et les crises, par économiste */
 OEC.labOf = { marshall: 0, keynes: 1, ricardo: 2, smith: 3, ostrom: 4, friedman: 5 };
-OEC.labNames = ["Offre et demande", "Multiplicateur", "Avantage comparatif", "Marché émergent", "Tragédie des communs", "Planche à billets", "Dilemme du prisonnier"];
+OEC.labNames = ["Offre et demande", "Multiplicateur", "Avantage comparatif", "Marché émergent", "Tragédie des communs", "Planche à billets", "Dilemme du prisonnier", "Jeux de stratégie"];

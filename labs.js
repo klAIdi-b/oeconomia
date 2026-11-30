@@ -596,6 +596,156 @@
     return null;
   }
 
+  /* ========== 8. Jeux de stratégie : concours de beauté, ultimatum, coordination ==========
+     Les règles et les calculs viennent de jeux.js (OEC.jeux.beaute, .ultimatum, .coordination).
+     Les joueurs simulés sont fixes (sans hasard), pour que chaque expérience donne toujours le même résultat. */
+  function labStrat(stage) {
+    const J = OEC.jeux || {};
+    if (!J.beaute || !J.ultimatum || !J.coordination) { stage.innerHTML = `<p class="explain">Les jeux n’ont pas pu se charger.</p>`; return null; }
+    const NOMS = { beaute: "Concours de beauté", ultimatum: "Ultimatum", coordination: "Coordination" };
+    const EYEBROW = { beaute: "Keynes, 1936 · Nagel, 1995", ultimatum: "Güth, Schmittberger et Schwarze, 1982", coordination: "Schelling, 1960" };
+    const TITRE = { beaute: "Deviner ce que les autres devinent", ultimatum: "Partager ou tout perdre", coordination: "Se retrouver sans se parler" };
+    const EXPL = {
+      beaute: "Écrivez un nombre entre 0 et 100. Le gagnant est celui qui s’approche le plus des deux tiers de la moyenne de tous les nombres, le vôtre compris. Vous jouez contre 24 joueurs simulés, en trois manches.",
+      ultimatum: "Un joueur propose de partager 10 points. L’autre accepte, et chacun garde sa part, ou refuse, et personne ne gagne rien. Choisissez votre rôle. Comme proposeur, vous voyez ce que feraient 10 répondants simulés.",
+      coordination: "Cinq questions, sans se concerter. Vous gagnez si vous répondez comme votre partenaire. Pour chaque réponse, vous voyez combien de 30 partenaires simulés ont fait le même choix que vous." };
+    stage.innerHTML = `<div class="lab pd sg">
+      <div class="stage">
+        <div class="sg-seg" role="group" aria-label="Choisir un jeu">${Object.keys(NOMS).map((k) => `<button type="button" data-sg="${k}" aria-pressed="false">${NOMS[k]}</button>`).join("")}</div>
+        <div id="sgBoard"></div>
+        <p class="sr-only" role="status" id="sgLive"></p>
+        <div class="pd-fin" id="sgFin" tabindex="-1" hidden></div>
+      </div>
+      <div class="side">
+        <div><p class="eyebrow" id="sgEye"></p><h3 style="margin-top:8px" id="sgTitre"></h3></div>
+        <p class="explain" id="sgExpl"></p>
+        <button class="btn" id="sgNew">Nouvelle partie</button>
+        <div class="explain" id="sgTxt"></div>
+      </div></div>`;
+    const $ = (s) => stage.querySelector(s);
+    const fmt1 = (x) => x.toLocaleString("fr-CH", { maximumFractionDigits: 1 });
+    const pt = (x) => fmt1(x) + (Math.abs(x) >= 2 ? " points" : " point");
+    let jeu = "beaute", etat = null, role = "proposeur";
+    const live = (t) => ($("#sgLive").textContent = t);
+    function finir(html, apresCoup) {
+      const fin = $("#sgFin");
+      fin.innerHTML = html + `<button type="button" class="btn pd-rejouer" id="sgAgain">Rejouer</button>`;
+      fin.hidden = false; live("");
+      $("#sgAgain").onclick = () => { nouvelle(); const st = $(".stage"); if (st && st.getBoundingClientRect().top < 0) st.scrollIntoView({ block: "start", behavior: "instant" }); const f = $("#sgBoard button, #sgBoard input"); if (f) f.focus({ preventScroll: true }); };
+      if (apresCoup) { const r = fin.getBoundingClientRect(); if (r.top < 60 || r.top > window.innerHeight - 80) fin.scrollIntoView({ block: "start", behavior: "instant" }); fin.focus({ preventScroll: true }); }
+    }
+    function choisir(k) {
+      jeu = k;
+      stage.querySelectorAll("[data-sg]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.sg === k)));
+      $("#sgEye").textContent = EYEBROW[k]; $("#sgTitre").textContent = TITRE[k]; $("#sgExpl").textContent = EXPL[k];
+      nouvelle();
+    }
+    function nouvelle() {
+      $("#sgFin").hidden = true; $("#sgFin").innerHTML = ""; live("");
+      if (jeu === "beaute") etat = J.beaute.nouvellePartie();
+      if (jeu === "ultimatum") etat = J.ultimatum.nouvellePartie({ role });
+      if (jeu === "coordination") etat = J.coordination.nouvellePartie();
+      render(false);
+    }
+
+    /* ----- Concours de beauté ----- */
+    function points(t) {
+      /* largeur du dessin = largeur réelle à l’écran, pour que le texte reste à 15 px sur téléphone */
+      const B = $("#sgBoard"), W = Math.max(260, Math.min(700, Math.round((B && B.clientWidth) || 600))), H = 70, x = (v) => 16 + (v / 100) * (W - 32);
+      const pts = t.autres.map((v) => `<circle cx="${x(v)}" cy="34" r="6" style="fill:var(--ink-soft); opacity:.55"/>`).join("");
+      return `<svg class="sg-dots" viewBox="0 0 ${W} ${H}" role="img" aria-label="Les nombres des joueurs simulés, le vôtre et la cible, sur une règle de 0 à 100">
+        <line x1="16" x2="${W - 16}" y1="34" y2="34" style="stroke:var(--line)"/>${pts}
+        <line x1="${x(t.cible)}" x2="${x(t.cible)}" y1="14" y2="54" style="stroke:var(--gold); stroke-width:3"/>
+        <circle cx="${x(t.moi)}" cy="34" r="9" style="fill:var(--note)"/>
+        <text x="16" y="66" style="font-size:15px">0</text><text x="${W - 16}" y="66" text-anchor="end" style="font-size:15px">100</text>
+        <text x="${Math.min(W - 60, Math.max(60, x(t.cible)))}" y="12" text-anchor="middle" style="font-size:15px; fill:var(--gold)">cible ${fmt1(t.cible)}</text></svg>`;
+    }
+    function renderBeaute(apresCoup) {
+      const n = etat.tours.length, B = $("#sgBoard");
+      B.innerHTML = `<div class="pd-score"><div><small>Manche</small><b>${Math.min(n + 1, etat.manches)}</b></div><div class="pd-tour">${etat.fini ? "Partie terminée" : "sur " + etat.manches}</div><div><small>Manches gagnées</small><b>${etat.tours.filter((t) => t.gagne).length}</b></div></div>
+        ${etat.fini ? "" : `<div class="sg-saisie" style="margin-top:12px"><label for="sgNum">Votre nombre, de 0 à 100<input class="sg-num" id="sgNum" type="number" inputmode="numeric" min="0" max="100" step="1" placeholder="0 à 100" aria-describedby="sgErr"></label><button type="button" class="sg-go" id="sgGo" disabled>Jouer</button></div><p class="sg-err" id="sgErr" aria-live="off"></p>`}
+        ${n ? `<div class="sg-hist">${etat.tours.map((t, i) => `<p>Manche ${i + 1}. Vous ${t.moi}, moyenne ${fmt1(t.moyenne)}, cible ${fmt1(t.cible)}${t.gagne ? ", <b>vous gagnez</b>" : `, nombre gagnant ${t.meilleur}`}.</p>`).join("")}</div>${points(etat.tours[n - 1])}` : ""}`;
+      const go = $("#sgGo");
+      if (go) {
+        const inp = $("#sgNum");
+        const valide = () => { const s = inp.value.trim(), v = Number(s.replace(",", ".")); return s !== "" && isFinite(v) && v >= 0 && v <= 100; };
+        const maj = () => { const ok = valide(); go.disabled = !ok; $("#sgErr").textContent = inp.value.trim() && !ok ? "Écrivez un nombre entre 0 et 100." : ""; };
+        const jouerX = () => { if (!valide()) { maj(); live("Écrivez un nombre entre 0 et 100."); return; } etat = J.beaute.jouer(etat, inp.value.replace(",", ".")); render(true); };
+        inp.addEventListener("input", maj); go.onclick = jouerX; inp.addEventListener("keydown", (e) => { if (e.key === "Enter") jouerX(); });
+      }
+      if (!n) { $("#sgTxt").innerHTML = "Pensez aux autres joueurs. Que vont-ils écrire, et que pensent-ils que vous allez écrire ?"; return; }
+      const t = etat.tours[n - 1];
+      const dernier = `Manche ${n}. La moyenne est de ${fmt1(t.moyenne)}, donc la cible est de ${fmt1(t.cible)}. ${t.gagne ? "Vous êtes le plus proche." : `Vous étiez à ${fmt1(t.ecart)} de la cible.`}`;
+      $("#sgTxt").innerHTML = dernier;
+      if (!etat.fini) { live(dernier); if (apresCoup) { const i = $("#sgNum"); if (i) i.focus({ preventScroll: true }); } return; }
+      finir(`<p><b>Partie terminée.</b> De manche en manche, la cible baisse, ${etat.tours.map((x) => fmt1(x.cible)).join(", puis ")}. Les joueurs simulés anticipent de zéro à trois étapes, à la manière des niveaux de raisonnement décrits par les chercheurs. Niveau 0, environ 50. Niveau 1, les deux tiers de 50, environ 33. Niveau 2, environ 22. Ces joueurs sont une illustration, pas une mesure.</p>
+        <p>Si chacun pousse le raisonnement jusqu’au bout, tout le monde écrit 0, le seul équilibre du jeu. En pratique, la première manche est loin de 0, et c’est en rejouant que les nombres descendent. Gagner, ce n’est pas trouver la réponse « juste », c’est deviner jusqu’où les autres raisonnent.</p>`, apresCoup);
+    }
+
+    /* ----- Ultimatum ----- */
+    function renderUltimatum(apresCoup) {
+      const n = etat.tours.length, B = $("#sgBoard"), U = J.ultimatum;
+      const roleBtns = `<div class="sg-seg sg-roles" role="group" aria-label="Votre rôle" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button type="button" data-role="proposeur" aria-pressed="${role === "proposeur"}">Vous proposez</button><button type="button" data-role="repondant" aria-pressed="${role === "repondant"}">Vous répondez</button></div>`;
+      const total = etat.tours.reduce((s, t) => s + (role === "proposeur" ? t.gainMoyen : t.gain), 0);
+      let corps = "";
+      if (!etat.fini && role === "proposeur") corps = `<p class="sg-q">Manche ${n + 1} sur ${etat.manches}. Sur 10 points, combien offrez-vous à l’autre ?</p><div class="sg-offres">${Array.from({ length: 11 }, (_, o) => `<button type="button" data-offre="${o}" aria-label="Offrir ${o} point${o > 1 ? "s" : ""} sur 10">${o}</button>`).join("")}</div>`;
+      if (!etat.fini && role === "repondant") { const o = U.offreSuivante(etat); corps = `<p class="sg-q">Manche ${n + 1} sur ${etat.manches}. On vous offre <b>${o} point${o > 1 ? "s" : ""}</b> sur 10, l’autre garde ${10 - o}.</p><div class="pd-btns"><button type="button" class="pd-b pd-c" id="sgOui">Accepter</button><button type="button" class="pd-b pd-t" id="sgNon">Refuser</button></div>`; }
+      const hist = n ? `<div class="sg-hist">${etat.tours.map((t, i) => role === "proposeur"
+        ? `<p>Manche ${i + 1}. Vous offrez ${t.offre}. ${t.oui} répondants sur 10 acceptent. Gain moyen ${pt(t.gainMoyen)}.</p>`
+        : `<p>Manche ${i + 1}. Offre de ${t.offre}, vous ${t.accepte ? "acceptez" : "refusez"}, vous gagnez ${pt(t.gain)}.</p>`).join("")}</div>` : "";
+      B.innerHTML = `${roleBtns}<div class="pd-score"><div><small>Vos points</small><b>${fmt1(total)}</b></div><div class="pd-tour">${etat.fini ? "Partie terminée" : "Manche " + (n + 1)}</div><div><small>Manches</small><b>${n}</b></div></div>${corps}${hist}`;
+      B.querySelectorAll("[data-role]").forEach((b) => (b.onclick = () => { role = b.dataset.role; nouvelle(); }));
+      B.querySelectorAll("[data-offre]").forEach((b) => (b.onclick = () => { etat = U.jouer(etat, +b.dataset.offre); render(true); }));
+      if ($("#sgOui")) { $("#sgOui").onclick = () => { etat = U.jouer(etat, true); render(true); }; $("#sgNon").onclick = () => { etat = U.jouer(etat, false); render(true); }; }
+      if (!n) { $("#sgTxt").innerHTML = role === "proposeur" ? "Un répondant qui ne pense qu’à son gain accepterait même 1 point, puisque c’est mieux que rien. Et vous, à sa place, que feriez-vous ?" : "Refuser vous coûte des points, mais en fait aussi perdre à l’autre. Que faites-vous face à une offre que vous trouvez injuste ?"; return; }
+      const t = etat.tours[n - 1];
+      const dernier = role === "proposeur" ? `Vous avez offert ${t.offre}. ${t.oui} répondants simulés sur 10 acceptent, votre gain moyen est de ${pt(t.gainMoyen)}.` : `Vous avez ${t.accepte ? "accepté" : "refusé"} une offre de ${t.offre}.`;
+      $("#sgTxt").innerHTML = dernier;
+      if (!etat.fini) { live(dernier); if (apresCoup) { const b = $("#sgBoard [data-offre], #sgOui"); if (b) b.focus({ preventScroll: true }); } return; }
+      if (role === "proposeur") {
+        const meilleur = Array.from({ length: 11 }, (_, o) => ({ o, g: (10 - o) * U.repondants(o, 10) / 10 })).reduce((m, x) => (x.g > m.g ? x : m));
+        finir(`<p><b>Partie terminée.</b> Sur ${etat.manches} manches, vos gains moyens cumulés font ${pt(total)}.</p>
+          <p>Avec ces répondants simulés, l’offre la plus rentable en moyenne est de ${meilleur.o} points, pour un gain moyen de ${pt(meilleur.g)}. Offrir trop peu fait souvent refuser, offrir beaucoup coûte cher. Ces répondants sont une illustration, pas une mesure.</p>
+          <p>La théorie qui ne retient que le gain prévoit une offre minimale, acceptée faute de mieux. En laboratoire, les offres les plus fréquentes se situent entre 40 et 50 % de la somme, et les offres basses sont souvent refusées. Si les vrais proposeurs offrent souvent un peu plus que l’offre la plus rentable, c’est par prudence face au refus, et souvent par souci d’équité.</p>`, apresCoup);
+      } else {
+        const refus = etat.tours.filter((t) => !t.accepte), perdu = refus.reduce((s, t) => s + t.offre, 0);
+        finir(`<p><b>Partie terminée.</b> Vous avez gagné ${pt(total)}. ${refus.length ? `En refusant ${refus.length} offre${refus.length > 1 ? "s" : ""}, vous avez renoncé à ${pt(perdu)}, et privé l’autre de sa part.` : "Vous avez tout accepté, comme le prévoit la théorie qui ne retient que le gain."}</p>
+          <p>Refuser une offre basse coûte au répondant, mais punit le proposeur. Beaucoup de gens le font quand même, ce qui suggère que l’équité compte à côté du gain, du moins quand la somme en jeu reste modeste. C’est aussi pour cela que les proposeurs offrent rarement très peu.</p>`, apresCoup);
+      }
+    }
+
+    /* ----- Coordination ----- */
+    function renderCoordination(apresCoup) {
+      const n = etat.tours.length, B = $("#sgBoard"), C = J.coordination, Q = C.QUESTIONS;
+      const score = etat.tours.reduce((s, t) => s + t.part, 0);
+      const q = !etat.fini ? Q[n] : null;
+      B.innerHTML = `<div class="pd-score"><div><small>Question</small><b>${Math.min(n + 1, Q.length)}</b></div><div class="pd-tour">${etat.fini ? "Partie terminée" : "sur " + Q.length}</div><div><small>Accord moyen</small><b>${n ? Math.round((score / n) * 100) + "%" : "–"}</b></div></div>
+        ${q ? `<p class="sg-q">${q.q}</p><div class="sg-opts">${q.o.map((o, i) => `<button type="button" data-opt="${i}">${o}</button>`).join("")}</div>` : ""}
+        ${n ? `<div class="sg-hist">${etat.tours.map((t, i) => { const qq = Q[i]; return qq.compatible ? `<p>${i + 1}. Vous demandez ${qq.o[t.choix]}. ${t.pareil} partenaires sur ${t.sur} ont fait une demande compatible avec la vôtre.</p>` : `<p>${i + 1}. Vous, « ${qq.o[t.choix]} ». ${t.pareil} partenaires sur ${t.sur} ont fait le même choix.</p>`; }).join("")}</div>` : ""}`;
+      B.querySelectorAll("[data-opt]").forEach((b) => (b.onclick = () => { etat = C.jouer(etat, +b.dataset.opt); render(true); }));
+      if (!n) { $("#sgTxt").innerHTML = "Il n’y a pas de bonne réponse en soi. La bonne réponse est celle que l’autre choisira aussi."; return; }
+      const t = etat.tours[n - 1], qq = Q[n - 1];
+      const dernier = qq.compatible
+        ? `${t.pareil} partenaires simulés sur ${t.sur} ont fait une demande qui, ajoutée à vos ${qq.o[t.choix]}, ne dépasse pas 100. Leur demande la plus fréquente était ${qq.o[t.plusFrequent]}.`
+        : `${t.pareil} partenaires simulés sur ${t.sur} ont aussi choisi « ${qq.o[t.choix]} ». Leur choix le plus fréquent était « ${qq.o[t.plusFrequent]} ».`;
+      $("#sgTxt").innerHTML = dernier;
+      if (!etat.fini) { live(dernier); if (apresCoup) { const b = $("#sgBoard [data-opt]"); if (b) b.focus({ preventScroll: true }); } return; }
+      finir(`<p><b>Partie terminée.</b> En moyenne, ${Math.round((score / n) * 100)} % des partenaires simulés vous auraient fait gagner, en répondant comme vous ou, pour le partage, par une demande compatible. Si chacun avait répondu au hasard, la chance de tomber d’accord serait d’une sur deux pour pile ou face, et d’une sur dix pour le nombre.</p>
+        <p>À la question du partage, il suffit que les deux demandes ne dépassent pas 100. Demander 30 ou 40 est plus sûr, mais rapporte moins. Le partage égal attire parce que chacun pense que l’autre y pensera aussi.</p>
+        <p>Thomas Schelling a montré en 1960 que les gens s’accordent bien plus souvent que le hasard, sur une réponse qui paraît évidente à tous, un « point focal ». Dans ses petites enquêtes, menées en anglais, la plupart choisissaient « face » (heads, qui vient en premier dans « heads or tails »), presque tous midi, et une majorité le guichet d’information de la gare Grand Central à New York. Les partenaires simulés imitent ce comportement, leurs réponses sont une illustration, pas une mesure.</p>`, apresCoup);
+    }
+
+    function render(apresCoup) {
+      if (jeu === "beaute") renderBeaute(apresCoup);
+      if (jeu === "ultimatum") renderUltimatum(apresCoup);
+      if (jeu === "coordination") renderCoordination(apresCoup);
+    }
+    stage.querySelectorAll("[data-sg]").forEach((b) => (b.onclick = () => choisir(b.dataset.sg)));
+    $("#sgNew").onclick = nouvelle;
+    choisir("beaute");
+    return null;
+  }
+
   const LABS = [
     { t: "Offre et demande", s: "Pourquoi les prix bougent", f: labSD },
     { t: "Multiplicateur", s: "L’effet d’une dépense publique", f: labMult },
@@ -603,7 +753,8 @@
     { t: "Marché émergent", s: "Un marché sans chef d’orchestre", f: labMarket },
     { t: "Tragédie des communs", s: "Le lac partagé", f: labCommons },
     { t: "Planche à billets", s: "Monnaie et inflation", f: labMoney },
-    { t: "Dilemme du prisonnier", s: "Coopérer ou trahir ?", f: labPD }
+    { t: "Dilemme du prisonnier", s: "Coopérer ou trahir ?", f: labPD },
+    { t: "Jeux de stratégie", s: "Beauté, ultimatum, coordination", f: labStrat }
   ];
   let courant = 0;
   function show(i) {

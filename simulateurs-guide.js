@@ -224,7 +224,48 @@
           reponse: "Vous gagnez 32 points, votre adversaire 27. Au dernier tour, plus personne ne peut punir une trahison, et trahir devient tentant. Mais si chacun le prévoit, l’avant-dernier tour devient à son tour le dernier où la coopération compte, et le raisonnement peut remonter jusqu’au premier tour. En laboratoire, quand la fin est connue, la coopération chute souvent dans les derniers tours, rarement dès le premier (Selten et Stoecker, 1986). C’est pourquoi la fin incertaine des relations réelles aide à coopérer." }],
       retenir: "Sur un seul tour, trahir rapporte toujours plus, et deux joueurs qui raisonnent ainsi finissent moins bien lotis que s’ils avaient coopéré. Quand le jeu se répète sans fin connue, coopérer peut devenir rentable si la relation a de bonnes chances de continuer, car une trahison appelle des représailles.",
       limites: "Les adversaires suivent des règles fixes et ne se parlent pas. Les gains sont des points, pas de l’argent ni de la prison. Dans la réalité, on choisit aussi avec qui jouer, on peut se parler, se promettre, se fâcher ou pardonner, et la confiance compte autant que le calcul.",
-      liens: ["c:dilemme-prisonnier", "c:jeux-repetes", "c:equilibre-nash", "q:cooperation"] }
+      liens: ["c:dilemme-prisonnier", "c:jeux-repetes", "c:equilibre-nash", "q:cooperation"] },
+
+    /* ---------- 8. Jeux de stratégie : concours de beauté, ultimatum, coordination ---------- */
+    { question: "Comment décide-t-on quand le bon choix dépend de ce que les autres vont choisir ?",
+      intro: "Trois petits jeux, chacun en quelques minutes. Dans le concours de beauté, il faut deviner ce que les autres devinent. Dans l’ultimatum, il faut partager sans se faire refuser. Dans le jeu de coordination, il faut se retrouver sans se parler. Les autres joueurs sont simulés, toujours de la même façon, pour que chaque expérience soit reproductible.",
+      voir: [
+        "<b>Les trois boutons du haut</b> : ils choisissent le jeu. Chaque jeu repart de zéro.",
+        "<b>Les deux grands chiffres</b> : la manche ou la question en cours, et votre résultat jusque-là.",
+        "<b>Le concours de beauté</b> : la règle de 0 à 100 montre les nombres des joueurs simulés en gris, le vôtre en vert et la cible en or.",
+        "<b>L’ultimatum</b> : comme proposeur, vous voyez combien de 10 répondants simulés acceptent votre offre. Comme répondant, vous acceptez ou refusez les offres qu’on vous fait.",
+        "<b>À la fin de chaque jeu</b> : un bilan explique ce que la théorie prévoit et ce qu’on observe en général."],
+      comment: "lancez une expérience ci-contre, ou choisissez un jeu et jouez. Au concours de beauté, tapez un nombre puis « Jouer ». À l’ultimatum, choisissez votre rôle, puis une offre ou une réponse. Au jeu de coordination, touchez une réponse.",
+      mots: [
+        ["Concours de beauté", "Le nom vient de Keynes (1936), qui comparait la Bourse à un concours où l’on gagne en choisissant le visage que les autres trouveront le plus joli, pas celui qu’on préfère soi-même."],
+        ["Niveau de raisonnement", "Le nombre d’étapes « je pense que tu penses que… » qu’un joueur fait avant de choisir. Niveau 0, il ne pense pas aux autres. Niveau 1, il pense que les autres sont de niveau 0, et ainsi de suite."],
+        ["Équilibre", "Une situation où personne n’a intérêt à changer seul de choix. Au concours de beauté des deux tiers, le seul équilibre est que tout le monde écrive 0."],
+        ["Jeu de l’ultimatum", "Un joueur propose un partage, l’autre accepte ou refuse. S’il refuse, personne ne gagne rien."],
+        ["Point focal", "Une réponse qui paraît évidente à tous, et qui permet de s’accorder sans se parler. L’idée vient de Thomas Schelling (1960)."]],
+      exps: [
+        { titre: "Écrire 50 au concours de beauté", pred: {"q": "Vous écrivez 50, le nombre du milieu. La cible des deux tiers de la moyenne sera…", "o": ["nettement en dessous de 50", "proche de 50, à quelques points", "au-dessus de 50"], "c": 0},
+          consigne: "Concours de beauté, première manche. Vous écrivez 50.",
+          faire: [["click", '[data-sg="beaute"]'], ["set", "sgNum", 50], ["click", "#sgGo"]],
+          question: "Pourquoi 50 ne peut-il presque jamais gagner ?",
+          reponse: "La moyenne est d’environ 32, la cible d’environ 21. Même si tout le monde écrivait 100, la cible ne dépasserait pas 67. Les joueurs qui anticipent les autres descendent donc sous 50, puis sous 33, puis plus bas encore. En laboratoire, la première manche reste pourtant loin de 0, avec une moyenne autour de 37 dans les expériences de Rosemarie Nagel (1995)." },
+        { titre: "Offrir très peu à l’ultimatum", pred: {"q": "Vous offrez 1 point sur 10. En moyenne, vous gagnerez…", "o": ["plus qu’en offrant la moitié", "moins qu’en offrant la moitié", "autant qu’en offrant la moitié"], "c": 1},
+          consigne: "Ultimatum, vous proposez. Vous offrez 1 point et gardez 9 pour vous.",
+          faire: [["click", '[data-sg="ultimatum"]'], ["click", '[data-role="proposeur"]'], ["click", '[data-offre="1"]']],
+          question: "Pourquoi garder 9 points rapporte-t-il moins, en moyenne, que garder 5 ?",
+          reponse: "Seuls 5 répondants simulés sur 10 acceptent, et votre gain moyen tombe à 4,5 points. En offrant 5, tous acceptent, et vous gagnez 5. Un répondant qui ne pense qu’à son gain accepterait 1 point, mais beaucoup de vrais répondants refusent une offre qu’ils jugent injuste, quitte à tout perdre. Face à ces répondants simulés, l’offre la plus rentable se situe pourtant entre les deux, autour de 4 points. Ces répondants simulés suivent des ordres de grandeur observés en laboratoire, ce ne sont pas des mesures." },
+        { titre: "Refuser une offre basse à l’ultimatum", pred: {"q": "Vous acceptez une offre de 5, puis vous refusez une offre de 2. Au refus, qui perd le plus de points ?", "o": ["le proposeur, qui perd 8 points", "vous, qui renoncez à 2 points", "personne, les points sont rendus"], "c": 0},
+          consigne: "Ultimatum, vous répondez. Vous acceptez l’offre de 5, puis vous refusez l’offre de 2.",
+          faire: [["click", '[data-sg="ultimatum"]'], ["click", '[data-role="repondant"]'], ["click", "#sgOui"], ["click", "#sgNon"]],
+          question: "Pourquoi refuser une offre basse peut-il avoir du sens ?",
+          reponse: "En refusant 2 points, vous renoncez à 2 points, mais le proposeur perd les 8 qu’il voulait garder. Le refus punit le proposeur, à vos frais. Beaucoup de répondants le font devant une offre jugée injuste, et les proposeurs le savent, ce qui les pousse à offrir davantage. Quand la somme en jeu devient très grande, les refus se font toutefois plus rares (Andersen et ses collègues, 2011)." },
+        { titre: "Se retrouver sans se parler", pred: {"q": "Vous répondez « face », puis « midi » pour l’heure du rendez-vous. Pour midi, combien de partenaires simulés sur 30 feront pareil ?", "o": ["environ 6, comme au hasard", "environ la moitié", "presque tous les trente"], "c": 1},
+          consigne: "Jeu de coordination. Vous répondez « face », puis « midi ».",
+          faire: [["click", '[data-sg="coordination"]'], ["click", '[data-opt="1"]'], ["click", '[data-opt="2"]']],
+          question: "Pourquoi s’accorde-t-on plus souvent que le hasard ?",
+          reponse: "18 partenaires sur 30 ont choisi « face », et 16 ont choisi midi, alors que le hasard en donnerait 6 parmi cinq heures possibles. Certaines réponses paraissent évidentes à tous, comme midi ou la gare. Thomas Schelling les appelle des points focaux. Les conventions, comme le côté de la route, jouent le même rôle à l’échelle d’un pays." }],
+      retenir: "Quand le bon choix dépend de celui des autres, il faut deviner ce qu’ils vont faire, et ce qu’ils pensent que vous allez faire. La théorie trouve des équilibres, mais les vrais joueurs raisonnent rarement jusqu’au bout, tiennent à l’équité et s’accordent souvent sur une réponse qui saute aux yeux.",
+      limites: "Les joueurs simulés suivent des règles fixes, inspirées d’ordres de grandeur observés en laboratoire, mais ils ne réagissent pas comme de vraies personnes. Les gains sont des points, pas de l’argent. En classe, avec de vrais élèves, les résultats changent d’un groupe à l’autre.",
+      liens: ["c:coordination", "c:ultimatum", "c:equilibre-nash", "q:cooperation"] }
   ];
 
   /* ---------- Affichage ---------- */

@@ -270,7 +270,8 @@
         else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
       }
     });
-    window.addEventListener("resize", () => { if (!panel.hidden && window.innerWidth > 720) open(false); });
+    /* le menu téléphone sert jusqu’à 1000 px de large, comme dans le CSS */
+    window.addEventListener("resize", () => { if (!panel.hidden && !matchMedia("(max-width: 1000px)").matches) open(false); });
   })();
   /* ŒconoChat : un point attire l’œil tant que le visiteur ne l’a pas ouvert */
   /* hauteur réelle de l’en-tête collant (plus haute sur téléphone, où la navigation passe sur une seconde ligne) */
