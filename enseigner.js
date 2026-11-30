@@ -1,5 +1,5 @@
 /* Œconomia — page « Enseigner avec Œconomia »
-   Trois séquences prêtes à l’emploi (secondaire II), des idées d’activités par outil, le mode d’emploi des exercices,
+   Trois séquences prêtes à l’emploi, des idées d’activités par outil, le mode d’emploi des exercices,
    un tableau de correspondance par thème et les règles d’usage de l’IA.
    Les fiches élèves (Word) sont dans fiches-enseignants.js, chargé au premier téléchargement. */
 (function () {
@@ -10,9 +10,9 @@
     { id: "prix", titre: "Comment se forment les prix ?", duree: "90 minutes, ou deux fois 45", fiche: "oeconomia-fiche-prix.docx",
       notions: "offre, demande, équilibre, choc d’offre et de demande, incidence d’une taxe",
       objectif: "À la fin, les élèves expliquent une variation de prix en disant quelle courbe a bougé, et pourquoi.",
-      conseil: "Je ne montre jamais le graphique en premier. Je pose la question des fraises, je laisse la classe se disputer deux minutes, et seulement ensuite on ouvre le simulateur. Le graphique arrive alors comme une réponse, pas comme un objet à apprendre.",
+      conseil: "Ne montrez pas le graphique en premier. Posez la question des fraises, laissez la classe en débattre deux minutes, et seulement ensuite ouvrez le simulateur. Le graphique arrive alors comme une réponse, pas comme un objet à apprendre.",
       deroule: [
-        ["10 min", "Accroche", "« Pourquoi les fraises coûtent-elles moins cher en juin ? » Chacun écrit son explication (fiche, partie 1), puis trois ou quatre élèves la lisent. Je note au tableau les mots qui reviennent, sans corriger."],
+        ["10 min", "Accroche", "« Pourquoi les fraises coûtent-elles moins cher en juin ? » Chacun écrit son explication (fiche, partie 1), puis trois ou quatre élèves la lisent. Notez au tableau les mots qui reviennent, sans corriger."],
         ["30 min", "Prédire, puis tester", `Par deux, sur le ${L("#labo", "simulateur Offre et demande", 'data-lab="0"')}. Pour chacune des trois expériences guidées, les élèves écrivent leur prédiction <b>avant</b> de cliquer. C’est la règle du jeu, et c’est ce qui les fait réfléchir.`],
         ["15 min", "Mise en commun", "Qui s’est trompé, et sur quoi ? L’expérience de la taxe surprend presque toujours : la classe pense que « le vendeur la répercute entièrement ». On regarde les chiffres ensemble."],
         ["20 min", "Un cas réel", `Chaque groupe choisit un cas (loyers, billets d’avion, masques de 2020) et trace son schéma. Pour ceux qui avancent vite : la notice ${L("#c-externalite", "Externalité")}, pour voir un cas où le prix ne dit pas tout.`],
@@ -26,11 +26,11 @@
     { id: "inflation", titre: "D’où vient l’inflation ?", duree: "90 minutes, ou deux fois 45", fiche: "oeconomia-fiche-inflation.docx",
       notions: "monnaie, théorie quantitative (M × V = P × Q), sous-emploi, nominal et réel, pouvoir d’achat",
       objectif: "À la fin, les élèves savent dire dans quels cas créer de la monnaie fait monter les prix, et calculer une hausse réelle.",
-      conseil: "Le piège de cette séance, c’est de laisser croire qu’il y a une seule bonne explication. Je la construis au contraire comme une enquête à trois suspects : la monnaie, le sous-emploi, la vitesse de circulation. Friedman et Keynes deviennent alors deux enquêteurs qui ne regardent pas le même indice.",
+      conseil: "Le piège de cette séance, c’est de laisser croire qu’il y a une seule bonne explication. Mieux vaut la construire comme une enquête à trois suspects, la monnaie, le sous-emploi et la vitesse de circulation. Friedman et Keynes deviennent alors deux enquêteurs qui ne regardent pas le même indice.",
       deroule: [
         ["10 min", "Accroche", "« Si la banque centrale doublait demain la quantité de monnaie, que se passerait-il ? » Vote à main levée : tout double, rien ne change, ça dépend. On garde le résultat du vote au tableau."],
         ["30 min", "Prédire, puis tester", `Par deux, sur le ${L("#labo", "simulateur Planche à billets", 'data-lab="5"')}. Trois situations, trois prédictions écrites avant de cliquer. Le prix du café sert de fil rouge : tout le monde comprend un café à 9 francs.`],
-        ["15 min", "Mise en commun", `On revient au vote du début. La bonne réponse était « ça dépend », et les élèves savent maintenant de quoi. Je présente alors Friedman en deux phrases (${L("#eco-friedman", "sa fiche")}) et l’argument de Keynes.`],
+        ["15 min", "Mise en commun", `On revient au vote du début. La bonne réponse était « ça dépend », et les élèves savent maintenant de quoi. Présentez alors Friedman en deux phrases (${L("#eco-friedman", "sa fiche")}) et l’argument de Keynes.`],
         ["20 min", "Calculer", `Nominal ou réel : l’exercice du salaire de Léa (fiche, partie 4), avec la fiche de méthode ${L("#methode-reel", "Passer du nominal au réel")} pour ceux qui bloquent.`],
         ["15 min", "Débat et trace écrite", `Pour finir, cinq minutes sur le duel ${L("#controverses", "Summers contre Krugman", 'data-debat="summers-krugman"')} : en 2021, l’inflation serait-elle passagère ? Puis chacun complète la partie 5. Pour s’entraîner : ${L("#ex-monnaie-1", "exercices Monnaie et inflation, niveau Découverte")}.`]],
       reponses: [
@@ -42,11 +42,11 @@
     { id: "crises", titre: "Pourquoi les crises reviennent-elles ?", duree: "90 minutes, ou deux fois 45", fiche: "oeconomia-fiche-crises.docx",
       notions: "bulle spéculative, crédit et effet de levier, instabilité financière (Minsky), relance ou purge",
       objectif: "À la fin, les élèves reconnaissent les cinq phases d’une bulle et défendent une position sur ce qu’il faut faire après un krach.",
-      conseil: "Je demande aux élèves de deviner la phase suivante avant de cliquer. Dès la deuxième crise, ils y arrivent presque tous, et c’est exactement ce que je veux qu’ils retiennent : si eux peuvent prévoir la suite, pourquoi les contemporains ne l’ont-ils pas vue ?",
+      conseil: "Demandez aux élèves de deviner la phase suivante avant de cliquer. Dès la deuxième crise, presque tous y arrivent, et c’est ce qu’il faut leur faire remarquer. Si eux peuvent prévoir la suite, pourquoi les contemporains ne l’ont-ils pas vue ?",
       deroule: [
         ["10 min", "Accroche", "« Pourquoi des milliers de gens achètent-ils un bien dont le prix a déjà triplé ? » Réponse écrite (fiche, partie 1). En général, quelqu’un cite une cryptomonnaie ou des baskets : c’est le bon point de départ."],
         ["30 min", "Enquêter", `Sur la page ${L("#crises", "Crises", 'data-crisis="krach29"')}, les élèves suivent le krach de 1929 phase par phase, puis la ${L("#crises", "crise des subprimes", 'data-crisis="subprimes"')}. Ils résument chaque phase en une phrase dans le tableau.`],
-        ["15 min", "Mise en commun", `Les points communs : une nouveauté qui justifie l’optimisme, du crédit facile, puis des ventes forcées. J’introduis ici l’idée de Minsky, « la stabilité engendre l’instabilité » (${L("#c-instabilite-financiere", "la notice")}).`],
+        ["15 min", "Mise en commun", `Les points communs : une nouveauté qui justifie l’optimisme, du crédit facile, puis des ventes forcées. C’est le moment d’introduire l’idée de Minsky, « la stabilité engendre l’instabilité » (${L("#c-instabilite-financiere", "la notice")}).`],
         ["25 min", "Débattre", `La classe se sépare en deux camps et prépare ses arguments avec le duel ${L("#controverses", "Keynes contre Hayek", 'data-debat="keynes-hayek"')}, dont chaque réplique est sourcée. Dix minutes de préparation, dix de débat, puis vote.`],
         ["10 min", "Trace écrite", `Chacun écrit sa position en trois lignes (fiche, partie 4) et complète la partie 5. Pour aller plus loin : le dossier ${L("#q-crises", "Pourquoi les crises ?")}.`]],
       reponses: [
@@ -54,7 +54,7 @@
         "Le crédit : pendant l’essor, il permet d’acheter davantage et fait monter les prix ; à la panique, il oblige à vendre pour rembourser, ce qui accélère la chute.",
         "Minsky : après des années calmes, prêteurs et emprunteurs prennent plus de risques, parce que rien de grave n’est arrivé. Le système devient fragile au moment où il paraît le plus sûr.",
         "Keynes : la demande s’effondre et ne se rétablit pas seule ; l’État doit dépenser pour relancer. Hayek : la crise corrige des investissements mal orientés par un crédit trop facile ; relancer prolonge le mal.",
-        "Il n’y a pas de bonne position : j’évalue l’argument, pas le camp."] },
+        "Il n’y a pas de bonne position. On évalue l’argument, pas le camp."] },
   ];
 
   /* ----- Jeux en classe : la structure accueille les huit jeux du plan.
@@ -65,7 +65,7 @@
       objectif: "À la fin, les élèves expliquent pourquoi deux joueurs qui gagneraient à coopérer finissent souvent par se trahir, et ce qui permet à la coopération de tenir.",
       materiel: "Une feuille de score par paire (à imprimer ci-dessous, ou une simple feuille quadrillée). Pour chaque élève, deux petits papiers marqués « C » et « T », ou un bout de papier qu’on cache sous la main. Un vidéoprojecteur pour le tableau de classe, si vous en avez un.",
       organisation: "<b>Nombre impair.</b> L’élève qui reste tient le tableau de classe, compte les mains et saisit les chiffres. Il peut aussi jouer contre vous. Jouez alors donnant-donnant sans le dire, et révélez-le au débriefing. <b>Grande classe.</b> Au-delà de quinze paires, désignez un responsable par rangée, qui compte les mains de sa rangée et vous donne les trois nombres.",
-      conseil: "Je ne dis pas combien de manches il y aura dans la première partie, et la feuille compte plus de lignes que de manches. Dans la deuxième partie, j’annonce cinq manches, et la classe voit souvent la coopération baisser à la fin. C’est la meilleure entrée dans le raisonnement à rebours.",
+      conseil: "Ne dites pas combien de manches compte la première partie, la feuille a d’ailleurs plus de lignes que de manches. Dans la deuxième partie, annoncez cinq manches. La classe voit souvent la coopération baisser à la fin. C’est la meilleure entrée dans le raisonnement à rebours.",
       consignes: [
         "Vous jouez par deux, sans vous parler pendant toute la partie.",
         "À chaque manche, chacun prépare son choix en secret, « C » pour coopérer ou « T » pour trahir, puis vous le montrez en même temps. Ensuite, vous cochez les deux choix sur la feuille.",
@@ -73,10 +73,10 @@
         "Le but est de gagner le plus de points possible pour vous-même. Il ne s’agit pas de battre votre partenaire.",
         "Notez vos points à chaque manche. Je ne vous dis pas combien de manches il y aura. La feuille compte plus de lignes que de manches, arrêtez-vous quand je l’annonce."],
       deroule: [
-        ["5 min", "Mise en place", "Les élèves se mettent par deux et reçoivent une feuille de score et leurs papiers « C » et « T ». Je lis les consignes et je projette le tableau des gains. Je vérifie avec un exemple que tout le monde a compris qui gagne quoi."],
-        ["12 min", "Première partie, fin cachée", "Huit à dix manches, sans annoncer la fin. À chaque manche, les deux joueurs choisissent en secret, montrent leur choix en même temps et notent leurs points. Puis un seul joueur par paire, le joueur A, lève la main à l’appel. Combien de paires ont coopéré toutes les deux ? Combien n’ont qu’un seul coopérateur ? Combien ont trahi toutes les deux ? Je reporte ces trois nombres dans le tableau de classe."],
+        ["5 min", "Mise en place", "Les élèves se mettent par deux et reçoivent une feuille de score et leurs papiers « C » et « T ». Lisez les consignes et projetez le tableau des gains. Vérifiez avec un exemple que tout le monde a compris qui gagne quoi."],
+        ["12 min", "Première partie, fin cachée", "Huit à dix manches, sans annoncer la fin. À chaque manche, les deux joueurs choisissent en secret, montrent leur choix en même temps et notent leurs points. Puis un seul joueur par paire, le joueur A, lève la main à l’appel. Combien de paires ont coopéré toutes les deux ? Combien n’ont qu’un seul coopérateur ? Combien ont trahi toutes les deux ? Reportez ces trois nombres dans le tableau de classe."],
         ["5 min", "Regarder le graphique", "On regarde ensemble la part des coups « Coopérer », manche par manche, et le gain moyen par élève, comparé aux 3 points de la coopération générale et au point unique de la trahison générale."],
-        ["8 min", "Deuxième partie, fin annoncée", "Je change les partenaires, j’annonce cinq manches et je passe le tableau de classe en « Partie 2 ». La première partie reste enregistrée. On joue et je reporte les chiffres comme avant."],
+        ["8 min", "Deuxième partie, fin annoncée", "Changez les partenaires, annoncez cinq manches et passez le tableau de classe en « Partie 2 ». La première partie reste enregistrée. On joue et vous reportez les chiffres comme avant."],
         ["10 min", "Débriefing", "Les questions ci-dessous, en commençant par « Qui a gagné le plus ? ». Le graphique montre les deux parties côte à côte."],
         ["5 min", "Trace écrite", `Chaque élève écrit en deux phrases pourquoi la coopération est fragile, et ce qui l’aide à tenir. On compare avec l’essentiel de la notice « Dilemme du prisonnier ». Pour une séance de 30 minutes, supprimez la deuxième partie et la question 4 du débriefing.`]],
       variantes: [
@@ -99,18 +99,18 @@
       objectif: "À la fin, les élèves expliquent pourquoi il faut anticiper ce que les autres anticipent, et pourquoi le résultat d’une vraie classe s’éloigne de ce que prévoit la théorie.",
       materiel: "Des bulletins à découper (à imprimer ci-dessous) ou de petits papiers, un par élève et par manche. Une page donne douze bulletins, comptez trois pages par manche pour 25 élèves. Un vidéoprojecteur pour le tableau de classe, si vous en avez un. La fiche élève Word se distribue après le jeu.",
       organisation: "<b>Nombre impair.</b> Aucun problème, chacun joue pour soi. <b>Grande classe.</b> Deux élèves ramassent les bulletins et vous dictent les nombres, ou les tapent eux-mêmes dans le tableau de classe. Une liste collée depuis un tableur fonctionne aussi.",
-      conseil: "Je ne dis rien de la stratégie avant la première manche. Je projette seulement la moyenne, la cible et le nombre gagnant, puis on rejoue aussitôt. En général, les nombres descendent à la manche suivante, et la classe découvre d’elle-même qu’il faut anticiper les autres.",
+      conseil: "Ne dites rien de la stratégie avant la première manche. Projetez seulement la moyenne, la cible et le nombre gagnant, puis faites rejouer aussitôt. En général, les nombres descendent à la manche suivante, et la classe découvre d’elle-même qu’il faut anticiper les autres.",
       consignes: [
         "Écrivez un nombre entier entre 0 et 100, sans le montrer à personne.",
         "Je calcule la moyenne de tous les nombres de la classe, puis les deux tiers de cette moyenne. C’est la cible.",
         "Gagne celui ou celle dont le nombre est le plus près de la cible. En cas d’égalité, les gagnants se partagent la victoire.",
         "Écrivez votre prénom et votre nombre sur le bulletin, pliez-le et rendez-le."],
       deroule: [
-        ["3 min", "Mise en place", "Je lis les consignes et je distribue les bulletins. Je vérifie avec un exemple que tout le monde a compris le calcul de la cible, sans rien dire de la stratégie."],
-        ["6 min", "Première manche", "Chacun écrit son nombre en secret. Je ramasse les bulletins et je saisis les nombres dans le tableau de classe. J’annonce la moyenne, la cible et le nombre gagnant, sans commentaire."],
-        ["5 min", "Deuxième manche", "On rejoue tout de suite, avec de nouveaux bulletins. Je saisis et j’annonce de la même façon."],
+        ["3 min", "Mise en place", "Lisez les consignes et distribuez les bulletins. Vérifiez avec un exemple que tout le monde a compris le calcul de la cible, sans rien dire de la stratégie."],
+        ["6 min", "Première manche", "Chacun écrit son nombre en secret. Ramassez les bulletins et saisissez les nombres dans le tableau de classe. Annoncez la moyenne, la cible et le nombre gagnant, sans commentaire."],
+        ["5 min", "Deuxième manche", "On rejoue tout de suite, avec de nouveaux bulletins. Saisissez et annoncez de la même façon."],
         ["4 min", "Troisième manche, si le temps le permet", "Même déroulement. Le graphique montre les manches côte à côte."],
-        ["7 min", "Débriefing", "Je distribue la fiche élève maintenant, pas avant, pour que ses questions ne soufflent pas la réponse. Puis les questions ci-dessous, en commençant par « Pourquoi écrire plus de 67 ne peut-il jamais gagner ? »."]],
+        ["7 min", "Débriefing", "Distribuez la fiche élève maintenant, pas avant, pour que ses questions ne soufflent pas la réponse. Puis les questions ci-dessous, en commençant par « Pourquoi écrire plus de 67 ne peut-il jamais gagner ? »."]],
       variantes: [
         ["La moitié au lieu des deux tiers", "La cible devient la moitié de la moyenne. Le raisonnement mène plus vite vers 0. Comparez avec la version des deux tiers."],
         ["Par équipes", "Des groupes de trois discutent avant d’écrire un seul nombre. Comparez les nombres des équipes avec ceux des élèves seuls."],
@@ -132,7 +132,7 @@
       objectif: "À la fin, les élèves expliquent pourquoi des offres basses sont refusées alors que la théorie fondée sur le seul gain prévoit le contraire, et ce que cela dit du rôle de l’équité.",
       materiel: "Une feuille de jeu par table (à imprimer ci-dessous). Un vidéoprojecteur pour le tableau de classe, si vous en avez un. La fiche élève Word se distribue après le jeu.",
       organisation: "<b>Nombre impair.</b> L’élève qui reste joue avec vous. Ne saisissez pas votre ligne dans le tableau de classe, pour ne pas fausser les chiffres. Quand vous proposez, faites une offre basse sans rien dire, et revenez-y au débriefing. <b>Grande classe.</b> Un responsable par rangée relève les offres et les réponses de sa rangée et vous les dicte.",
-      conseil: "Je fais jouer une manche sans rien commenter, puis je saisis toutes les offres et les réponses. Le moment fort arrive quand la classe voit des offres de 1 ou 2 points refusées. Je demande alors qui accepterait de dire pourquoi il a préféré ne rien gagner. Si personne n’a fait d’offre basse, je demande à chacun quelle offre il aurait refusée.",
+      conseil: "Faites jouer une manche sans rien commenter, puis saisissez toutes les offres et les réponses. Le moment fort arrive quand la classe voit des offres de 1 ou 2 points refusées. Demandez alors qui accepterait de dire pourquoi il a préféré ne rien gagner. Si personne n’a fait d’offre basse, demandez à chacun quelle offre il aurait refusée.",
       consignes: [
         "Vous jouez par deux. L’un propose, l’autre répond. Les rôles sont tirés au sort.",
         "Pendant la manche, vous ne vous parlez pas.",
@@ -141,11 +141,11 @@
         "Le but est de gagner le plus de points possible pour vous-même.",
         "Pour la deuxième manche, chaque répondant se lève, va à la table voisine et devient proposeur. La feuille reste sur la table, on remplit la ligne 2."],
       deroule: [
-        ["3 min", "Mise en place", "Les élèves se mettent par deux, tirent les rôles au sort et reçoivent une feuille par table. Je lis les consignes."],
-        ["7 min", "Première manche", "Chaque proposeur écrit son offre sans parler, le répondant coche sa réponse. Puis, table par table, j’entre l’offre et la réponse dans le tableau de classe, en manche 1."],
-        ["7 min", "Deuxième manche", "Les répondants changent de table et deviennent proposeurs. Je passe le tableau de classe en manche 2 et je saisis de la même façon."],
+        ["3 min", "Mise en place", "Les élèves se mettent par deux, tirent les rôles au sort et reçoivent une feuille par table. Lisez les consignes."],
+        ["7 min", "Première manche", "Chaque proposeur écrit son offre sans parler, le répondant coche sa réponse. Puis, table par table, entrez l’offre et la réponse dans le tableau de classe, en manche 1."],
+        ["7 min", "Deuxième manche", "Les répondants changent de table et deviennent proposeurs. Passez le tableau de classe en manche 2 et saisissez de la même façon."],
         ["3 min", "Regarder le graphique", "Pour chaque offre, combien ont été acceptées et combien refusées, manche par manche. L’offre moyenne et la part de refus des offres de 0 à 2 points."],
-        ["8 min", "Débriefing", "Je distribue la fiche élève maintenant, pas avant, pour que ses questions ne soufflent pas la réponse. Puis les questions ci-dessous, en commençant par « Si le répondant ne pense qu’à son gain, que doit-il accepter ? »."]],
+        ["8 min", "Débriefing", "Distribuez la fiche élève maintenant, pas avant, pour que ses questions ne soufflent pas la réponse. Puis les questions ci-dessous, en commençant par « Si le répondant ne pense qu’à son gain, que doit-il accepter ? »."]],
       variantes: [
         ["Le jeu du dictateur", "Le répondant n’a plus le droit de refuser. Les dons baissent en général, sans disparaître. En laboratoire, plus d’un tiers des dictateurs ne donnent rien, mais les autres donnent souvent quelque chose."],
         ["Le seuil écrit d’avance", "Avant de voir l’offre, chaque répondant écrit l’offre la plus basse qu’il accepterait. On découvre ainsi les exigences de toute la classe, même celles que personne n’a mises à l’épreuve."],
@@ -165,17 +165,17 @@
       objectif: "À la fin, les élèves expliquent comment des personnes peuvent s’accorder sans se parler, et le rôle des conventions dans la vie économique.",
       materiel: "Un bulletin de réponses par élève (à imprimer ci-dessous), ou une simple feuille. Un vidéoprojecteur pour le tableau de classe, si vous en avez un. La fiche élève Word se distribue après le jeu.",
       organisation: "<b>Nombre impair.</b> Aucun problème, les bulletins font le tour de la classe. <b>Grande classe.</b> Deux élèves trient les bulletins par réponse pendant que vous commencez le débriefing, puis vous dictent les nombres.",
-      conseil: "Je fais répondre chacun par écrit, sans un mot, avant tout comptage. La surprise vient quand une grande partie de la classe se retrouve sur la même réponse sans s’être concertée.",
+      conseil: "Faites répondre chacun par écrit, sans un mot, avant tout comptage. La surprise vient quand une grande partie de la classe se retrouve sur la même réponse sans s’être concertée.",
       consignes: [
         "Pour chaque question, écrivez une seule réponse, sans parler à personne.",
         "Vous ne gagnez pas en ayant raison. Vous gagnez si vous répondez comme votre partenaire, l’élève qui recevra votre bulletin.",
         "À la question du partage des 100 points, il suffit que vos deux demandes ne dépassent pas 100.",
         "Pour l’heure et le lieu, imaginez que vous devez retrouver quelqu’un demain dans une ville que vous connaissez mal, sans pouvoir vous joindre."],
       deroule: [
-        ["2 min", "Consignes", "Je lis les consignes et je distribue les bulletins."],
+        ["2 min", "Consignes", "Lisez les consignes et distribuez les bulletins."],
         ["4 min", "Réponses", "Chacun répond seul aux cinq questions, sans parler, puis plie son bulletin."],
-        ["7 min", "Comptage", "Chacun passe son bulletin plié à son voisin de droite, en faisant le tour de la classe. Question par question, je lis chaque réponse possible, chacun lève la main pour le bulletin qu’il tient, puis dit s’il aurait gagné avec ce partenaire. Je reporte les nombres dans le tableau de classe."],
-        ["7 min", "Débriefing", "Je distribue la fiche élève maintenant, pas avant, pour que ses questions ne soufflent pas la réponse. Puis les questions ci-dessous, en commençant par « Pourquoi tant d’élèves ont-ils donné la même réponse ? »."]],
+        ["7 min", "Comptage", "Chacun passe son bulletin plié à son voisin de droite, en faisant le tour de la classe. Question par question, lisez chaque réponse possible. Chacun lève la main pour le bulletin qu’il tient, puis dit s’il aurait gagné avec ce partenaire. Reportez les nombres dans le tableau de classe."],
+        ["7 min", "Débriefing", "Distribuez la fiche élève maintenant, pas avant, pour que ses questions ne soufflent pas la réponse. Puis les questions ci-dessous, en commençant par « Pourquoi tant d’élèves ont-ils donné la même réponse ? »."]],
       variantes: [
         ["Votre propre ville", "Remplacez la ville inconnue par la vôtre. Les réponses se concentrent en général encore plus, parce que la classe partage les mêmes repères."],
         ["Une question sans repère", "Ajoutez une question où aucune réponse ne saute aux yeux, par exemple choisir un mot parmi quatre mots inventés. L’accord retombe près du hasard."],
@@ -193,11 +193,11 @@
 
   const IDEES = [
     ["Quel économiste êtes-vous ?", "#boussole", "", "En début d’année, chacun fait le test chez soi et note son économiste. En classe, on place tout le monde sur la carte au tableau. Les élèves découvrent qu’ils ne pensent pas tous pareil, et l’économie devient d’emblée une affaire de désaccords."],
-    ["Controverses", "#controverses", "", "Deux groupes défendent chacun un camp avec les répliques du site, toutes sourcées. Le reste de la classe vote avant et après : ce qui m’intéresse, ce sont ceux qui ont changé d’avis, et pourquoi."],
+    ["Controverses", "#controverses", "", "Deux groupes défendent chacun un camp avec les répliques du site, toutes sourcées. Le reste de la classe vote avant et après. Le plus intéressant, ce sont ceux qui ont changé d’avis, et pourquoi."],
     ["Simulateurs", "#labo", "", "Toujours la même règle : on écrit sa prédiction avant de lancer l’expérience guidée. Une prédiction fausse apprend plus qu’une explication juste écoutée d’une oreille."],
     ["Actualité", "#actualite", "", "Un rituel de dix minutes toutes les deux semaines : un élève présente le fait, la classe répond aux trois questions (comprendre, expliquer, réfléchir)."],
     ["ŒconoChat", "#tutorat", "", "Par deux, les élèves préparent trois questions pour un économiste, les posent, puis cherchent ce qui manque ou ce qui cloche dans la réponse. C’est aussi un bon exercice d’esprit critique face à une IA."],
-    ["Carte des influences", "#genealogie", "", "Je donne un nom par élève : à lui de dire en une minute de qui son économiste hérite et qui l’a contredit. Mis bout à bout, cela donne une histoire de la pensée racontée par la classe."],
+    ["Carte des influences", "#genealogie", "", "Donnez un nom par élève. À lui de dire en une minute de qui son économiste hérite et qui l’a contredit. Mis bout à bout, cela donne une histoire de la pensée racontée par la classe."],
   ];
 
   const THEMES = [
@@ -700,7 +700,6 @@
     const root = document.getElementById("enseignerRoot");
     if (!root) return;
     root.innerHTML = `<div class="ens">
-      <p class="ens-lede">J’enseigne l’économie, et j’ai construit ce site d’abord pour donner envie de comprendre. Tout ce qu’il contient s’utilise en classe tel quel : pas de compte à créer, rien à installer, un simple lien à donner aux élèves. Voici trois séances que vous pouvez reprendre demain, et quelques idées qui fonctionnent avec chaque outil.</p>
       <div class="ens-sommaire">${[["ens-sequences", "Trois séances clés en main"], ["ens-jeux", "Jeux en classe"], ["ens-idees", "Une idée par outil"], ["ens-exercices", "Les exercices"], ["ens-themes", "Trouver une page par thème"], ["ens-ia", "L’IA sur le site"]].map(([id, t]) => `<button type="button" class="chip" data-vers="${id}">${t}</button>`).join("")}</div>
 
       <h3 id="ens-sequences">Trois séances clés en main</h3>
@@ -727,14 +726,14 @@
       <p>Les ${OEC.lettres(OEC.totaux().fiches)} fiches de la ${L("#methode", "boîte à outils")} (pourcentages, indices, lecture de graphique, argumentation) s’impriment de la même façon.</p>
 
       <h3 id="ens-themes">Trouver une page par thème</h3>
-      <p>Les programmes varient d’un canton et d’un pays à l’autre. Ce tableau part donc des grands thèmes que l’on retrouve partout au secondaire II.</p>
+      <p>Les programmes varient d’un canton et d’un pays à l’autre. Ce tableau part donc des grands thèmes que l’on retrouve dans la plupart des programmes, du premier cours d’économie aux études supérieures.</p>
       <div class="tablewrap"><table class="positions themes"><thead><tr><th>Thème</th><th>Parcours guidé</th><th>Notions</th><th>Simulateur</th><th>Exercices</th></tr></thead><tbody>
         ${THEMES.map(([t, p, n, s, e]) => `<tr><td>${t}</td><td>${p.map(([h, x]) => L(h, x)).join(", ") || "—"}</td><td>${n.map(([h, x]) => L(h, x)).join(", ")}</td><td>${s || "—"}</td><td>${!e ? "—" : Array.isArray(e) ? e.map(([h, x]) => L(h, x)).join(", ") : L(e, "Niveau Découverte")}</td></tr>`).join("")}</tbody></table></div>
 
       <h3 id="ens-ia">L’IA sur le site : ce que vos élèves doivent savoir</h3>
       <ol class="ens-steps">
         <li><b>Les textes.</b> Les notices, portraits et dossiers ont été rédigés avec l’aide de Claude, une intelligence artificielle, puis relus fait par fait. Une erreur reste possible : chaque page cite ses sources.</li>
-        <li><b>ŒconoChat.</b> Quand un élève « interroge Keynes », c’est Claude qui répond en s’inspirant de ses écrits. Ce ne sont pas les paroles de Keynes. Je le dis aux élèves avant de commencer, et j’en fais un exercice : qu’est-ce qui, dans cette réponse, mériterait d’être vérifié ?</li>
+        <li><b>ŒconoChat.</b> Quand un élève « interroge Keynes », c’est Claude qui répond en s’inspirant de ses écrits. Ce ne sont pas les paroles de Keynes. Dites-le aux élèves avant de commencer, et faites-en un exercice. Qu’est-ce qui, dans cette réponse, mériterait d’être vérifié ?</li>
         <li><b>La correction des rédactions.</b> Elle donne un retour immédiat sur la structure et les arguments. Elle ne remplace pas votre lecture et ne met pas de note.</li>
         <li><b>Les données personnelles.</b> Le site ne demande ni nom ni adresse. La progression d’un élève reste sur son appareil.</li>
       </ol>

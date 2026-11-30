@@ -737,6 +737,10 @@ main, footer{zoom:var(--oec-zoom, 1)}
 .tuto-banner .go{font-weight:700; white-space:nowrap}
 .ens-banner{display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:18px; align-items:center; margin-top:28px; padding:18px 22px; border-radius:var(--r); border:1.5px solid var(--gold); background:var(--card); color:var(--ink); text-decoration:none}
 .ens-banner:hover{background:var(--note-soft)}
+.ens-head{max-width:760px; margin-bottom:22px}
+.ens-head h1{margin:10px 0 16px}
+.ens-intro{font-size:18px; line-height:1.65; color:var(--ink-soft); max-width:62ch; margin:0}
+@media (max-width: 720px){ .ens-intro{font-size:16.5px} }
 .ens-banner .ens-ico{display:grid; place-items:center; width:48px; height:48px; border-radius:50%; background:var(--gold); color:var(--paper)}
 .ens-banner b{display:block; font:400 24px/1.15 var(--f-display)}
 .ens-banner p{font-size:14.5px; color:var(--ink-soft); margin-top:4px}
@@ -1709,10 +1713,11 @@ footer .brand{font-size:22px}
 
   <section class="block" data-view="enseigner" id="enseigner">
     <div class="wrap">
-      <div class="sec-head">
-        <div><p class="eyebrow">Pour les enseignants</p><h1>Enseigner avec Œconomia</h1></div>
-        <p>Trois séances prêtes à l’emploi avec leur fiche élève, une idée d’activité pour chaque outil du site, et le mode d’emploi des exercices. Pensé pour le secondaire II, utilisable sans compte ni installation.</p>
-      </div>
+      <header class="ens-head">
+        <p class="eyebrow">Pour les enseignants</p>
+        <h1>Enseigner avec Œconomia</h1>
+        <p class="ens-intro">Des séances prêtes à l’emploi, des jeux à mener en classe, une idée d’activité pour chaque outil du site et le mode d’emploi des exercices. Du premier cours d’économie jusqu’aux études supérieures, tout s’utilise tel quel, sans compte ni installation. Un simple lien suffit aux élèves.</p>
+      </header>
       <div id="enseignerRoot"></div>
     </div>
   </section>
