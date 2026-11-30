@@ -657,7 +657,7 @@
     if (blocs) {
       return `${essentiel}<p class="muted" style="font-size:14px">Ouvrez les blocs dans l’ordre que vous voulez. Chacun indique son contenu et son temps de lecture.</p>
         <div class="blocs">${parts.map(([pid, t, h], i) => `
-          <details class="bloc" id="bloc-${pid}" ${i === 0 ? "open" : ""}>
+          <details class="bloc" id="bloc-${pid}">
             <summary><span class="bnum">${String(i + 1).padStart(2, "0")}</span><span class="btxt"><b>${t}</b><small>${R[pid] ? R[pid] + " · " : ""}${minutes(words(h))} min</small></span><span class="bchev" aria-hidden="true"></span></summary>
             <div class="bbody">${h}</div>
           </details>`).join("")}</div>`;

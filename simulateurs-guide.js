@@ -280,11 +280,10 @@
     return "";
   }
   function top(g) {
-    const open = window.innerWidth >= 720 ? " open" : "";
     return `<div class="lg">
       <div class="lg-head"><p class="eyebrow">La question</p><h3>${g.question}</h3><p class="lg-intro">${g.intro}</p></div>
       <div class="lg-help">
-        <details class="lg-box"${open}><summary>Comment lire le simulateur</summary><ul>${g.voir.map((v) => `<li>${v}</li>`).join("")}</ul><p><b>Comment faire :</b> ${g.comment}</p></details>
+        <details class="lg-box"><summary>Comment lire le simulateur</summary><ul>${g.voir.map((v) => `<li>${v}</li>`).join("")}</ul><p><b>Comment faire :</b> ${g.comment}</p></details>
         <details class="lg-box"><summary>Les mots à connaître</summary><dl>${g.mots.map(([t, d]) => `<dt>${t}</dt><dd>${d}</dd>`).join("")}</dl></details>
       </div></div>`;
   }
