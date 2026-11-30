@@ -526,6 +526,11 @@ table.positions td:last-child{color:var(--ink-soft); width:26%}
 .ex-card{padding:20px 22px; border-radius:var(--r); background:var(--card); border:1px solid var(--line)}
 .ex-card header{display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; margin-bottom:12px}
 .ex-card h3{flex-basis:100%; margin:4px 0 0; font-size:24px}
+.ex-tog{all:unset; box-sizing:border-box; display:flex; align-items:center; gap:10px; width:100%; min-height:44px; cursor:pointer; font:inherit; color:inherit}
+.ex-tog::after{content:""; flex:none; margin-left:auto; width:9px; height:9px; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:rotate(45deg); transition:transform .2s}
+.ex-tog[aria-expanded="true"]::after{transform:rotate(-135deg)}
+.ex-tog:focus-visible{outline:2px solid var(--gold); outline-offset:3px}
+.ex-card header:has(.ex-tog[aria-expanded="false"]){margin-bottom:0}
 .ex-num{font:600 11px/1 var(--f-engr); letter-spacing:.14em; text-transform:uppercase; color:var(--gold)}
 .ex-type{font:700 11px/1 var(--f-mono); padding:4px 7px; border-radius:4px; background:var(--note-soft); color:var(--note)}
 .ex-ok{display:none; font:700 11px/1 var(--f-mono); padding:4px 7px; border-radius:4px; background:var(--note); color:var(--paper)}

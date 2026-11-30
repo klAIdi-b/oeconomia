@@ -206,19 +206,27 @@
     renderTabs();
     renderList();
   }
+  function ouvrirEx(card, oui) {
+    const b = card.querySelector(".ex-body"), t = card.querySelector(".ex-tog"); if (!b || !t) return;
+    b.hidden = !oui; t.setAttribute("aria-expanded", oui ? "true" : "false");
+  }
+  document.addEventListener("click", (e) => {
+    const t = e.target.closest(".ex-card .ex-tog"); if (!t) return;
+    const c = t.closest(".ex-card"); ouvrirEx(c, c.querySelector(".ex-body").hidden);
+  });
   function renderList() {
     const list = $("#exList"); if (!list) return;
     const its = itemsOf(state.theme, state.niveau);
     list.innerHTML = its.map((it, i) => `
       <article class="ex-card${etat(PROG[it.id])[0] ? " " + etat(PROG[it.id])[0] : ""}" data-id="${it.id}">
         <header><span class="ex-num">Exercice ${i + 1}</span><span class="ex-type">${it.typeLib || TYPES[it.type] || it.type}</span><span class="ex-ok">${etat(PROG[it.id])[1]}</span><button type="button" class="ex-lien" data-lien="ex-${it.id}" title="Copier le lien direct vers cet exercice">Copier le lien</button>
-        <h3>${it.titre}</h3><p class="ex-comp">${it.competence}</p></header>
-        <div class="ex-body"></div>
+        <h3><button type="button" class="ex-tog" aria-expanded="false">${it.titre}</button></h3><p class="ex-comp">${it.competence}</p></header>
+        <div class="ex-body" hidden></div>
       </article>`).join("");
     its.forEach((it) => body(it));
     if (pendingEx) {                         /* arrivée par un lien direct */
       const c = document.querySelector(`.ex-card[data-id="${pendingEx}"]`); pendingEx = null;
-      if (c) setTimeout(() => { c.classList.add("ex-cible"); const top = c.getBoundingClientRect().top + window.scrollY - ((window.OECAPP && OECAPP.headH) ? OECAPP.headH() : 80); window.scrollTo({ top, behavior: "instant" }); }, 350);
+      if (c) setTimeout(() => { c.classList.add("ex-cible"); ouvrirEx(c, true); const top = c.getBoundingClientRect().top + window.scrollY - ((window.OECAPP && OECAPP.headH) ? OECAPP.headH() : 80); window.scrollTo({ top, behavior: "instant" }); }, 350);
     }
   }
   /* Version imprimable du niveau affiché (élève ou avec corrigés) */
@@ -516,8 +524,8 @@ Réponds en texte simple, sans Markdown, en trois parties qui commencent exactem
       <div class="ex-list">${its.map((it, i) => `
       <article class="ex-card${etat(PROG[it.id])[0] ? " " + etat(PROG[it.id])[0] : ""}" data-id="${it.id}">
         <header><span class="ex-num">Question ${i + 1}</span><span class="ex-type">${nomTheme(it.theme)} · ${NIV[it.niveau]}</span><span class="ex-ok">${etat(PROG[it.id])[1]}</span>
-        <h3>${it.titre}</h3><p class="ex-comp">${it.competence}</p></header>
-        <div class="ex-body"></div>
+        <h3><button type="button" class="ex-tog" aria-expanded="false">${it.titre}</button></h3><p class="ex-comp">${it.competence}</p></header>
+        <div class="ex-body" hidden></div>
       </article>`).join("")}</div>`;
     its.forEach((it) => body(it));
   }
