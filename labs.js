@@ -67,6 +67,13 @@
       s += poly([[0, c], [Qt, Ps], [0, Ps]], "fill:var(--plum); opacity:.22");
       if (T > 0) { s += poly([[0, Ps], [Qt, Ps], [Qt, Pd], [0, Pd]], "fill:var(--gold); opacity:.28"); s += poly([[Qt, Pd], [Qt, Ps], [Q0, P0]], "fill:var(--serial); opacity:.45"); }
       const qd = Math.min(100, a / b), qs = Math.min(100, (100 - c) / d);
+      /* la situation de départ, en pointillé, pour voir le déplacement des droites et de l’équilibre */
+      const bouge = A !== 0 || C !== 0, P00 = 90 - b * (80 / (b + d)), Q00 = 80 / (b + d);
+      if (bouge) {
+        s += `<line x1="${sx(0)}" y1="${sy(90)}" x2="${sx(90 / b)}" y2="${sy(0)}" style="stroke:var(--note); stroke-width:2; stroke-dasharray:6 6; opacity:.55"/>`;
+        s += `<line x1="${sx(0)}" y1="${sy(10)}" x2="${sx(100)}" y2="${sy(10 + d * 100)}" style="stroke:var(--plum); stroke-width:2; stroke-dasharray:6 6; opacity:.55"/>`;
+      }
+      if (bouge || T > 0) s += `<circle cx="${sx(Q00)}" cy="${sy(P00)}" r="6" style="fill:var(--card); stroke:var(--ink-soft); stroke-width:2"/><text x="${sx(Q00) + 10}" y="${sy(P00) + 18}" class="chart-txt">départ</text>`;
       s += `<line x1="${sx(0)}" y1="${sy(a)}" x2="${sx(qd)}" y2="${sy(a - b * qd)}" style="stroke:var(--note); stroke-width:3.5"/>`;
       s += `<line x1="${sx(0)}" y1="${sy(c)}" x2="${sx(qs)}" y2="${sy(c + d * qs)}" style="stroke:var(--plum); stroke-width:3.5"/>`;
       s += `<line data-h="D" x1="${sx(0)}" y1="${sy(a)}" x2="${sx(qd)}" y2="${sy(a - b * qd)}" style="stroke:transparent; stroke-width:26; cursor:grab"/>`;
@@ -75,13 +82,16 @@
       s += `<text x="${sx(qs) - 6}" y="${sy(c + d * qs) + 4}" text-anchor="end" class="chart-ttl" style="fill:var(--plum)">Offre</text>`;
       s += `<line x1="${sx(Qt)}" y1="${sy(Pd)}" x2="${sx(Qt)}" y2="${Y0}" style="stroke:var(--ink-soft); stroke-dasharray:4 4"/><line x1="${X0}" y1="${sy(Pd)}" x2="${sx(Qt)}" y2="${sy(Pd)}" style="stroke:var(--ink-soft); stroke-dasharray:4 4"/>`;
       s += `<circle cx="${sx(Qt)}" cy="${sy(Pd)}" r="7" style="fill:var(--gold); stroke:var(--card); stroke-width:2.5"/>`;
-      if (T > 0) s += `<circle cx="${sx(Qt)}" cy="${sy(Ps)}" r="5" style="fill:var(--ink)"/><circle cx="${sx(Q0)}" cy="${sy(P0)}" r="5" style="fill:none; stroke:var(--ink-soft); stroke-width:2"/>`;
+      if (T > 0) s += `<circle cx="${sx(Qt)}" cy="${sy(Ps)}" r="5" style="fill:var(--ink)"/>`;
+      /* valeurs de l’équilibre lues sur les axes */
+      s += `<text x="${X0 + 6}" y="${sy(Pd) - 6}" class="chart-ttl" style="fill:var(--gold)">${fmt(Pd)}</text><text x="${sx(Qt) + 6}" y="${Y0 - 6}" class="chart-ttl" style="fill:var(--gold)">${fmt(Qt)}</text>`;
       svg.innerHTML = s;
       stage.querySelector("#kP").textContent = fmt(Pd);
       stage.querySelector("#kQ").textContent = fmt(Qt);
       stage.querySelector("#kS").textContent = fmt((CS + PS + TR) / 10, 0);
       stage.querySelector("#kD").textContent = fmt(DWL / 10, 0);
       let t = `Le prix d’équilibre est de <b>${fmt(Pd)}</b> pour <b>${fmt(Qt)}</b> unités. En vert, le gain des acheteurs qui auraient accepté de payer plus ; en violet, celui des vendeurs.`;
+      if (bouge || T > 0) t += ` Au départ (rond blanc${bouge ? ", droites en pointillé" : ""}), le prix était de ${fmt(P00)} pour ${fmt(Q00)} unités.`;
       if (T > 0) t += ` La taxe crée un écart : les acheteurs paient ${fmt(Pd)}, les vendeurs ne touchent que ${fmt(Ps)}. L’État encaisse le rectangle doré. Le triangle rouge est la <b>perte sèche</b> : des échanges utiles qui n’ont plus lieu.`;
       stage.querySelector("#sdTxt").innerHTML = t;
     }
@@ -440,14 +450,14 @@
   function labMoney(stage) {
     stage.innerHTML = `<div class="lab">
       <div class="stage" style="position:relative">
-        <canvas id="rain" style="position:absolute; inset:0; height:100%; pointer-events:none"></canvas>
-        <div style="display:grid; place-items:center; text-align:center; padding:20px 0 10px">
+        <canvas id="rain" style="position:absolute; inset:0; height:100%; pointer-events:none; z-index:0"></canvas>
+        <div style="position:relative; z-index:1; display:grid; place-items:center; text-align:center; padding:20px 0 10px">
           <p class="eyebrow">Prix d’un café</p>
           <div id="price" style="font:400 clamp(64px,11vw,120px)/1 var(--f-display); color:var(--serial)">4,00</div>
-          <p class="mono muted" id="infl" style="margin-top:6px">inflation : 0 %</p>
+          <p class="mono muted" id="infl" style="margin-top:6px; background:var(--card); padding:2px 8px; border-radius:6px">inflation : 0 %</p>
         </div>
-        <div id="eqn" class="mono" style="display:flex; justify-content:center; flex-wrap:wrap; gap:10px; align-items:baseline; font-size:18px; margin:18px 0"></div>
-        <svg id="mvpq" viewBox="0 0 560 170"></svg>
+        <div id="eqn" class="mono" style="position:relative; z-index:1; background:var(--card); border-radius:8px; padding:4px 8px; display:flex; justify-content:center; flex-wrap:wrap; gap:10px; align-items:baseline; font-size:18px; margin:18px 0"></div>
+        <svg id="mvpq" viewBox="0 0 560 170" style="position:relative; z-index:1"></svg>
       </div>
       <div class="side">
         <div><p class="eyebrow">Théorie quantitative · Friedman, 1970</p><h3 style="margin-top:8px">La planche à billets</h3></div>
@@ -455,21 +465,22 @@
         ${ctrl("mV", "Vitesse de circulation V", 1, 10, 0.5, 5)}
         ${ctrl("mQ", "Production réelle Q", 500, 2000, 50, 1000)}
         <div class="btn-row"><button class="btn small" id="print">Imprimer +50 %</button><button class="btn small ghost" id="mReset">Revenir au départ</button></div>
-        <label class="explain" style="display:flex; gap:8px; align-items:center; cursor:pointer"><input type="checkbox" id="slack"> <span><b>Économie en sous-emploi</b> (Keynes) : tant que des capacités restent inutilisées, la monnaie supplémentaire stimule d’abord la production plutôt que les prix.</span></label>
+        <label class="explain" style="display:flex; gap:8px; align-items:center; cursor:pointer"><input type="checkbox" id="slack"> <span><b>Économie en sous-emploi</b> (Keynes) : la production tombe à 800, des usines tournent au ralenti, et le café passe à 5 francs. Tant que ces capacités restent inutilisées, la monnaie supplémentaire stimule d’abord la production plutôt que les prix.</span></label>
         <p class="explain" id="mTxt"></p>
         ${credit("friedman", "Milton Friedman")}
       </div></div>`;
-    let M = 200, V = 5, Q = 1000, slack = false;
+    let M = 200, V = 5, Q = 1000, slack = false, ref = 1;
     const M0 = 200, Q0 = 1000, QCAP = 1600, base = 4;
     const rM = bindRange(stage, "mM", (v) => { M = v; update(); });
     const rV = bindRange(stage, "mV", (v) => { V = v; update(); }, "", 1);
     const rQ = bindRange(stage, "mQ", (v) => { Q = v; update(); });
-    stage.querySelector("#slack").onchange = (e) => { slack = e.target.checked; if (slack) rQ.set(800); update(); };
+    /* en sous-emploi, la production tombe à 800 : le café passe à 5 francs, qui devient le prix de référence */
+    stage.querySelector("#slack").onchange = (e) => { slack = e.target.checked; if (slack) rQ.set(800); ref = slack ? (M * V) / realQ() / ((M0 * 5) / Q0) : 1; update(); };
     function realQ() { return slack ? Math.min(QCAP, Q * Math.pow(M / M0, 0.8)) : Q; }
     function update() {
       const q = realQ(), P = (M * V) / q, P0 = (M0 * 5) / Q0, ratio = P / P0;
       stage.querySelector("#price").textContent = fmt(base * ratio, 2);
-      stage.querySelector("#infl").textContent = `variation des prix : ${ratio >= 1 ? "+" : ""}${fmt((ratio - 1) * 100, 0)} %`;
+      const vr = ratio / ref; stage.querySelector("#infl").textContent = `depuis le départ (${fmt(base * ref, 2)} francs) : ${vr >= 1 ? "+" : ""}${fmt((vr - 1) * 100, 0)} %`;
       stage.querySelector("#eqn").innerHTML = `<span style="color:var(--note)">M ${M}</span> × <span>V ${fmt(V, 1)}</span> = <span style="color:var(--serial)">P ${fmt(P, 2)}</span> × <span style="color:var(--plum)">Q ${fmt(q, 0)}</span>`;
       const svg = stage.querySelector("#mvpq");
       const bars = [["M", M / 2000, "--note"], ["V", V / 10, "--ink-soft"], ["P", Math.min(1, P / 20), "--serial"], ["Q", q / 2000, "--plum"]];
@@ -502,7 +513,7 @@
       notes = notes.filter((n) => n.y < h + 30);
       notes.forEach((n) => {
         n.y += n.v; n.x += Math.sin(n.y / 30 + n.p) * 0.8; n.r += n.vr;
-        g.save(); g.translate(n.x, n.y); g.rotate(n.r); g.globalAlpha = 0.85;
+        g.save(); g.translate(n.x, n.y); g.rotate(n.r); g.globalAlpha = 0.45;
         g.fillStyle = css("--note-soft"); g.strokeStyle = css("--note"); g.lineWidth = 1;
         g.fillRect(-18, -9, 36, 18); g.strokeRect(-18, -9, 36, 18);
         g.beginPath(); g.arc(0, 0, 5, 0, Math.PI * 2); g.stroke(); g.restore();
@@ -513,11 +524,11 @@
       rM.set(Math.min(2000, Math.round(M * 1.5 / 10) * 10));
       if (!window.OECAPP.reduced) {
         const w = cv.clientWidth;
-        for (let i = 0; i < 40; i++) notes.push({ x: Math.random() * w, y: -20 - Math.random() * 200, v: 2 + Math.random() * 3, p: Math.random() * 6, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.1 });
+        for (let i = 0; i < 25; i++) notes.push({ x: Math.random() * w, y: -20 - Math.random() * 200, v: 2 + Math.random() * 3, p: Math.random() * 6, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.1 });
         if (!raf) raf = requestAnimationFrame(rain);
       }
     };
-    stage.querySelector("#mReset").onclick = () => { stage.querySelector("#slack").checked = false; slack = false; rM.set(200); rV.set(5); rQ.set(1000); };
+    stage.querySelector("#mReset").onclick = () => { stage.querySelector("#slack").checked = false; slack = false; ref = 1; rM.set(200); rV.set(5); rQ.set(1000); };
     update(); wireCredits(stage);
     return () => { alive = false; cancelAnimationFrame(raf); };
   }
