@@ -33,7 +33,7 @@
     ],
     sections: [
       { id: "depart", titre: "La question de départ : que mesure le PIB ?", html: `
-<p>Un économiste britannique du début du XXe siècle, Arthur Pigou, aurait relevé un paradoxe : si un homme épouse sa gouvernante, le revenu national baisse, car le même travail, autrefois payé, devient gratuit. La production n’a pas changé ; seule la manière de la compter a changé.</p>
+<p>En 1920, dans L’Économie du bien-être, l’économiste britannique Arthur Pigou relève un paradoxe. Si un homme épouse sa gouvernante, le revenu national baisse, car le même travail, autrefois payé, devient gratuit. La production n’a pas changé ; seule la manière de la compter a changé.</p>
 <p>Le <a href="#c-pib">PIB</a> mesure la production qui s’échange contre de l’argent, plus les services publics. Il laisse de côté la cuisine, le ménage, l’éducation des enfants, les soins aux parents âgés, l’aide aux voisins. En 1988, l’ancienne députée néo-zélandaise Marilyn <a href="#eco-waring">Waring</a> montre que cette convention n’est pas neutre : elle rend invisible la moitié du travail humain, surtout celui des femmes, et donc absente des politiques. La question devient : faut-il, et comment, compter ce travail ?</p>` },
       { id: "raisonnement", titre: "Le raisonnement pas à pas", html: `
 <h4>1. Ce qu’on appelle travail non rémunéré</h4>
@@ -42,7 +42,7 @@
 <p>La première étape consiste à mesurer le temps passé, par des enquêtes où des milliers de personnes décrivent leur emploi du temps. En Suisse, l’OFS le fait à partir de l’enquête sur la population active.</p>
 ${heures}
 <h4>3. Lui donner une valeur</h4>
-<p>On peut ensuite estimer sa valeur. Deux méthodes s’opposent. Le coût de remplacement : combien coûterait une personne payée pour faire le même travail, par exemple une aide ménagère ? Le coût d’opportunité : combien la personne aurait-elle gagné en travaillant contre salaire pendant ce temps ? Les résultats peuvent varier du simple au double.</p>
+<p>On peut ensuite estimer sa valeur. Deux méthodes s’opposent. Le coût de remplacement : combien coûterait une personne payée pour faire le même travail, par exemple une aide ménagère ? Le coût d’opportunité : combien la personne aurait-elle gagné en travaillant contre salaire pendant ce temps ? Les résultats peuvent varier fortement. Deux heures de cuisine par jour valent environ 60 francs si l’on paie un cuisinier 30 francs de l’heure ; elles en valent 160 si la personne qui cuisine aurait pu gagner 80 francs de l’heure dans son emploi.</p>
 <h4>4. Pourquoi c’est important</h4>
 <p>Ignorer ce travail fausse les décisions. Une coupe dans les crèches ou les soins à domicile semble faire des économies, alors qu’elle reporte du travail sur les familles. Une hausse du PIB peut simplement traduire le passage d’un travail gratuit à un travail payé, sans plus de production réelle.</p>
 <h4>5. Une question d’égalité</h4>
@@ -186,7 +186,7 @@ ${formes}
 <h4>3. Le régime d’accumulation</h4>
 <p>Quand ces institutions sont cohérentes entre elles, elles permettent un « régime d’accumulation » durable : une manière régulière d’investir, de produire et de répartir les revenus.</p>
 <h4>4. Le fordisme</h4>
-<p>Après 1945, la production de masse dégage de forts gains de productivité. Les conventions collectives les partagent avec les salariés, qui achètent ce qu’ils produisent. L’État social, une monnaie gérée et des échanges internationaux encadrés complètent le système. Le terme « fordisme » vient d’Henry Ford, qui voulait que ses ouvriers puissent acheter ses voitures.</p>
+<p>Après 1945, la production de masse dégage de forts gains de productivité. Les conventions collectives les partagent avec les salariés, qui achètent ce qu’ils produisent. L’État social, une monnaie gérée et des échanges internationaux encadrés complètent le système. Le terme « fordisme » vient d’Henry Ford, à qui l’on prête l’idée que ses ouvriers devaient pouvoir acheter ses voitures. Son motif principal était pourtant de retenir son personnel.</p>
 <h4>5. Petites crises et grandes crises</h4>
 <p>Les récessions ordinaires se règlent à l’intérieur d’un mode de régulation. Une grande crise survient quand le mode de régulation lui-même ne fonctionne plus : à la fin des années 1960, la productivité ralentit, la concurrence internationale s’intensifie, le partage des gains devient conflictuel. Il faut alors inventer de nouvelles institutions (<a href="#c-cycles">voir cycles</a>).</p>
 <h4>6. Après le fordisme</h4>
@@ -201,11 +201,11 @@ ${formes}
     ],
     cas: [
       { titre: "Ford et le salaire de cinq dollars, 1914", html: `
-<p>En janvier 1914, Henry Ford double le salaire journalier de ses ouvriers, à cinq dollars, et réduit la journée à huit heures. Il veut surtout réduire l’énorme rotation du personnel sur ses chaînes de montage. La mesure devient le symbole d’un capitalisme où les salariés deviennent aussi des consommateurs, l’idée au cœur du fordisme.</p>` },
+<p>En janvier 1914, Henry Ford double le salaire journalier de ses ouvriers, à cinq dollars, et réduit la journée à huit heures. Il veut surtout réduire l’énorme rotation du personnel sur ses chaînes de montage. En 1913, il avait dû embaucher environ 52 000 ouvriers pour garder un effectif d’environ 14 000, tant les départs étaient nombreux. La mesure devient le symbole d’un capitalisme où les salariés deviennent aussi des consommateurs, l’idée au cœur du fordisme.</p>` },
       { titre: "La paix du travail, 1937", html: `
-<p>En juillet 1937, syndicats et patrons de l’industrie suisse des machines et des métaux signent une convention : ils renoncent à la grève et au lock-out et règlent leurs différends par la négociation et l’arbitrage. Ce compromis, étendu ensuite à d’autres branches par les conventions collectives, est l’une des pièces du mode de régulation suisse.</p>` },
+<p>En juillet 1937, syndicats et patrons de l’industrie suisse des machines et des métaux signent une convention : ils renoncent à la grève et au lock-out (la fermeture de l’entreprise décidée par l’employeur pour faire pression sur les salariés) et règlent leurs différends par la négociation et l’arbitrage. Ce compromis, étendu ensuite à d’autres branches par les conventions collectives, est l’une des pièces du mode de régulation suisse.</p>` },
       { titre: "La financiarisation", html: `
-<p>Dans les années 1980 et 1990, les entreprises sont de plus en plus jugées sur leur rentabilité pour les actionnaires. Les rachats d’actions, la rémunération des dirigeants en actions et la mondialisation des capitaux transforment le rapport salarial. Aglietta parle d’un régime d’accumulation « à dominante financière », dont la crise de 2008 a montré la fragilité.</p>` }
+<p>Dans les années 1980 et 1990, les entreprises sont de plus en plus jugées sur leur rentabilité pour les actionnaires. Les rachats d’actions (l’entreprise rachète ses propres titres, ce qui en fait monter le cours), la rémunération des dirigeants en actions et la mondialisation des capitaux transforment le rapport salarial. Aglietta parle d’un régime d’accumulation « à dominante financière », dont la crise de 2008 a montré la fragilité.</p>` }
     ],
     objections: `
 <h4>1. Une explication après coup</h4>

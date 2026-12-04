@@ -59,7 +59,7 @@
 <p>Un équilibre de Nash est une combinaison de stratégies où chacun joue sa meilleure réponse à ce que font les autres. Personne n’a de raison de changer seul de stratégie : la situation est stable. Cela ne veut pas dire que chacun est satisfait, seulement que personne ne peut faire mieux en changeant seul.</p>
 ${dilemme}
 <h4>4. Le dilemme du prisonnier</h4>
-<p>Le jeu ci-dessus a la structure la plus célèbre de la théorie des jeux, étudiée en 1950 par Merrill Flood et Melvin Dresher et baptisée par Albert Tucker. Deux suspects interrogés séparément ont chacun intérêt à dénoncer l’autre, quoi que l’autre fasse ; ensemble, ils écopent d’une peine plus lourde que s’ils s’étaient tus. L’équilibre de Nash est inefficace : il existe une issue meilleure pour les deux, mais elle n’est pas stable (<a href="#c-optimum-pareto">voir optimum de Pareto</a>). (<a href="#c-dilemme-prisonnier">voir dilemme du prisonnier</a>)</p>
+<p>Le jeu ci-dessus a la structure la plus célèbre de la théorie des jeux, étudiée en 1950 par Merrill Flood et Melvin Dresher et baptisée par Albert Tucker. Deux suspects interrogés séparément ont chacun intérêt à dénoncer l’autre, quoi que l’autre fasse ; ensemble, ils écopent d’une peine plus lourde que s’ils s’étaient tus. L’équilibre de Nash est inefficace : il existe une issue meilleure pour les deux, mais elle n’est pas stable (<a href="#c-optimum-pareto">voir optimum de Pareto</a> et <a href="#c-dilemme-prisonnier">dilemme du prisonnier</a>).</p>
 <h4>5. Plusieurs équilibres</h4>
 <p>Certains jeux ont plusieurs équilibres. Dans un jeu de coordination, chacun veut simplement faire comme les autres. Thomas Schelling montre que les gens s’accordent alors souvent sur un « point focal », une solution qui paraît évidente à tous, comme se retrouver à midi sous l’horloge de la gare (<a href="#c-coordination">voir coordination et point focal</a>).</p>
 ${coordination}
@@ -103,7 +103,7 @@ ${coordination}
       titre: "John Nash, « Equilibrium Points in n-Person Games », Proceedings of the National Academy of Sciences, 1950",
       texte: "Un point d’équilibre est un ensemble de stratégies tel que la stratégie de chaque joueur maximise son gain lorsque les stratégies des autres sont tenues pour fixes.",
       notes: `
-<p><b>Un article d’une page.</b> Nash publie son résultat en une seule page, avant de le développer dans sa thèse l’année suivante. C’est l’un des textes les plus courts et les plus cités de l’histoire de l’économie.</p>
+<p><b>Un article de deux pages.</b> Nash publie son résultat en deux pages, avant de le développer dans sa thèse l’année suivante. C’est l’un des textes les plus courts et les plus cités de l’histoire de l’économie.</p>
 <p><b>Ce qu’il change.</b> Von Neumann et Morgenstern avaient surtout étudié les jeux où ce que l’un gagne, l’autre le perd. Nash traite tous les jeux, y compris ceux où les joueurs peuvent tous gagner ou tous perdre, ce qui correspond à la plupart des situations économiques.</p>
 <p><b>Ce qu’il ne dit pas.</b> La définition décrit une situation stable, pas la façon d’y arriver. Comment les joueurs trouvent l’équilibre, et lequel quand il y en a plusieurs, reste un champ de recherche.</p>`
     },

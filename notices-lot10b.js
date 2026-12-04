@@ -65,7 +65,7 @@
 <p>Dans le même temps, les machines s’usent et doivent être remplacées. Et si la population active augmente, le capital existant se répartit entre plus de travailleurs. Une partie de l’investissement sert seulement à maintenir le capital par travailleur.</p>
 ${diagramme}
 <h4>5. L’état stationnaire</h4>
-<p>Tant que l’investissement dépasse ce qu’il faut pour compenser l’usure et la dilution, le capital par travailleur augmente. Mais à cause des rendements décroissants, la production, donc l’investissement, augmente de moins en moins. Il arrive un moment où l’investissement compense tout juste l’usure : c’est l’état stationnaire. Le revenu par habitant y cesse de croître.</p>
+<p>Tant que l’investissement dépasse ce qu’il faut pour compenser l’usure et la dilution, le capital par travailleur augmente. Mais à cause des rendements décroissants, la production, donc l’investissement, augmente de moins en moins. Il arrive un moment où l’investissement compense tout juste l’usure : c’est l’état stationnaire. Le revenu par habitant y cesse de croître. Supposons que la production par travailleur soit la racine carrée de son capital, qu’on épargne 20 % de la production et que l’usure et la dilution emportent 5 % du capital chaque année. Avec un capital de 4, la production vaut 2, l’investissement 0,4 et l’usure 0,2, donc le capital augmente. Avec un capital de 16, la production vaut 4, l’investissement 0,8 et l’usure 0,8, donc il ne bouge plus.</p>
 <h4>6. Épargner plus élève le niveau, pas le rythme</h4>
 <p>Un pays qui épargne davantage atteint un état stationnaire plus élevé : il est plus riche. Mais une fois arrivé, sa croissance par habitant s’arrête aussi. L’épargne influence le niveau de vie, pas le rythme de croissance à long terme. Edmund Phelps montre en 1961 qu’il existe même un taux d’épargne qui maximise la consommation : au-delà, on se prive pour accumuler des machines inutiles.</p>
 <h4>7. Le progrès technique, seul moteur durable</h4>
@@ -75,7 +75,7 @@ ${diagramme}
 <p class="ex-revoir">Fiche méthode : <a href="#methode-interets">Intérêts composés, actualisation, règle de 70</a></p>` },
       { id: "preuves", titre: "Ce que disent les faits", html: `
 <h4>Le résidu de Solow</h4>
-<p>En 1957, Solow mesure ce qu’explique l’accumulation du capital dans la croissance américaine de 1909 à 1949. La production par heure de travail a environ doublé, mais un huitième seulement de cette hausse vient d’un capital plus abondant. Le reste, sept huitièmes, est attribué au progrès technique. L’économiste Moses Abramovitz appellera ce résidu « la mesure de notre ignorance ».</p>
+<p>En 1957, Solow mesure ce qu’explique l’accumulation du capital dans la croissance américaine de 1909 à 1949. La production par heure de travail a environ doublé, mais un huitième seulement de cette hausse vient d’un capital plus abondant. Le reste, sept huitièmes, est attribué au progrès technique. L’économiste Moses Abramovitz, qui avait trouvé un résultat semblable en 1956, qualifie ce résidu de « mesure de notre ignorance ».</p>
 ${residu}
 <h4>Une convergence sous conditions</h4>
 <p>Depuis 1960, la Corée du Sud, Taïwan, Singapour puis la Chine ont rattrapé une partie de leur retard, comme le prévoit le modèle. Mais beaucoup de pays d’Afrique ou d’Amérique latine ne l’ont pas fait. Les travaux de Robert Barro et Xavier Sala-i-Martin montrent que la convergence existe surtout entre pays aux caractéristiques comparables, à un rythme de l’ordre de 2 % de l’écart par an. On parle de convergence conditionnelle.</p>
@@ -110,7 +110,7 @@ ${residu}
       notes: `
 <p><b>Un résultat inattendu.</b> Solow pensait mesurer l’effet de l’accumulation du capital. Il découvre qu’elle n’explique qu’une petite partie de la hausse de la productivité américaine.</p>
 <p><b>Une définition large du progrès technique.</b> Solow précise que ce terme désigne tout ce qui déplace la fonction de production : techniques nouvelles, mais aussi meilleure éducation de la main-d’œuvre ou meilleure organisation.</p>
-<p><b>Sa postérité.</b> La « comptabilité de la croissance » qu’il inaugure est toujours pratiquée par les instituts statistiques, qui publient chaque année la contribution de la productivité globale des facteurs à la croissance.</p>`
+<p><b>Sa postérité.</b> La « comptabilité de la croissance » qu’il inaugure est toujours pratiquée par les instituts statistiques, qui publient chaque année la contribution de la productivité globale des facteurs à la croissance, c’est-à-dire la part de la croissance qui ne s’explique ni par plus de capital ni par plus de travail.</p>`
     },
     quiz: [
       { q: "Pourquoi, dans le modèle de Solow, l’accumulation de capital ne peut-elle pas assurer une croissance indéfinie ?",

@@ -41,7 +41,7 @@
 <p>Polanyi distingue trois grandes formes. La réciprocité : des dons qui appellent des contre-dons, entre parents ou voisins. La redistribution : un centre, palais, temple ou État, collecte les ressources et les répartit. L’échange marchand : des biens contre de l’argent, à un prix fixé sur un marché. Toutes les sociétés combinent les trois.</p>
 ${formes}
 <h4>2. Le marché autorégulateur, une nouveauté</h4>
-<p>Le XIXe siècle invente un système où presque tous les revenus dépendent de ventes sur des marchés, et où les prix doivent se fixer librement. Pour Polanyi, ce système n’est pas né spontanément : il a fallu des lois pour supprimer les protections anciennes, enclore les terres, créer un marché national du travail.</p>
+<p>Le XIXe siècle invente un système où presque tous les revenus dépendent de ventes sur des marchés, et où les prix doivent se fixer librement. Pour Polanyi, ce système n’est pas né spontanément : il a fallu des lois pour supprimer les protections anciennes, enclore les terres (clôturer les champs et les pâturages communs pour en faire des propriétés privées), créer un marché national du travail.</p>
 <h4>3. Les marchandises fictives</h4>
 <p>Trois éléments essentiels ne sont pas produits pour être vendus : le travail, qui est la vie humaine ; la terre, qui est la nature ; la monnaie, qui est une institution. Les traiter comme des marchandises, c’est accepter que leur prix varie sans limite : des salaires sous le minimum vital, des sols épuisés, une monnaie qui manque en pleine crise.</p>
 <h4>4. Le double mouvement</h4>
@@ -52,9 +52,9 @@ ${formes}
 <p>La notion invite à poser une question précise sur chaque marché : quelles règles, quelles institutions, quelle confiance le font fonctionner ? Et quelles activités, comme le soin, le sang ou les organes, gagnent à rester hors du marché ?</p>` },
       { id: "preuves", titre: "Ce que disent les faits", html: `
 <h4>L’anthropologie des échanges</h4>
-<p>En 1922, l’anthropologue Bronisław Malinowski décrit la « kula » des îles Trobriand : des colliers et des bracelets circulent de île en île, sans valeur d’usage, selon des règles de don et de contre-don qui créent des alliances. En 1925, Marcel Mauss généralise dans son Essai sur le don : dans de nombreuses sociétés, l’échange crée des obligations et des liens, et pas seulement des transactions.</p>
+<p>En 1922, l’anthropologue Bronisław Malinowski décrit la « kula » des îles Trobriand : des colliers et des bracelets circulent d’île en île, sans valeur d’usage, selon des règles de don et de contre-don qui créent des alliances. En 1925, Marcel Mauss généralise dans son Essai sur le don : dans de nombreuses sociétés, l’échange crée des obligations et des liens, et pas seulement des transactions.</p>
 <h4>Le jeu de l’ultimatum dans quinze sociétés</h4>
-<p>Au début des années 2000, une équipe d’anthropologues et d’économistes dirigée par Joseph Henrich fait jouer le même jeu dans quinze petites sociétés, de l’Amazonie à l’Indonésie : un joueur partage une somme, l’autre accepte ou refuse. Les comportements varient fortement d’une société à l’autre, et dépendent notamment de la place du marché et de la coopération dans la vie quotidienne. Les normes sociales façonnent les choix économiques.</p>
+<p>Au début des années 2000, une équipe d’anthropologues et d’économistes dirigée par Joseph Henrich fait jouer le même jeu dans quinze petites sociétés, de l’Amazonie à l’Indonésie : un joueur partage une somme, l’autre accepte ou refuse, et s’il refuse, aucun des deux ne reçoit rien. Les comportements varient fortement d’une société à l’autre. Chez les Machiguenga d’Amazonie péruvienne, l’offre moyenne est d’environ un quart de la somme ; chez les chasseurs de baleines de Lamalera, en Indonésie, elle dépasse la moitié. Ces écarts dépendent notamment de la place du marché et de la coopération dans la vie quotidienne. Les normes sociales façonnent les choix économiques.</p>
 <h4>Le don du sang</h4>
 <p>En 1970, le sociologue Richard Titmuss compare le don du sang bénévole au Royaume-Uni et la vente de sang aux États-Unis. Il soutient que le système payant attire des donneurs plus à risque et ne produit pas davantage de sang de qualité. Le débat sur la rémunération du don continue, mais l’exemple montre qu’introduire un prix peut changer le sens d’un acte.</p>` }
     ],
@@ -183,7 +183,7 @@ ${formes}
     ],
     sections: [
       { id: "depart", titre: "La question de départ : qui crée la monnaie ?", html: `
-<p>Dans beaucoup de manuels, la création monétaire suit un ordre simple. La banque centrale émet des billets et des réserves ; les ménages déposent leur épargne à la banque ; la banque prête une partie de ces dépôts, qui reviennent en partie dans d’autres banques, et ainsi de suite. La quantité de monnaie serait un multiple des réserves fixées par la banque centrale : c’est le « multiplicateur monétaire ». Cette vision soutient la <a href="#c-theorie-quantitative">théorie quantitative</a> de Milton <a href="#eco-friedman">Friedman</a> : la banque centrale contrôle la masse monétaire, donc l’inflation.</p>
+<p>Dans beaucoup de manuels, la création monétaire suit un ordre simple. La banque centrale émet des billets et des réserves, c’est-à-dire l’argent que les banques détiennent sur leur compte auprès d’elle ; les ménages déposent leur épargne à la banque ; la banque prête une partie de ces dépôts, qui reviennent en partie dans d’autres banques, et ainsi de suite. La quantité de monnaie serait un multiple des réserves fixées par la banque centrale, c’est le « multiplicateur monétaire ». Si les banques gardent 10 % de leurs dépôts en réserve, 100 francs de réserves permettraient ainsi jusqu’à 1000 francs de dépôts. Cette vision soutient la <a href="#c-theorie-quantitative">théorie quantitative</a> de Milton <a href="#eco-friedman">Friedman</a> : la banque centrale contrôle la masse monétaire, donc l’inflation.</p>
 <p>Des économistes post-keynésiens, de Nicholas Kaldor à Basil Moore, soutiennent depuis les années 1970 que l’ordre est inversé. Ce n’est pas l’épargne qui permet le crédit, mais le crédit qui crée les dépôts. La monnaie ne tombe pas du ciel de la banque centrale : elle naît « de l’intérieur » de l’économie, quand quelqu’un emprunte. D’où le nom de monnaie endogène.</p>` },
       { id: "raisonnement", titre: "Le raisonnement pas à pas", html: `
 <h4>1. Le crédit crée le dépôt</h4>
@@ -192,13 +192,13 @@ ${deuxVues}
 <h4>2. Le remboursement la détruit</h4>
 <p>Quand l’emprunteur rembourse, l’opération s’inverse : le dépôt et la créance disparaissent ensemble. La quantité de monnaie dépend donc du rythme des nouveaux crédits et des remboursements.</p>
 <h4>3. Les banques ne prêtent pas n’importe quoi</h4>
-<p>Le pouvoir de créer de la monnaie n’est pas illimité. Une banque ne prête que si elle juge l’emprunteur solvable et le prêt rentable ; elle doit respecter des règles de fonds propres et de liquidité ; et elle a besoin de réserves auprès de la banque centrale pour régler ses paiements avec les autres banques.</p>
+<p>Le pouvoir de créer de la monnaie n’est pas illimité. Une banque ne prête que si elle juge l’emprunteur solvable et le prêt rentable ; elle doit respecter des règles de fonds propres (l’argent apporté par ses actionnaires, qui absorbe les pertes) et de liquidité ; et elle a besoin de réserves auprès de la banque centrale pour régler ses paiements avec les autres banques.</p>
 <h4>4. La banque centrale fixe le prix, pas la quantité</h4>
 <p>Ces réserves, la banque centrale les fournit à la demande, au taux qu’elle a fixé. C’est donc par ce taux qu’elle agit : un taux élevé rend le crédit plus cher et le freine, un taux bas l’encourage. La quantité de monnaie suit la demande de crédit, elle ne la précède pas (<a href="#c-fonctions-monnaie">voir fonctions de la monnaie</a>).</p>
 <h4>5. La monnaie suit l’activité</h4>
 <p>Il en découle que la monnaie est souvent une conséquence de l’activité économique, plutôt qu’une cause : les entreprises empruntent quand elles veulent investir ou produire. La relation entre monnaie et prix que pose la théorie quantitative devient moins mécanique.</p>
 <h4>6. Et l’État ?</h4>
-<p>Les tenants de la théorie moderne de la monnaie, comme Stephanie <a href="#eco-kelton">Kelton</a>, étendent le raisonnement : quand l’État dépense, il crée lui aussi des dépôts sur les comptes des ménages et des entreprises, avant d’en retirer une partie par l’impôt.</p>` },
+<p>Les tenants de la théorie moderne de la monnaie, comme Stephanie <a href="#eco-kelton">Kelton</a>, étendent le raisonnement : quand l’État dépense, il crée lui aussi des dépôts sur les comptes des ménages et des entreprises, avant d’en retirer une partie par l’impôt. Leurs critiques rappellent que cette création reste limitée par le risque d’inflation et par la confiance des prêteurs. Les tenants de la théorie admettent la première limite, mais jugent la seconde faible pour un État qui s’endette dans sa propre monnaie.</p>` },
       { id: "preuves", titre: "Ce que disent les faits", html: `
 <h4>La Banque d’Angleterre en 2014</h4>
 <p>En 2014, la Banque d’Angleterre publie dans son bulletin trimestriel un article intitulé « La création monétaire dans l’économie moderne ». Il explique que la plupart de la monnaie est créée par les banques commerciales lorsqu’elles accordent des prêts, et que le multiplicateur des manuels ne décrit pas le fonctionnement réel. D’autres banques centrales, dont la Bundesbank en 2017, publient des explications semblables.</p>
@@ -209,7 +209,7 @@ ${deuxVues}
     ],
     cas: [
       { titre: "L’initiative « Monnaie pleine », 2018", html: `
-<p>En juin 2018, les Suisses votent sur une initiative qui veut retirer aux banques commerciales le pouvoir de créer de la monnaie scripturale : seule la BNS pourrait le faire. Ses partisans partent précisément du constat de la monnaie endogène, et y voient la cause des bulles de crédit. La BNS et le Conseil fédéral s’y opposent, jugeant le système trop risqué et sans précédent. L’initiative est rejetée par environ 76 % des votants.</p>` },
+<p>En juin 2018, les Suisses votent sur une initiative qui veut retirer aux banques commerciales le pouvoir de créer de la monnaie scripturale, c’est-à-dire la monnaie des comptes bancaires, et seule la BNS pourrait le faire. Ses partisans partent précisément du constat de la monnaie endogène, et y voient la cause des bulles de crédit. La BNS et le Conseil fédéral s’y opposent, jugeant le système trop risqué et sans précédent. L’initiative est rejetée par environ 76 % des votants.</p>` },
       { titre: "Le prêt immobilier", html: `
 <p>Une famille achète un appartement de 500 000 euros avec 100 000 euros d’apport personnel. La banque lui accorde un prêt immobilier de 400 000 euros, qu’elle inscrit sur son compte et qui est aussitôt versé au vendeur. Le vendeur dispose désormais d’un dépôt de 400 000 euros qui n’existait pas la veille. Dans la plupart des pays riches, où les prêts immobiliers représentent une grande partie du crédit bancaire, c’est l’un des principaux canaux de création monétaire.</p>` },
       { titre: "Northern Rock, 2007", html: `
@@ -223,7 +223,7 @@ ${deuxVues}
 <h4>3. Un débat parfois de vocabulaire</h4>
 <p>Une partie des économistes du courant dominant estime que les modèles modernes, qui raisonnent sur le taux d’intérêt plutôt que sur la masse monétaire, ont déjà intégré l’essentiel de cette critique. Les post-keynésiens répondent que ces modèles ont longtemps ignoré les banques et le crédit, ce qui les a empêchés de voir venir la crise de 2008.</p>`,
     ecoles: `
-<p><b>Knut Wicksell</b> et <b>Joseph <a href="#eco-schumpeter">Schumpeter</a></b> décrivent dès le début du XXe siècle des banques qui créent du pouvoir d’achat.</p>
+<p><b>Knut Wicksell</b> et <b>Joseph <a href="#eco-schumpeter">Schumpeter</a></b> décrivent dès le tournant du XXe siècle des banques qui créent du pouvoir d’achat.</p>
 <p><b>John Maynard <a href="#eco-keynes">Keynes</a></b> analyse le crédit et la monnaie dans le Traité sur la monnaie (1930).</p>
 <p><b>Nicholas Kaldor</b> et <b>Basil Moore</b> formalisent la monnaie endogène contre le monétarisme.</p>
 <p><b>Hyman <a href="#eco-minsky">Minsky</a></b> en tire une théorie de l’instabilité financière.</p>

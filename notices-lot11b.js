@@ -261,10 +261,10 @@ ${malediction}
 <p><b>Paul Klemperer</b> conseille de nombreux États et insiste sur le risque d’entente et sur le nombre de concurrents.</p>
 <p><b>Richard Thaler</b> et l’économie comportementale étudient les erreurs des enchérisseurs.</p>`,
     source: {
-      titre: "William Vickrey, « Counterspeculation, Auctions, and Competitive Sealed Tenders », Journal of Finance, 1961 (idée centrale résumée, pas une citation exacte)",
-      texte: "Dans l’enchère au second prix, chaque enchérisseur a intérêt à offrir la pleine valeur que le bien a pour lui.",
+      titre: "William Vickrey, « Counterspeculation, Auctions, and Competitive Sealed Tenders », Journal of Finance, 16(1), 1961, p. 20 (traduction)",
+      texte: "La stratégie optimale de chaque enchérisseur […] sera évidemment de faire une offre égale à la pleine valeur que l’objet ou le contrat a pour lui.",
       notes: `
-<p><b>Une paraphrase.</b> Cette phrase résume l’argument de l’article. Ce ne sont pas les mots exacts de Vickrey.</p>
+<p><b>Le passage.</b> Vickrey vient de proposer que le plus offrant emporte le bien, mais au prix de la deuxième offre. Il ajoute que ce résultat suppose l’absence d’entente entre les enchérisseurs. Offrir moins ne ferait que réduire ses chances de gagner, sans changer le prix payé.</p>
 <p><b>Un article peu remarqué.</b> L’article de Vickrey reste longtemps peu lu. Il est redécouvert dans les années 1970, quand la théorie des jeux s’intéresse à l’information.</p>
 <p><b>Une idée simple et forte.</b> Payer la deuxième offre supprime la tentation de mentir sur sa valeur. Cette idée inspire ensuite toute la conception des mécanismes, qui cherche des règles où chacun a intérêt à dire la vérité.</p>
 <p><b>Une reconnaissance tardive.</b> Vickrey apprend son prix Nobel en octobre 1996 et meurt trois jours plus tard.</p>`
