@@ -1096,7 +1096,29 @@ input[type=range]{width:100%; accent-color:var(--note)}
 .sg-go:disabled{opacity:.45; cursor:not-allowed}
 .sg-err{color:var(--serial); font-size:14px; margin:6px 0 0}
 @media (max-width: 420px){ .sg-offres{grid-template-columns:repeat(4, minmax(0,1fr))} .sg-seg button{font-size:13px; padding:6px 4px} }
-@media (max-width: 380px){ .sg-seg:not(.sg-roles){grid-template-columns:minmax(0,1fr)} .sg-seg:not(.sg-roles) button{min-height:44px} }
+@media (max-width: 380px){ .sg-seg:not(.sg-roles){grid-template-columns:repeat(2, minmax(0,1fr))} .sg-seg:not(.sg-roles) button{min-height:44px} }
+/* Lot 4 : tournoi des stratégies, bien public, poule mouillée, enchère du dollar */
+#pdSideJeu{display:flex; flex-direction:column; gap:16px} #pdSideJeu[hidden], #pdSideTour[hidden], #pdTourBox[hidden], #pdJeuBox[hidden]{display:none}
+.tn-strats{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px}
+.tn-strats button{min-height:44px; padding:6px 12px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--ink); font:600 14.5px/1.2 var(--f-body); cursor:pointer}
+.tn-strats .tn-tous{border-style:dashed; background:transparent}
+.tn-strats button[aria-pressed="true"]{background:var(--ink); color:var(--paper); border-color:var(--ink)} .tn-strats button[aria-pressed="true"]::before{content:"✓ "}
+.tn-strats button:focus-visible, .tn-case input:focus-visible{outline:3px solid var(--gold); outline-offset:2px}
+.tn-compo{border:1px solid var(--line); border-radius:12px; padding:8px 12px 12px; margin:0 0 12px; display:grid; gap:10px; min-width:0} .tn-compo legend{font-weight:700; padding:0 6px}
+.tn-regle{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); gap:8px; align-items:center; font-size:15px}
+.tn-case{display:flex; gap:10px; align-items:center; min-height:44px; font-size:15px; line-height:1.4; cursor:pointer; margin-bottom:6px} .tn-case input{width:22px; height:22px; flex:none; margin:0}
+.tn-desc{font-size:14.5px; line-height:1.5; color:var(--ink-soft); margin:0}
+.tn-bars{list-style:none; padding:0; margin:6px 0 12px; display:grid; gap:8px}
+.tn-bars li{display:grid; grid-template-columns:minmax(0,10em) minmax(0,1fr) auto; gap:8px; align-items:center; font-size:15px; line-height:1.3}
+.tn-bars i{display:block; height:18px; border-radius:4px; background:var(--note)} .tn-bars li.moi i{background:var(--gold)} .tn-bars li.moi span{font-weight:700} .tn-bars b{font-family:var(--f-mono); font-weight:600}
+.bp-sanc{display:grid; gap:10px} .bp-l{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,11em); gap:8px; align-items:center; font-size:15px; line-height:1.4}
+.bp-leg{font-size:14px; color:var(--ink-soft); margin:12px 0 0}
+.pg-opts{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:10px 14px; align-items:end; margin-bottom:12px}
+.pg-annonce{margin:12px 0 0; padding:10px 12px; border-left:4px solid var(--serial); background:var(--paper-2); border-radius:8px; font-size:15.5px; line-height:1.5}
+.tn-regle button:disabled{opacity:.45; cursor:not-allowed}
+.pd-btns .pg-e{grid-column:1 / -1; background:var(--ink); color:var(--paper)}
+.pd-x.eng{outline:3px solid var(--gold); outline-offset:1px}
+@media (max-width: 420px){ .tn-regle, .bp-l, .pg-opts{grid-template-columns:minmax(0,1fr)} .tn-bars li{grid-template-columns:minmax(0,1fr) auto} .tn-bars i{grid-column:1 / -1; grid-row:2} }
 @media (max-width: 720px){ .lab.sg .stage{padding-bottom:64px} }
 @media (max-width: 300px){ .sg-saisie, .sg-seg, .sg-seg.sg-roles{grid-template-columns:minmax(0,1fr) !important} .sg-offres{grid-template-columns:repeat(3, minmax(0,1fr))} }
 .chart-txt{fill:var(--ink-soft); font:500 11px var(--f-mono)}

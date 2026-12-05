@@ -535,29 +535,103 @@
 
   /* ========== 7. Dilemme du prisonnier répété ==========
      Les règles, les stratégies et les scores viennent du moteur jeux.js (OEC.jeux.dilemme) ; ici, seulement l’affichage et la saisie. */
+  /* Tournoi des stratégies, deuxième mode du simulateur du dilemme du prisonnier (moteur : OEC.jeux.tournoi) */
+  function tournoiPD(stage, $) {
+    const D = OEC.jeux.dilemme, T = OEC.jeux.tournoi, S = D.STRATEGIES;
+    if (!T) return;
+    const box = $("#pdTourBox"), regle = { debut: "C", siC: "C", siT: "T" };
+    const seg = (r, lab) => `<div class="tn-regle"><span id="tnL-${r}">${lab}</span><div class="sg-seg sg-roles" role="group" aria-labelledby="tnL-${r}" style="grid-template-columns:repeat(2,minmax(0,1fr)); margin:0"><button type="button" data-r="${r}" data-v="C">Coopérer</button><button type="button" data-r="${r}" data-v="T">Trahir</button></div></div>`;
+    box.innerHTML = `<p class="sg-q" style="margin-top:0">Choisissez les stratégies qui s’affrontent, puis lancez le tournoi.</p>
+      <div class="tn-strats" role="group" aria-label="Stratégies inscrites">${Object.keys(S).map((k) => `<button type="button" data-tn="${k}" aria-pressed="true" title="${S[k].court}">${S[k].nom}</button>`).join("")}<button type="button" id="tnTous" class="tn-tous">Inscrire les six</button></div>
+      <fieldset class="tn-compo"><legend>Votre stratégie</legend>
+        ${seg("debut", "Premier coup")}${seg("siC", "Si l’autre vient de coopérer")}${seg("siT", "Si l’autre vient de trahir")}
+        <label class="tn-case"><input type="checkbox" id="tnRanc"> <span>Rancune, après une première trahison de l’autre, trahir jusqu’au bout</span></label>
+        <label class="tn-case"><input type="checkbox" id="tnMoi"> <span>Inscrire votre stratégie au tournoi</span></label>
+        <p class="tn-desc" id="tnDesc"></p>
+      </fieldset>
+      <label class="tn-case"><input type="checkbox" id="tnBruit"> <span>Erreurs, 5 % des coups sont inversés par accident</span></label>
+      <button type="button" class="sg-go" id="tnGo" style="width:100%">Lancer le tournoi</button>
+      <div class="pd-fin" id="tnRes" tabindex="-1" hidden></div>`;
+    const inscrites = () => [...box.querySelectorAll("[data-tn]")].filter((b) => b.getAttribute("aria-pressed") === "true").map((b) => b.dataset.tn);
+    const gentille = (id) => ["donnant", "rancunier", "gentil", "genereux"].includes(id) || (id === "moi" && regle.debut === "C" && regle.siC === "C");
+    function maj() {
+      const rc = $("#tnRanc").checked;
+      if (rc) regle.siT = "T";
+      box.querySelectorAll('[data-r="siT"]').forEach((b) => (b.disabled = rc));
+      box.querySelectorAll("[data-r]").forEach((b) => b.setAttribute("aria-pressed", String(regle[b.dataset.r] === b.dataset.v)));
+      const d = T.decrire(Object.assign({ rancune: $("#tnRanc").checked }, regle));
+      $("#tnDesc").textContent = `Votre stratégie ${regle.debut === "C" ? "coopère" : "trahit"} au premier tour, puis ${regle.siC === "C" ? "coopère" : "trahit"} quand l’autre vient de coopérer et ${regle.siT === "C" ? "coopère" : "trahit"} quand il vient de trahir${$("#tnRanc").checked ? ", et trahit jusqu’au bout après une première trahison de l’autre" : ""}.${d ? " Elle " + d + "." : ""}`;
+      $("#tnRes").hidden = true;
+    }
+    function lancer() {
+      const liste = inscrites().map((k) => ({ id: k, nom: S[k].nom, jouer: S[k].jouer }));
+      if ($("#tnMoi").checked) liste.push({ id: "moi", nom: "Votre stratégie", jouer: T.composee(Object.assign({ rancune: $("#tnRanc").checked }, regle)) });
+      const live = $("#pdLive"), res = $("#tnRes");
+      if (liste.length < 2) { live.textContent = "Inscrivez au moins deux stratégies."; res.hidden = false; res.innerHTML = `<p>Inscrivez au moins deux stratégies.</p>`; res.focus({ preventScroll: true }); return; }
+      const bruit = $("#tnBruit").checked, cl = T.tournoi(liste, { bruit: bruit ? T.BRUIT : 0 }), f2 = (x) => x.toLocaleString("fr-CH", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const tt = cl.findIndex((x) => x.id === "traitre"), nbG = cl.findIndex((x) => !gentille(x.id));
+      const ttGagne = tt >= 0 && cl[tt].contre.every((c) => c.id === "traitre" || c.gain >= cl.find((x) => x.id === c.id).contre.find((z) => z.id === "traitre").gain);
+      const moi = cl.findIndex((x) => x.id === "moi");
+      res.innerHTML = `<p><b>Classement</b>, en points par tour${bruit ? ", avec 5 % d’erreurs" : ""}</p>
+        <ol class="tn-bars">${cl.map((x) => `<li${x.id === "moi" ? ' class="moi"' : ""}><span>${x.nom}</span><i style="width:${Math.max(2, (x.moyenne / 5) * 100)}%"></i><b>${f2(x.moyenne)}</b></li>`).join("")}</ol>
+        <p>${gentille(cl[0].id) ? `Le tournoi est gagné par « ${cl[0].nom.toLowerCase()} », une stratégie qui ne trahit jamais la première.` : `Le tournoi est gagné par « ${cl[0].nom.toLowerCase()} », une stratégie qui peut trahir la première.`}${nbG > 1 ? ` Les ${nbG} premières places reviennent à des stratégies qui ne trahissent jamais les premières.` : ""}${ttGagne && !bruit ? ` « Toujours trahir » ne gagne jamais moins que son adversaire dans une rencontre, et finit pourtant ${tt + 1}<sup>e</sup>. Battre l’autre et gagner beaucoup sont deux choses différentes.` : ""}${moi >= 0 ? ` Votre stratégie finit ${moi + 1 === 1 ? "1<sup>re</sup>" : moi + 1 + "<sup>e</sup>"} sur ${cl.length}.` : ""}</p>
+        <p>${bruit ? "Avec des erreurs, une trahison accidentelle peut déclencher une suite de représailles entre deux stratégies qui se vengent. Comparez ce classement au précédent. Selon les stratégies en présence, pardonner aide à sortir des représailles ou fait se laisser exploiter, et le hasard des erreurs peut séparer deux stratégies presque égales." : "Le classement dépend des stratégies inscrites. Retirez-en une ou ajoutez la vôtre, et il peut changer."} Dans les deux tournois organisés par Robert Axelrod (1980), avec 14 puis 62 programmes envoyés par des chercheurs, c’est donnant-donnant qui l’avait emporté.</p>`;
+      res.hidden = false;
+      live.textContent = `Tournoi terminé. Premier, ${cl[0].nom}, avec ${f2(cl[0].moyenne)} points par tour.`;
+      const r = res.getBoundingClientRect(); if (r.top < 60 || r.top > window.innerHeight - 80) res.scrollIntoView({ block: "start", behavior: "instant" });
+      res.focus({ preventScroll: true });
+    }
+    box.addEventListener("click", (e) => {
+      const b = e.target.closest("button"); if (!b) return;
+      if (b.dataset.tn) { b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true")); $("#tnRes").hidden = true; return; }
+      if (b.dataset.r) { regle[b.dataset.r] = b.dataset.v; maj(); return; }
+      if (b.id === "tnTous") { box.querySelectorAll("[data-tn]").forEach((x) => x.setAttribute("aria-pressed", "true")); $("#tnRes").hidden = true; return; }
+      if (b.id === "tnGo") lancer();
+    });
+    ["#tnRanc", "#tnMoi", "#tnBruit"].forEach((s) => $(s).addEventListener("change", maj));
+    maj();
+    /* passage d’un mode à l’autre : la partie en cours est gardée */
+    stage.querySelectorAll("[data-pdmode]").forEach((b) => (b.onclick = () => {
+      const t = b.dataset.pdmode === "tournoi";
+      stage.querySelectorAll("[data-pdmode]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      $("#pdTourBox").hidden = !t; $("#pdJeuBox").hidden = t; $("#pdSideTour").hidden = !t; $("#pdSideJeu").hidden = t;
+      $("#pdEye").textContent = t ? "Axelrod, 1980 et 1984" : "Flood et Dresher, 1950 · Axelrod, 1984";
+      $("#pdH").textContent = t ? "Le tournoi des stratégies" : "Coopérer ou trahir ?";
+      $("#pdLive").textContent = "";
+    }));
+  }
+
   function labPD(stage) {
     const D = OEC.jeux && OEC.jeux.dilemme;
     if (!D) { stage.innerHTML = `<p class="explain">Le jeu n’a pas pu se charger.</p>`; return null; }
     const S = D.STRATEGIES;
     stage.innerHTML = `<div class="lab pd">
       <div class="stage">
+        <div class="sg-seg sg-roles" role="group" aria-label="Mode" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button type="button" data-pdmode="jeu" aria-pressed="true">Jouer une partie</button><button type="button" data-pdmode="tournoi" aria-pressed="false">Tournoi des stratégies</button></div>
+        <p class="sr-only" role="status" id="pdLive"></p>
+        <div id="pdTourBox" hidden></div>
+        <div id="pdJeuBox">
         <div class="pd-score"><div><small>Vous</small><b id="pdSv">0</b></div><div class="pd-tour" id="pdTour">Tour 1</div><div><small>Adversaire</small><b id="pdSl">0</b></div></div>
         <div class="pd-hist" id="pdHist" role="group" aria-label="Historique des coups"></div>
         <div class="pd-btns" id="pdBtns"><button type="button" class="pd-b pd-c" id="pdC">Coopérer</button><button type="button" class="pd-b pd-t" id="pdT">Trahir</button></div>
-        <p class="sr-only" role="status" id="pdLive"></p>
         <div class="pd-fin" id="pdFin" tabindex="-1" hidden></div>
         <div class="pd-matw"><table class="pd-mat" aria-label="Rappel des gains, en points"><tr><th></th><th>Il coopère</th><th>Il trahit</th></tr>
           <tr><th>Vous coopérez</th><td>3 et 3</td><td>0 et 5</td></tr><tr><th>Vous trahissez</th><td>5 et 0</td><td>1 et 1</td></tr></table></div>
+        </div>
       </div>
       <div class="side">
-        <div><p class="eyebrow">Flood et Dresher, 1950 · Axelrod, 1984</p><h3 style="margin-top:8px">Coopérer ou trahir ?</h3></div>
+        <div><p class="eyebrow" id="pdEye">Flood et Dresher, 1950 · Axelrod, 1984</p><h3 style="margin-top:8px" id="pdH">Coopérer ou trahir ?</h3></div>
+        <div id="pdSideJeu">
         <p class="explain">Vous jouez plusieurs tours contre un adversaire dont vous ignorez la stratégie. À chaque tour, vous choisissez en même temps que lui, sans connaître son coup. Le premier chiffre de chaque case du tableau est votre gain, le second le sien.</p>
         <div class="ctrl"><label for="pdAdv">Adversaire</label><select id="pdAdv" class="pd-sel"><option value="">Tiré au sort et caché</option>${Object.keys(S).map((k) => `<option value="${k}">${S[k].nom}</option>`).join("")}</select></div>
         <label class="explain" style="display:flex; gap:8px; align-items:center; cursor:pointer"><input type="checkbox" id="pdAnnonce"> <span>Annoncer le nombre de tours (10). Sinon, le nombre de tours reste caché jusqu’à la fin.</span></label>
         <button class="btn" id="pdNew">Nouvelle partie</button>
         <div class="explain" id="pdTxt"></div>
+        </div>
+        <div id="pdSideTour" hidden><p class="explain">Chaque stratégie rencontre toutes les autres, et une copie d’elle-même, sur 200 tours. Chaque rencontre est jouée cinq fois. Le score est le gain moyen par tour, de 0 à 5 points. Inscrivez aussi votre propre stratégie, en quatre règles.</p></div>
       </div></div>`;
     const $ = (s) => stage.querySelector(s);
+    tournoiPD(stage, $);
     let etat;
     const mot = (c) => (c === "C" ? "coopère" : "trahit");
     const tuile = (c, vous) => `<span class="pd-x ${c === "C" ? "c" : "t"}" title="${vous ? "Vous" : "Adversaire"} : ${mot(c)}" aria-hidden="true">${c === "C" ? "C" : "T"}</span>`;
@@ -607,19 +681,22 @@
     return null;
   }
 
-  /* ========== 8. Jeux de stratégie : concours de beauté, ultimatum, coordination ==========
-     Les règles et les calculs viennent de jeux.js (OEC.jeux.beaute, .ultimatum, .coordination).
+  /* ========== 8. Jeux de stratégie : concours de beauté, ultimatum, coordination, bien public, poule mouillée, enchère du dollar ==========
+     Les règles et les calculs viennent de jeux.js (OEC.jeux.beaute, .ultimatum, .coordination, .bienPublic, .poule, .enchere).
      Les joueurs simulés sont fixes (sans hasard), pour que chaque expérience donne toujours le même résultat. */
   function labStrat(stage) {
     const J = OEC.jeux || {};
-    if (!J.beaute || !J.ultimatum || !J.coordination) { stage.innerHTML = `<p class="explain">Les jeux n’ont pas pu se charger.</p>`; return null; }
-    const NOMS = { beaute: "Concours de beauté", ultimatum: "Ultimatum", coordination: "Coordination" };
-    const EYEBROW = { beaute: "Keynes, 1936 · Nagel, 1995", ultimatum: "Güth, Schmittberger et Schwarze, 1982", coordination: "Schelling, 1960" };
-    const TITRE = { beaute: "Deviner ce que les autres devinent", ultimatum: "Partager ou tout perdre", coordination: "Se retrouver sans se parler" };
+    if (!J.beaute || !J.ultimatum || !J.coordination || !J.bienPublic || !J.poule || !J.enchere) { stage.innerHTML = `<p class="explain">Les jeux n’ont pas pu se charger.</p>`; return null; }
+    const NOMS = { beaute: "Concours de beauté", ultimatum: "Ultimatum", coordination: "Coordination", bienpublic: "Bien public", poule: "Poule mouillée", enchere: "Enchère du dollar" };
+    const EYEBROW = { beaute: "Keynes, 1936 · Nagel, 1995", ultimatum: "Güth, Schmittberger et Schwarze, 1982", coordination: "Schelling, 1960", bienpublic: "Ledyard, 1995 · Fehr et Gächter, 2000", poule: "Russell, 1959 · Schelling, 1960", enchere: "Shubik, 1971" };
+    const TITRE = { beaute: "Deviner ce que les autres devinent", ultimatum: "Partager ou tout perdre", coordination: "Se retrouver sans se parler", bienpublic: "Le pot commun", poule: "Céder ou foncer ?", enchere: "Payer plus cher que le billet" };
     const EXPL = {
       beaute: "Écrivez un nombre entre 0 et 100. Le gagnant est celui qui s’approche le plus des deux tiers de la moyenne de tous les nombres, le vôtre compris. Vous jouez contre 24 joueurs simulés, en trois manches.",
       ultimatum: "Un joueur propose de partager 10 points. L’autre accepte, et chacun garde sa part, ou refuse, et personne ne gagne rien. Choisissez votre rôle. Comme proposeur, vous voyez ce que feraient 10 répondants simulés.",
-      coordination: "Cinq questions, sans se concerter. Vous gagnez si vous répondez comme votre partenaire. Pour chaque réponse, vous voyez combien de 30 partenaires simulés ont fait le même choix que vous." };
+      coordination: "Cinq questions, sans se concerter. Vous gagnez si vous répondez comme votre partenaire. Pour chaque réponse, vous voyez combien de 30 partenaires simulés ont fait le même choix que vous.",
+      bienpublic: "Vous jouez en groupe de quatre, avec trois joueurs simulés. À chaque manche, chacun reçoit 10 points et en verse une partie dans un pot commun. Le pot est doublé, puis partagé à parts égales. À partir de la manche 6, chacun peut sanctionner les autres après avoir vu les versements.",
+      poule: "Deux conducteurs foncent l’un vers l’autre. Chacun choisit en même temps de céder ou de foncer. Celui qui cède perd la face, mais si personne ne cède, les deux perdent gros. Avec l’engagement, on peut annoncer « je fonce » avant l’autre, sans retour possible.",
+      enchere: "On met aux enchères un billet de 10 points, par pas de 1 point. Le gagnant paie sa mise et reçoit le billet. Le deuxième paie aussi sa mise, mais ne reçoit rien. Votre adversaire s’est fixé une limite secrète, révélée à la fin." };
     stage.innerHTML = `<div class="lab pd sg">
       <div class="stage">
         <div class="sg-seg" role="group" aria-label="Choisir un jeu">${Object.keys(NOMS).map((k) => `<button type="button" data-sg="${k}" aria-pressed="false">${NOMS[k]}</button>`).join("")}</div>
@@ -636,7 +713,8 @@
     const $ = (s) => stage.querySelector(s);
     const fmt1 = (x) => x.toLocaleString("fr-CH", { maximumFractionDigits: 1 });
     const pt = (x) => fmt1(x) + (Math.abs(x) >= 2 ? " points" : " point");
-    let jeu = "beaute", etat = null, role = "proposeur";
+    let jeu = "beaute", etat = null, role = "proposeur", bpSanc = [0, 0, 0];
+    const pouleOpt = { adv: "", eng: false }, enOpt = { adv: "" };
     const live = (t) => ($("#sgLive").textContent = t);
     function finir(html, apresCoup) {
       const fin = $("#sgFin");
@@ -656,6 +734,9 @@
       if (jeu === "beaute") etat = J.beaute.nouvellePartie();
       if (jeu === "ultimatum") etat = J.ultimatum.nouvellePartie({ role });
       if (jeu === "coordination") etat = J.coordination.nouvellePartie();
+      if (jeu === "bienpublic") { etat = J.bienPublic.nouvellePartie(); bpSanc = [0, 0, 0]; }
+      if (jeu === "poule") etat = J.poule.nouvellePartie({ adversaire: pouleOpt.adv || null, engagement: pouleOpt.eng });
+      if (jeu === "enchere") etat = J.enchere.nouvellePartie({ adversaire: enOpt.adv || null });
       render(false);
     }
 
@@ -746,10 +827,124 @@
         <p>Thomas Schelling a montré en 1960 que les gens s’accordent bien plus souvent que le hasard, sur une réponse qui paraît évidente à tous, un « point focal ». Dans ses petites enquêtes, menées en anglais, la plupart choisissaient « face » (heads, qui vient en premier dans « heads or tails »), presque tous midi, et une majorité le guichet d’information de la gare Grand Central à New York. Les partenaires simulés imitent ce comportement, leurs réponses sont une illustration, pas une mesure.</p>`, apresCoup);
     }
 
+    /* ----- Bien public ----- */
+    const NOMS_BP = ["Vous", "Joueur A", "Joueur B", "Joueur C"];
+    const sommeL = (l) => l.reduce((a, b) => a + b, 0);
+    function barresBP() {
+      /* versement moyen des trois autres, manche par manche ; largeur du dessin = largeur réelle, texte à 15 px */
+      const B = $("#sgBoard"), W = Math.max(260, Math.min(700, Math.round((B && B.clientWidth) || 600))), H = 160, n = etat.manches, X0 = 8, w = (W - 16) / n, f = 15;
+      const yb = H - 26, h = 92, y = (v) => yb - (v / 10) * h, ecrit = (v) => (w < 40 ? String(Math.round(v)) : fmt1(v));
+      const sep = X0 + etat.sans * w;
+      let s = `<line x1="8" x2="${W - 8}" y1="${yb}" y2="${yb}" style="stroke:var(--line)"/>
+        <line x1="${sep}" x2="${sep}" y1="4" y2="${yb}" style="stroke:var(--ink-soft); stroke-dasharray:4 4"/>
+        <text x="${sep - 6}" y="15" text-anchor="end" style="font-size:${f}px">sans</text><text x="${sep + 6}" y="15" style="font-size:${f}px">avec sanctions</text>`;
+      etat.tours.forEach((t, i) => {
+        const m = (t.c[1] + t.c[2] + t.c[3]) / 3, x = X0 + i * w + w * 0.16, bw = w * 0.68;
+        s += `<rect x="${x}" y="${y(m)}" width="${bw}" height="${Math.max(1, (m / 10) * h)}" rx="3" style="fill:var(--note)"/><text x="${x + bw / 2}" y="${y(m) - 5}" text-anchor="middle" style="font-size:${f}px">${ecrit(m)}</text>`;
+      });
+      for (let i = 0; i < n; i++) s += `<text x="${X0 + i * w + w / 2}" y="${H - 7}" text-anchor="middle" style="font-size:${f}px">${i + 1}</text>`;
+      return `<p class="bp-leg">Versement moyen des trois autres joueurs, sur 10 points, manche par manche</p><svg class="sg-dots" viewBox="0 0 ${W} ${H}" role="img" aria-label="Versement moyen des trois autres joueurs, manche par manche : ${etat.tours.map((t, i) => `manche ${i + 1}, ${fmt1((t.c[1] + t.c[2] + t.c[3]) / 3)}`).join(", ")}">${s}</svg>`;
+    }
+    function detailBP(t, i) {
+      const pot = sommeL(t.c) * 2, part = pot / 4;
+      const donne = t.s ? sommeL(t.s[0]) : 0, recu = t.s ? t.s.reduce((a, l) => a + l[0], 0) : 0;
+      return `Manche ${i + 1}. Vous ${t.c[0]}, A ${t.c[1]}, B ${t.c[2]}, C ${t.c[3]}. Le pot doublé fait ${fmt1(pot)}, chacun en reçoit ${fmt1(part)}.${donne ? ` Vos sanctions vous coûtent ${pt(donne)}.` : ""}${recu ? ` Vous recevez ${recu} point${recu > 1 ? "s" : ""} de sanction, soit ${pt(3 * recu)} en moins.` : ""} ${t.s ? ` Points de sanction reçus, vous ${recu}${recu ? " (" + [1, 2, 3].filter((k) => t.s[k][0]).map((k) => `de ${"ABC"[k - 1]} ${t.s[k][0]}`).join(", ") + ")" : ""}, ${[1, 2, 3].map((k) => `${"ABC"[k - 1]} ${t.s.reduce((a, l) => a + l[k], 0)}`).join(", ")}.` : ""} Votre gain, ${pt(t.g[0])}.`;
+    }
+    function renderBienPublic(apresCoup) {
+      const n = etat.tours.length, B = $("#sgBoard"), P = J.bienPublic, att = etat.attente;
+      const total = etat.tours.reduce((s, t) => s + t.g[0], 0), sanc = !etat.fini && P.avecSanctions(etat, n);
+      let corps = "";
+      if (!etat.fini && !att) corps = `<p class="sg-q">Manche ${n + 1} sur ${etat.manches}, ${sanc ? "<b>avec sanctions</b>" : "sans sanctions"}. Sur vos 10 points, combien versez-vous au pot ?</p><div class="sg-offres">${Array.from({ length: 11 }, (_, v) => `<button type="button" data-bp="${v}" aria-label="Verser ${v} point${v > 1 ? "s" : ""}">${v}</button>`).join("")}</div>`;
+      if (att) corps = `<p class="sg-q">Manche ${n + 1}, voici les versements. Vous avez versé <b>${att.c[0]}</b>. Chaque point de sanction vous coûte 1 point et en retire 3 au joueur sanctionné.</p>
+        <div class="bp-sanc">${[1, 2, 3].map((k) => `<div class="bp-l"><span id="bpN${k}">${NOMS_BP[k]} a versé <b>${att.c[k]}</b>. Points de sanction :</span><div class="sg-seg sg-roles" role="group" aria-labelledby="bpN${k}" style="grid-template-columns:repeat(3,minmax(0,1fr)); margin:0">${[0, 1, 2].map((p) => `<button type="button" data-sk="${k - 1}" data-sp="${p}" aria-pressed="${bpSanc[k - 1] === p}">${p}</button>`).join("")}</div></div>`).join("")}</div>
+        <button type="button" class="sg-go" id="bpValider" style="width:100%; margin-top:10px">Valider</button>`;
+      const der = etat.tours[n - 1];
+      B.innerHTML = `<div class="pd-score"><div><small>Vos points</small><b>${fmt1(total)}</b></div><div class="pd-tour">${etat.fini ? "Partie terminée" : "Manche " + (n + 1) + " sur " + etat.manches}</div><div><small>Pot doublé</small><b>${der ? fmt1(sommeL(der.c) * 2) : "–"}</b></div></div>${corps}
+        ${der ? `<div class="sg-hist"><p>${detailBP(der, n - 1)}</p></div>${barresBP()}` : ""}`;
+      B.querySelectorAll("[data-bp]").forEach((b) => (b.onclick = () => { etat = P.contribuer(etat, +b.dataset.bp); bpSanc = [0, 0, 0]; render(true); }));
+      B.querySelectorAll("[data-sp]").forEach((b) => (b.onclick = () => {
+        const k = +b.dataset.sk; bpSanc[k] = +b.dataset.sp;
+        B.querySelectorAll(`[data-sk="${k}"]`).forEach((x) => x.setAttribute("aria-pressed", String(+x.dataset.sp === bpSanc[k])));
+      }));
+      if ($("#bpValider")) $("#bpValider").onclick = () => { etat = P.sanctionner(etat, bpSanc); bpSanc = [0, 0, 0]; render(true); };
+      if (att) { $("#sgTxt").innerHTML = "Choisissez vos sanctions, de 0 à 2 points par joueur, puis validez. Vous pouvez aussi ne sanctionner personne."; live(`Versements de la manche ${n + 1}. Vous ${att.c[0]}, A ${att.c[1]}, B ${att.c[2]}, C ${att.c[3]}. Choisissez vos sanctions.`); if (apresCoup) { const b = $("#sgBoard [data-sp]"); if (b) b.focus({ preventScroll: true }); } return; }
+      if (!n) { $("#sgTxt").innerHTML = "Si chacun verse ses 10 points, chacun repart avec 20. Mais chaque point que vous versez ne vous rend que 0,5 point. Que faites-vous ?"; return; }
+      const dernier = detailBP(der, n - 1);
+      $("#sgTxt").innerHTML = dernier;
+      if (!etat.fini) { live(dernier); if (apresCoup) { const b = $("#sgBoard [data-bp]"); if (b) b.focus({ preventScroll: true }); } return; }
+      const moy = (t) => (t.c[1] + t.c[2] + t.c[3]) / 3, T = etat.tours, alt = P.sinon(etat);
+      finir(`<p><b>Partie terminée.</b> Vous avez gagné ${pt(total)}. Les joueurs simulés étaient A, « ${P.PROFILS[0].nom.toLowerCase()} », qui ${P.PROFILS[0].court} ; B, « ${P.PROFILS[1].nom.toLowerCase()} », qui ${P.PROFILS[1].court} ; C, « ${P.PROFILS[2].nom.toLowerCase()} », qui ${P.PROFILS[2].court}.</p>
+        <p>Sans sanctions, le versement moyen des trois autres est passé de ${fmt1(moy(T[0]))} à la manche 1 à ${fmt1(moy(T[etat.sans - 1]))} à la manche ${etat.sans}. Avec les sanctions, il atteint ${fmt1(moy(T[T.length - 1]))} à la dernière manche.</p>
+        <p>Face aux mêmes joueurs, sans jamais sanctionner :</p>
+        <ul class="pd-alt">${alt.map((a) => `<li>${a.label}, vous ${pt(a.vous)}, le groupe ${pt(a.groupe)}</li>`).join("")}</ul>
+        <p>Sur une manche, garder ses points rapporte toujours plus que les verser, quoi que fassent les autres. C’est la tentation du passager clandestin. Pourtant, si tous versent tout, chacun repart avec 20 points au lieu de 10. Ces joueurs simulés sont une illustration, pas une mesure. En laboratoire, les versements commencent souvent autour de 40 à 60 % de la dotation, puis s’érodent de manche en manche (Ledyard, 1995). Quand on peut sanctionner, même à ses frais, ils remontent nettement (Fehr et Gächter, 2000).</p>`, apresCoup);
+    }
+
+    /* ----- Poule mouillée ----- */
+    function renderPoule(apresCoup) {
+      const P = J.poule, n = etat.moi.length, B = $("#sgBoard"), lui1 = P.annonceLui(etat);
+      const verbe = (c) => (c === "C" ? "cédé" : "foncé");
+      const tuile = (c, e) => `<span class="pd-x ${c === "C" ? "c" : "t"}${e ? " eng" : ""}" aria-hidden="true">${c}</span>`;
+      B.innerHTML = `<div class="pg-opts"><div class="ctrl"><label for="pgAdv">Adversaire</label><select id="pgAdv" class="pd-sel"><option value="">Tiré au sort et caché</option>${Object.keys(P.PROFILS).map((k) => `<option value="${k}"${pouleOpt.adv === k ? " selected" : ""}>${P.PROFILS[k].nom}</option>`).join("")}</select></div>
+          <label class="tn-case"><input type="checkbox" id="pgEng"${pouleOpt.eng ? " checked" : ""}> <span>Permettre l’engagement</span></label></div>
+        <div class="pd-score"><div><small>Vous</small><b>${fmt1(etat.scoreMoi)}</b></div><div class="pd-tour">${etat.fini ? "Partie terminée" : `Manche ${n + 1} sur ${etat.tours}`}</div><div><small>Adversaire</small><b>${fmt1(etat.scoreLui)}</b></div></div>
+        ${n ? `<div class="pd-hist" role="group" aria-label="Historique des coups"><div><small>Vous</small>${etat.moi.map((c, i) => tuile(c, etat.engage[i] === "moi")).join("")}<span class="sr-only">${etat.moi.map((c, i) => `manche ${i + 1}, vous ${c === "C" ? "cédez" : etat.engage[i] === "moi" ? "vous engagez et foncez" : "foncez"}`).join(", ")}</span></div>
+          <div><small>Lui</small>${etat.lui.map((c, i) => tuile(c, etat.engage[i] === "lui")).join("")}<span class="sr-only">${etat.lui.map((c, i) => `manche ${i + 1}, il ${c === "C" ? "cède" : etat.engage[i] === "lui" ? "s’engage et fonce" : "fonce"}`).join(", ")}</span></div></div>` : ""}
+        ${!etat.fini && lui1 ? `<p class="pg-annonce">Votre adversaire annonce qu’il fonce. Il a jeté son volant par la fenêtre, il ne peut plus revenir en arrière.</p>` : ""}
+        ${etat.fini ? "" : `<div class="pd-btns" style="margin-top:12px"><button type="button" class="pd-b pd-c" id="pgC">Céder</button><button type="button" class="pd-b pd-t" id="pgF">Foncer</button>${etat.engagement && !lui1 ? `<button type="button" class="pd-b pg-e" id="pgE">M’engager à foncer</button>` : ""}</div>`}
+        <div class="pd-matw"><table class="pd-mat" aria-label="Rappel des gains, en points. Le premier chiffre est votre gain."><tr><th></th><th>Il cède</th><th>Il fonce</th></tr><tr><th>Vous cédez</th><td>3 et 3</td><td>1 et 5</td></tr><tr><th>Vous foncez</th><td>5 et 1</td><td>−4 et −4</td></tr></table></div>`;
+      const adv = $("#pgAdv"), eng = $("#pgEng");
+      const changer = () => { pouleOpt.adv = adv.value; pouleOpt.eng = eng.checked; nouvelle(); };
+      adv.addEventListener("change", changer); adv.addEventListener("input", changer); eng.addEventListener("change", changer);
+      [["#pgC", "C"], ["#pgF", "F"], ["#pgE", "E"]].forEach(([s, c]) => { const b = $(s); if (b) b.onclick = () => { etat = P.jouer(etat, c); render(true); }; });
+      if (!n) {
+        const ch = pouleOpt.adv;
+        $("#sgTxt").innerHTML = (ch ? `Votre adversaire joue « ${P.PROFILS[ch].nom.toLowerCase()} ». Il ${P.PROFILS[ch].court}.` : "Votre adversaire suit l’une de quatre stratégies simples, révélée à la fin.") + (etat.engagement ? " Vous pouvez vous engager à foncer avant de jouer. Votre adversaire le voit." : "");
+        return;
+      }
+      const m = etat.moi[n - 1], l = etat.lui[n - 1], e = etat.engage[n - 1];
+      const dernier = `Manche ${n}. ${e === "moi" ? "Vous avez annoncé que vous fonciez" : `Vous avez ${verbe(m)}`}, votre adversaire a ${e === "lui" ? "foncé, comme il l’avait annoncé" : verbe(l)}.${m === "F" && l === "F" ? " Collision, chacun perd 4 points." : ""}`;
+      $("#sgTxt").innerHTML = dernier;
+      if (!etat.fini) { live(`${dernier} Vous avez ${fmt1(etat.scoreMoi)} points, lui ${fmt1(etat.scoreLui)}.`); if (apresCoup) { const b = $("#pgC"); if (b) b.focus({ preventScroll: true }); } return; }
+      const s = P.PROFILS[etat.adversaire], alt = P.sinon(etat), col = etat.moi.filter((c, i) => c === "F" && etat.lui[i] === "F").length;
+      finir(`<p><b>Partie terminée.</b> Votre adversaire jouait « <b>${s.nom.toLowerCase()}</b> ». Il ${s.court}. Vous avez ${pt(etat.scoreMoi)}, lui ${pt(etat.scoreLui)}. ${col ? `Il y a eu ${col} collision${col > 1 ? "s" : ""}.` : "Il n’y a eu aucune collision."}</p>
+        <p>Face au même adversaire, avec le même hasard :</p>
+        <ul class="pd-alt">${alt.map((a) => `<li>${a.label}, vous ${pt(a.vous)}, lui ${pt(a.lui)}</li>`).join("")}</ul>
+        <p>Ce jeu a deux équilibres où chacun joue toujours le même coup, l’un cède et l’autre fonce. Chacun voudrait être celui qui fonce, et si les deux s’obstinent, c’est la collision. Celui qui s’engage le premier, de façon visible et irrévocable, pousse l’autre à céder. Thomas Schelling (1960) a montré que se lier les mains peut donner un avantage. Mais deux engagements qui se croisent mènent droit à la collision.</p>`, apresCoup);
+    }
+
+    /* ----- Enchère du dollar ----- */
+    function renderEnchere(apresCoup) {
+      const E = J.enchere, B = $("#sgBoard"), haut = Math.max(etat.miseMoi, etat.miseLui);
+      B.innerHTML = `<div class="ctrl" style="margin-bottom:12px"><label for="enAdv">Adversaire</label><select id="enAdv" class="pd-sel"><option value="">Tiré au sort et caché</option>${Object.keys(E.PROFILS).map((k) => `<option value="${k}"${enOpt.adv === k ? " selected" : ""}>${E.PROFILS[k].nom}</option>`).join("")}</select></div>
+        <div class="pd-score"><div><small>Votre mise</small><b>${etat.miseMoi}</b></div><div class="pd-tour">Billet de ${E.VALEUR} points</div><div><small>Sa mise</small><b>${etat.miseLui}</b></div></div>
+        ${etat.fini ? "" : `<p class="sg-q">${!etat.meneur ? "Personne n’a encore misé. La première mise est de 1 point." : `Il mène avec ${etat.miseLui} points. Si vous abandonnez, vous payez quand même votre mise de ${pt(etat.miseMoi)}.`}</p>
+          <div class="pd-btns"><button type="button" class="pd-b pd-c" id="enPlus">Miser ${haut + 1}</button><button type="button" class="pd-b pd-t" id="enStop">${etat.meneur ? "Abandonner" : "Ne pas miser"}</button></div>`}
+        ${etat.mises.length ? `<div class="sg-hist"><p>Mises, dans l’ordre : ${etat.mises.map((m) => (m.qui === "moi" ? "vous " : "lui ") + m.m).join(", ")}.</p></div>` : ""}`;
+      const adv = $("#enAdv"), changer = () => { enOpt.adv = adv.value; nouvelle(); };
+      adv.addEventListener("change", changer); adv.addEventListener("input", changer);
+      if ($("#enPlus")) { $("#enPlus").onclick = () => { etat = E.jouer(etat, "encherir"); render(true); }; $("#enStop").onclick = () => { etat = E.jouer(etat, "abandonner"); render(true); }; }
+      if (!etat.mises.length) { $("#sgTxt").innerHTML = enOpt.adv ? `Votre adversaire est « ${E.PROFILS[enOpt.adv].nom.toLowerCase()} ». Il ${E.PROFILS[enOpt.adv].court}.` : "Le billet vaut 10 points. Jusqu’où monteriez-vous ?"; return; }
+      if (!etat.fini) {
+        const dernier = `Vous avez misé ${etat.miseMoi}, il relance à ${etat.miseLui}.${etat.miseLui >= E.VALEUR ? " Les mises dépassent maintenant la valeur du billet." : ""}`;
+        $("#sgTxt").innerHTML = dernier; live(dernier);
+        if (apresCoup) { const b = $("#enPlus"); if (b) b.focus({ preventScroll: true }); }
+        return;
+      }
+      const s = E.PROFILS[etat.adversaire], moi = etat.gagnant === "moi";
+      $("#sgTxt").innerHTML = moi ? `Vous emportez le billet pour ${etat.miseMoi} points.` : `Votre adversaire emporte le billet pour ${etat.miseLui} points.`;
+      finir(`<p><b>Enchère terminée.</b> ${moi ? `Vous emportez le billet de 10 points pour ${pt(etat.miseMoi)}, votre gain est de ${pt(etat.gainMoi)}. Votre adversaire paie sa mise de ${pt(etat.miseLui)} sans rien recevoir.` : `Votre adversaire emporte le billet pour ${pt(etat.miseLui)}. ${etat.miseMoi ? `Vous payez votre mise de ${pt(etat.miseMoi)} sans rien recevoir.` : "Vous ne payez rien."}`} Le vendeur encaisse ${pt(etat.encaisse)} pour un billet qui en vaut 10.</p>
+        <p>Votre adversaire était « <b>${s.nom.toLowerCase()}</b> ». Il ${s.court}.</p>
+        <p>À chaque relance, le calcul semble raisonnable. Celui qui est deuxième perd sa mise s’il abandonne, alors qu’une mise de plus pourrait lui faire gagner le billet. Mais l’autre fait le même calcul, et les mises peuvent monter au-delà de la valeur du billet. Ce qui est déjà payé ne revient pas, quoi qu’on fasse ensuite. C’est un coût irrécupérable, et il ne devrait pas guider la décision suivante. Martin Shubik, qui a décrit ce jeu en 1971, notait que les enchères dépassent souvent la valeur du billet. Les guerres d’usure et les projets qu’on n’ose plus arrêter suivent la même pente.</p>`, apresCoup);
+    }
+
     function render(apresCoup) {
       if (jeu === "beaute") renderBeaute(apresCoup);
       if (jeu === "ultimatum") renderUltimatum(apresCoup);
       if (jeu === "coordination") renderCoordination(apresCoup);
+      if (jeu === "bienpublic") renderBienPublic(apresCoup);
+      if (jeu === "poule") renderPoule(apresCoup);
+      if (jeu === "enchere") renderEnchere(apresCoup);
     }
     stage.querySelectorAll("[data-sg]").forEach((b) => (b.onclick = () => choisir(b.dataset.sg)));
     $("#sgNew").onclick = nouvelle;
@@ -764,8 +959,8 @@
     { t: "Marché émergent", s: "Un marché sans chef d’orchestre", f: labMarket },
     { t: "Tragédie des communs", s: "Le lac partagé", f: labCommons },
     { t: "Planche à billets", s: "Monnaie et inflation", f: labMoney },
-    { t: "Dilemme du prisonnier", s: "Coopérer ou trahir ?", f: labPD },
-    { t: "Jeux de stratégie", s: "Beauté, ultimatum, coordination", f: labStrat }
+    { t: "Dilemme du prisonnier", s: "Une partie, ou un tournoi", f: labPD },
+    { t: "Jeux de stratégie", s: "Six jeux de quelques minutes", f: labStrat }
   ];
   let courant = 0;
   function show(i) {

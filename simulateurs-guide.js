@@ -198,51 +198,69 @@
         "<b>Les deux grands chiffres</b> : votre total de points et celui de votre adversaire.",
         "<b>Les cases colorées</b> : l’historique des coups, en vert « C » pour coopérer, en rouge « T » pour trahir. La ligne du haut est la vôtre.",
         "<b>Le tableau des gains</b> : le premier chiffre de chaque case est votre gain, le second le sien. Coopérer tous les deux rapporte 3 chacun, trahir tous les deux 1 chacun. Un traître face à un coopérateur gagne 5, le coopérateur 0.",
-        "<b>À la fin</b> : la stratégie de l’adversaire est révélée, avec ce que vous auriez gagné en jouant autrement face à lui."],
-      comment: "lancez une expérience ci-contre, ou cliquez sur « Coopérer » ou « Trahir » à chaque tour. La liste « Adversaire » permet de choisir sa stratégie pour s’entraîner. Pour finir, jouez sans annoncer le nombre de tours, contre un adversaire caché, et essayez de deviner sa stratégie.",
+        "<b>À la fin</b> : la stratégie de l’adversaire est révélée, avec ce que vous auriez gagné en jouant autrement face à lui.",
+        "<b>Le tournoi des stratégies</b> : le second bouton du haut fait s’affronter les stratégies entre elles, et la vôtre si vous l’inscrivez. Les barres donnent le gain moyen par tour, de 0 à 5 points."],
+      comment: "lancez une expérience ci-contre, ou cliquez sur « Coopérer » ou « Trahir » à chaque tour. La liste « Adversaire » permet de choisir sa stratégie pour s’entraîner. Pour finir, jouez sans annoncer le nombre de tours, contre un adversaire caché, et essayez de deviner sa stratégie. Dans le tournoi, choisissez les stratégies inscrites, composez la vôtre en quatre règles, puis lancez le tournoi.",
       mots: [
         ["Stratégie", "Une règle qui dit quoi jouer selon ce qui s’est passé avant, par exemple « je copie ton dernier coup »."],
         ["Stratégie dominante", "Un choix meilleur que les autres quoi que fasse l’adversaire. Sur un seul tour, trahir est une stratégie dominante."],
         ["Donnant-donnant", "Coopérer au premier tour, puis faire ce que l’autre a fait au tour précédent. Proposée par Anatol Rapoport, c’est la stratégie qui a remporté les deux tournois organisés par Robert Axelrod. Sa victoire dépend toutefois des stratégies en présence, et une seule erreur peut l’entraîner dans une suite de représailles."],
         ["Rancunier", "Coopérer jusqu’à la première trahison de l’autre, puis trahir jusqu’à la fin."],
         ["Donnant-donnant généreux", "Comme donnant-donnant, mais pardonner une trahison une fois sur trois. Une telle indulgence évite qu’une seule erreur déclenche une suite de représailles sans fin. Avec ces gains, un pardon sur trois est le plus généreux possible sans encourager la trahison (Nowak et Sigmund, 1992)."],
-        ["Fin annoncée ou non", "Si l’on sait quel tour est le dernier, la tentation de trahir à ce tour-là est forte, puisque l’autre ne pourra plus répondre."]],
+        ["Fin annoncée ou non", "Si l’on sait quel tour est le dernier, la tentation de trahir à ce tour-là est forte, puisque l’autre ne pourra plus répondre."],
+        ["Tournoi d’Axelrod", "En 1979 et 1980, le politologue Robert Axelrod a organisé deux tournois. Des chercheurs y envoyaient des programmes qui jouent au dilemme répété. Chaque programme a affronté tous les autres. Donnant-donnant a gagné les deux tournois, avec 14 puis 62 programmes."],
+        ["Stratégie gentille", "Une stratégie qui ne trahit jamais la première. Dans les tournois d’Axelrod, les stratégies gentilles occupaient le haut du classement."]],
       exps: [
         { titre: "Coopérer face à donnant-donnant", pred: {"q": "Vous coopérez à chaque tour face à donnant-donnant. À la fin, vous aurez…", "o": ["moins de points que votre adversaire", "autant de points que votre adversaire", "plus de points que votre adversaire"], "c": 1},
           consigne: "Votre adversaire joue donnant-donnant. La partie dure 10 tours, et vous coopérez à chaque tour.",
-          faire: [["set", "pdAdv", "donnant"], ["check", "pdAnnonce", true], ["click", "#pdC", 10]],
+          faire: [["click", '[data-pdmode="jeu"]'], ["set", "pdAdv", "donnant"], ["check", "pdAnnonce", true], ["click", "#pdC", 10]],
           question: "Combien de points chacun gagne-t-il ? Est-ce le maximum possible pour vous deux ensemble ?",
           reponse: "Chacun gagne 30 points, 3 par tour. Ensemble, vous obtenez 60 points, le plus que deux joueurs puissent gagner ensemble en dix tours. Personne n’a battu l’autre, et pourtant c’est le meilleur résultat collectif." },
         { titre: "Trahir face à donnant-donnant", pred: {"q": "Vous trahissez à chaque tour face à donnant-donnant. Vous gagnerez…", "o": ["plus que les 30 points de la coopération", "moins que les 30 points de la coopération", "exactement les 30 points de la coopération"], "c": 1},
           consigne: "Même adversaire, même durée. Cette fois, vous trahissez à chaque tour.",
-          faire: [["set", "pdAdv", "donnant"], ["check", "pdAnnonce", true], ["click", "#pdT", 10]],
+          faire: [["click", '[data-pdmode="jeu"]'], ["set", "pdAdv", "donnant"], ["check", "pdAnnonce", true], ["click", "#pdT", 10]],
           question: "Votre trahison a-t-elle payé ?",
           reponse: "Vous gagnez 14 points, contre 9 pour votre adversaire. Vous l’avez battu, mais vous avez gagné bien moins que les 30 points de la coopération. Le premier tour vous rapporte 5, puis donnant-donnant riposte, et vous ne gagnez plus que 1 par tour. Quand le jeu se répète, trahir rapporte sur le moment et coûte ensuite." },
         { titre: "Trahir au dernier tour", pred: {"q": "Vous coopérez neuf tours, puis trahissez au dixième, annoncé comme le dernier. Vous gagnerez…", "o": ["un peu plus que les 30 points de la coopération", "moins que les 30 points, car il riposte aussitôt", "beaucoup plus, environ 50 points"], "c": 0},
           consigne: "Le nombre de tours est annoncé, 10. Vous coopérez pendant neuf tours, puis vous trahissez au dernier, quand l’adversaire ne peut plus répondre.",
-          faire: [["set", "pdAdv", "donnant"], ["check", "pdAnnonce", true], ["click", "#pdC", 9], ["click", "#pdT", 1]],
+          faire: [["click", '[data-pdmode="jeu"]'], ["set", "pdAdv", "donnant"], ["check", "pdAnnonce", true], ["click", "#pdC", 9], ["click", "#pdT", 1]],
           question: "Pourquoi ce dernier tour pose-t-il problème à la coopération ?",
-          reponse: "Vous gagnez 32 points, votre adversaire 27. Au dernier tour, plus personne ne peut punir une trahison, et trahir devient tentant. Mais si chacun le prévoit, l’avant-dernier tour devient à son tour le dernier où la coopération compte, et le raisonnement peut remonter jusqu’au premier tour. En laboratoire, quand la fin est connue, la coopération chute souvent dans les derniers tours, rarement dès le premier (Selten et Stoecker, 1986). C’est pourquoi la fin incertaine des relations réelles aide à coopérer." }],
-      retenir: "Sur un seul tour, trahir rapporte toujours plus, et deux joueurs qui raisonnent ainsi finissent moins bien lotis que s’ils avaient coopéré. Quand le jeu se répète sans fin connue, coopérer peut devenir rentable si la relation a de bonnes chances de continuer, car une trahison appelle des représailles.",
+          reponse: "Vous gagnez 32 points, votre adversaire 27. Au dernier tour, plus personne ne peut punir une trahison, et trahir devient tentant. Mais si chacun le prévoit, l’avant-dernier tour devient à son tour le dernier où la coopération compte, et le raisonnement peut remonter jusqu’au premier tour. En laboratoire, quand la fin est connue, la coopération chute souvent dans les derniers tours, rarement dès le premier (Selten et Stoecker, 1986). C’est pourquoi la fin incertaine des relations réelles aide à coopérer." },
+        { titre: "Le tournoi des six stratégies", pred: {"q": "Les six stratégies s’affrontent. « Toujours trahir » ne gagne jamais moins que son adversaire dans une rencontre. Au classement, elle finira…", "o": ["dans la seconde moitié", "première, devant toutes les autres", "deuxième, juste derrière donnant-donnant"], "c": 0},
+          consigne: "Mode tournoi. Les six stratégies sont inscrites, sans la vôtre et sans erreurs. Chacune rencontre toutes les autres, et une copie d’elle-même, sur 200 tours.",
+          faire: [["click", '[data-pdmode="tournoi"]'], ["click", "#tnTous"], ["check", "tnMoi", false], ["check", "tnBruit", false], ["click", "#tnGo"]],
+          question: "Qui gagne le tournoi ? Pourquoi « toujours trahir », qui bat chacun de ses adversaires, finit-elle si loin ?",
+          reponse: "Rancunier gagne avec 2,66 points par tour, devant donnant-donnant (2,54), donnant-donnant généreux (2,45) et toujours coopérer (2,25). Les quatre premières ne trahissent jamais les premières. Toujours trahir finit cinquième, avec 2,23. Elle gagne 5 points par tour contre toujours coopérer, mais à peine 1 contre les stratégies qui ripostent, alors que les stratégies gentilles gagnent 3 points par tour entre elles. Battre l’autre et gagner beaucoup sont deux choses différentes. Ici, rancunier devance donnant-donnant parce qu’il trahit pour toujours le joueur au hasard. Dans les tournois d’Axelrod, avec bien plus de programmes, c’est donnant-donnant qui avait gagné : le classement dépend des stratégies en présence." },
+        { titre: "Commencer par trahir", pred: {"q": "Vous inscrivez une stratégie qui copie le dernier coup de l’autre, mais trahit au premier tour. Elle finira…", "o": ["parmi les premières, comme donnant-donnant", "à peu près au milieu du classement", "dernière, derrière toujours trahir"], "c": 2},
+          consigne: "Mode tournoi. Votre stratégie trahit au premier tour, puis coopère si l’autre vient de coopérer et trahit s’il vient de trahir. Elle rejoint les six autres.",
+          faire: [["click", '[data-pdmode="tournoi"]'], ["click", "#tnTous"], ["click", '[data-r="debut"][data-v="T"]'], ["click", '[data-r="siC"][data-v="C"]'], ["click", '[data-r="siT"][data-v="T"]'], ["check", "tnRanc", false], ["check", "tnMoi", true], ["check", "tnBruit", false], ["click", "#tnGo"]],
+          question: "Que coûte une seule trahison au premier tour ?",
+          reponse: "Votre stratégie finit dernière, avec 1,97 point par tour. Face à donnant-donnant, chacune copie l’autre avec un tour de décalage, et elles alternent trahison et coopération jusqu’au bout, 2,5 points par tour au lieu de 3. Face à rancunier, la première trahison déclenche la trahison pour toujours, 1 point par tour. Face à une copie d’elle-même, personne ne coopère jamais. Ne jamais trahir le premier était la première qualité des stratégies gagnantes chez Axelrod." }],
+      retenir: "Sur un seul tour, trahir rapporte toujours plus, et deux joueurs qui raisonnent ainsi finissent moins bien lotis que s’ils avaient coopéré. Quand le jeu se répète sans fin connue, coopérer peut devenir rentable si la relation a de bonnes chances de continuer, car une trahison appelle des représailles. Dans un tournoi, les stratégies qui ne trahissent jamais les premières, mais ripostent, réussissent souvent le mieux, même si elles battent rarement leur adversaire. Donnant-donnant, lui, ne le bat jamais.",
       limites: "Les adversaires suivent des règles fixes et ne se parlent pas. Les gains sont des points, pas de l’argent ni de la prison. Dans la réalité, on choisit aussi avec qui jouer, on peut se parler, se promettre, se fâcher ou pardonner, et la confiance compte autant que le calcul.",
       liens: ["c:dilemme-prisonnier", "c:jeux-repetes", "c:equilibre-nash", "q:cooperation"] },
 
-    /* ---------- 8. Jeux de stratégie : concours de beauté, ultimatum, coordination ---------- */
+    /* ---------- 8. Jeux de stratégie : concours de beauté, ultimatum, coordination, bien public, poule mouillée, enchère du dollar ---------- */
     { question: "Comment décide-t-on quand le bon choix dépend de ce que les autres vont choisir ?",
-      intro: "Trois petits jeux, chacun en quelques minutes. Dans le concours de beauté, il faut deviner ce que les autres devinent. Dans l’ultimatum, il faut partager sans se faire refuser. Dans le jeu de coordination, il faut se retrouver sans se parler. Les autres joueurs sont simulés, toujours de la même façon, pour que chaque expérience soit reproductible.",
+      intro: "Six petits jeux, chacun en quelques minutes. Dans le concours de beauté, il faut deviner ce que les autres devinent. Dans l’ultimatum, il faut partager sans se faire refuser. Dans le jeu de coordination, il faut se retrouver sans se parler. Dans le bien public, chacun décide combien verser au pot commun. À la poule mouillée, il faut céder ou foncer. À l’enchère du dollar, il faut savoir s’arrêter. Les autres joueurs sont simulés, de façon fixe, pour que chaque expérience soit reproductible.",
       voir: [
-        "<b>Les trois boutons du haut</b> : ils choisissent le jeu. Chaque jeu repart de zéro.",
+        "<b>Les six boutons du haut</b> : ils choisissent le jeu. Chaque jeu repart de zéro.",
         "<b>Les deux grands chiffres</b> : la manche ou la question en cours, et votre résultat jusque-là.",
         "<b>Le concours de beauté</b> : la règle de 0 à 100 montre les nombres des joueurs simulés en gris, le vôtre en vert et la cible en or.",
         "<b>L’ultimatum</b> : comme proposeur, vous voyez combien de 10 répondants simulés acceptent votre offre. Comme répondant, vous acceptez ou refusez les offres qu’on vous fait.",
+        "<b>Le bien public</b> : les barres donnent le versement moyen des trois autres joueurs, manche par manche. Le trait pointillé sépare les manches sans sanctions de celles avec sanctions.",
+        "<b>La poule mouillée et l’enchère du dollar</b> : comme au dilemme du prisonnier, la liste « Adversaire » permet de choisir son adversaire pour s’entraîner. Sinon, il reste caché jusqu’à la fin.",
         "<b>À la fin de chaque jeu</b> : un bilan explique ce que la théorie prévoit et ce qu’on observe en général."],
-      comment: "lancez une expérience ci-contre, ou choisissez un jeu et jouez. Au concours de beauté, tapez un nombre puis « Jouer ». À l’ultimatum, choisissez votre rôle, puis une offre ou une réponse. Au jeu de coordination, touchez une réponse.",
+      comment: "lancez une expérience ci-contre, ou choisissez un jeu et jouez. Au concours de beauté, tapez un nombre puis « Jouer ». À l’ultimatum, choisissez votre rôle, puis une offre ou une réponse. Au jeu de coordination, touchez une réponse. Au bien public, touchez votre versement, puis, dès la manche 6, vos sanctions. À la poule mouillée, cédez ou foncez. À l’enchère du dollar, misez ou abandonnez.",
       mots: [
         ["Concours de beauté", "Le nom vient de Keynes (1936), qui comparait la Bourse à un concours où l’on gagne en choisissant le visage que les autres trouveront le plus joli, pas celui qu’on préfère soi-même."],
         ["Niveau de raisonnement", "Le nombre d’étapes « je pense que tu penses que… » qu’un joueur fait avant de choisir. Niveau 0, il ne pense pas aux autres. Niveau 1, il pense que les autres sont de niveau 0, et ainsi de suite."],
         ["Équilibre", "Une situation où personne n’a intérêt à changer seul de choix. Au concours de beauté des deux tiers, le seul équilibre est que tout le monde écrive 0."],
         ["Jeu de l’ultimatum", "Un joueur propose un partage, l’autre accepte ou refuse. S’il refuse, personne ne gagne rien."],
-        ["Point focal", "Une réponse qui paraît évidente à tous, et qui permet de s’accorder sans se parler. L’idée vient de Thomas Schelling (1960)."]],
+        ["Point focal", "Une réponse qui paraît évidente à tous, et qui permet de s’accorder sans se parler. L’idée vient de Thomas Schelling (1960)."],
+        ["Passager clandestin", "Celui qui profite d’un bien public ou d’un effort collectif sans payer sa part. Dans le jeu du bien public, c’est celui qui ne verse rien et touche quand même sa part du pot."],
+        ["Engagement", "Une promesse ou une menace rendue impossible ou très coûteuse à retirer, et visible par l’autre. À la poule mouillée, s’engager à foncer pousse l’autre à céder."],
+        ["Coût irrécupérable", "Une dépense déjà faite, qu’on ne récupère pas quoi qu’on décide ensuite. Elle ne devrait pas peser sur la décision suivante, mais elle pèse souvent."]],
       exps: [
         { titre: "Écrire 50 au concours de beauté", pred: {"q": "Vous écrivez 50, le nombre du milieu. La cible des deux tiers de la moyenne sera…", "o": ["nettement en dessous de 50", "proche de 50, à quelques points", "au-dessus de 50"], "c": 0},
           consigne: "Concours de beauté, première manche. Vous écrivez 50.",
@@ -263,10 +281,35 @@
           consigne: "Jeu de coordination. Vous répondez « face », puis « midi ».",
           faire: [["click", '[data-sg="coordination"]'], ["click", '[data-opt="1"]'], ["click", '[data-opt="2"]']],
           question: "Pourquoi s’accorde-t-on plus souvent que le hasard ?",
-          reponse: "18 partenaires sur 30 ont choisi « face », et 16 ont choisi midi, alors que le hasard en donnerait 6 parmi cinq heures possibles. Certaines réponses paraissent évidentes à tous, comme midi ou la gare. Thomas Schelling les appelle des points focaux. Les conventions, comme le côté de la route, jouent le même rôle à l’échelle d’un pays." }],
-      retenir: "Quand le bon choix dépend de celui des autres, il faut deviner ce qu’ils vont faire, et ce qu’ils pensent que vous allez faire. La théorie trouve des équilibres, mais les vrais joueurs raisonnent rarement jusqu’au bout, tiennent à l’équité et s’accordent souvent sur une réponse qui saute aux yeux.",
+          reponse: "18 partenaires sur 30 ont choisi « face », et 16 ont choisi midi, alors que le hasard en donnerait 6 parmi cinq heures possibles. Certaines réponses paraissent évidentes à tous, comme midi ou la gare. Thomas Schelling les appelle des points focaux. Les conventions, comme le côté de la route, jouent le même rôle à l’échelle d’un pays." },
+        { titre: "Ne rien verser au pot commun", pred: {"q": "Vous ne versez rien pendant les cinq manches sans sanctions. Le versement moyen des trois autres va…", "o": ["baisser de manche en manche", "rester à peu près stable", "monter, pour compenser"], "c": 0},
+          consigne: "Bien public. Pendant les cinq manches sans sanctions, vous gardez vos 10 points.",
+          faire: [["click", '[data-sg="bienpublic"]'], ["click", '[data-bp="0"]', 5]],
+          question: "Que font les autres joueurs face à un passager clandestin ?",
+          reponse: "Le versement moyen des trois autres passe de 5,3 points à la première manche à 0,7 à la cinquième. Vous gagnez à chaque manche autant que le joueur B, qui ne verse rien non plus, et plus que A et C, 18 points à la première, mais le pot fond, et votre gain avec lui, 11 points à la cinquième. Le joueur réciproque verse un peu moins que les autres, le généreux se décourage. En laboratoire aussi, les versements s’érodent de manche en manche (Ledyard, 1995), en partie parce que beaucoup de joueurs coopèrent à condition que les autres le fassent (Fischbacher, Gächter et Fehr, 2001). Ces joueurs simulés sont une illustration, pas une mesure." },
+        { titre: "Quand on peut sanctionner", pred: {"q": "Vous continuez à ne rien verser dans les manches avec sanctions. Sur ces cinq manches, vous gagnerez…", "o": ["plus qu’en y versant 10 à chaque fois", "à peu près autant qu’en y versant 10", "moins qu’en y versant 10 à chaque fois"], "c": 2},
+          consigne: "Bien public. Vous ne versez rien pendant toute la partie, et vous ne sanctionnez personne.",
+          faire: [["click", '[data-sg="bienpublic"]'], ["click", '[data-bp="0"]', 5], ["click", '[data-bp="0"]'], ["click", "#bpValider"], ["click", '[data-bp="0"]'], ["click", "#bpValider"], ["click", '[data-bp="0"]'], ["click", "#bpValider"], ["click", '[data-bp="0"]'], ["click", "#bpValider"], ["click", '[data-bp="0"]'], ["click", "#bpValider"]],
+          question: "Que changent les sanctions, pour vous et pour le groupe ?",
+          reponse: "Sur les cinq manches avec sanctions, vous gagnez 48 points, contre 80 si vous y aviez versé 10 à chaque fois. Le joueur C vous retire 6 points à chaque manche, le joueur A souvent 3. Sanctionner coûte à celui qui le fait, et pourtant le versement moyen des autres remonte, de 0,7 à 7,3. Le passager clandestin lui-même, sanctionné, passe de 0 à 4, puis à 8. Un joueur qui ne pense qu’à son gain ne sanctionnerait jamais, puisque cela lui coûte. En laboratoire, quand on peut sanctionner, même à ses frais, les versements remontent nettement (Fehr et Gächter, 2000)." },
+        { titre: "Foncer face au têtu", pred: {"q": "Votre adversaire, têtu, fonce à chaque manche. Vous foncez aussi, à chaque manche. Vous finirez avec…", "o": ["un gain de 30 points", "une perte, comme lui", "un point de moins que lui"], "c": 1},
+          consigne: "Poule mouillée, sans engagement. Votre adversaire est le têtu. Vous foncez pendant les six manches.",
+          faire: [["click", '[data-sg="poule"]'], ["set", "pgAdv", "tetu"], ["check", "pgEng", false], ["click", "#pgF", 6]],
+          question: "Pourquoi personne ne gagne-t-il ?",
+          reponse: "Chacun perd 4 points par manche, soit 24 points chacun. Aucun des deux n’a cédé, et c’est la pire issue pour tous les deux. Face à quelqu’un qui fonce quoi qu’il arrive, céder limite la perte. En cédant à chaque manche, vous auriez gagné 6 points, et lui 30. Le jeu a deux équilibres où chacun joue toujours le même coup, l’un cède et l’autre fonce. Tout l’enjeu est de savoir qui cédera." },
+        { titre: "S’engager le premier", pred: {"q": "Face à l’imitateur, vous annoncez à chaque manche, avant de jouer et sans retour possible, que vous foncez. Vous gagnerez…", "o": ["30 points, le plus possible", "moins qu’en fonçant sans prévenir", "autant qu’en cédant à chaque fois"], "c": 0},
+          consigne: "Poule mouillée, avec engagement. Votre adversaire est l’imitateur. À chaque manche, vous vous engagez à foncer.",
+          faire: [["click", '[data-sg="poule"]'], ["set", "pgAdv", "imitateur"], ["check", "pgEng", true], ["click", "#pgE", 6]],
+          question: "Pourquoi l’engagement vous fait-il gagner ?",
+          reponse: "Vous gagnez 30 points, lui 6. Votre annonce est visible et ne peut plus être retirée, alors il cède, puisque céder lui rapporte 1 point et foncer lui en ferait perdre 4. Sans annonce, foncer à chaque manche vous aurait coûté 15 points, car l’imitateur refait votre dernier coup. Thomas Schelling (1960) a montré que se lier les mains peut donner un avantage, à condition que l’autre le voie et y croie. Face au têtu, qui s’engage avant vous, c’est à vous de céder." },
+        { titre: "Miser jusqu’au bout", pred: {"q": "Face à l’obstiné, vous misez jusqu’à ce qu’il abandonne. Pour son billet de 10 points, le vendeur encaissera au total…", "o": ["plus de 30 points", "moins de 10 points", "un peu plus de 10 points"], "c": 0},
+          consigne: "Enchère du dollar. Votre adversaire est l’obstiné. Vous relancez jusqu’à ce qu’il abandonne.",
+          faire: [["click", '[data-sg="enchere"]'], ["set", "enAdv", "obstine"], ["click", "#enPlus", 12]],
+          question: "Qui gagne vraiment à cette enchère ?",
+          reponse: "Vous emportez le billet pour 19 points, soit une perte de 9 points. Votre adversaire paie 18 points pour rien. Le vendeur encaisse 37 points pour un billet qui en vaut 10. À chaque relance, miser 1 point de plus semblait mieux que perdre toute sa mise. Mais les mises déjà engagées sont des coûts irrécupérables. La meilleure défense est de fixer sa limite avant de commencer, ou de ne pas entrer dans le jeu." }],
+      retenir: "Quand le bon choix dépend de celui des autres, il faut deviner ce qu’ils vont faire, et ce qu’ils pensent que vous allez faire. La théorie trouve des équilibres, mais les vrais joueurs raisonnent rarement jusqu’au bout, tiennent à l’équité et s’accordent souvent sur une réponse qui saute aux yeux. Des sanctions, même coûteuses pour qui les donne, soutiennent souvent la coopération, un engagement crédible peut faire céder l’autre, et une mise déjà engagée ne devrait jamais justifier la suivante.",
       limites: "Les joueurs simulés suivent des règles fixes, inspirées d’ordres de grandeur observés en laboratoire, mais ils ne réagissent pas comme de vraies personnes. Les gains sont des points, pas de l’argent. En classe, avec de vrais élèves, les résultats changent d’un groupe à l’autre.",
-      liens: ["c:coordination", "c:ultimatum", "c:equilibre-nash", "q:cooperation"] }
+      liens: ["c:coordination", "c:ultimatum", "c:bien-public", "c:menace-credible", "c:encheres", "q:cooperation"] }
   ];
 
   /* ---------- Affichage ---------- */
@@ -301,7 +344,7 @@
       <button type="button" class="btn small lg-go">▶ Lancer l’expérience</button>
       <p class="lg-q"><b>Observez :</b> ${e.question}</p>
       <button type="button" class="btn small ghost lg-rep" aria-expanded="false">Voir l’explication</button>
-      <div class="lg-r" hidden><p>${e.reponse}</p>${j + 1 < g.exps.length ? `<button type="button" class="btn small ghost lg-next">Expérience suivante →</button>` : `<p class="lg-fin-x">Vous avez fait les trois expériences. À vous de jouer librement avec les réglages !</p>`}</div>`;
+      <div class="lg-r" hidden><p>${e.reponse}</p>${j + 1 < g.exps.length ? `<button type="button" class="btn small ghost lg-next">Expérience suivante →</button>` : `<p class="lg-fin-x">Vous avez fait toutes les expériences. À vous de jouer librement avec les réglages !</p>`}</div>`;
   }
   function mount(body, g) {
     const side = body.querySelector(".side"); if (!side) return;
@@ -328,7 +371,7 @@
           const el = body.querySelector(k === "click" ? a : "#" + a); if (!el) continue;
           if (k === "set") { el.value = b; el.dispatchEvent(new Event("input", { bubbles: true })); }
           if (k === "check") { el.checked = b; el.dispatchEvent(new Event("change", { bubbles: true })); }
-          if (k === "click") { const n = b || 1; for (let i = 0; i < n; i++) { el.click(); if (n > 1) await wait(140); } }
+          if (k === "click") { const n = b || 1; for (let i = 0; i < n; i++) { const c = i ? body.querySelector(a) : el; if (!c) break; c.click(); if (n > 1) await wait(140); } }
         }
       } finally {
         busy = false; if (go.isConnected) { go.disabled = false; go.textContent = "↻ Relancer l’expérience"; }
