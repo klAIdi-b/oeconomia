@@ -130,7 +130,7 @@ OEC.concepts = [
     court: "Phénomène par lequel un chômage élevé et durable augmente le chômage d’équilibre lui-même.",
     texte: "Le terme vient de la physique, où il désigne un système qui garde la trace des chocs passés. Blanchard et Summers l’appliquent en 1986 à l’Europe, où le chômage, monté après les chocs pétroliers, ne redescend pas. Plusieurs mécanismes y contribuent : les chômeurs de longue durée perdent leurs compétences et leurs réseaux, les employeurs s’en méfient, les salariés en place négocient des salaires sans tenir compte des exclus. Une récession peut donc avoir des effets permanents sur l’emploi et la production. L’argument justifie des politiques de relance énergiques pour éviter que le chômage ne s’installe, et a pesé dans les réponses budgétaires massives à la pandémie de 2020.",
     exemple: "En Espagne, après 2008, une grande partie des chômeurs de longue durée n’a pas retrouvé d’emploi stable même lors de la reprise.",
-    auteurs: ["summers"], questions: ["crises"], voir: ["taux-naturel", "stagnation-seculaire"] },
+    auteurs: ["summers"], questions: ["crises", "ia-emploi"], voir: ["taux-naturel", "stagnation-seculaire"] },
 
   { id: "stagnation-seculaire", nom: "Stagnation séculaire", cat: "macro",
     court: "Insuffisance chronique de la demande due à un excès d’épargne sur l’investissement, avec des taux d’intérêt durablement bas.",
@@ -148,7 +148,7 @@ OEC.concepts = [
     court: "Processus par lequel les innovations détruisent les activités anciennes en même temps qu’elles en créent de nouvelles.",
     texte: "L’expression, que Schumpeter popularise en 1942, désigne le mouvement par lequel le capitalisme se transforme de l’intérieur. Le chemin de fer ruine les diligences, la photographie numérique Kodak, le streaming les vidéoclubs. Pour Schumpeter, la concurrence décisive n’est pas celle des prix entre producteurs identiques, mais celle du produit nouveau, qui menace l’existence même des entreprises en place. Les théories de la croissance schumpétériennes, développées par Philippe Aghion et Peter Howitt, en ont fait un modèle formel : la croissance passe par le remplacement des entreprises les moins productives. Acemoglu et Robinson montrent que les élites cherchent souvent à bloquer ce processus qui menace leurs positions.",
     exemple: "Entre 1990 et 2010, la demande de pellicule photographique s’effondre et Kodak finit en faillite en 2012, tandis que naissent celles des appareils numériques et des réseaux sociaux de partage d’images.",
-    auteurs: ["schumpeter", "acemoglu", "marx", "mazzucato"], questions: ["crises", "inegalites"], voir: ["modele-solow", "cycles", "institutions-inclusives"] },
+    auteurs: ["schumpeter", "acemoglu", "marx", "mazzucato"], questions: ["crises", "inegalites", "ia-emploi"], voir: ["modele-solow", "cycles", "institutions-inclusives"] },
 
   { id: "pib", nom: "PIB et ses limites", cat: "macro",
     court: "Le produit intérieur brut mesure la valeur ajoutée produite sur un territoire en une année.",
@@ -160,7 +160,7 @@ OEC.concepts = [
     court: "Un modèle qui explique la croissance de long terme par l’accumulation du capital, la population et le progrès technique.",
     texte: "Robert Solow propose en 1956 le modèle de référence de la croissance. Le capital a des rendements décroissants : chaque machine supplémentaire rapporte moins que la précédente. Un pays qui ne fait qu’épargner et investir atteint donc un état stationnaire où le revenu par habitant cesse de croître ; épargner davantage élève son niveau de vie, pas son rythme de croissance. Seul le progrès technique permet une croissance durable. En 1957, Solow calcule qu’il explique sept huitièmes de la hausse de la production par heure aux États-Unis de 1909 à 1949. Le modèle prédit aussi que les pays pauvres rattrapent les riches, ce qui ne s’observe qu’entre pays aux conditions comparables. Les théories de la croissance endogène et des institutions sont nées de ses limites.",
     exemple: "La Corée du Sud a rattrapé les pays riches en investissant massivement dans les machines et l’éducation, puis sa croissance a ralenti à mesure que le rattrapage s’achevait.",
-    auteurs: ["samuelson", "lucas", "krugman", "acemoglu"], questions: ["croissance", "inegalites"], voir: ["destruction-creatrice", "institutions-inclusives", "pib", "stagnation-seculaire"] },
+    auteurs: ["samuelson", "lucas", "krugman", "acemoglu"], questions: ["croissance", "inegalites", "ia-emploi"], voir: ["destruction-creatrice", "institutions-inclusives", "pib", "stagnation-seculaire"] },
 
   /* ---------- Monnaie et finance ---------- */
   { id: "fonctions-monnaie", nom: "Fonctions de la monnaie", cat: "monnaie",
