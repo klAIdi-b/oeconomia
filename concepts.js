@@ -45,7 +45,7 @@ OEC.concepts = [
     court: "La sensibilité de la quantité demandée ou offerte à une variation du prix ou du revenu, mesurée en pour cent.",
     texte: "Marshall nomme l’élasticité en 1890 : de combien, en pour cent, la quantité demandée varie-t-elle quand le prix varie de 1 % ? Une demande est inélastique quand les acheteurs réagissent peu (essence à court terme, tabac, médicaments), élastique quand ils ont des substituts proches (une marque parmi d’autres). Le chiffre indique si une hausse de prix augmente ou diminue la recette du vendeur, et quel côté du marché supporte une taxe. La même mesure s’applique au revenu, avec la loi d’Engel sur la part de l’alimentation, et au prix d’un autre bien, pour distinguer substituts et compléments.",
     exemple: "Les taxes sur le tabac rapportent beaucoup aux États, de l’Europe à l’Australie, parce que la demande de cigarettes réagit peu au prix.",
-    auteurs: ["marshall", "veblen"], questions: ["valeur", "etat"], voir: ["offre-demande", "surplus", "consommation-ostentatoire", "externalite"], lab: 0 },
+    auteurs: ["marshall", "veblen"], questions: ["valeur", "etat", "climat"], voir: ["offre-demande", "surplus", "consommation-ostentatoire", "externalite"], lab: 0 },
 
   { id: "surplus", nom: "Surplus du consommateur et perte sèche", cat: "valeur",
     court: "L’écart entre ce qu’un acheteur aurait accepté de payer et ce qu’il paie ; la perte sèche est le surplus détruit par une distorsion.",
@@ -283,13 +283,13 @@ OEC.concepts = [
     court: "Effet d’une activité sur des tiers, positif ou négatif, qui n’est pas pris en compte par les prix.",
     texte: "Marshall en a l’intuition avec les économies externes ; Arthur Pigou en fait en 1920 une théorie des défaillances du marché. Une usine qui pollue une rivière impose un coût aux pêcheurs sans le payer : elle produit trop. Un apiculteur dont les abeilles pollinisent les vergers voisins rend un service non rémunéré : il produit trop peu. Pigou propose de corriger ces écarts par des taxes et des subventions. Ronald Coase objecte en 1960 que les parties peuvent négocier directement si les droits de propriété sont clairs et les coûts de transaction faibles. Le changement climatique est souvent décrit comme la plus grande externalité de l’histoire, et la taxe carbone comme une taxe pigouvienne.",
     exemple: "La Suisse prélève depuis 2008 une taxe sur le CO₂ des combustibles, dont une large part est redistribuée à la population.",
-    auteurs: ["marshall", "samuelson", "ostrom"], questions: ["etat"], voir: ["bien-public", "biens-communs"] },
+    auteurs: ["marshall", "samuelson", "ostrom"], questions: ["etat", "climat"], voir: ["bien-public", "biens-communs"] },
 
   { id: "bien-public", nom: "Bien public", cat: "repartition",
     court: "Bien non rival et non excluable, que le marché ne peut fournir correctement.",
     texte: "Samuelson en donne en 1954 une définition rigoureuse. Un bien est non rival si son usage par l’un ne diminue pas celui des autres, non excluable si l’on ne peut empêcher personne d’en profiter. La défense nationale, l’éclairage public, la recherche fondamentale ou un phare en sont des exemples. Chacun a intérêt à laisser les autres payer : c’est le problème du passager clandestin. Le marché en fournit donc trop peu, ce qui justifie leur financement par l’impôt. Les économistes distinguent aussi les biens de club, excluables mais non rivaux (une autoroute à péage peu fréquentée), et les biens communs, rivaux mais non excluables (une pêcherie).",
     exemple: "Ronald Coase a montré en 1974 que des phares anglais avaient longtemps été financés par des péages portuaires privés, nuançant l’exemple classique.",
-    auteurs: ["samuelson", "smith"], questions: ["etat"], voir: ["externalite", "biens-communs", "dilemme-prisonnier"] },
+    auteurs: ["samuelson", "smith"], questions: ["etat", "climat"], voir: ["externalite", "biens-communs", "dilemme-prisonnier"] },
 
   { id: "biens-communs", nom: "Biens communs", cat: "repartition",
     court: "Ressources rivales mais difficilement excluables, exposées à la surexploitation en l’absence de règles.",
