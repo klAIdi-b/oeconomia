@@ -418,7 +418,7 @@
     let yours;
     if (scores.a === scores.b) yours = scores.a === 0 ? "Vous n’avez encore donné aucun point. Cliquez sur « Convaincant » sous les répliques qui vous ont persuadé." : "Match nul dans votre jauge : vous trouvez des arguments justes des deux côtés.";
     else yours = `Pour vous, <b>${(scores.a > scores.b ? A : B).nom}</b> l’emporte, ${Math.max(scores.a, scores.b)} à ${Math.min(scores.a, scores.b)}.`;
-    const v = el("div", { class: "verdict" }, `<h4>Votre verdict</h4><p>${yours}</p><h4 style="margin-top:14px">Vu d’aujourd’hui</h4>${typeof debate.verdict === "string" ? `<p>${debate.verdict}</p>` : `<p><b>Ce que les faits ont tranché.</b> ${debate.verdict.faits}</p><p><b>Ce qui reste une question de valeurs ou d’incertitude.</b> ${debate.verdict.ouvert}</p>`}${(() => { const q = (OEC.questions || []).find((q) => q.liens.debat === debate.id); return q ? `<p style="margin-top:12px"><a href="#q-${q.id}" style="font-weight:700">Approfondir : ${q.titre} →</a></p>` : ""; })()}`);
+    const v = el("div", { class: "verdict" }, `<h4>Votre verdict</h4><p>${yours}</p><h4 style="margin-top:14px">Vu d’aujourd’hui</h4>${typeof debate.verdict === "string" ? `<p>${debate.verdict}</p>` : `<p><b>Ce que les faits ont tranché.</b> ${debate.verdict.faits}</p><p><b>Ce qui reste une question de valeurs ou d’incertitude.</b> ${debate.verdict.ouvert}</p>`}${(() => { const q = (OEC.questions || []).find((q) => (q.liens || {}).debat === debate.id); return q ? `<p style="margin-top:12px"><a href="#q-${q.id}" style="font-weight:700">Approfondir : ${q.titre} →</a></p>` : ""; })()}`);
     const chat = $("#chat"); chat.appendChild(v); chat.scrollTop = chat.scrollHeight;
   }
   let rtCur = 0;
