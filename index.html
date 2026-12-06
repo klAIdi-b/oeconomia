@@ -673,11 +673,14 @@ body.oec-loading .top::after{content:""; position:absolute; left:0; bottom:-1px;
 /* Outils de lecture */
 .lect-btns{position:fixed; left:max(16px, env(safe-area-inset-left,0px)); bottom:calc(16px + env(safe-area-inset-bottom,0px)); z-index:55; display:flex; flex-direction:column; align-items:flex-start; gap:8px; transition:transform .2s, opacity .2s}
 .lect-btns.cache{transform:translateY(calc(100% + 24px)); opacity:0; pointer-events:none}
+.lect-btns.dessus{opacity:0; visibility:hidden; pointer-events:none}
+/* marge basse : la fin du texte et du pied de page remonte au-dessus des boutons flottants */
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 .lect-btns button{min-height:44px; border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:99px; padding:0 16px; font:600 14px var(--f-body); box-shadow:0 4px 14px rgba(0,0,0,.12); cursor:pointer}
 .lect-btns button[hidden]{display:none}
 .lect-btns .lect-top{width:44px; height:44px; padding:0; font-size:18px}
 /* claude.ai sans compte : la carte « Connectez-vous » de claude.ai occupe le bas de l’écran (environ 110 px) */
-html.oec-invite body{padding-bottom:112px}
+html.oec-invite body{padding-bottom:188px}
 html.oec-invite .lect-btns{bottom:calc(128px + env(safe-area-inset-bottom,0px))}
 body .pc-bar{bottom:calc(16px + env(safe-area-inset-bottom,0px))}
 html.oec-invite body .pc-bar{bottom:calc(128px + env(safe-area-inset-bottom,0px))}
@@ -706,6 +709,8 @@ main, footer{zoom:var(--oec-zoom, 1)}
 @media (max-width: 400px){ .menu-btn{width:44px; padding:0; justify-content:center} .menu-btn span{display:none} }
 @media (max-width: 380px){ .chat-btn{padding:6px 9px 6px 7px; font-size:12px} }
 @media (max-width: 350px){ .chat-btn svg{display:none} .top .wrap{column-gap:4px} .top .theme-btn, .menu-btn{width:40px} .top .brand{letter-spacing:.03em} }
+/* zoom à 200 % (fenêtre de 180 px et moins) : ŒconoChat réduit à son icône, l’en-tête tient sans défilement horizontal */
+@media (max-width: 260px){ .chat-btn{width:40px; padding:0; justify-content:center} .chat-btn span{display:none} .chat-btn svg{display:block} .top .wrap{padding-left:8px; padding-right:8px} }
 .openq{margin:8px 0 24px; padding:18px 20px; border-radius:var(--r); background:var(--paper-2)}
 .openq span{display:block; font:600 11px/1 var(--f-engr); letter-spacing:.16em; text-transform:uppercase; color:var(--gold); margin-bottom:8px}
 .lvltag{display:inline-block; font:700 10px/1 var(--f-mono); text-transform:uppercase; letter-spacing:.06em; padding:3px 6px; border-radius:4px; background:var(--paper-2); color:var(--ink-soft); margin-right:4px}
@@ -819,7 +824,7 @@ main, footer{zoom:var(--oec-zoom, 1)}
 .plan-fam > header{display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 14px; margin-bottom:14px}
 .plan-fam > header h3{margin:0; font-size:30px}
 .plan-fam > header p{margin:0; color:var(--ink-soft); font-size:15px}
-.plan .doors{grid-template-columns:repeat(auto-fill, minmax(210px, 1fr))}
+.plan .doors{grid-template-columns:repeat(auto-fill, minmax(min(210px, 100%), 1fr))}
 .plan .door{padding:18px}
 .plan .door b{font-size:24px}
 .door{display:flex; flex-direction:column; gap:10px; padding:22px; border-radius:var(--r); border:1px solid var(--line); background:var(--card); text-decoration:none; color:var(--ink); transition:transform .2s, border-color .2s}

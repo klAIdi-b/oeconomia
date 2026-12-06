@@ -405,10 +405,10 @@
 .lg-box dl{margin:0 0 14px; font-size:14.5px; line-height:1.5}
 .lg-box dt{font-weight:700; margin-top:8px} .lg-box dd{margin:2px 0 0; color:var(--ink-soft)}
 .lg-exp{border:1.5px solid var(--note); border-radius:var(--r); background:var(--note-soft); padding:14px 16px; display:grid; gap:10px}
-.lg-exp-top{display:flex; align-items:center; justify-content:space-between; gap:10px}
+.lg-exp-top{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px}
 .lg-exp-k{margin:0; font:600 11px/1 var(--f-engr); letter-spacing:.16em; text-transform:uppercase; color:var(--note)}
-.lg-tabs{display:flex; gap:6px}
-.lg-t{width:32px; height:32px; border-radius:50%; border:1.5px solid var(--note); background:transparent; color:var(--note); font-weight:700; cursor:pointer}
+.lg-tabs{display:flex; flex-wrap:wrap; gap:6px}
+.lg-t{width:44px; height:44px; border-radius:50%; border:1.5px solid var(--note); background:transparent; color:var(--note); font-weight:700; cursor:pointer}
 .lg-t.on{background:var(--note); color:var(--paper)}
 .lg-t.vu:not(.on)::after{content:"✓"; font-size:11px; margin-left:1px}
 .lg-exp-b{display:grid; gap:10px; justify-items:start}
@@ -420,7 +420,7 @@
 .lg-pred{display:grid; gap:8px; width:100%}
 .lg-pred-q{font-size:14.5px; line-height:1.5}
 .lg-pred-o{display:flex; flex-wrap:wrap; gap:6px}
-.lg-po{font:600 13.5px var(--f-body); padding:7px 11px; min-height:36px; border-radius:999px; border:1.5px solid var(--note); background:var(--card); color:var(--ink); cursor:pointer; text-align:left}
+.lg-po{font:600 13.5px var(--f-body); padding:7px 11px; min-height:44px; border-radius:999px; border:1.5px solid var(--note); background:var(--card); color:var(--ink); cursor:pointer; text-align:left}
 .lg-po.on{background:var(--note); color:var(--paper)}
 .lg-po.bon:not(.on){border-style:dashed}
 .lg-pred-res{font-size:14.5px; line-height:1.5; padding:8px 10px; border-radius:8px; background:var(--card)}

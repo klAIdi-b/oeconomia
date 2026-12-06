@@ -32,11 +32,22 @@
   function update() {
     bSom.hidden = !(window.innerWidth < 900 && window.scrollY > 300 && sections().length > 2);
     bTop.hidden = window.scrollY < 700 || !bSom.hidden;
-    /* au-dessus d’un simulateur, le bouton cacherait des commandes du jeu : on le retire tant que le plateau est dessous */
-    if (!bTop.hidden) {
-      const z = bTop.getBoundingClientRect();
-      if ([...document.querySelectorAll(".lab .stage")].some((e) => { const r = e.getBoundingClientRect(); return r.width && r.top < z.bottom && r.bottom > z.top && r.left < z.right && r.right > z.left; })) bTop.hidden = true;
+    /* Au-dessus d’un contenu interactif (bouton, lien, champ, plateau d’un simulateur), le bouton flottant gênerait :
+       on l’efface tant que ce contenu est dessous. La marge basse de la page (index.html) dégage le bas du texte. */
+    box.classList.toggle("dessus", dessusInteractif());
+  }
+  const INTERACTIF = "button, a[href], input, select, textarea, summary, label, [role=button], [role=slider], [role=tab], .stage, canvas";
+  function dessusInteractif() {
+    const b = [bSom, bTop].find((e) => !e.hidden); if (!b || box.classList.contains("cache")) return false;
+    const r = b.getBoundingClientRect(); if (!r.width) return false;
+    /* position d’arrivée, sans le glissement en cours (transition de .cache) */
+    const dy = new DOMMatrixReadOnly(getComputedStyle(box).transform === "none" ? undefined : getComputedStyle(box).transform).m42;
+    const z = { left: r.left, right: r.right, top: r.top - dy, bottom: r.bottom - dy };
+    const pas = (d0, d1) => [0, 1, 2, 3, 4].map((k) => d0 + 2 + k * (d1 - d0 - 4) / 4);
+    for (const x of pas(z.left, z.right)) for (const y of pas(z.top, z.bottom)) {
+      for (const e of document.elementsFromPoint(x, y)) { if (box.contains(e)) continue; if (e.closest(INTERACTIF)) return true; }
     }
+    return false;
   }
   function onScroll() {
     const y = window.scrollY;
