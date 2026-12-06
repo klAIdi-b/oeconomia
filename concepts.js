@@ -39,13 +39,13 @@ OEC.concepts = [
     court: "Le prix et la quantité échangés résultent de la rencontre d’une courbe de demande décroissante et d’une courbe d’offre croissante.",
     texte: "Cournot dessine la première courbe de demande en 1838 ; Marshall en fait en 1890 l’outil de base de l’économie. La demande baisse quand le prix monte, parce que les acheteurs se tournent vers des substituts et que leur pouvoir d’achat diminue. L’offre augmente avec le prix, qui rend rentable une production plus coûteuse. L’élasticité mesure la sensibilité de la quantité au prix : la demande de pain ou d’essence est peu élastique à court terme, celle d’une marque particulière très élastique. Ces outils servent à prévoir l’effet d’une taxe, d’un prix plafond ou d’un choc d’offre. Ils supposent un marché concurrentiel et raisonnent « toutes choses égales par ailleurs », ce qui en fixe les limites.",
     exemple: "Une taxe sur le tabac est en grande partie payée par les fumeurs, parce que leur demande est peu élastique.",
-    auteurs: ["marshall", "walras"], questions: ["valeur"], voir: ["elasticite", "surplus", "equilibre-general", "utilite-marginale"], lab: 0 },
+    auteurs: ["marshall", "walras"], questions: ["valeur", "logement"], voir: ["elasticite", "surplus", "equilibre-general", "utilite-marginale"], lab: 0 },
 
   { id: "elasticite", nom: "Élasticité", cat: "valeur",
     court: "La sensibilité de la quantité demandée ou offerte à une variation du prix ou du revenu, mesurée en pour cent.",
     texte: "Marshall nomme l’élasticité en 1890 : de combien, en pour cent, la quantité demandée varie-t-elle quand le prix varie de 1 % ? Une demande est inélastique quand les acheteurs réagissent peu (essence à court terme, tabac, médicaments), élastique quand ils ont des substituts proches (une marque parmi d’autres). Le chiffre indique si une hausse de prix augmente ou diminue la recette du vendeur, et quel côté du marché supporte une taxe. La même mesure s’applique au revenu, avec la loi d’Engel sur la part de l’alimentation, et au prix d’un autre bien, pour distinguer substituts et compléments.",
     exemple: "Les taxes sur le tabac rapportent beaucoup aux États, de l’Europe à l’Australie, parce que la demande de cigarettes réagit peu au prix.",
-    auteurs: ["marshall", "veblen"], questions: ["valeur", "etat", "climat"], voir: ["offre-demande", "surplus", "consommation-ostentatoire", "externalite"], lab: 0 },
+    auteurs: ["marshall", "veblen"], questions: ["valeur", "etat", "climat", "logement"], voir: ["offre-demande", "surplus", "consommation-ostentatoire", "externalite"], lab: 0 },
 
   { id: "surplus", nom: "Surplus du consommateur et perte sèche", cat: "valeur",
     court: "L’écart entre ce qu’un acheteur aurait accepté de payer et ce qu’il paie ; la perte sèche est le surplus détruit par une distorsion.",
@@ -240,7 +240,7 @@ OEC.concepts = [
     court: "Revenu tiré d’une ressource rare et de qualité supérieure, sans effort supplémentaire de son propriétaire.",
     texte: "Formulée en 1815 simultanément par Malthus, West et Ricardo, la rente différentielle naît de l’inégale fertilité des terres. Le prix du blé est fixé par le coût de production sur la terre la moins fertile cultivée ; les meilleures terres dégagent un surplus qui revient au propriétaire. Le concept s’est étendu : rente minière, rente urbaine (un emplacement au centre-ville), rente de monopole, rente des talents exceptionnels. Mill et Henry George proposent de taxer la rente foncière, qui ne récompense aucun effort. Les économistes parlent aujourd’hui de « recherche de rente » pour désigner les efforts déployés pour obtenir un privilège plutôt que pour produire.",
     exemple: "Le prix d’un appartement à Genève ou Zurich reflète moins le coût de construction que la rareté des terrains bien situés.",
-    auteurs: ["ricardo", "malthus", "mill"], questions: ["commerce", "inegalites"], voir: ["valeur-travail", "r-g"] },
+    auteurs: ["ricardo", "malthus", "mill"], questions: ["commerce", "inegalites", "logement"], voir: ["valeur-travail", "r-g"] },
 
   { id: "institutions-inclusives", nom: "Institutions inclusives et extractives", cat: "echange",
     court: "Chez Acemoglu et Robinson, les institutions qui ouvrent l’activité à tous s’opposent à celles qui servent une élite.",
