@@ -112,12 +112,25 @@
         ["c:monnaie-endogene", "D’où vient l’argent sur votre compte ? Le crédit crée la monnaie."],
         ["debat:kelton-summers", "Un État peut-il dépenser sans compter ? La théorie moderne de la monnaie face à ses critiques."],
         ["c:travail-non-remunere", "Le travail que le PIB ne compte pas, et pourquoi c’est important."],
-        ["ex:visions-1", "Les douze exercices du niveau Découverte, pour vérifier ce que vous avez retenu."]] }
+        ["ex:visions-1", "Les douze exercices du niveau Découverte, pour vérifier ce que vous avez retenu."]] },
+    { id: "strategie", titre: "Penser stratégique", accroche: "Trahir ou coopérer, céder ou foncer ? Apprenez à penser en stratège, en jouant.",
+      intro: "Dans un cartel qui se défait, une négociation sur le climat ou un rendez-vous fixé sans se parler, le meilleur choix de chacun dépend de ce que feront les autres. Ce parcours part du dossier sur la coopération, présente les notions clés de la théorie des jeux, vous fait jouer contre l’ordinateur, puis vous propose des exercices.",
+      objectifs: ["Trouver un équilibre de Nash et reconnaître un dilemme du prisonnier", "Expliquer pourquoi la répétition rend la coopération possible", "Raisonner à rebours et juger si une menace est crédible"],
+      etapes: [
+        ["q:cooperation", "Le dossier. Comment des individus qui pensent d’abord à eux parviennent-ils à coopérer ?"],
+        ["c:equilibre-nash", "La notion centrale de la théorie des jeux, une situation où personne ne gagne à changer seul."],
+        ["c:dilemme-prisonnier", "Le jeu le plus célèbre, où deux joueurs rationnels finissent perdants tous les deux."],
+        ["lab:6", "Jouez le dilemme répété contre une stratégie mystère, puis lancez un tournoi des stratégies."],
+        ["c:jeux-repetes", "Pourquoi l’ombre de l’avenir rend la coopération possible, et ce qu’ont montré les tournois d’Axelrod."],
+        ["c:coordination", "Se retrouver sans se parler, grâce aux points focaux et aux conventions."],
+        ["c:menace-credible", "Raisonner à rebours, distinguer une menace crédible d’une menace en l’air, et se lier les mains."],
+        ["lab:7", "Six jeux pour mettre ces idées à l’épreuve, du concours de beauté à l’enchère du dollar."],
+        ["exs:sj2-coordination,sj2-vf-repetes,sj2-rebours", "Un exercice par objectif, <a href=#ex-sj2-coordination>la chasse au cerf</a>, <a href=#ex-sj2-vf-repetes>coopérer quand le jeu se répète</a> et <a href=#ex-sj2-rebours>entrer sur le marché ?</a>"]] }
   ];
 
   const KEY = "oec-parcours";
   const NIV = { 1: "Découverte", 2: "Intermédiaire", 3: "Avancé" };
-  const PREFIX = { m: "marche", mo: "monnaie", cr: "croissance", em: "emploi", co: "commerce", in: "inegalites", et: "etat", fi: "finance", vi: "visions" };
+  const PREFIX = { m: "marche", mo: "monnaie", cr: "croissance", em: "emploi", co: "commerce", in: "inegalites", et: "etat", fi: "finance", vi: "visions", sj: "jeux" };
   const MIN = { c: 7, q: 20, eco: 12, lab: 8, crise: 8, debat: 10, ex: 30, exs: 15, m: 8, page: 6 };
   const get = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || "") || d; } catch (e) { return d; } };
   let S = get(KEY, {}); S.vus = S.vus || [];
