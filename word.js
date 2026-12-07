@@ -212,7 +212,7 @@
 
   /* ---------- Paquet .docx ---------- */
   const NS = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"';
-  function parts(body, ctx, nom, titre) {
+  function parts(body, ctx, nom, titre, rubrique = "Entraînement") {
     const sect = `<w:sectPr><w:headerReference w:type="default" r:id="rIdHead"/><w:footerReference w:type="default" r:id="rIdFoot"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1418" w:right="1134" w:bottom="1418" w:left="1701" w:header="709" w:footer="709" w:gutter="0"/></w:sectPr>`;
     const f = {};
     f["[Content_Types].xml"] = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/word/fontTable.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.fontTable+xml"/><Override PartName="/word/header1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/><Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>`;
@@ -222,7 +222,7 @@
     f["word/styles.xml"] = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Aptos" w:eastAsia="Aptos" w:hAnsi="Aptos" w:cs="Aptos"/><w:sz w:val="22"/><w:szCs w:val="22"/><w:lang w:val="fr-CH" w:eastAsia="fr-CH" w:bidi="ar-SA"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:widowControl/><w:spacing w:after="120" w:line="264" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style><w:style w:type="table" w:default="1" w:styleId="TableNormal"><w:name w:val="Normal Table"/><w:tblPr><w:tblInd w:w="0" w:type="dxa"/><w:tblCellMar><w:top w:w="0" w:type="dxa"/><w:left w:w="108" w:type="dxa"/><w:bottom w:w="0" w:type="dxa"/><w:right w:w="108" w:type="dxa"/></w:tblCellMar></w:tblPr></w:style></w:styles>`;
     /* Aptos est la police de Word depuis 2023 ; sur un poste qui ne l’a pas, la table des polices désigne Calibri pour la remplacer */
     f["word/fontTable.xml"] = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:fonts xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:font w:name="Aptos"><w:altName w:val="Calibri"/><w:panose1 w:val="020B0004020202020204"/><w:charset w:val="00"/><w:family w:val="swiss"/><w:pitch w:val="variable"/><w:sig w:usb0="20000287" w:usb1="00000003" w:usb2="00000000" w:usb3="00000000" w:csb0="0000019F" w:csb1="00000000"/></w:font><w:font w:name="Segoe UI Symbol"><w:charset w:val="00"/><w:family w:val="swiss"/><w:pitch w:val="variable"/></w:font></w:fonts>`;
-    f["word/header1.xml"] = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:hdr ${NS}>${para([run("Œconomia", { b: true, color: BLEU, sz: 20 }), run("\t"), run("Entraînement", { color: GRIS, sz: 20 })], { after: 0, tabs: `<w:tab w:val="right" w:pos="${W}"/>` })}</w:hdr>`;
+    f["word/header1.xml"] = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:hdr ${NS}>${para([run("Œconomia", { b: true, color: BLEU, sz: 20 }), run("\t"), run(rubrique, { color: GRIS, sz: 20 })], { after: 0, tabs: `<w:tab w:val="right" w:pos="${W}"/>` })}</w:hdr>`;
     f["word/footer1.xml"] = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:ftr ${NS}><w:p><w:pPr><w:pBdr><w:top w:val="single" w:sz="6" w:space="4" w:color="${BLEU}"/></w:pBdr><w:tabs><w:tab w:val="right" w:pos="${W}"/></w:tabs><w:spacing w:before="0" w:after="0"/></w:pPr>${run(nom.replace(/\.docx$/, ""), { color: GRIS, sz: 18 })}${run("\t")}${run("Page ", { sz: 20 })}<w:fldSimple w:instr=" PAGE "><w:r><w:rPr><w:sz w:val="20"/></w:rPr><w:t>1</w:t></w:r></w:fldSimple>${run(" sur ", { sz: 20 })}<w:fldSimple w:instr=" NUMPAGES "><w:r><w:rPr><w:sz w:val="20"/></w:rPr><w:t>1</w:t></w:r></w:fldSimple></w:p></w:ftr>`;
     f["word/document.xml"] = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ${NS}><w:body>${body}${sect}</w:body></w:document>`;
     ctx.images.forEach((png, k) => { f[`word/media/image${k + 1}.png`] = png; });
@@ -264,5 +264,77 @@
     } catch (e) { console.error(e); dire("Téléchargement impossible"); }
   }
   /* _fichier : le même fichier que le téléchargement, pour les contrôles automatiques (outils/generer-series.js) */
-  OEC.word = { exercices, _fichier: async (D) => { const ctx = { images: [] }, body = await corps(D, ctx); return { nom: nomDe(D), blob: zip(parts(body, ctx, nomDe(D), titreDe(D))) }; } };
+  /* ---------- Examen blanc (examens.js, fonction wordable) ----------
+     D = { titre, num, niveauNom, duree, total, prof, consignes, themes, parties: [{ lettre, titre, pts, consigne, support, questions }] }
+     Mêmes questions, même ordre des options et mêmes barèmes que l’épreuve en ligne et la version imprimée. */
+  const ptxt = (n) => `${String(n).replace(".", ",")} point${n >= 2 ? "s" : ""}`;
+  async function corpsExamen(D, ctx) {
+    const P = D.prof, out = [], C = P ? { color: ORANGE } : {};
+    out.push(para(run("Œconomia", { b: true, color: BLEU, sz: 26 }), { after: 0 }));
+    out.push(para(run(`Examen blanc · niveau ${D.niveauNom} · épreuve ${D.num}`, { color: GRIS }), { after: 200, bdr: `<w:bottom w:val="single" w:sz="12" w:space="6" w:color="${ORANGE}"/>` }));
+    out.push(para(run(D.titre, { b: true, color: BLEU, sz: 34 }), { after: 0 }));
+    out.push(para(run(`${D.duree} · ${D.total} points${P ? " · corrigé et barème" : ""}`, { b: true, color: BLEU, sz: 26 }), { after: 200 }));
+    const lab = (t) => td(para(run(t, { b: true }), { after: 0 }), CLAIR);
+    if (!P) out.push(table([1400, 3136, 1400, 3136], [{ h: 480, cells: [lab("Nom"), td(""), lab("Prénom"), td("")] }, { h: 480, cells: [lab("Date"), td(""), lab("Points"), td(`…… / ${D.total}`)] }]));
+    out.push(para(run("Barème", { b: true, color: BLEU }), { before: 160, after: 60, ...TITRE }));
+    out.push(table(P ? [7272, 1800] : [5472, 1800, 1800], [{ head: true, cells: [th("Partie"), th("Points"), ...(P ? [] : [th("Obtenus")])] },
+      ...D.parties.map((p) => ({ cells: [td(`${p.lettre}. ${p.titre}`), td(String(p.pts)), ...(P ? [] : [td("")])] })),
+      { cells: [td(para(run("Total", { b: true }), { after: 0 })), td(para(run(String(D.total), { b: true }), { after: 0 })), ...(P ? [] : [td("")])] }]));
+    out.push(para(run("Consignes", { b: true, color: BLEU }), { before: 160, after: 60, ...TITRE }));
+    D.consignes.forEach((c) => out.push(tiret(c.replace(/<[^>]+>/g, ""), { b: false, color: undefined })));
+    for (const p of D.parties) {
+      out.push(para([run(`Partie ${p.lettre} · ${p.titre}`, { b: true, color: "FFFFFF", sz: 28 }), run("\t"), run(ptxt(p.pts), { color: "FFFFFF" })],
+        { before: 360, after: 80, ...TITRE, fill: BLEU, tabs: `<w:tab w:val="right" w:pos="${W - 120}"/>`, ind: 'w:left="60" w:right="60"' }));
+      if (p.consigne) out.push(para(run(p.consigne, { i: true, color: GRIS }), { after: 100, ...TITRE }));
+      if (p.support) out.push(await blocks(p.support, {}, ctx));
+      for (const x of p.questions) {
+        out.push(para([run(`Question ${x.num}`, { b: true, color: BLEU, sz: 24 }), run("\t"), run(ptxt(x.pts), { color: BLEU })],
+          { before: 240, after: 60, ...TITRE, tabs: `<w:tab w:val="right" w:pos="${W}"/>`, bdr: `<w:bottom w:val="single" w:sz="4" w:space="2" w:color="${BLEU}"/>` }));
+        out.push(await blocks(x.enonce, {}, ctx, true));
+        if (x.fig) out.push(await blocks(x.fig, {}, ctx, true));
+        if (x.kind === "qcm") {
+          x.options.forEach((o, j) => { const on = P && j === x.bonne, r = [box(on), run(`  ${"ABCDEFGH"[j]}. `, on ? { b: true, color: ORANGE } : {})]; inline(new DOMParser().parseFromString(`<span>${o}</span>`, "text/html").body, on ? { b: true, color: ORANGE } : {}, r); out.push(para(r, { after: 60, keepNext: j < x.options.length - 1, keepLines: true, ind: 'w:left="400" w:hanging="400"' })); });
+          if (P && x.explication) out.push(await blocks(x.explication, C, ctx));
+        } else if (x.kind === "calcul") {
+          out.push(table([4100, 2972, 1200, 800], [{ head: true, cells: [th("Résultat demandé"), th("Votre réponse"), th("Unité"), th("Pts")] },
+            ...x.champs.map((c) => ({ h: 520, cells: [td(c.label), td(P ? para(run(c.rep, { b: true, color: ORANGE }), { after: 0 }) : c.choix ? para(c.choix.flatMap((t, k) => [box(false), run(" " + t + (k < c.choix.length - 1 ? "   " : ""))]), { after: 0 }) : ""), td(c.unite || ""), td(String(c.pts).replace(".", ","))] }))]));
+          if (P && x.correction) out.push(await blocks(x.correction, C, ctx));
+          else if (!P) { out.push(para(run("Vos calculs", { i: true, color: GRIS }), { before: 120, after: 0, ...TITRE })); out.push(lignes(4)); }
+        } else if (x.kind === "vf") {
+          const wl = P ? 3800 : 2600;
+          out.push(table([500, W - 500 - 1700 - wl, 850, 850, wl], [{ head: true, cells: [th("N°"), th("L’affirmation"), th("Vrai"), th("Faux"), th(P ? "Explication" : "Si faux, corrigez")] },
+            ...x.affirmations.map((a, k) => ({ h: 620, cells: [td(String(k + 1)), td(a.texte), td(para(box(P && a.vrai), { after: 0, jc: "center" })), td(para(box(P && !a.vrai), { after: 0, jc: "center" })), td(P ? para(htm(a.expl, { color: ORANGE }), { after: 0 }) : "")] }))]));
+          if (P) out.push(para(run(`${ptxt(x.pts / x.affirmations.length)} par affirmation juste.`, { i: true, color: ORANGE }), { after: 100 }));
+        } else {
+          if (P) {
+            out.push(para(run("Barème", { b: true, color: ORANGE }), { before: 120, after: 60, ...TITRE }));
+            x.criteres.forEach((c) => out.push(tiret(`${c.texte.replace(/<[^>]+>/g, "")} (${ptxt(c.pts)})`, { b: false })));
+            out.push(para(run(x.normatif ? "Une réponse possible parmi d’autres" : "Exemple de réponse", { b: true, color: ORANGE }), { before: 120, after: 60, ...TITRE }));
+            out.push(await blocks(x.corrige, C, ctx));
+            if (x.sources) out.push(para(htm("Sources : " + x.sources, { color: GRIS, sz: 18 }), { after: 120 }));
+          } else out.push(lignes(x.lignes || 14));
+        }
+      }
+    }
+    const tout = out.join(""), t = tout.lastIndexOf("</w:tbl>"), pp = tout.lastIndexOf("<w:p>"), fin = t >= 0 && pp === t + 8 ? tout.lastIndexOf("<w:tr>") : pp;
+    out.length = 0; out.push(tout.slice(0, fin), kn(tout.slice(fin)));
+    out.push(para(run(`Œconomia, klAIdi-b · licence CC BY-SA 4.0 · ${location.hostname.endsWith("github.io") ? location.origin + "/oeconomia/" : "https://klaidi-b.github.io/oeconomia/"}`, { color: GRIS, sz: 18 }), { before: 360, after: 0, keepLines: true }));
+    return out.join("");
+  }
+  const nomExamen = (D) => `Oeconomia_Examen_${slug(D.niveauNom)}_${D.num}_${D.prof ? "CORR" : "ETU"}.docx`;
+  async function examen(D, btn) {
+    const old = btn ? btn.textContent : "", dire = (t) => { if (btn) { btn.textContent = t; setTimeout(() => (btn.textContent = old), 2500); } };
+    try {
+      if (btn) btn.textContent = "Préparation…";
+      const nom = nomExamen(D), ctx = { images: [] }, body = await corpsExamen(D, ctx);
+      const blob = zip(parts(body, ctx, nom, `Examen blanc : ${D.titre}`, "Examen blanc"));
+      let dl = null;
+      try { dl = window.claude && claude.use ? await claude.use("downloads") : null; } catch (e) {}
+      if (dl) { try { await dl.save({ filename: nom, data: blob }); dire("Fichier Word téléchargé ✓"); return; } catch (e) { if (e && e.code === "declined") { dire(old); return; } } }
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = nom; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      dire("Fichier Word téléchargé ✓");
+    } catch (e) { console.error(e); dire("Téléchargement impossible"); }
+  }
+  OEC.word = { exercices, examen, _examen: async (D) => { const ctx = { images: [] }, body = await corpsExamen(D, ctx); return { nom: nomExamen(D), blob: zip(parts(body, ctx, nomExamen(D), `Examen blanc : ${D.titre}`, "Examen blanc")) }; }, _fichier: async (D) => { const ctx = { images: [] }, body = await corps(D, ctx); return { nom: nomDe(D), blob: zip(parts(body, ctx, nomDe(D), titreDe(D))) }; } };
 })();

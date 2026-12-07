@@ -4,9 +4,9 @@
   "use strict";
   const A = window.OECAPP;
   const { $, $$, ECO } = A;
-  const VIEWS = ["accueil", "histoire", "questions", "concepts", "controverses", "pantheon", "labo", "crises", "tutorat", "actualite", "entrainement", "methode", "sources", "progression", "parcours", "enseigner", "apropos", "familles", "revision", "positionnement", "chiffres"];
+  const VIEWS = ["accueil", "histoire", "questions", "concepts", "controverses", "pantheon", "labo", "crises", "tutorat", "actualite", "entrainement", "methode", "sources", "progression", "parcours", "enseigner", "apropos", "familles", "revision", "positionnement", "chiffres", "examens"];
   const LEGACY = { frise: "histoire", ring: "controverses", genealogie: "pantheon", boussole: "pantheon", top: "accueil" };
-  const NAV_OF = { question: "questions", eco: "pantheon", concept: "concepts", familles: "pantheon", revision: "entrainement", positionnement: "entrainement" };
+  const NAV_OF = { question: "questions", eco: "pantheon", concept: "concepts", familles: "pantheon", revision: "entrainement", positionnement: "entrainement", examens: "entrainement" };
   const CONCEPT = {}; (OEC.concepts || []).forEach((c) => (CONCEPT[c.id] = c));
   let pending = null;
 
@@ -44,6 +44,7 @@
     if (h.startsWith("methode-")) return { v: "methode", sub: h.slice(8) };
     if (h.startsWith("parcours-")) return { v: "parcours", sub: h.slice(9) };
     if (h.startsWith("chiffres-")) return { v: "chiffres", sub: h.slice(9) };
+    if (h.startsWith("examens-")) return { v: "examens", sub: h.slice(8) };
     if (VIEWS.includes(h)) return { v: h };
     if (LEGACY[h]) return { v: LEGACY[h], anchor: h === "genealogie" || h === "boussole" ? h : null };
     return { v: "accueil" };
@@ -190,7 +191,7 @@
     if (r.v === "eco") return `${ECO[r.id].nom} · Œconomia`;
     if (r.v === "question") return `${OEC.questions.find((q) => q.id === r.id).court} · Œconomia`;
     if (r.v === "concept") return `${CONCEPT[r.id].nom} · Œconomia`;
-    const names = { histoire: "Histoire", questions: "Grandes questions", concepts: "Concepts", controverses: "Controverses", pantheon: "Économistes", labo: "Simulateurs", crises: "Crises", boussole: "Quel économiste êtes-vous ?", tutorat: "ŒconoChat", actualite: "Actualité", entrainement: "Entraînement", methode: "Boîte à outils", sources: "Sources et méthode", progression: "Ma progression", parcours: "Parcours guidés", enseigner: "Enseigner avec Œconomia", apropos: "À propos", familles: "Les familles de pensée", revision: "Révision du jour", positionnement: "Test de positionnement", chiffres: "Les chiffres" };
+    const names = { histoire: "Histoire", questions: "Grandes questions", concepts: "Concepts", controverses: "Controverses", pantheon: "Économistes", labo: "Simulateurs", crises: "Crises", boussole: "Quel économiste êtes-vous ?", tutorat: "ŒconoChat", actualite: "Actualité", entrainement: "Entraînement", methode: "Boîte à outils", sources: "Sources et méthode", progression: "Ma progression", parcours: "Parcours guidés", enseigner: "Enseigner avec Œconomia", apropos: "À propos", familles: "Les familles de pensée", revision: "Révision du jour", positionnement: "Test de positionnement", chiffres: "Les chiffres", examens: "Examens blancs" };
     return names[r.v] ? `${names[r.v]} · Œconomia` : "Œconomia";
   }
   function go(hash, fn) {

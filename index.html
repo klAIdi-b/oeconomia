@@ -392,7 +392,7 @@ body[data-view="accueil"] [data-view="accueil"], body[data-view="histoire"] [dat
 body[data-view="question"] [data-view="question"], body[data-view="eco"] [data-view="eco"], body[data-view="controverses"] [data-view="controverses"],
 body[data-view="pantheon"] [data-view="pantheon"], body[data-view="labo"] [data-view="labo"], body[data-view="crises"] [data-view="crises"],
 body[data-view="boussole"] [data-view="boussole"], body[data-view="tutorat"] [data-view="tutorat"],
-body[data-view="concepts"] [data-view="concepts"], body[data-view="concept"] [data-view="concept"], body[data-view="actualite"] [data-view="actualite"], body[data-view="entrainement"] [data-view="entrainement"], body[data-view="methode"] [data-view="methode"], body[data-view="sources"] [data-view="sources"], body[data-view="progression"] [data-view="progression"], body[data-view="parcours"] [data-view="parcours"], body[data-view="enseigner"] [data-view="enseigner"], body[data-view="apropos"] [data-view="apropos"], body[data-view="familles"] [data-view="familles"], body[data-view="revision"] [data-view="revision"], body[data-view="positionnement"] [data-view="positionnement"], body[data-view="chiffres"] [data-view="chiffres"]{display:block}
+body[data-view="concepts"] [data-view="concepts"], body[data-view="concept"] [data-view="concept"], body[data-view="actualite"] [data-view="actualite"], body[data-view="entrainement"] [data-view="entrainement"], body[data-view="methode"] [data-view="methode"], body[data-view="sources"] [data-view="sources"], body[data-view="progression"] [data-view="progression"], body[data-view="parcours"] [data-view="parcours"], body[data-view="enseigner"] [data-view="enseigner"], body[data-view="apropos"] [data-view="apropos"], body[data-view="familles"] [data-view="familles"], body[data-view="revision"] [data-view="revision"], body[data-view="positionnement"] [data-view="positionnement"], body[data-view="chiffres"] [data-view="chiffres"], body[data-view="examens"] [data-view="examens"]{display:block}
 /* Actualité */
 .actu{padding:26px; border-radius:var(--r); border:1px solid var(--line); background:var(--card)}
 .actu h3{font-size:clamp(28px,3.4vw,40px); margin-top:12px}
@@ -1242,6 +1242,74 @@ footer .brand{font-size:22px}
   .msg{max-width:92%}
   .bill .caption{max-width:75%}
 }
+/* Examens blancs (examens.js) */
+.xm-intro{max-width:800px; margin:0 0 8px; padding-left:20px; display:grid; gap:6px; font-size:15.5px}
+.xm-niv{margin:28px 0 0}
+.xm-niv h2{margin:0 0 4px; font-size:26px}
+.xm-public{margin:0 0 12px; color:var(--ink-soft); font-size:15px; max-width:800px}
+.xm-cartes{display:grid; grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); gap:14px}
+.xm-carte{display:flex; flex-direction:column; gap:6px; padding:18px 20px; border-radius:var(--r); background:var(--card); border:1px solid var(--line); color:inherit; text-decoration:none}
+a.xm-carte:hover, a.xm-carte:focus-visible{border-color:var(--note)}
+.xm-carte b{font-size:19px; line-height:1.25}
+.xm-carte > span{font-size:14px; color:var(--ink-soft)}
+.xm-carte > .xm-cnum{font:600 11px/1.3 var(--f-engr); letter-spacing:.12em; text-transform:uppercase; color:var(--gold)}
+.xm-carte > .xm-etat{margin-top:auto; padding-top:6px; font-weight:600; color:var(--note)}
+.xm-carte.bientot{border-style:dashed; background:transparent}
+.xm-carte.bientot > .xm-etat{color:var(--ink-soft); font-weight:400; font-style:italic}
+.xm-retour{display:inline-flex; align-items:center; min-height:44px; margin:0 0 4px; color:var(--note); font-weight:600}
+.xm-tete h1{margin:6px 0 8px}
+.xm-ouverte .sec-head{display:none}
+.xm-meta{color:var(--ink-soft); margin:0 0 14px}
+.xm-cadre{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:20px; align-items:start; margin:0 0 16px}
+.xm-bareme table{width:100%; border-collapse:collapse; font-size:14.5px}
+.xm-bareme th, .xm-bareme td{padding:7px 10px 7px 0; border-bottom:1px solid var(--line); text-align:left}
+.xm-bareme td:last-child, .xm-bareme th:last-child{text-align:right; white-space:nowrap; padding-right:0}
+.xm-bareme tfoot td{font-weight:700; border-bottom:0}
+.xm-bareme a{color:inherit}
+.xm-consignes{margin:0; padding-left:20px; font-size:14.5px; display:grid; gap:5px}
+.xm-outils{display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px; padding:12px 14px; border-radius:var(--r); background:var(--paper-2); margin:0 0 22px; font-size:14.5px}
+.xm-outils > span{display:inline-flex; flex-wrap:wrap; align-items:center; gap:6px}
+.xm-partie{margin:30px 0 0; scroll-margin-top:90px}
+.xm-ptitre{display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px; font-size:22px; margin:0 0 8px; padding-bottom:6px; border-bottom:2px solid var(--note)}
+.xm-ptitre span{font:600 12px/1 var(--f-engr); letter-spacing:.14em; text-transform:uppercase; color:var(--gold)}
+.xm-ptitre em{margin-left:auto; font:700 14px var(--f-mono); font-style:normal; color:var(--note)}
+.xm-consigne{font-size:14.5px; color:var(--ink-soft); margin:0 0 12px}
+.xm-support{padding:14px 18px; border-left:3px solid var(--gold); background:var(--card); border-radius:0 var(--r) var(--r) 0; margin:0 0 14px}
+.xm-support p{margin:0 0 8px}
+.xm-qs{display:grid; gap:14px}
+.xm-q{scroll-margin-top:90px}
+.xm-pts{font:700 11px/1 var(--f-mono); padding:4px 7px; border-radius:4px; background:var(--plum-soft); color:var(--plum)}
+.xm-champs{flex-direction:column; align-items:stretch; gap:10px}
+.xm-champs label{flex-wrap:wrap}
+.xm-champs label > span{flex:1 1 260px}
+.xm-champs small{color:var(--ink-soft)}
+.xm-lettre{margin-right:4px}
+.xm-note{display:inline-block; margin:12px 0 4px; font:700 14px var(--f-mono); padding:5px 10px; border-radius:6px; background:var(--note-soft); color:var(--note)}
+.xm-note.partiel{background:var(--paper-2); color:var(--ink)}
+.xm-note.zero{background:color-mix(in srgb, var(--serial) 12%, transparent); color:var(--serial)}
+.xm-crit{list-style:none; padding:0 !important; display:grid; gap:10px}
+.xm-crit label{display:flex; gap:10px; align-items:flex-start; cursor:pointer}
+.xm-crit input{margin-top:3px; width:20px; height:20px; flex:none; accent-color:var(--note)}
+.xm-fin{display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:28px 0 10px; padding:16px; border-radius:var(--r); border:1px dashed var(--line)}
+.xm-fin-msg{flex-basis:100%; margin:0; font-size:14.5px; color:var(--serial); font-weight:600}
+.xm-res{padding:20px 22px; border-radius:var(--r); border:2px solid var(--note); background:var(--card); margin:0 0 22px}
+.xm-res h3{margin:4px 0 2px; font-size:26px}
+.xm-res h3:focus{outline:none}
+.xm-pc{font-weight:700; color:var(--note); margin:0 0 12px}
+.xm-res table{border-collapse:collapse; font-size:14.5px; margin:0 0 12px}
+.xm-res th, .xm-res td{padding:5px 16px 5px 0; border-bottom:1px solid var(--line); text-align:left}
+.xm-res h4{margin:12px 0 6px}
+.xm-res ul{padding-left:20px; margin:0; display:grid; gap:6px; font-size:14.5px}
+.xm-res a{color:var(--note)}
+.xm-timer{position:fixed; right:14px; bottom:14px; z-index:60; display:flex; align-items:center; gap:6px; padding:6px 6px 6px 14px; border-radius:99px; background:var(--ink); color:var(--paper); box-shadow:0 6px 18px rgba(0,0,0,.25); font:700 17px var(--f-mono)}
+.xm-timer[hidden]{display:none}
+.xm-timer button{border:0; border-radius:99px; padding:0 12px; min-height:40px; min-width:40px; background:rgba(127,127,127,.28); color:inherit; font:600 14px var(--f-body); cursor:pointer}
+.xm-timer button:disabled{cursor:default; opacity:.85}
+.xm-timer.alerte{background:var(--gold); color:#fff}
+.xm-timer.ecoule{background:var(--serial); color:#fff}
+.ex-tomethode .xm-lien{font-weight:600}
+@media (max-width:760px){.xm-cadre{grid-template-columns:1fr}.xm-ptitre{font-size:19px}.xm-niv h2{font-size:22px}}
+@media print{.xm-timer{display:none !important}}
 </style>
 
 <header class="top">
@@ -1618,6 +1686,16 @@ footer .brand{font-size:22px}
     </div>
   </section>
 
+  <section class="block" data-view="examens" id="examens">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow">Entraînement</p><h1>Les examens blancs</h1></div>
+        <p>Des épreuves complètes et corrigées, du niveau Découverte jusqu’au Bachelor, d’une à deux heures chacune. Chaque sujet mélange questions de cours, calculs, lecture d’un graphique ou d’un document et argumentation, avec un barème par question. Faites-les en ligne, avec un minuteur si vous le souhaitez, ou imprimez le sujet et son corrigé.</p>
+      </div>
+      <div id="xmRoot"></div>
+    </div>
+  </section>
+
   <!-- BOUSSOLE -->
   <section class="block" data-view="revision" id="revision">
     <div class="wrap">
@@ -1636,7 +1714,7 @@ footer .brand{font-size:22px}
         <p>QCM, vrai ou faux, calculs, graphiques et rédactions corrigées par Claude, sur trois niveaux. Les chiffres changent à chaque essai : recommencez autant que vous voulez. Bloqué sur une question ? Chaque exercice renvoie à la notice utile.</p>
       </div>
       <div class="defi-slot" data-defi="entrainement"></div>
-      <p class="ex-tomethode">Besoin d’un rappel pour calculer un taux de variation, lire un graphique ou construire une argumentation ? Consultez la <a href="#methode">boîte à outils de méthode</a>. Pour voir où vous en êtes : <a href="#progression">ma progression</a>. Et chaque jour, la <a href="#revision">révision du jour</a> vous propose de revoir quelques exercices déjà faits.</p>
+      <p class="ex-tomethode">Besoin d’un rappel pour calculer un taux de variation, lire un graphique ou construire une argumentation ? Consultez la <a href="#methode">boîte à outils de méthode</a>. Pour voir où vous en êtes : <a href="#progression">ma progression</a>. Et chaque jour, la <a href="#revision">révision du jour</a> vous propose de revoir quelques exercices déjà faits. Prêt pour une épreuve complète, avec un barème et un minuteur ? Essayez les <a class="xm-lien" href="#examens">examens blancs</a>.</p>
       <div id="exRoot"></div>
     </div>
   </section>
@@ -1645,7 +1723,7 @@ footer .brand{font-size:22px}
     <div class="wrap">
       <div class="sec-head">
         <div><p class="eyebrow">Boîte à outils</p><h1>Les savoir-faire de l’économiste</h1></div>
-        <p>Calculer un pourcentage sans se tromper, lire un graphique, construire un argument : <span data-total="fiches:l">douze</span> fiches courtes, avec la méthode pas à pas, un exemple résolu, les pièges à éviter et deux questions pour vérifier. Les exercices renvoient à la fiche utile. D’où viennent les chiffres du site ? Voir <a href="#sources">Sources et méthode</a>.</p>
+        <p>Calculer un pourcentage sans se tromper, lire un graphique, construire un argument : <span data-total="fiches:l">douze</span> fiches courtes, avec la méthode pas à pas, un exemple résolu, les pièges à éviter et deux questions pour vérifier. Les exercices renvoient à la fiche utile, et les <a href="#examens">examens blancs</a> permettent de tout mettre en pratique sur une épreuve complète. D’où viennent les chiffres du site ? Voir <a href="#sources">Sources et méthode</a>.</p>
       </div>
       <div class="defi-slot" data-defi="methode"></div>
       <div id="methodeList"></div>

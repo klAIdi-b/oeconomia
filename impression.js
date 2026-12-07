@@ -57,6 +57,15 @@
 .pr-corr p{margin:0 0 4pt}
 .pr-corr > p:first-child{break-after:avoid; page-break-after:avoid}
 .pr-qopts{margin:2pt 0 6pt; padding-left:18pt}
+/* Examens blancs */
+.pr-partie{padding-bottom:3pt; border-bottom:2px solid var(--note)}   /* taille et marges en attribut style : la règle .pr-doc h2 l’emporterait */
+.pr-pts{font:400 11pt var(--f-body); color:var(--ink-soft)}
+.pr-ident{width:100%}
+.pr-ident th{width:14%; font-weight:700}
+.pr-ident td{width:36%; height:22pt; border-bottom:1px solid var(--ink)}
+.pr-bareme{min-width:60%}
+.pr-bareme td:not(:first-child), .pr-bareme th:not(:first-child){text-align:right; width:18%}
+.pr-support{border-left:3px solid var(--gold); padding:4pt 9pt; margin:6pt 0 8pt; break-inside:avoid; page-break-inside:avoid}
 `;
   const style = document.createElement("style");
   style.textContent = `#printArea{display:none}
