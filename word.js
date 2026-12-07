@@ -271,7 +271,7 @@
   async function corpsExamen(D, ctx) {
     const P = D.prof, out = [], C = P ? { color: ORANGE } : {};
     out.push(para(run("Œconomia", { b: true, color: BLEU, sz: 26 }), { after: 0 }));
-    out.push(para(run(`Examen blanc · niveau ${D.niveauNom} · épreuve ${D.num}`, { color: GRIS }), { after: 200, bdr: `<w:bottom w:val="single" w:sz="12" w:space="6" w:color="${ORANGE}"/>` }));
+    out.push(para(run(`Examen blanc · niveau ${D.niveauNom} · ${D.numTxt || `épreuve ${D.num}`}`, { color: GRIS }), { after: 200, bdr: `<w:bottom w:val="single" w:sz="12" w:space="6" w:color="${ORANGE}"/>` }));
     out.push(para(run(D.titre, { b: true, color: BLEU, sz: 34 }), { after: 0 }));
     out.push(para(run(`${D.duree} · ${D.total} points${P ? " · corrigé et barème" : ""}`, { b: true, color: BLEU, sz: 26 }), { after: 200 }));
     const lab = (t) => td(para(run(t, { b: true }), { after: 0 }), CLAIR);

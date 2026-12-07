@@ -31,6 +31,13 @@
   const dureeTxt = (m) => m < 60 ? `${m} minutes` : m % 60 ? `${Math.floor(m / 60)} h ${m % 60}` : `${m / 60} heure${m > 60 ? "s" : ""}`;
   const cat = () => (OEC.lazy && OEC.lazy.examens) || [];
   const data = () => OEC.examensData || {};
+  const numTxt = (E) => E.reserve ? "épreuve réservée" : `épreuve ${E.num}`;
+  /* Épreuves réservées : texte chiffré, ouvert avec le code de l’espace enseignant (verrou de enseigner.js) */
+  function ouvrirReserve(x) {
+    const essai = () => OEC.ensOuvrir(x.file);
+    if (OEC.ensOuvrir) return OEC.ensEtat().then(essai);
+    return OEC.lazy.script("enseigner.js").then(() => OEC.ensEtat()).then(essai);
+  }
   const figOf = (q) => q.fig ? (typeof q.fig === "function" ? q.fig() : q.fig) : "";
   const supOf = (p) => p.support ? (typeof p.support === "function" ? p.support() : p.support) : "";
   /* ordre stable des options (graine tirée de l’identifiant), comme dans les exercices */
@@ -94,12 +101,18 @@
         <li><b>Sur papier.</b> Imprimez le sujet, avec la place pour répondre, puis le corrigé et son barème détaillé. Une version Word modifiable est aussi proposée.</li>
         <li><b>Correction.</b> Les questions à choix et les calculs se corrigent seuls. Pour les réponses rédigées, vous cochez les critères du barème présents dans votre réponse, avec un exemple de réponse sous les yeux.</li>
       </ul>` + [1, 2, 3].map((n) => `<section class="xm-niv" aria-labelledby="xmNiv${n}"><h2 id="xmNiv${n}">${NIV[n]}</h2><p class="xm-public">${PUBLIC[n]}</p>
-        <div class="xm-cartes">${cat().filter((x) => x.niveau === n).map((x) => {
+        <div class="xm-cartes">${cat().filter((x) => x.niveau === n && !x.reserve).map((x) => {
           const corps = `<span class="xm-cnum">Épreuve ${x.num} · ${dureeTxt(x.duree)} · ${x.total} points</span><b>${x.titre}</b><span>${x.themes}</span>`;
           if (!x.file) return `<div class="xm-carte bientot">${corps}<span class="xm-etat">En préparation</span></div>`;
           const r = resume(x.id);
           return `<a class="xm-carte" href="#examens-${x.id}">${corps}${r ? `<span class="xm-etat fait">Dernier résultat : ${fmt(r.got, 1)} sur ${r.total}</span>` : `<span class="xm-etat">Commencer l’épreuve →</span>`}</a>`;
-        }).join("")}</div></section>`).join("");
+        }).join("")}</div></section>`).join("") + reservees();
+  }
+  function reservees() {
+    const res = cat().filter((x) => x.reserve); if (!res.length) return "";
+    return `<section class="xm-niv" aria-labelledby="xmNivR"><h2 id="xmNivR">Épreuves réservées aux enseignants</h2>
+      <p class="xm-public">Une épreuve de plus par niveau, pour les évaluations en classe. Le sujet et le corrigé s’ouvrent avec le code de l’<a href="#enseigner">espace enseignant</a>.</p>
+      <div class="xm-cartes">${res.map((x) => `<a class="xm-carte" href="#examens-${x.id}"><span class="xm-cnum">${NIV[x.niveau]} · ${dureeTxt(x.duree)} · ${x.total} points</span><b>${x.titre}</b><span>${x.themes}</span><span class="xm-etat">Accès avec le code enseignant</span></a>`).join("")}</div></section>`;
   }
 
   /* ---------- Une épreuve ---------- */
@@ -109,13 +122,18 @@
     if (!data()[id]) {
       root.innerHTML = `<p class="ex-wait">Chargement de l’épreuve…</p>`;
       const echec = () => { if (courant() !== id) return; root.innerHTML = `<div class="oec-load-err" role="alert"><span>L’épreuve n’a pas pu être chargée, peut-être à cause de la connexion.</span><button type="button" class="btn small">Réessayer</button></div>`; root.querySelector("button").onclick = () => renderEpreuve(id); };
+      if (x.reserve) {
+        const ferme = () => { if (courant() !== id) return; root.innerHTML = `<div class="rev-vide"><p><b>Cette épreuve est réservée aux enseignants.</b> Son sujet et son corrigé s’ouvrent avec le code de l’espace enseignant.</p><p><a href="#enseigner">Ouvrir l’espace enseignant</a>, saisir le code, puis revenir ici. <a href="#examens">Voir les épreuves en libre accès</a></p></div>`; };
+        ouvrirReserve(x).then(() => { if (courant() === id) data()[id] ? renderEpreuve(id) : ferme(); }, (e) => /fermé/.test(e && e.message) ? ferme() : echec());
+        return;
+      }
       OEC.lazy.script(x.file).then(() => { if (courant() === id) data()[id] ? renderEpreuve(id) : echec(); }, echec);
       return;
     }
     E = data()[id]; ST = charger(id);
     const tot = E.parties.reduce((a, p) => a + ptsP(p), 0);
     root.innerHTML = `<a class="xm-retour" href="#examens">← Toutes les épreuves</a>
-      <header class="xm-tete"><p class="eyebrow">Examen blanc · ${NIV[E.niveau]} · épreuve ${E.num}</p><h1>${E.titre}</h1>
+      <header class="xm-tete"><p class="eyebrow">Examen blanc · ${NIV[E.niveau]} · ${numTxt(E)}</p><h1>${E.titre}</h1>
         <p class="xm-meta">${dureeTxt(E.duree)} · ${tot} points · ${E.themes}</p></header>
       <div class="xm-cadre">
         <div class="xm-bareme"><table><caption class="sr-only">Barème de l’épreuve</caption><thead><tr><th scope="col">Partie</th><th scope="col">Points</th></tr></thead>
@@ -274,7 +292,7 @@ Réponds en texte simple, sans Markdown : pour chaque critère, une ligne « Cri
   /* ---------- Impression et Word ---------- */
   function imprimable(prof) {
     const tot = E.parties.reduce((a, p) => a + ptsP(p), 0);
-    let h = `<h1>${E.titre}</h1><p class="pr-sous">Examen blanc · niveau ${NIV[E.niveau]} · épreuve ${E.num} · ${dureeTxt(E.duree)} · ${tot} points${prof ? " · corrigé et barème" : ""}</p>`;
+    let h = `<h1>${E.titre}</h1><p class="pr-sous">Examen blanc · niveau ${NIV[E.niveau]} · ${numTxt(E)} · ${dureeTxt(E.duree)} · ${tot} points${prof ? " · corrigé et barème" : ""}</p>`;
     if (!prof) h += `<table class="pr-ident"><tr><th>Nom</th><td></td><th>Prénom</th><td></td></tr><tr><th>Date</th><td></td><th>Points</th><td>…… / ${tot}</td></tr></table>`;
     h += `<table class="pr-bareme"><thead><tr><th>Partie</th><th>Points</th>${prof ? "" : "<th>Obtenus</th>"}</tr></thead><tbody>${E.parties.map((p, i) => `<tr><td>${L[i]}. ${p.titre}</td><td>${ptsP(p)}</td>${prof ? "" : "<td></td>"}</tr>`).join("")}<tr><td><b>Total</b></td><td><b>${tot}</b></td>${prof ? "" : "<td></td>"}</tr></tbody></table>`;
     h += `<ul>${E.consignes.map((c) => `<li>${c}</li>`).join("")}</ul>`;
@@ -300,11 +318,11 @@ Réponds en texte simple, sans Markdown : pour chaque critère, une ligne « Cri
         h += s + "</section>";
       });
     });
-    return { title: `Examen blanc ${NIV[E.niveau]} ${E.num} : ${E.titre}${prof ? " · corrigé" : ""}`, html: h };
+    return { title: `Examen blanc ${NIV[E.niveau]} ${E.reserve ? "réservé" : E.num} : ${E.titre}${prof ? " · corrigé" : ""}`, html: h };
   }
   function wordable(prof) {
     const tot = E.parties.reduce((a, p) => a + ptsP(p), 0);
-    return { titre: E.titre, num: E.num, niveauNom: NIV[E.niveau], duree: dureeTxt(E.duree), total: tot, prof, consignes: E.consignes, themes: E.themes,
+    return { titre: E.titre, num: E.num, numTxt: numTxt(E), niveauNom: NIV[E.niveau], duree: dureeTxt(E.duree), total: tot, prof, consignes: E.consignes, themes: E.themes,
       parties: E.parties.map((p, i) => ({ lettre: L[i], titre: p.titre, pts: ptsP(p), consigne: p.consigne || "", support: supOf(p),
         questions: p.questions.map((q) => {
           const o = { num: numDe(q), pts: ptsQ(q), kind: q.type, enonce: q.enonce || "", fig: figOf(q) };
