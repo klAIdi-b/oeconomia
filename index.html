@@ -392,7 +392,7 @@ body[data-view="accueil"] [data-view="accueil"], body[data-view="histoire"] [dat
 body[data-view="question"] [data-view="question"], body[data-view="eco"] [data-view="eco"], body[data-view="controverses"] [data-view="controverses"],
 body[data-view="pantheon"] [data-view="pantheon"], body[data-view="labo"] [data-view="labo"], body[data-view="crises"] [data-view="crises"],
 body[data-view="boussole"] [data-view="boussole"], body[data-view="tutorat"] [data-view="tutorat"],
-body[data-view="concepts"] [data-view="concepts"], body[data-view="concept"] [data-view="concept"], body[data-view="actualite"] [data-view="actualite"], body[data-view="entrainement"] [data-view="entrainement"], body[data-view="methode"] [data-view="methode"], body[data-view="sources"] [data-view="sources"], body[data-view="progression"] [data-view="progression"], body[data-view="parcours"] [data-view="parcours"], body[data-view="enseigner"] [data-view="enseigner"], body[data-view="apropos"] [data-view="apropos"], body[data-view="familles"] [data-view="familles"], body[data-view="revision"] [data-view="revision"], body[data-view="positionnement"] [data-view="positionnement"]{display:block}
+body[data-view="concepts"] [data-view="concepts"], body[data-view="concept"] [data-view="concept"], body[data-view="actualite"] [data-view="actualite"], body[data-view="entrainement"] [data-view="entrainement"], body[data-view="methode"] [data-view="methode"], body[data-view="sources"] [data-view="sources"], body[data-view="progression"] [data-view="progression"], body[data-view="parcours"] [data-view="parcours"], body[data-view="enseigner"] [data-view="enseigner"], body[data-view="apropos"] [data-view="apropos"], body[data-view="familles"] [data-view="familles"], body[data-view="revision"] [data-view="revision"], body[data-view="positionnement"] [data-view="positionnement"], body[data-view="chiffres"] [data-view="chiffres"]{display:block}
 /* Actualité */
 .actu{padding:26px; border-radius:var(--r); border:1px solid var(--line); background:var(--card)}
 .actu h3{font-size:clamp(28px,3.4vw,40px); margin-top:12px}
@@ -1271,6 +1271,7 @@ footer .brand{font-size:22px}
     <a href="#labo" data-nav="labo"><b>Simulateurs</b><small><span data-total="simulateurs:L">Huit</span> modèles à manipuler, avec des expériences guidées</small></a>
     <a href="#entrainement" data-nav="entrainement"><b>Entraînement</b><small><span data-total="exercices">360</span> exercices corrigés, sur trois niveaux</small></a>
     <a href="#methode" data-nav="methode"><b>Méthode</b><small><span data-total="fiches:L">Douze</span> fiches pour calculer, lire des données et argumenter</small></a>
+    <a href="#chiffres" data-nav="chiffres"><b>Les chiffres</b><small>Inflation, chômage, croissance et dette de dix économies</small></a>
   </div>
   <div class="readbar"><i id="readbar"></i></div>
 </header>
@@ -1295,6 +1296,7 @@ footer .brand{font-size:22px}
     <a href="#labo" data-nav="labo"><b>Simulateurs</b><small><span data-total="simulateurs:L">Huit</span> modèles à manipuler</small></a>
     <a href="#entrainement" data-nav="entrainement"><b>Entraînement</b><small><span data-total="exercices">360</span> exercices corrigés</small></a>
     <a href="#methode" data-nav="methode"><b>Méthode</b><small><span data-total="fiches:L">Douze</span> fiches pour calculer et argumenter</small></a>
+    <a href="#chiffres" data-nav="chiffres"><b>Les chiffres</b><small>Données réelles de dix économies</small></a>
     <a href="#progression" data-nav="progression"><b>Ma progression</b><small>Le chemin parcouru</small></a>
   </div>
   <div class="mnav-fam"><p class="eyebrow">Enseigner</p>
@@ -1851,6 +1853,16 @@ footer .brand{font-size:22px}
         <article class="fam-card fam-anc" data-famille="precurseurs"><span class="fam-tag">Les précurseurs</span><h3>Avant l’économie</h3><p>Philosophes, historiens et administrateurs qui ont réfléchi à la richesse, à l’impôt et au commerce avant que l’économie devienne une discipline.</p><p class="fam-crit">Ils rappellent que les grandes questions économiques sont aussi des questions morales et politiques.</p><div class="fam-chips"><a class="chip" href="#eco-aristote">Aristote</a><a class="chip" href="#eco-khaldoun">Ibn Khaldoun</a><a class="chip" href="#eco-mun">Thomas Mun</a><a class="chip" href="#eco-quesnay">François Quesnay</a></div></article>
       </div>
       <p class="fam-more">Pour voir ces écoles s’affronter : les <a href="#controverses">controverses</a>, dont <a href="#controverses" data-debat="polanyi-hayek">Polanyi contre Hayek</a> et <a href="#controverses" data-debat="kelton-summers">Kelton contre Summers</a>. Pour voir qui a influencé qui : la <a href="#genealogie">carte des influences</a>.</p>
+    </div>
+  </section>
+
+  <section class="block" data-view="chiffres" id="chiffres">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow">Données réelles</p><h1>Les chiffres</h1></div>
+        <p>Six séries officielles pour dix économies, sur plusieurs décennies (inflation, croissance, chômage, PIB par habitant, dette publique et taux directeurs). Choisissez une série et jusqu’à cinq pays. Chaque graphique indique sa source, la date d’extraction et les limites de la comparaison. Pour lire une courbe pas à pas, voir la fiche <a href="#methode-graphiques">Lire et construire un graphique</a>.</p>
+      </div>
+      <div id="chiffresZone"><p class="muted">Chargement des données…</p></div>
     </div>
   </section>
 

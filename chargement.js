@@ -24,11 +24,12 @@
      Le lien partagé pointe alors vers la page statique correspondante (titre, description et adresse propres). */
   const VUES = { histoire: "histoire", questions: "grandes-questions", concepts: "notions", pantheon: "economistes", crises: "crises", controverses: "controverses", actualite: "actualite",
     tutorat: "tutorat", boussole: "boussole", labo: "simulateurs", entrainement: "exercices", methode: "methode", sources: "sources", parcours: "parcours", enseigner: "enseigner", apropos: "a-propos",
-    familles: "familles-de-pensee", genealogie: "economistes", accueil: "index" };
+    familles: "familles-de-pensee", genealogie: "economistes", chiffres: "chiffres", accueil: "index" };
   const pageDe = (h) => {
     const m = h.match(/^(eco|c|q|parcours|methode)-(.+)$/), P = { eco: "economiste", c: "notion", q: "question", parcours: "parcours", methode: "methode" };
     if (m) return `${P[m[1]]}-${m[2]}.html`;
     if (h.startsWith("ex-")) return "exercices.html#" + h;
+    if (h.startsWith("chiffres-")) return "chiffres.html#" + h;
     return VUES[h] ? VUES[h] + ".html" : "index.html#" + h;
   };
   OEC.pageDe = pageDe;
@@ -66,7 +67,20 @@
     R.querySelectorAll("[data-total]").forEach((el) => { const v = ecrire(el.dataset.total, T); if (v) el.textContent = v; });
     R.querySelectorAll("[data-tpl-title]").forEach((el) => { el.title = el.dataset.tplTitle.replace(/\{([a-z]+(?::[lL])?)\}/g, (x, c) => ecrire(c, T) || x); });
   };
+  /* Encadrés « Les chiffres réels » des notices : séries proposées (la première s’affiche), pays cochés, première année */
+  const CHIFFRES_DE = {
+    "theorie-quantitative": { s: ["inflation"], p: ["CH", "EA", "US", "BR"] },
+    "stagflation": { s: ["inflation", "croissance"], p: ["US", "GB", "FR", "JP"] },
+    "courbe-phillips": { s: ["chomage", "inflation"], p: ["US", "EA", "GB"], debut: 1990 },
+    "pib": { s: ["croissance", "pibhab"], p: ["CH", "US", "CN", "IN"] },
+    "cycles": { s: ["croissance"], p: ["DE", "US", "JP", "GB"] },
+    "politique-monetaire": { s: ["taux", "inflation"], p: ["CH", "EA", "US", "GB"], debut: 1990 },
+    "trappe-liquidite": { s: ["taux"], p: ["JP", "CH", "EA", "US"], debut: 1990 },
+    "r-g": { s: ["croissance", "pibhab"], p: ["US", "FR", "GB", "JP"] }
+  };
   OEC.lazy = {
+    chiffresDe: (id) => CHIFFRES_DE[id],
+    chiffres: () => (OEC.chiffres ? Promise.resolve() : busy(script("series.js").then(() => script("chiffres.js")))),
     script: (f) => busy(script(f)),            /* un fichier à la demande, par ex. word.js */
     noticeFile: (id) => NOTICES[id],
     hasNotice: (id) => !!NOTICES[id],
@@ -87,6 +101,7 @@
       if (r.v === "labo" && !OEC.labGuide)                                      /* mode d’emploi des simulateurs */
         return busy(script("simulateurs-guide.js")).then(() => { if (window.OECLABS && OECLABS.again) OECLABS.again(); });
       if (r.v === "enseigner" && !charges.has("enseigner.js")) return busy(script("enseigner.js"));
+      if (r.v === "chiffres" && !OEC.chiffres) return this.chiffres();
       if (r.v === "positionnement" && !charges.has("positionnement.js")) return busy(script("positionnement.js"));
       return null;
     }

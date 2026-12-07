@@ -4,7 +4,7 @@
   "use strict";
   const A = window.OECAPP;
   const { $, $$, ECO } = A;
-  const VIEWS = ["accueil", "histoire", "questions", "concepts", "controverses", "pantheon", "labo", "crises", "tutorat", "actualite", "entrainement", "methode", "sources", "progression", "parcours", "enseigner", "apropos", "familles", "revision", "positionnement"];
+  const VIEWS = ["accueil", "histoire", "questions", "concepts", "controverses", "pantheon", "labo", "crises", "tutorat", "actualite", "entrainement", "methode", "sources", "progression", "parcours", "enseigner", "apropos", "familles", "revision", "positionnement", "chiffres"];
   const LEGACY = { frise: "histoire", ring: "controverses", genealogie: "pantheon", boussole: "pantheon", top: "accueil" };
   const NAV_OF = { question: "questions", eco: "pantheon", concept: "concepts", familles: "pantheon", revision: "entrainement", positionnement: "entrainement" };
   const CONCEPT = {}; (OEC.concepts || []).forEach((c) => (CONCEPT[c.id] = c));
@@ -43,6 +43,7 @@
     if (h.startsWith("ex-")) return { v: "entrainement", sub: h.slice(3) };
     if (h.startsWith("methode-")) return { v: "methode", sub: h.slice(8) };
     if (h.startsWith("parcours-")) return { v: "parcours", sub: h.slice(9) };
+    if (h.startsWith("chiffres-")) return { v: "chiffres", sub: h.slice(9) };
     if (VIEWS.includes(h)) return { v: h };
     if (LEGACY[h]) return { v: LEGACY[h], anchor: h === "genealogie" || h === "boussole" ? h : null };
     return { v: "accueil" };
@@ -90,9 +91,10 @@
     if (r.v === "eco") { renderEco(r.id); readKey = "eco-" + r.id; }
     if (r.v === "question") { renderQuestion(r.id); readKey = "q-" + r.id; }
     if (r.v === "concept") { renderConcept(r.id); readKey = "c-" + r.id; }
+    if (r.v === "chiffres" && OEC.chiffres) OEC.chiffres.page($("#chiffresZone"), r.sub);
     const navKey = NAV_OF[r.v] || r.v;
     $$("[data-nav]").forEach((a) => { const on = a.dataset.nav === navKey; a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
-    const drop = $("#navDrop"); if (drop) drop.classList.toggle("on", ["labo", "entrainement", "methode"].includes(navKey));
+    const drop = $("#navDrop"); if (drop) drop.classList.toggle("on", ["labo", "entrainement", "methode", "chiffres"].includes(navKey));
     if (A.navMenu) A.navMenu(false);
     if (navKey === "tutorat") { try { localStorage.setItem("oec-chat-vu", "1"); } catch (e) {} }
     const on = $("#nav a.on") || $("#nav .nav-drop.on"), nav = $("#nav");
@@ -188,7 +190,7 @@
     if (r.v === "eco") return `${ECO[r.id].nom} · Œconomia`;
     if (r.v === "question") return `${OEC.questions.find((q) => q.id === r.id).court} · Œconomia`;
     if (r.v === "concept") return `${CONCEPT[r.id].nom} · Œconomia`;
-    const names = { histoire: "Histoire", questions: "Grandes questions", concepts: "Concepts", controverses: "Controverses", pantheon: "Économistes", labo: "Simulateurs", crises: "Crises", boussole: "Quel économiste êtes-vous ?", tutorat: "ŒconoChat", actualite: "Actualité", entrainement: "Entraînement", methode: "Boîte à outils", sources: "Sources et méthode", progression: "Ma progression", parcours: "Parcours guidés", enseigner: "Enseigner avec Œconomia", apropos: "À propos", familles: "Les familles de pensée", revision: "Révision du jour", positionnement: "Test de positionnement" };
+    const names = { histoire: "Histoire", questions: "Grandes questions", concepts: "Concepts", controverses: "Controverses", pantheon: "Économistes", labo: "Simulateurs", crises: "Crises", boussole: "Quel économiste êtes-vous ?", tutorat: "ŒconoChat", actualite: "Actualité", entrainement: "Entraînement", methode: "Boîte à outils", sources: "Sources et méthode", progression: "Ma progression", parcours: "Parcours guidés", enseigner: "Enseigner avec Œconomia", apropos: "À propos", familles: "Les familles de pensée", revision: "Révision du jour", positionnement: "Test de positionnement", chiffres: "Les chiffres" };
     return names[r.v] ? `${names[r.v]} · Œconomia` : "Œconomia";
   }
   function go(hash, fn) {
@@ -319,6 +321,9 @@
   const debateCard = (d) => `<a class="next-card" href="#controverses" data-debat="${d.id}"><img src="${A.portrait(d.a)}" alt="" width="34" height="34"><span><small>Controverse · ${d.annee}</small>${debateTitle(d)} : ${d.titre}</span></a>`;
   const labCard = (i) => `<a class="next-card" href="#labo" data-lab="${i}"><span class="ico">LAB</span><span><small>Simulateur</small>${OEC.labNames[i]}</span></a>`;
   const crisisCard = (c) => `<a class="next-card" href="#crises" data-crisis="${c.id}"><span class="ico" style="background:color-mix(in srgb, var(--serial) 14%, transparent); color:var(--serial)">−%</span><span><small>Crise · ${c.annee}</small>${c.nom}</span></a>`;
+  /* Dossiers liés à une série de la page « Les chiffres » */
+  const CHIFFRES_Q = { monnaie: ["inflation", "L’inflation"], croissance: ["croissance", "La croissance du PIB"], chomage: ["chomage", "Le chômage"], dette: ["dette", "La dette publique"], "ia-emploi": ["chomage", "Le chômage"] };
+  const chiffresCard = (c) => `<a class="next-card" href="#chiffres-${c[0]}"><span class="ico">%</span><span><small>Les chiffres</small>${c[1]} dans dix économies, sur longue période</span></a>`;
   const questionCard = (q) => `<a class="next-card" href="#q-${q.id}"><span class="ico">?</span><span><small>Grande question</small>${q.titre}</span></a>`;
   const tlCard = (ev, i) => `<a class="next-card" href="#histoire" data-tl="${i}"><span class="ico">${ev.y < 0 ? "−" + Math.abs(ev.y) : ev.y}</span><span><small>Sur la frise</small>${ev.t}</span></a>`;
   const qCardBig = (q) => `<a class="qcard" href="#q-${q.id}"><span class="k">${q.court} · ${minutes(words(q.html))} min ${readPill("q-" + q.id)}</span><b>${q.titre}</b><p>${q.chapo}</p><span class="faces">${q.auteurs.slice(0, 7).map((id) => `<img src="${A.portrait(id)}" alt="" width="30" height="30" title="${ECO[id].nom}">`).join("")}</span></a>`;
@@ -409,6 +414,7 @@
     OEC.debates.filter((d) => d.id !== L.debat && q.auteurs.includes(d.a) && q.auteurs.includes(d.b)).forEach((d) => more.push(debateCard(d)));
     if (L.lab != null) more.push(labCard(L.lab));
     if (L.crise) more.push(crisisCard(OEC.crises.find((c) => c.id === L.crise)));
+    if (CHIFFRES_Q[id]) more.push(chiffresCard(CHIFFRES_Q[id]));
     const keys = [...new Set((q.html.match(/data-g="([^"]+)"/g) || []).map((m) => m.slice(8, -1)))];
     OEC.concepts.forEach((c) => { if (c.questions.includes(id) && !keys.includes(c.id)) keys.push(c.id); });
     const inner = $("#qpageInner");
@@ -597,10 +603,13 @@
           ${more.length || tutorId ? `<div><h4>Pour continuer</h4><div class="stack">${tutorId ? `<a class="next-card" href="#tutorat" data-tutor="${tutorId}"><span class="ico">?!</span><span><small>ŒconoChat</small>En discuter avec ${["sen", "krugman", "summers", "acemoglu", "piketty", "duflo"].includes(tutorId) ? "un guide sur " : ""}${ECO[tutorId].nom}</span></a>` : ""}${more.join("")}</div></div>` : ""}
         </aside>
       </div>
+      ${OEC.lazy && OEC.lazy.chiffresDe(id) ? `<section class="chiffres-encart" aria-label="Les chiffres réels"><span class="eyebrow">Les chiffres réels</span><div data-chiffres></div></section>` : ""}
       <nav class="pager">
         ${prev ? `<a href="#c-${prev.id}"><small>← Notion précédente</small><b>${prev.nom}</b></a>` : `<a href="#concepts"><small>← Retour</small><b>Toutes les notions</b></a>`}
         ${next ? `<a href="#c-${next.id}"><small>Notion suivante →</small><b>${next.nom}</b></a>` : `<a href="#concepts"><small>Retour →</small><b>Toutes les notions</b></a>`}
       </nav>`;
+    const enc = OEC.lazy && OEC.lazy.chiffresDe(id), zone = enc && $("[data-chiffres]", inner);
+    if (zone) OEC.lazy.chiffres().then(() => { if (zone.isConnected) OEC.chiffres.encart(zone, enc); }, () => { zone.innerHTML = `<p class="muted">Le graphique n’a pas pu être chargé. <a href="#chiffres">Ouvrir Les chiffres</a></p>`; });
     if (N) {
       $("#cToc").innerHTML = blocs ? "" : toc($(".prose", inner), "c");
       wireQuiz(inner);
