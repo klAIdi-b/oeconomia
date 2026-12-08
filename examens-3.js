@@ -397,7 +397,7 @@
         { id: "a2-c5", type: "court", pts: 5, notion: ["monnaie-endogene", "r-g"], ex: "monnaie-3", dossier: "monnaie", lignes: 10,
           enonce: P("En 6 à 8 lignes, présentez la thèse de la théorie monétaire moderne (MMT) sur la dette publique, puis une critique sérieuse."),
           criteres: [
-            ["Thèse : un État qui émet sa propre monnaie ne peut pas faire faillite dans cette monnaie ; la vraie limite de la dépense est l’inflation, pas le financement (Kelton, Wray).", 2],
+            ["Thèse : un État qui émet sa propre monnaie ne peut pas être contraint à la faillite dans cette monnaie ; la vraie limite de la dépense est l’inflation, pas le financement (Kelton, Wray).", 2],
             ["Rôle des impôts selon la MMT : retirer du pouvoir d’achat pour contenir l’inflation, plus que financer les dépenses.", 1],
             ["Critique sérieuse : difficulté de lever des impôts au bon moment pour freiner l’inflation, risque pour l’indépendance de la banque centrale et la confiance dans la monnaie, expérience de l’inflation de 2021-2022.", 2]
           ],

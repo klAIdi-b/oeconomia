@@ -185,7 +185,7 @@ ${compte}
     portrait: true, labels: LABELS,
     essentiel: [
       "Stephanie Kelton, née en 1969, économiste américaine, est la figure la plus connue de la théorie moderne de la monnaie, en anglais Modern Monetary Theory.",
-      "Elle soutient qu’un État qui émet sa propre monnaie ne peut pas faire faillite dans cette monnaie, et que la vraie limite de ses dépenses n’est pas la dette, mais l’inflation, quand l’économie n’a plus de ressources disponibles.",
+      "Elle soutient qu’un État qui émet sa propre monnaie ne peut pas être contraint à la faillite dans cette monnaie, et que la vraie limite de ses dépenses n’est pas la dette, mais l’inflation, quand l’économie n’a plus de ressources disponibles.",
       "Très écoutée après 2008 et pendant la pandémie, sa thèse est vivement critiquée par des économistes comme Larry Summers, et la forte inflation de 2021-2022 a relancé le débat sur ses limites."
     ],
     sections: [
