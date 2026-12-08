@@ -347,7 +347,7 @@ ${facteurs}
     decouvrir: {
       questions: [
         { q: "Que fait Say quand Napoléon lui demande de réécrire son Traité ?",
-          o: ["Il refuse, et se lance dans l’industrie du coton", "Il accepte, et devient ministre de l’Empereur", "Il s’exile en Angleterre pour poursuivre ses travaux", "Il cède et réécrit son Traité selon les vœux de l’Empereur"], c: 0,
+          o: ["Il refuse, et se lance dans l’industrie du coton", "Il accepte, et devient ministre de l’Empereur", "Il s’exile en Angleterre pour poursuivre ses travaux", "Il devient banquier à Lyon, sa ville natale"], c: 0,
           e: "Il terminera sa vie professeur au Collège de France." },
         { q: "Selon Say, les services, comme ceux des médecins, sont-ils productifs ?",
           o: ["Oui, autant que les objets", "Non, seule l’agriculture est productive", "Non, seuls les objets créent de la valeur", "Seulement s’ils sont payés par l’État"], c: 0,

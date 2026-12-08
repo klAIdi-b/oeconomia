@@ -45,7 +45,7 @@
   OEC.portraits["robinson"] = {
     portrait: true, labels: LABELS,
     essentiel: [
-      "Joan Robinson (1903-1983), économiste britannique de Cambridge, est l’une des figures les plus originales et les plus combatives du XXe siècle. Elle a fondé la théorie de la concurrence imparfaite, inventé le mot « monopsone » et participé à l’élaboration de la Théorie générale de Keynes.",
+      "Joan Robinson (1903-1983), économiste britannique de Cambridge, est l’une des figures les plus originales et les plus combatives du XXe siècle. Elle a été l’une des fondatrices de la théorie de la concurrence imparfaite, a introduit le mot « monopsone » et participé à l’élaboration de la Théorie générale de Keynes.",
       "Elle a ensuite cherché à prolonger Keynes dans le long terme, en étudiant l’accumulation et la croissance, et à réconcilier Keynes et Marx. Elle a mené contre les économistes du MIT la « controverse des deux Cambridge » sur la mesure du capital.",
       "Figure de proue du post-keynésianisme, critique acerbe de l’économie dominante, elle reste aussi controversée pour son admiration de la Chine maoïste. Beaucoup jugent qu’elle aurait mérité le prix Nobel."
     ],
@@ -138,9 +138,9 @@ ${cambridges}
 <p><b>Une devise populaire.</b> La formule est devenue l’une des citations les plus reprises par les étudiants et les enseignants qui défendent le pluralisme en économie.</p>`
     },
     quiz: [
-      { q: "Quel mot Joan Robinson a-t-elle inventé ?",
+      { q: "Quel mot Joan Robinson a-t-elle introduit en économie ?",
         o: ["Oligopole", "Monopsone", "Stagflation", "Multiplicateur"], c: 1,
-        e: "Pour désigner un marché avec un seul acheteur, comme un employeur unique." },
+        e: "Pour désigner un marché avec un seul acheteur, comme un employeur unique. Le mot lui a été suggéré par l’helléniste Bertrand Hallward." },
       { q: "Dans le schéma chiffré, quel est l’effet d’un salaire minimum fixé à 7 face à un monopsone ?",
         o: ["L’emploi baisse, car chaque salarié coûte plus cher", "Le salaire et l’emploi augmentent en même temps", "Rien ne change, car le patron fixe le salaire à son gré", "L’entreprise ferme, car elle ne peut plus couvrir ses coûts"], c: 1,
         e: "L’emploi passe de 6,7 à 10, le salaire de 5,3 à 7." },
@@ -172,7 +172,7 @@ ${cambridges}
           e: "C’est le monopsone ; un salaire minimum bien choisi peut alors augmenter salaires et emploi." },
         { q: "Sur quoi porte la longue bataille de Joan Robinson contre les économistes du MIT ?",
           o: ["Sur la mesure du capital", "Sur le libre-échange", "Sur la politique monétaire", "Sur la démographie"], c: 0,
-          e: "Ses adversaires finissent par reconnaître qu’ils ont perdu ce débat en théorie." }
+          e: "Samuelson admet en 1966 une faille logique, mais les modèles agrégés restent utilisés." }
       ],
       duree: 6,
       html: `
@@ -180,7 +180,7 @@ ${cambridges}
 <p>Joan Robinson (1903-1983) étudie l’économie à Cambridge à une époque où les femmes ne reçoivent pas de diplôme complet. Elle fait partie du petit groupe de jeunes économistes qui aide Keynes à élaborer sa Théorie générale. Elle devient l’une des économistes les plus brillantes et les plus combatives de son siècle.</p>
 ${vieRobinson}
 <h3>Quand un seul employeur fixe les salaires</h3>
-<p>En 1933, elle montre que les entreprises qui dominent leur marché vendent plus cher et produisent moins. Elle invente aussi le mot « monopsone » : quand un seul employeur domine une ville, il peut payer moins que ce que produisent ses salariés. Un salaire minimum bien choisi peut alors augmenter à la fois les salaires et l’emploi.</p>
+<p>En 1933, elle montre que les entreprises qui dominent leur marché vendent plus cher et produisent moins. Elle introduit aussi le mot « monopsone » : quand un seul employeur domine une ville, il peut payer moins que ce que produisent ses salariés. Un salaire minimum bien choisi peut alors augmenter à la fois les salaires et l’emploi.</p>
 ${monopsone}
 <h3>Une critique infatigable</h3>
 <p>Elle mène une longue bataille contre les économistes américains du MIT sur la mesure du capital, qu’ils finissent par reconnaître perdue en théorie. Mais ses jugements politiques, favorables à la Chine de Mao, lui sont reprochés, et elle n’a jamais reçu le prix Nobel.</p>
@@ -354,7 +354,7 @@ ${sequence}
           e: "Il l’écrit dans L’Ère de l’opulence, en 1958." },
         { q: "Selon Galbraith, que font les grandes entreprises avec la publicité ?",
           o: ["Elles façonnent les désirs des consommateurs au lieu de seulement y répondre", "Elles informent objectivement les acheteurs sur la qualité des produits", "Elles font baisser les prix en attirant un plus grand nombre de clients", "Elles financent les services publics grâce aux taxes sur la publicité"], c: 0,
-          e: "L’État doit donc équilibrer leur pouvoir." }
+          e: "Pour lui, l’État doit donc équilibrer leur pouvoir ; Hayek a contesté cette thèse en 1961." }
       ],
       duree: 6,
       html: `

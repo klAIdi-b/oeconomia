@@ -318,7 +318,7 @@ ${cycleMinsky}
     quiz: [
       { q: "Que signifie « la stabilité est déstabilisante » ?",
         o: ["Que les prix doivent varier pour que les marchés restent stables", "Que les périodes calmes encouragent le risque et l’endettement", "Que les banques centrales provoquent les crises en changeant leurs taux", "Que la monnaie est instable par nature et perd sa valeur sans cesse"], c: 1,
-        e: "Le calme pousse au risque et à l’endettement jusqu’à la crise : c’est le cœur de l’hypothèse d’instabilité financière." },
+        e: "Le calme pousse au risque et à l’endettement jusqu’à la crise. C’est le cœur de l’hypothèse d’instabilité financière." },
       { q: "Qu’est-ce qu’un emprunteur « Ponzi » selon Minsky ?",
         o: ["Un fraudeur qui falsifie ses comptes pour attirer de nouveaux prêteurs ou associés", "Un emprunteur qui ne peut pas payer ses intérêts et mise sur la hausse des prix", "Un épargnant prudent qui n’emprunte que ce que ses revenus couvrent", "Un emprunteur dont les revenus couvrent les intérêts mais pas le capital"], c: 1,
         e: "Il est le plus vulnérable à une baisse des prix ou à une hausse des taux." },
@@ -326,7 +326,7 @@ ${cycleMinsky}
         o: ["Minsky lui-même, dans son dernier livre", "Paul McCulley, gérant de PIMCO, en 1998", "Ben Bernanke, lors d’un discours de 2008", "Paul Krugman, dans une chronique de 2009"], c: 1,
         e: "À propos de la crise russe de 1998." },
       { q: "Qu’est-ce qui empêche les crises de devenir des dépressions depuis 1945, selon Minsky ?",
-        o: ["Le libre-échange et l’ouverture des marchés financiers", "La « grande banque » et le « grand gouvernement »", "L’étalon-or et la discipline monétaire des banques", "La concurrence entre banques et la discipline des marchés"], c: 1,
+        o: ["Le libre-échange et l’ouverture des marchés financiers", "Une grande banque centrale et un gros budget de l’État", "L’étalon-or et la discipline monétaire des banques", "La concurrence entre banques et la discipline des marchés"], c: 1,
         e: "Mais ces interventions valident les comportements risqués." },
       { q: "Quelle mesure suisse s’inspire de la logique macroprudentielle de Minsky ?",
         o: ["Le frein à l’endettement, qui plafonne les dépenses fédérales selon les recettes", "Le volant anticyclique de fonds propres sur les crédits hypothécaires", "Le salaire minimum cantonal, introduit à Neuchâtel et à Genève", "Le contrôle des loyers pratiqué dans plusieurs villes romandes"], c: 1,

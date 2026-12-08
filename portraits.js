@@ -199,9 +199,9 @@ ${chaine}
     ],
     decouvrir: {
       questions: [
-        { q: "Que répondaient la plupart des économistes de l’entre-deux-guerres face au chômage massif ?",
+        { q: "Que répondait la théorie classique de l’entre-deux-guerres face au chômage massif ?",
           o: ["Qu’il suffisait d’attendre, car la baisse des salaires ramènerait l’emploi", "Que l’État devait dépenser davantage pour relancer la demande des ménages", "Qu’il fallait imprimer de la monnaie pour financer des emplois publics", "Que le chômage venait d’abord d’un manque de machines dans les usines"], c: 0,
-          e: "Keynes leur répond : « À long terme, nous serons tous morts. »" },
+          e: "Dès 1923, Keynes raille cette attente : « À long terme, nous serons tous morts. »" },
         { q: "Selon Keynes, que doit faire l’État quand ménages et entreprises, inquiets, dépensent moins ?",
           o: ["Soutenir la demande par des taux bas et des dépenses publiques", "Réduire ses propres dépenses pour donner l’exemple aux ménages", "Laisser les salaires baisser pour rendre l’emploi moins coûteux", "Augmenter les impôts pour rembourser sa dette le plus vite possible"], c: 0,
           e: "Sinon, la production baisse et le chômage peut durer." }
@@ -212,7 +212,7 @@ ${chaine}
 <p>John Maynard Keynes (1883-1946) a été professeur à Cambridge, haut fonctionnaire du Trésor britannique, négociateur à la conférence de paix de 1919 et à Bretton Woods en 1944, investisseur, ami des écrivains et artistes de Bloomsbury, mari d’une danseuse étoile russe. Mais il est surtout l’économiste qui a inventé la macroéconomie moderne.</p>
 ${vieKeynes}
 <h3>Le problème de son temps</h3>
-<p>Entre les deux guerres, le Royaume-Uni connaît un chômage massif et durable, puis le monde entier plonge dans la Grande Dépression. Les économistes de l’époque pensaient qu’il suffisait d’attendre que les salaires baissent pour que tout le monde retrouve un emploi. Keynes répond : « À long terme, nous serons tous morts. »</p>
+<p>Entre les deux guerres, le Royaume-Uni connaît un chômage massif et durable, puis le monde entier plonge dans la Grande Dépression. Beaucoup d’économistes de l’époque pensaient qu’il suffisait d’attendre que les salaires baissent pour que tout le monde retrouve un emploi. Dès 1923, Keynes avait raillé cette attente : « À long terme, nous serons tous morts. »</p>
 <h3>Son idée centrale</h3>
 <p>Dans sa Théorie générale (1936), il explique que les entreprises produisent ce qu’elles pensent pouvoir vendre. Si les ménages et les entreprises, inquiets, dépensent moins, la production baisse, et le chômage peut durer. Baisser les salaires ne suffit pas, car cela réduit aussi les achats. L’État doit alors soutenir la demande, par des taux d’intérêt bas et des dépenses publiques.</p>
 <h3>Son héritage</h3>

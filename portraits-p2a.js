@@ -144,7 +144,7 @@ ${phillipsLT}
     },
     quiz: [
       { q: "Selon l’hypothèse du revenu permanent, comment les ménages réagissent-ils à une hausse temporaire de revenu ?",
-        o: ["Ils la dépensent entièrement", "Ils en épargnent une grande partie", "Ils augmentent leur consommation du même montant", "Ils empruntent davantage"], c: 1,
+        o: ["Ils la dépensent entièrement", "Ils en épargnent une grande partie", "Ils réduisent leur consommation", "Ils empruntent davantage"], c: 1,
         e: "La consommation dépend du revenu attendu à long terme." },
       { q: "À quoi Friedman et Schwartz attribuent-ils la gravité de la Grande Dépression ?",
         o: ["À la spéculation boursière des années 1920 et au krach de 1929", "À la chute d’un tiers de la masse monétaire, laissée faire par la Fed", "Au pouvoir excessif des syndicats, qui ont bloqué les salaires", "Au protectionnisme du tarif Smoot-Hawley, qui a freiné le commerce"], c: 1,
@@ -156,7 +156,7 @@ ${phillipsLT}
         o: ["Fixer les taux d’intérêt à zéro en toute circonstance", "Faire croître la masse monétaire à un taux constant", "Revenir à l’étalon-or pour limiter la création de monnaie", "Ajuster la monnaie en suivant de près le taux de chômage"], c: 1,
         e: "Une croissance de 3 à 5 % par an, quelle que soit la conjoncture." },
       { q: "Quelle banque centrale adopte dès 1975 un objectif de croissance de la masse monétaire ?",
-        o: ["La Réserve fédérale américaine", "La Banque nationale suisse", "La Banque de France à Paris", "La Banque du Japon à Tokyo"], c: 1,
+        o: ["La Banque de Suède à Stockholm", "La Banque nationale suisse", "La Banque de France à Paris", "La Banque du Japon à Tokyo"], c: 1,
         e: "Elle est l’une des premières, et l’inflation suisse baisse rapidement." }
     ],
     ouverte: {

@@ -141,7 +141,7 @@ ${rg}
         e: "Ce qui contredit la courbe de Kuznets." },
       { q: "Que signifie l’inégalité r > g ?",
         o: ["Que les revenus augmentent plus vite que les patrimoines", "Que le capital rapporte plus que la croissance de l’économie", "Que les taux d’intérêt sont négatifs pour les épargnants", "Que le rendement du capital dépasse le taux d’intérêt officiel"], c: 1,
-        e: "Les patrimoines hérités croissent alors plus vite que l’économie." },
+        e: "Si leurs revenus sont réépargnés, les patrimoines croissent plus vite que l’économie. La portée de ce mécanisme est discutée (Rognlie, 2015)." },
       { q: "Selon Piketty, qu’est-ce qui explique la baisse des inégalités entre 1914 et 1945 ?",
         o: ["Une loi naturelle du développement, qui réduit les écarts", "Les guerres, la crise de 1929 et la fiscalité progressive", "Le progrès technique, qui a profité à tous les travailleurs", "Le recul de l’immigration, qui a fait monter les salaires"], c: 1,
         e: "Des chocs et des choix politiques, pas une loi automatique." },
@@ -165,9 +165,9 @@ ${rg}
         { q: "Pourquoi Piketty passe-t-il des années dans les archives de l’impôt ?",
           o: ["Pour mesurer les inégalités sur plus d’un siècle", "Pour calculer le montant de la dette publique de l’État", "Pour étudier l’ampleur de la fraude fiscale des plus riches", "Pour écrire l’histoire de l’impôt sur le revenu en France"], c: 0,
           e: "Il veut une économie qui s’appuie davantage sur les faits et l’histoire." },
-        { q: "Selon Piketty, qu’est-ce qui a fait baisser les inégalités entre 1914 et 1945 ?",
-          o: ["Des chocs et des choix politiques, guerres et impôts progressifs", "Une loi naturelle du développement, qui réduit les écarts", "Le progrès technique, qui a profité à tous les salariés du pays", "La baisse générale des salaires, qui a rapproché tous les revenus"], c: 0,
-          e: "La baisse n’était donc pas automatique." }
+        { q: "Quelle forme prend, chez Piketty, l’évolution des inégalités au XXe siècle ?",
+          o: ["Un U, hautes vers 1910, basses vers 1970, puis en hausse", "Une baisse régulière et continue de 1900 à nos jours", "Une hausse régulière, sans pause, sur tout le siècle", "Une cloche, basses vers 1900, hautes vers 1970"], c: 0,
+          e: "La remontée depuis les années 1980 est au cœur de son livre de 2013." }
       ],
       duree: 6,
       html: `

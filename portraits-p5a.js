@@ -137,7 +137,7 @@ ${calcul}
     quiz: [
       { q: "Quel argument Mises avance-t-il en 1920 contre le socialisme ?",
         o: ["Il est injuste, car il répartit mal les richesses entre les citoyens ordinaires", "Sans prix de marché pour les moyens de production, on ne peut pas calculer", "Il coûte trop cher à l’État, qui ne peut plus financer ses dépenses", "Il supprime la motivation au travail, ce qui fait chuter la production"], c: 1,
-        e: "Sans prix, le calcul économique rationnel est impossible : c’est le point de départ du débat sur le calcul socialiste." },
+        e: "Sans prix, le calcul économique rationnel est impossible. C’est le point de départ du débat sur le calcul socialiste." },
       { q: "Qu’est-ce qui provoque les crises selon la théorie autrichienne du cycle ?",
         o: ["Une insuffisance de la demande qui laisse les usines et les ouvriers inutilisés", "Une expansion du crédit qui maintient les taux sous leur niveau naturel", "Des syndicats qui imposent des salaires trop élevés aux entreprises", "Un déficit du commerce extérieur qui épuise les réserves du pays"], c: 1,
         e: "Le boom repose sur des investissements que l’épargne réelle ne permet pas d’achever." },
@@ -165,10 +165,10 @@ ${calcul}
     decouvrir: {
       questions: [
         { q: "Dans l’exemple de Mises, pourquoi l’économie planifiée « navigue à l’aveugle » ?",
-          o: ["Sans prix pour les usines et les terres, il ne peut comparer l’acier au béton", "Parce que les planificateurs manquent de compétence pour diriger les usines et les mines", "Parce que les statistiques de l’État arrivent trop tard pour décider", "Parce que les ouvriers n’ont plus de motivation à bien travailler"], c: 0,
+          o: ["Parce que, sans prix des usines et des terres, on ne peut comparer acier et béton", "Parce que les planificateurs manquent de compétence pour diriger les usines et les mines", "Parce que les statistiques de l’État arrivent trop tard pour décider", "Parce que les ouvriers n’ont plus de motivation à bien travailler"], c: 0,
           e: "C’est son défi lancé aux socialistes en 1920." },
         { q: "Quelle est l’attitude de Mises face aux banques centrales ?",
-          o: ["Il s’en méfie et défend l’étalon-or", "Il veut leur confier toute l’économie", "Il veut qu’elles créent beaucoup de crédit", "Il n’en parle jamais"], c: 0,
+          o: ["Il s’en méfie et défend l’étalon-or", "Il veut leur confier toute l’économie", "Il veut qu’elles créent beaucoup de crédit", "Il veut qu’elles visent le plein emploi"], c: 0,
           e: "Pour lui, les crises viennent du crédit trop facile." }
       ],
       duree: 6,
@@ -315,13 +315,13 @@ ${industrie}
         e: "Avec Commons et Mitchell." },
       { q: "Quelle opposition Veblen fait-il dans La Théorie de l’entreprise ?",
         o: ["Entre le travail, source de valeur, et le capital qui l’exploite par le salariat", "Entre l’industrie, qui produit, et les affaires, qui cherchent le profit", "Entre la consommation, qui fait vivre, et l’épargne qui investit", "Entre l’État, qui régule, et le marché qui répartit les biens"], c: 1,
-        e: "L’industrie suit la logique de l’efficacité, les affaires celle du profit : les intérêts financiers peuvent freiner la production." },
+        e: "L’industrie suit la logique de l’efficacité, les affaires celle du profit ; les intérêts financiers peuvent freiner la production." },
       { q: "Comment Veblen caricature-t-il l’homme de l’économie néoclassique ?",
         o: ["Comme un être guidé avant tout par l’habitude et l’imitation", "Comme un calculateur fulgurant de plaisirs et de peines", "Comme un artiste qui crée pour le plaisir de créer", "Comme un joueur imprudent qui mise sans mesurer les risques"], c: 1,
         e: "Dans son article de 1898." },
       { q: "Qu’est-ce qu’un « bien de Veblen » ?",
         o: ["Un bien dont la demande baisse quand son prix augmente, comme la plupart des biens courants", "Un bien dont la demande augmente avec le prix, car il signale la richesse", "Un bien de luxe vendu à prix réduit pour attirer la clientèle", "Un bien dont la demande diminue quand le revenu des acheteurs augmente"], c: 1,
-        e: "Le terme vient de Harvey Leibenstein (1950)." }
+        e: "L’expression « effet Veblen » vient de Harvey Leibenstein (1950)." }
     ],
     ouverte: {
       q: "La place financière suisse représente une part importante de l’économie du pays. Veblen y verrait-il une activité « industrielle » ou une activité « d’affaires » ?",

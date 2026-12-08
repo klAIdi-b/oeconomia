@@ -148,7 +148,7 @@ ${justices}
         e: "Le mot tokos désigne à la fois l’intérêt et la progéniture." },
       { q: "Que fait Thalès de Milet selon l’anecdote racontée par Aristote ?",
         o: ["Il invente la monnaie pour faciliter les échanges de la cité", "Il loue d’avance tous les pressoirs à olives et s’enrichit", "Il fonde une banque d’échange sur le port de Milet", "Il prête de l’argent aux paysans avant la récolte, à intérêt"], c: 1,
-        e: "Aristote y voit la première description d’un monopole." },
+        e: "Aristote y voit la création d’un monopole, procédé dont usent aussi les cités." },
       { q: "Quel économiste salue Aristote comme le premier à avoir analysé la forme de la valeur ?",
         o: ["Smith", "Marx", "Keynes", "Walras"], c: 1,
         e: "Dans le premier chapitre du Capital." }
@@ -168,10 +168,10 @@ ${justices}
       questions: [
         { q: "Pour Aristote, à quoi sert l’économie ?",
           o: ["À gérer sa maison pour bien vivre", "À accumuler le plus d’argent possible", "À conquérir de nouveaux territoires", "À fixer les prix de la cité"], c: 0,
-          e: "Elle a une limite : on n’a pas besoin d’une quantité infinie de choses." },
+          e: "Elle a une limite, car on n’a pas besoin d’une quantité infinie de choses." },
         { q: "Quelle idée d’Aristote a inspiré l’interdiction de l’usure au Moyen Âge ?",
           o: ["La condamnation du prêt à intérêt, où l’argent « fait des petits »", "La division du travail dans la fabrication des épingles", "La loi des débouchés, selon laquelle l’offre crée sa demande", "La libre concurrence comme meilleur régulateur des prix et des salaires"], c: 0,
-          e: "Ses idées ont guidé la pensée européenne pendant deux mille ans." }
+          e: "Avec la Bible, cette idée a nourri la condamnation de l’usure chez Thomas d’Aquin." }
       ],
       duree: 6,
       html: `
@@ -179,7 +179,7 @@ ${justices}
 <p>Aristote (384-322 avant notre ère), élève de Platon et précepteur d’Alexandre le Grand, a écrit sur presque tout : la logique, la biologie, la morale, la politique. Il n’a pas écrit de livre d’économie, mais ses idées sur l’échange et la monnaie ont guidé la pensée européenne pendant deux mille ans.</p>
 ${vieAristote}
 <h3>Bien vivre ou s’enrichir ?</h3>
-<p>Pour Aristote, l’économie est l’art de gérer sa maison pour bien vivre. Elle a une limite : on n’a pas besoin d’une quantité infinie de choses. Mais certains cherchent l’argent pour lui-même, sans limite : c’est la chrématistique, qu’il juge contre nature. Le pire est le prêt à intérêt, où l’argent « fait des petits ».</p>
+<p>Pour Aristote, l’économie est l’art de gérer sa maison pour bien vivre. Elle a une limite, car on n’a pas besoin d’une quantité infinie de choses. Mais certains cherchent l’argent pour lui-même, sans limite : c’est la chrématistique, qu’il juge contre nature. Le pire est le prêt à intérêt, où l’argent « fait des petits ».</p>
 ${deuxArts}
 <h3>Un héritage durable</h3>
 <p>Ses idées ont inspiré l’interdiction de l’usure au Moyen Âge et la notion de juste prix. Il a aussi distingué la valeur d’usage d’un objet de sa valeur d’échange, une idée reprise par Smith et Marx. Mais il justifiait aussi l’esclavage, ce qui est inacceptable aujourd’hui.</p>
@@ -219,7 +219,7 @@ ${deuxArts}
     s += `<path d="${d}" style="fill:none; stroke:var(--plum); stroke-width:2.8"/>`;
     [[1.2, "conquête", "‘asabiyya forte"], [4, "apogée", "luxe et villes"], [8, "déclin", "impôts, mercenaires"]].forEach(([t, a, b]) => (s += `<text x="${X(t)}" y="${B + 20}" text-anchor="middle" style="fill:var(--ink); font:700 11.5px Manrope, sans-serif">${a}</text><text x="${X(t)}" y="${B + 36}" text-anchor="middle" ${S}>${b}</text>`));
     s += `<text x="${X(9.9)}" y="${Y(2) - 14}" text-anchor="end" ${S}>un nouveau groupe soudé</text><text x="${X(9.9)}" y="${Y(2) + 2}" text-anchor="end" ${S}>prend le pouvoir</text>`;
-    s += `<text x="20" y="290" ${S}>Trois ou quatre générations, environ cent vingt ans, de la conquête à l’effondrement.</text>`;
+    s += `<text x="20" y="290" ${S}>Trois générations, environ cent vingt ans, de la conquête à l’effondrement.</text>`;
     return s;
   })(), "Un groupe venu du désert ou des montagnes, soudé par une forte solidarité, la ‘asabiyya, conquiert le pouvoir. Ses descendants s’installent en ville, s’habituent au luxe, perdent leur cohésion et recourent à des mercenaires et à des impôts croissants. Un nouveau groupe soudé les remplace.", "Courbe de montée, apogée et déclin d’une dynastie");
 
@@ -332,7 +332,7 @@ ${impot}` },
         o: ["Le pouvoir absolu du souverain sur ses sujets", "La solidarité de groupe, l’esprit de corps", "La loi religieuse qui encadre le commerce", "Une école de droit musulman très réputée à Fès"], c: 1,
         e: "C’est la force qui permet à un groupe de conquérir et de fonder un État." },
       { q: "Combien de temps dure environ une dynastie selon Ibn Khaldoun ?",
-        o: ["Une seule génération, soit une trentaine d’années", "Trois ou quatre générations, environ cent vingt ans", "Environ trois siècles, comme les empires romains", "Une dizaine d’années, le temps d’une conquête"], c: 1,
+        o: ["Une seule génération, soit une trentaine d’années", "Trois générations, environ cent vingt ans", "Environ trois siècles, comme les empires romains", "Une dizaine d’années, le temps d’une conquête"], c: 1,
         e: "Le luxe et la perte de cohésion conduisent au déclin." },
       { q: "Quelle est pour Ibn Khaldoun la source principale des richesses ?",
         o: ["L’or", "Le travail humain", "La terre seule", "Le commerce lointain"], c: 1,
@@ -358,7 +358,7 @@ ${impot}` },
     decouvrir: {
       questions: [
         { q: "Où Ibn Khaldoun écrit-il la Muqaddima ?",
-          o: ["Dans une forteresse du désert algérien, en quelques mois", "À la cour de Grenade, au service du sultan nasride", "En prison à Tunis, où il est enfermé par le sultan", "Dans une université du Caire, après vingt ans de cours"], c: 0,
+          o: ["Dans une forteresse isolée de l’ouest algérien, en quelques mois", "À la cour de Grenade, au service du sultan nasride", "En prison à Tunis, où il est enfermé par le sultan", "Dans une université du Caire, après vingt ans de cours"], c: 0,
           e: "Beaucoup y voient la naissance des sciences sociales." },
         { q: "Selon Ibn Khaldoun, que font des impôts trop lourds ?",
           o: ["Ils découragent l’activité et finissent par rapporter moins", "Ils enrichissent durablement l’État et ses serviteurs", "Ils laissent l’activité inchangée, car on s’y habitue", "Ils renforcent la solidarité du groupe autour du prince"], c: 0,
@@ -367,7 +367,7 @@ ${impot}` },
       duree: 6,
       html: `
 <h3>Un savant au cœur du pouvoir</h3>
-<p>Ibn Khaldoun (1332-1406), né à Tunis dans une famille venue d’Andalousie, est à la fois juriste, diplomate et conseiller des princes. Il connaît la prison, l’exil, la peste qui tue ses parents et le naufrage qui emporte sa famille. Retiré dans une forteresse du désert algérien, il écrit en quelques mois la Muqaddima, une œuvre que beaucoup considèrent comme la naissance des sciences sociales.</p>
+<p>Ibn Khaldoun (1332-1406), né à Tunis dans une famille venue d’Andalousie, est à la fois juriste, diplomate et conseiller des princes. Il connaît la prison, l’exil, la peste qui tue ses parents et le naufrage qui emporte sa famille. Retiré dans une forteresse isolée de l’ouest algérien, il écrit en quelques mois la Muqaddima, une œuvre que beaucoup considèrent comme la naissance des sciences sociales.</p>
 ${vieKhaldoun}
 <h3>Pourquoi les empires naissent et meurent</h3>
 <p>Pour Ibn Khaldoun, un groupe soudé par une forte solidarité, la ‘asabiyya, conquiert le pouvoir. Mais ses descendants, installés en ville, s’amollissent dans le luxe, perdent leur cohésion et augmentent les impôts. Au bout de quatre générations, un nouveau groupe les remplace.</p>

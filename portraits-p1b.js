@@ -155,7 +155,7 @@ ${circuits}
         { q: "Selon Marx, à quoi la concurrence entre capitalistes conduit-elle ?",
           o: ["À mécaniser, ce qui crée du chômage et provoque des crises", "À relever les salaires pour attirer la main-d’œuvre qualifiée", "À supprimer les profits en faisant baisser tous les prix", "À abandonner les machines pour revenir au travail artisanal"], c: 0,
           e: "Marx y voit des contradictions qui transformeront la société." },
-        { q: "Comment la notice juge-t-elle l’héritage de Marx ?",
+        { q: "Comment juge-t-on souvent aujourd’hui l’héritage de Marx ?",
           o: ["Immense mais contesté, car plusieurs prédictions étaient fausses", "Confirmé par l’histoire, car ses prédictions se sont réalisées", "Négligeable au XXe siècle, car les États l’ont écarté", "Limité à l’Allemagne, car ses idées n’ont pas traversé le Rhin"], c: 0,
           e: "Ses idées ont inspiré les partis socialistes et des révolutions aux résultats souvent tragiques." }
       ],

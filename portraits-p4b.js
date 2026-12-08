@@ -140,9 +140,9 @@ ${outils}
         e: "Fondée en 1600, avec un monopole sur le commerce avec l’Asie." },
       { q: "Quelle critique David Hume adresse-t-il au mercantilisme en 1752 ?",
         o: ["Les droits de douane enrichissent l’État aux dépens des marchands", "L’afflux de métaux fait monter les prix et réduit les exportations", "Les colonies coûtent plus cher à l’État qu’elles ne rapportent au pays", "La monnaie devrait être en papier pour ne plus dépendre des métaux"], c: 1,
-        e: "C’est le mécanisme du flux des espèces et des prix : l’afflux de métaux finit par rééquilibrer la balance." },
+        e: "C’est le mécanisme du flux des espèces et des prix ; l’afflux de métaux finit par rééquilibrer la balance." },
       { q: "Quand le grand ouvrage de Mun est-il publié ?",
-        o: ["De son vivant, en 1621, pour défendre la Compagnie", "En 1664, vingt-trois ans après sa mort, par son fils", "En 1776, la même année que la Richesse des nations", "En 1690, après la Glorieuse Révolution, par des disciples"], c: 1,
+        o: ["De son vivant, en 1615, pour défendre la Compagnie", "En 1664, vingt-trois ans après sa mort, par son fils", "En 1776, la même année que la Richesse des nations", "En 1690, après la Glorieuse Révolution, par des disciples"], c: 1,
         e: "Écrit vers 1630, il est publié par son fils John." }
     ],
     ouverte: {
@@ -341,8 +341,8 @@ ${tableau}
       questions: [
         { q: "Selon Quesnay, pourquoi l’artisan et le commerçant ne créent-ils pas de richesse nouvelle ?",
           o: ["Parce qu’ils ne font que transformer et déplacer des biens", "Parce qu’ils travaillent moins que les paysans et produisent peu", "Parce qu’ils paient des impôts trop lourds pour investir", "Parce qu’ils vendent surtout à l’étranger et non au royaume"], c: 0,
-          e: "Seule l’agriculture produit plus qu’elle ne consomme : c’est le « produit net », qui vient de la nature." },
-        { q: "Qu’est-ce qui inspire à Quesnay l’idée de l’économie comme un circuit ?",
+          e: "Seule l’agriculture produit plus qu’elle ne consomme. C’est le « produit net », qui vient de la nature." },
+        { q: "Quelle analogie rapproche-t-on souvent du circuit de Quesnay ?",
           o: ["Sa connaissance de médecin de la circulation du sang", "Les canaux et les bassins des jardins du château de Versailles", "Les comptes tenus par les fermiers généraux du roi", "Le va-et-vient des navires dans les grands ports"], c: 0,
           e: "Son Tableau économique est l’ancêtre de la comptabilité nationale." }
       ],

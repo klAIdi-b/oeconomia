@@ -139,7 +139,7 @@ ${inconnues}
         e: "C’est la théorie de l’équilibre général." },
       { q: "Qu’appelle Walras la « rareté » ?",
         o: ["Le manque de ressources naturelles qui limite la production d’un pays", "L’intensité du dernier besoin satisfait, soit l’utilité marginale", "Le prix que l’on paie pour obtenir un bien sur le marché", "La quantité totale d’un bien disponible à un moment donné"], c: 1,
-        e: "Il reprend l’idée de son père Auguste Walras." },
+        e: "Il reprend le mot de son père Auguste Walras, mais lui donne un sens marginal." },
       { q: "Que propose Walras dans son économie sociale ?",
         o: ["La suppression de la propriété privée de tous les moyens de production", "Le rachat progressif des terres par l’État, pour en tirer la rente", "Un impôt unique sur le revenu, qui remplacerait les autres", "La fin de la concurrence grâce à des monopoles d’État"], c: 1,
         e: "La rente du sol, due au progrès collectif, devrait financer l’État." },

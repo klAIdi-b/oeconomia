@@ -174,7 +174,7 @@ ${paradoxe}` },
           e: "Seules les surprises ont un effet, et on ne peut pas surprendre les gens tout le temps." },
         { q: "À quoi Lucas s’intéresse-t-il plus tard, qu’il juge bien plus important pour le bien-être que les cycles ?",
           o: ["La croissance et l’éducation", "Les taux de change", "La Bourse", "Les impôts sur les successions"], c: 0,
-          e: "Il a refondé la macroéconomie sur les anticipations et les choix individuels." }
+          e: "Dès 1988, il place le capital humain au cœur de la croissance, dont l’enjeu dépasse de loin celui des cycles." }
       ],
       duree: 6,
       html: `
@@ -259,7 +259,7 @@ ${vieKahneman}
 <p><b>Un exemple.</b> Dans une expérience de 1974, Kahneman et Tversky font tourner une roue truquée qui s’arrête sur 10 ou sur 65, puis demandent quelle part des pays de l’ONU est africaine. Ceux qui ont vu 10 répondent typiquement 25 %, ceux qui ont vu 65 répondent 45 %. Un chiffre tiré au hasard a pesé sur leur estimation.</p>
 <h4>2. Le problème de Linda</h4>
 <p><b>La question.</b> Nos intuitions respectent-elles les règles des probabilités ?</p>
-<p><b>Son raisonnement.</b> Linda, 31 ans, célibataire, brillante, a milité contre la discrimination. Est-il plus probable qu’elle soit employée de banque, ou employée de banque et militante féministe ? La seconde réponse est forcément moins probable que la première, puisqu’elle ajoute une condition. La ressemblance avec un portrait l’emporte pourtant sur la logique.</p>
+<p><b>Son raisonnement.</b> Linda, 31 ans, célibataire, brillante, a milité contre la discrimination. Est-il plus probable qu’elle soit employée de banque, ou employée de banque et militante féministe ? La seconde réponse ne peut pas être plus probable que la première, puisqu’elle ajoute une condition. La ressemblance avec un portrait l’emporte pourtant sur la logique.</p>
 <p><b>Un exemple.</b> Dans les premières expériences, environ 85 % des étudiants interrogés choisissent la seconde réponse, y compris des étudiants qui connaissent la théorie des probabilités.</p>
 <h4>3. La théorie des perspectives</h4>
 <p><b>La question.</b> Pourquoi refusons-nous des paris pourtant favorables ?</p>
@@ -332,7 +332,7 @@ ${systemes}
         e: "Il a intégré la psychologie du jugement et de la décision ; le prix de 2002 est partagé avec Vernon Smith." },
       { q: "Que montre le problème de Linda ?",
         o: ["Que les gens calculent bien les probabilités quand l’enjeu est élevé pour eux", "Qu’une conjonction d’événements peut sembler plus probable qu’un seul", "Que les gens se fient trop à leurs souvenirs d’événements récents", "Que l’ancrage sur un premier chiffre n’influence pas le jugement"], c: 1,
-        e: "Être employée de banque et féministe est forcément moins probable qu’être employée de banque." },
+        e: "Être employée de banque et féministe ne peut pas être plus probable qu’être employée de banque." },
       { q: "Selon la théorie des perspectives, comment pèsent les pertes par rapport aux gains ?",
         o: ["Autant que les gains, puisque le calcul reste rationnel", "Plus lourdement que des gains de même montant", "Moins que les gains, car on s’habitue vite à perdre", "Elles sont ignorées tant que le montant reste modeste"], c: 1,
         e: "C’est l’aversion aux pertes." },

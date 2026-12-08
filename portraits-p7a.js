@@ -134,11 +134,11 @@ ${torbel}
     },
     quiz: [
       { q: "Que soutenait Garrett Hardin dans « La tragédie des communs » (1968) ?",
-        o: ["Que les communautés gèrent bien leurs ressources sans intervention", "Que les ressources partagées sont inévitablement surexploitées", "Que l’État doit privatiser toutes les ressources pour les protéger", "Que les usagers doivent gérer eux-mêmes les ressources communes"], c: 1,
+        o: ["Que les communautés gèrent bien leurs ressources sans intervention", "Que les ressources partagées sont inévitablement surexploitées", "Que les ressources partagées doivent rester en libre accès", "Que les usagers doivent gérer eux-mêmes les ressources communes"], c: 1,
         e: "Hardin ne voit d’issue que dans la privatisation ou le contrôle de l’État ; Ostrom a montré qu’une troisième voie existe." },
       { q: "Quelle est la règle d’hiver de Törbel ?",
         o: ["Interdire l’accès à l’alpage dès les premières neiges de l’automne", "Ne pas envoyer sur l’alpage plus de vaches qu’on ne peut en nourrir l’hiver", "Verser à la commune une taxe pour chaque vache envoyée à l’alpage en été", "Tirer au sort chaque année les pâturages attribués aux familles"], c: 1,
-        e: "Chacun doit pouvoir nourrir ses vaches l’hiver avec son propre foin : elle lie l’usage du commun aux ressources privées de chacun." },
+        e: "Chacun doit pouvoir nourrir ses vaches l’hiver avec son propre foin. La règle lie l’usage du commun aux ressources privées de chacun." },
       { q: "Que montrent les expériences d’Ostrom en laboratoire ?",
         o: ["Que la communication entre joueurs n’a pas d’effet sur leurs choix", "Que communiquer et se sanctionner mutuellement augmente la coopération", "Que les participants coopèrent spontanément, sans règles ni échanges préalables", "Que l’argent gagné reste la seule motivation des participants"], c: 1,
         e: "Sans communication, la ressource est surexploitée." },
@@ -163,7 +163,7 @@ ${torbel}
     decouvrir: {
       questions: [
         { q: "Pourquoi déconseille-t-on l’économie à Elinor Ostrom au début de sa carrière ?",
-          o: ["Faute de mathématiques", "Parce qu’elle est trop jeune", "Parce qu’elle vit à Los Angeles", "Parce qu’elle étudie déjà la médecine"], c: 0,
+          o: ["Parce qu’elle manque de mathématiques", "Parce qu’elle est trop jeune", "Parce qu’elle vit à Los Angeles", "Parce qu’elle étudie déjà la médecine"], c: 0,
           e: "Politologue, elle reçoit pourtant le Nobel d’économie en 2009." },
         { q: "Selon Ostrom, à quelles conditions les communautés gèrent-elles bien une ressource commune ?",
           o: ["Des droits clairs, des règles fixées par les usagers, une surveillance mutuelle", "Une privatisation complète de la ressource au profit de quelques propriétaires", "Une gestion entièrement confiée à l’État et à ses fonctionnaires locaux", "Un accès libre pour tous, sans règle ni contrôle exercé par les usagers"], c: 0,

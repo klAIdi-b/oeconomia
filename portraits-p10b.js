@@ -104,7 +104,7 @@ ${compte}
     quiz: [
       { q: "Que reproche Waring à la comptabilité nationale ?",
         o: ["D’être trop compliquée pour être comprise par le public", "De compter deux fois les impôts dans le revenu national", "D’ignorer le travail non payé et la valeur de la nature", "De surestimer la production agricole des pays en développement"], c: 2,
-        e: "Une activité n’y est productive que si elle est payée." },
+        e: "Le travail domestique et les soins non payés n’y sont pas comptés." },
       { q: "Pourquoi le même travail peut-il être compté ou non dans le PIB ?",
         o: ["Selon le nombre d’heures effectuées", "Selon qu’il est rémunéré ou non", "Selon le pays où il est effectué", "Selon le secteur d’activité concerné"], c: 1,
         e: "Garder un enfant contre un salaire est compté ; garder le sien ne l’est pas." },
@@ -293,7 +293,7 @@ ${circuit}
     decouvrir: {
       questions: [
         { q: "Selon Kelton, en quoi un État qui émet sa propre monnaie diffère-t-il d’un ménage ?",
-          o: ["Il crée la monnaie en la dépensant, donc il ne peut pas faire faillite", "Il doit gagner de l’argent avant de pouvoir le dépenser, comme un ménage", "Il ne peut pas s’endetter, contrairement aux ménages et aux firmes", "Il dépend des banques privées pour obtenir la monnaie qu’il dépense"], c: 0,
+          o: ["Il crée la monnaie qu’il dépense, donc il ne peut pas en manquer", "Il doit gagner de l’argent avant de pouvoir le dépenser, comme un ménage", "Il ne peut pas s’endetter, contrairement aux ménages et aux firmes", "Il dépend des banques privées pour obtenir la monnaie qu’il dépense"], c: 0,
           e: "C’est le point de départ de la théorie moderne de la monnaie." },
         { q: "Que reprochent ses critiques à la théorie défendue par Kelton ?",
           o: ["D’encourager les gouvernements à trop dépenser", "D’interdire toute dépense publique en période de crise", "De négliger le rôle de la monnaie dans l’économie", "De proposer de supprimer l’impôt sur les sociétés"], c: 0,

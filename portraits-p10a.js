@@ -135,7 +135,7 @@ ${double}
       questions: [
         { q: "Pourquoi Polanyi écrit-il La Grande Transformation en 1944 ?",
           o: ["Pour comprendre l’effondrement de l’ordre européen qu’il a vécu", "Pour défendre le retour à l’étalon-or après la guerre", "Pour proposer un plan de reconstruction économique de l’Europe", "Pour répondre point par point à la Théorie générale de Keynes"], c: 0,
-          e: "Exilé, il cherche à expliquer en trente ans l’effondrement de l’Empire austro-hongrois, de l’étalon-or et de la démocratie." },
+          e: "Exilé, il cherche à comprendre comment se sont effondrés, en trente ans, l’Empire austro-hongrois, l’étalon-or et la démocratie." },
         { q: "Selon Polanyi, d’où vient le système où tout, même le travail et la terre, s’achète et se vend ?",
           o: ["Il a été créé par des lois au XIXe siècle", "Il a toujours existé", "Il est né naturellement des échanges", "Il a été inventé par les marchands du Moyen Âge"], c: 0,
           e: "Pour Polanyi, le marché généralisé n’a rien de naturel." }
@@ -273,7 +273,7 @@ ${cycle}
         e: "Il le publie en polonais, trois ans avant la Théorie générale." },
       { q: "Selon l’équation des profits de Kalecki, d’où viennent les profits dans une économie simplifiée ?",
         o: ["De l’épargne des ménages, que les banques placent dans les entreprises", "Des ventes aux marchés étrangers, qui rapportent des devises", "Des dépenses des capitalistes en investissement et consommation", "Des impôts prélevés par l’État sur les ménages et les firmes"], c: 2,
-        e: "« Les capitalistes gagnent ce qu’ils dépensent. »" },
+        e: "Selon la formule qu’on lui prête, « les capitalistes gagnent ce qu’ils dépensent »." },
       { q: "Pourquoi les chefs d’entreprise pourraient-ils s’opposer au plein emploi durable ?",
         o: ["Parce qu’il fait mécaniquement baisser les profits des entreprises", "Parce qu’il retire au licenciement son pouvoir de discipline", "Parce qu’il oblige les entreprises à payer davantage d’impôts", "Parce qu’il fait baisser les prix et donc les marges des firmes"], c: 1,
         e: "C’est l’argument de l’article de 1943." },
@@ -457,8 +457,8 @@ ${fordisme}
     ],
     decouvrir: {
       questions: [
-        { q: "Quel livre d’Aglietta fonde l’école de la régulation en 1976 ?",
-          o: ["Régulation et crises du capitalisme, de Michel Aglietta", "La Grande Transformation, de Karl Polanyi, paru en 1944", "Le Capital au XXIe siècle, de Thomas Piketty, paru en 2013", "La Théorie générale, de John Maynard Keynes, paru en 1936"], c: 0,
+        { q: "Quel livre fonde l’école de la régulation ?",
+          o: ["Régulation et crises du capitalisme, de Michel Aglietta, paru en 1976", "La Grande Transformation, de Karl Polanyi, paru en 1944", "Le Capital au XXIe siècle, de Thomas Piketty, paru en 2013", "La Théorie générale, de John Maynard Keynes, paru en 1936"], c: 0,
           e: "C’est l’une des rares écoles économiques nées en France après la guerre." },
         { q: "Pour Aglietta, qu’est-ce qui permet au capitalisme de tenir pendant des décennies ?",
           o: ["Des institutions qui règlent les salaires, la monnaie et l’État", "Les forces du marché, qui se corrigent d’elles-mêmes sans règles", "La découverte de nouvelles ressources naturelles à exploiter", "Un hasard historique que les économistes ne peuvent pas expliquer"], c: 0,
