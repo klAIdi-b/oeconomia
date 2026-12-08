@@ -366,7 +366,9 @@ html.mnav-open{overflow:hidden}
 .bill{position:relative; aspect-ratio:1.55; max-width:100%; border-radius:14px; background:
   radial-gradient(120% 90% at 30% 40%, var(--note-soft), transparent 60%), var(--card);
   border:1px solid var(--line); box-shadow:0 30px 60px -30px rgba(0,0,0,.35); overflow:hidden}
-.bill canvas{position:absolute; inset:0; width:100%; height:100%}
+/* Effigie d’Adam Smith (1776, la Richesse des nations) dans un cadre de médaillon à filets d’or, filigrane Œ à droite */
+.bill .effigie{position:absolute; left:31%; top:55%; width:29%; height:auto; aspect-ratio:1; transform:translate(-50%, -50%); box-shadow:0 0 0 7px var(--card), 0 0 0 8.5px var(--gold), 0 0 0 12px var(--card), 0 0 0 12.6px color-mix(in srgb, var(--gold) 60%, transparent)}
+.bill .filigrane{position:absolute; right:6%; top:50%; transform:translateY(-54%); font:italic 400 clamp(120px, 19vw, 260px)/1 var(--f-display); color:var(--note); opacity:.09; pointer-events:none; user-select:none}
 .bill .microtext{position:absolute; inset:10px; border:1px solid var(--line); border-radius:8px; pointer-events:none}
 .bill .mt{position:absolute; left:16px; right:16px; font:500 8px/1 var(--f-mono); letter-spacing:.2em; color:var(--ink-soft); white-space:nowrap; overflow:hidden; opacity:.75}
 .bill .mt.t{top:14px} .bill .mt.b{bottom:14px}
@@ -376,6 +378,8 @@ html.mnav-open{overflow:hidden}
 .bill .denom small{display:block; font:600 10px/1.4 var(--f-engr); letter-spacing:.2em; color:var(--ink-soft)}
 .bill .caption{position:absolute; right:22px; bottom:22px; background:color-mix(in srgb, var(--card) 88%, transparent); padding:10px 12px; border-radius:8px; text-align:right; font:400 italic clamp(15px,1.6vw,20px)/1.2 var(--f-display); color:var(--ink); max-width:60%}
 .bill .caption small{display:block; font:600 10px/1.6 var(--f-engr); letter-spacing:.18em; font-style:normal; color:var(--gold)}
+/* Petit écran : la citation ne tient pas à côté de l’effigie, qui passe à droite */
+@media (max-width: 520px){ .bill .caption{display:none} .bill .effigie{left:69%; top:57%; width:31%} }
 
 /* Bande défilante de citations */
 .ticker{border-block:1px solid var(--line); background:var(--paper-2); overflow:hidden; position:relative}
@@ -1415,8 +1419,9 @@ a.xm-carte:hover, a.xm-carte:focus-visible{border-color:var(--note)}
           <div><b data-total="krachs">5</b><small>krachs</small></div>
         </div>
       </div>
-      <div class="bill" id="bill" aria-label="Rosace guillochée animée, à la manière d’un billet de banque">
-        <canvas id="heroCanvas"></canvas>
+      <div class="bill" id="bill" role="img" aria-label="Billet de la Banque des idées à l’effigie d’Adam Smith, 1776">
+        <div class="filigrane" aria-hidden="true">Œ</div>
+        <img class="effigie" src="images/portraits/smith.jpg" alt="" width="170" height="170">
         <div class="microtext"></div>
         <div class="mt t" id="mtTop"></div>
         <div class="mt b" id="mtBot"></div>

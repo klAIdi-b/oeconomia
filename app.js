@@ -134,53 +134,11 @@
   }
   window.OECAPP.portrait = portrait;
 
-  /* ---------- Héros : rosace animée ---------- */
+  /* ---------- Héros : billet de la Banque des idées (effigie et filigrane dans index.html ; la rosace animée est abandonnée, charte graphique) ---------- */
   function hero() {
-    const cv = $("#heroCanvas"), g = cv.getContext("2d");
-    let W = 0, H = 0, dpr = 1, running = true, t0 = performance.now();
     const words = "ŒCONOMIA · BANQUE DES IDÉES · SMITH · RICARDO · MARX · WALRAS · KEYNES · HAYEK · FRIEDMAN · OSTROM · SEN · ";
     $("#mtTop").textContent = words.repeat(6);
     $("#mtBot").textContent = words.split("").reverse().join("").repeat(6);
-    function size() {
-      const r = cv.getBoundingClientRect(); dpr = Math.min(2, window.devicePixelRatio || 1);
-      W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    function draw(now) {
-      const time = (now - t0) / 1000;
-      g.clearRect(0, 0, W, H);
-      const cx = W * 0.5, cy = H * 0.47, R = Math.min(W, H) * 0.4;
-      const cols = [cssVar("--note"), cssVar("--plum"), cssVar("--gold")];
-      g.lineWidth = 0.6;
-      for (let L = 0; L < 6; L++) {
-        const base = R * (0.3 + 0.13 * L), amp = R * (0.05 + 0.012 * L), k = 12 + 4 * L;
-        const ph = time * 0.12 * (L % 2 ? 1 : -1);
-        for (let m = 0; m < 3; m++) {
-          g.beginPath();
-          for (let i = 0; i <= 900; i++) {
-            const a = (i / 900) * Math.PI * 2;
-            const r = base + amp * Math.sin(k * a + ph + m * 2.09) + amp * 0.35 * Math.sin((k + 3) * a - ph * 1.7);
-            const x = cx + r * Math.cos(a), y = cy + r * Math.sin(a) * 0.92;
-            i ? g.lineTo(x, y) : g.moveTo(x, y);
-          }
-          g.strokeStyle = cols[(L + m) % 3]; g.globalAlpha = 0.5;
-          g.stroke();
-        }
-      }
-      g.globalAlpha = 1;
-      g.beginPath(); g.arc(cx, cy, R * 0.26, 0, Math.PI * 2); g.fillStyle = cssVar("--card"); g.fill();
-      g.lineWidth = 1.5; g.strokeStyle = cols[0]; g.stroke();
-      g.fillStyle = cssVar("--ink"); g.textAlign = "center"; g.textBaseline = "middle";
-      g.font = `italic ${Math.round(R * 0.32)}px "Instrument Serif", Georgia, serif`;
-      g.fillText("Œ", cx, cy + R * 0.02);
-      if (running && !reduced) requestAnimationFrame(draw);
-    }
-    size(); requestAnimationFrame(draw);
-    window.addEventListener("resize", () => { size(); if (reduced || !running) requestAnimationFrame(draw); });
-    document.addEventListener("oec-theme", () => { if (reduced || !running) requestAnimationFrame(draw); });
-    new IntersectionObserver(([en]) => {
-      const was = running; running = en.isIntersecting;
-      if (running && !was && !reduced) requestAnimationFrame(draw);
-    }).observe(cv);
   }
 
   /* ---------- Bande de citations ---------- */
