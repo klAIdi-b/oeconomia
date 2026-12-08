@@ -105,7 +105,7 @@ ${pigou}
         e: "Avec la taxe, la quantité de pollution s’ajuste au prix fixé ; avec les quotas, la quantité est plafonnée et le prix des permis s’ajuste." },
       { q: "Comment la Suisse limite-t-elle l’effet de la taxe CO₂ sur le pouvoir d’achat des ménages ?",
         o: ["En ne l’appliquant qu’aux entreprises, pas aux ménages", "En redistribuant une large part de son produit à la population", "En exonérant totalement le mazout de chauffage des ménages", "En l’indexant sur l’évolution annuelle des salaires moyens"], c: 1,
-        e: "Environ deux tiers des recettes sont reversés, notamment par une réduction des primes d’assurance maladie : le signal-prix subsiste, mais le ménage moyen n’est pas appauvri." }
+        e: "Environ deux tiers des recettes sont reversés à la population, par une réduction des primes d’assurance maladie, et aux entreprises : le signal-prix subsiste, mais le ménage moyen n’est pas appauvri." }
     ],
     transfert: { q: "Une compagnie aérienne fixe ses prix selon le carburant, les salaires et les taxes d’aéroport, mais ne paie rien pour les émissions de CO₂ de ses vols. Que prévoit l’analyse des externalités ?",
       o: ["Les vols sont trop bon marché pour la société, et trop nombreux", "Il y a trop peu de vols, car les compagnies peinent à couvrir leurs coûts", "Le prix du billet reflète exactement le coût réel pour la société", "Les passagers paient déjà le coût du climat à travers le prix du carburant"], c: 0,

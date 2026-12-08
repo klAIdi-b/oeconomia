@@ -114,7 +114,7 @@ ${tatonnement}
         o: ["À Paris, à la Sorbonne, à partir de 1870", "À l’Académie de Lausanne, à partir de 1870", "À Cambridge, aux côtés d’Alfred Marshall, à partir de 1870", "À Vienne, à l’université, à partir de 1870"], c: 1,
         e: "Il y fonde l’école de Lausanne, que Pareto prolonge." },
       { q: "Qu’est-ce que le tâtonnement chez Walras ?",
-        o: ["Une méthode de calcul de l’impôt fondée sur les revenus des ménages", "Un processus fictif où un crieur ajuste les prix avant tout échange", "Des échanges successifs à des prix déséquilibrés, corrigés jour après jour", "Une forme de troc pratiquée avant l’apparition de la monnaie"], c: 1,
+        o: ["Une méthode de calcul de l’impôt fondée sur les revenus des ménages", "Un processus fictif où un crieur ajuste les prix avant tout échange", "Une enchère réelle tenue chaque matin à la Bourse de Lausanne", "Une forme de troc pratiquée avant l’apparition de la monnaie"], c: 1,
         e: "Les prix montent si la demande dépasse l’offre et baissent dans le cas contraire." },
       { q: "Qu’ont démontré Arrow et Debreu en 1954 ?",
         o: ["Que l’équilibre est stable, les prix y revenant après chaque choc", "L’existence d’un équilibre général sous des hypothèses précises", "Que les marchés échouent en l’absence d’intervention de l’État", "Que la monnaie est neutre et n’influence pas les prix relatifs"], c: 1,
@@ -144,7 +144,7 @@ ${tatonnement}
           e: "C’est pourquoi il faut parfois étudier tous les marchés ensemble." },
         { q: "Que cherchait à montrer Walras avec ses équations ?",
           o: ["Qu’il existe des prix qui égalisent l’offre et la demande sur tous les marchés", "Que les marchés sont en crise permanente et ne trouvent pas d’équilibre", "Que l’État doit fixer les prix pour que les marchés s’équilibrent entre eux", "Que la monnaie ne sert à rien dans une économie d’échange développée"], c: 0,
-          e: "Une version mathématique de la « main invisible », démontrée rigoureusement en 1954." }
+          e: "Arrow et Debreu démontrent rigoureusement l’existence de tels prix en 1954, sous des hypothèses strictes." }
       ],
       duree: 5,
       html: `
@@ -289,7 +289,7 @@ ${frise}` },
         e: "C’est l’origine de la plus-value dans la théorie de Marx." },
       { q: "Pourquoi le PIB ignore-t-il une grande partie des valeurs d’usage ?",
         o: ["Parce qu’il ne compte que les biens matériels et pas les services", "Parce qu’il additionne des prix payés, et ignore ce qui n’a pas de prix", "Parce que les valeurs d’usage sont trop faibles pour compter dans le total", "Parce qu’il ne compte que la production de l’industrie, pas celle des ménages"], c: 1,
-        e: "Le travail domestique, les services gratuits et ceux de la nature n’y figurent pas." },
+        e: "Le travail domestique, le bénévolat et les services de la nature n’y figurent pas." },
       { q: "Qu’est-ce que le « Wasserzins » en Suisse ?",
         o: ["Un impôt cantonal sur l’eau potable consommée par les ménages de montagne", "Une redevance versée par les centrales hydroélectriques pour l’eau qu’elles utilisent", "Une taxe fédérale sur l’eau minérale importée et vendue en bouteille dans les commerces", "Une subvention versée aux agriculteurs pour l’irrigation de leurs cultures"], c: 1,
         e: "Son plafond fédéral, de 110 francs par kilowatt, partage la rente de l’eau entre cantons et producteurs." }

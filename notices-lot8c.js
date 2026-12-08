@@ -143,7 +143,7 @@ ${depense}
           o: ["Il met l’argent de côté pour payer les impôts futurs", "Il dépense toute la somme pour profiter de la baisse", "Il emprunte davantage, sûr que l’État remboursera pour lui", "Il demande une hausse de salaire à son employeur pour compenser"], c: 0,
           e: "Si chacun anticipe les impôts futurs, la baisse d’impôt ne relance pas l’économie." },
         { q: "Pourquoi l’équivalence ne tient-elle qu’en partie dans les faits ?",
-          o: ["Parce que beaucoup de ménages n’ont pas d’épargne et dépensent tout", "Parce que l’État renonce en général à relever ses impôts plus tard", "Parce que l’État ne rembourse pas sa dette et la repousse indéfiniment", "Parce que les ménages épargnent tout ce qu’ils reçoivent, par prudence"], c: 0,
+          o: ["Parce que beaucoup de ménages n’ont pas d’épargne et dépensent tout", "Parce que l’État renonce en général à relever ses impôts plus tard", "Parce que les ménages ne reçoivent jamais les baisses d’impôt annoncées", "Parce que les ménages épargnent tout ce qu’ils reçoivent, par prudence"], c: 0,
           e: "Les chèques américains de 2001 et 2008 ont été en grande partie dépensés." }
       ],
       duree: 5,
@@ -311,7 +311,7 @@ ${verrou}
           o: ["Parce que le coût de conception se répartit sur davantage de copies", "Parce que les programmeurs sont moins bien payés quand on en vend plus", "Parce que l’État subventionne les logiciels les plus vendus", "Parce que la demande baisse et que les entreprises réduisent leurs coûts"], c: 0,
           e: "Ce sont des rendements croissants : ils avantagent les grands et le premier arrivé." },
         { q: "Pourquoi les entreprises d’un même secteur gagnent-elles à se regrouper dans une région ?",
-          o: ["Elles partagent des travailleurs qualifiés, des fournisseurs et des idées", "Parce que les loyers y sont nettement plus bas que partout ailleurs dans le pays", "Parce que la loi les y oblige, dans des zones industrielles désignées", "Parce qu’elles peuvent s’entendre plus facilement sur les prix de vente"], c: 0,
+          o: ["Parce qu’elles partagent des travailleurs qualifiés, des fournisseurs et des idées", "Parce que les loyers y sont nettement plus bas que partout ailleurs dans le pays", "Parce que la loi les y oblige, dans des zones industrielles désignées", "Parce qu’elles peuvent s’entendre plus facilement sur les prix de vente"], c: 0,
           e: "Selon Marshall, les secrets du métier y sont « dans l’air »." }
       ],
       duree: 5,

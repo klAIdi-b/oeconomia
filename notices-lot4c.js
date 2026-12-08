@@ -123,7 +123,7 @@ ${epargneInv}
       { q: "Quelle est la version « par l’offre » de la stagnation séculaire défendue par Robert Gordon ?",
         o: ["Le manque de demande des ménages et des entreprises", "L’épuisement des grandes innovations transformatrices", "La hausse des impôts sur les entreprises et les ménages", "Le protectionnisme qui ferme les marchés étrangers"], c: 1,
         e: "Pour Gordon, les inventions de 1870-1970 ont transformé la vie bien plus que l’informatique ; la productivité ralentit donc durablement." },
-      { q: "Quel taux directeur la BNS a-t-elle appliqué de 2015 à 2022 ?",
+      { q: "Quel taux négatif la BNS a-t-elle appliqué de janvier 2015 à juin 2022 ?",
         o: ["0 %", "−0,25 %", "−0,75 %", "−2 %"], c: 2,
         e: "Le taux de −0,75 %, l’un des plus bas du monde, a été maintenu de janvier 2015 à juin 2022." }
     ],

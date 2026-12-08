@@ -299,7 +299,7 @@ ${ladder}
     ],
     decouvrir: {
       questions: [
-        { q: "Pourquoi Kodak n’a-t-il pas exploité l’appareil photo numérique qu’il avait inventé ?",
+        { q: "Pourquoi Kodak a-t-il tardé à exploiter l’appareil photo numérique qu’il avait inventé ?",
           o: ["Pour ne pas menacer son propre marché de la pellicule", "Parce que la technique ne fonctionnait pas", "Parce qu’un concurrent détenait le brevet", "Parce que les clients n’en voulaient pas"], c: 0,
           e: "L’entreprise a protégé son ancien marché, et l’innovation des autres l’a ruinée." },
         { q: "Dans les années 1970, que provoque l’arrivée des montres à quartz ?",

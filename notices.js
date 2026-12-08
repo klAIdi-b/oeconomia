@@ -109,7 +109,7 @@ OEC.notices["institutions-inclusives"] = {
       c: 1, e: "Les deux villes partagent climat, maladies, ancêtres et culture. La différence de prospérité ne peut donc venir que de ce qui diffère : les règles des États-Unis et celles du Mexique." },
     { q: "Dans l’article de 2001, à quoi sert la mortalité des premiers colons ?",
       o: ["À mesurer directement le niveau de pauvreté actuel de chacune des anciennes colonies", "À montrer que les maladies tropicales suffisent à expliquer la pauvreté des pays du Sud", "À isoler des différences d’institutions sans lien direct avec la richesse d’aujourd’hui", "À estimer combien de descendants de colons vivent encore aujourd’hui dans chacun de ces pays"],
-      c: 2, e: "C’est une variable instrumentale : elle a influencé le type de colonisation, donc les institutions, sans affecter directement le revenu actuel. C’est précisément ce point que conteste Albouy." },
+      c: 2, e: "C’est une variable instrumentale : elle a influencé le type de colonisation, donc les institutions, sans affecter directement le revenu actuel. C’est précisément ce point que contestent Glaeser et ses coauteurs, pour qui les colons ont aussi apporté leur savoir." },
     { q: "Pourquoi une élite peut-elle refuser des institutions qui enrichiraient le pays ?",
       o: ["Parce que les élites ignorent les bénéfices économiques de ces réformes", "Parce que ces institutions coûtent trop cher à financer pour l’État", "Parce que la destruction créatrice menace sa richesse et son pouvoir", "Parce que la culture du pays lui interdit de changer les règles établies"],
       c: 2, e: "Les auteurs rejettent l’hypothèse de l’ignorance. Les élites calculent : de nouveaux entrepreneurs, de nouvelles technologies et de nouveaux groupes enrichis menacent leurs positions." },
@@ -152,7 +152,7 @@ OEC.notices["institutions-inclusives"] = {
 
       { q: "Le Botswana et la Sierra Leone ont tous deux découvert des diamants. Qu’est-ce qui explique leurs destins opposés ?",
 
-        o: ["La qualité et la taille des diamants extraits, bien supérieures au Botswana qu’en Sierra Leone", "La manière dont le pouvoir a été exercé, contrôlé au Botswana et accaparé en Sierra Leone", "Le climat, nettement plus favorable à l’agriculture et au commerce au Botswana", "La taille de la population, bien plus petite au Botswana et plus facile à gérer"], c: 1,
+        o: ["La qualité et la taille des diamants extraits, bien meilleures au Botswana qu’en Sierra Leone", "La manière dont le pouvoir a été exercé, contrôlé au Botswana et accaparé en Sierra Leone", "Le climat, nettement plus favorable à l’agriculture et au commerce au Botswana", "La taille de la population, bien plus petite au Botswana et plus facile à gérer"], c: 1,
 
         e: "Mêmes ressources, règles différentes, destins opposés : c’est l’argument des institutions." }
 

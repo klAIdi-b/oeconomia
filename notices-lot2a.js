@@ -105,7 +105,7 @@ ${sawtooth}
         e: "Les années sans incident encouragent prêteurs et emprunteurs à prendre plus de risques, ce qui accroît la fragilité de l’ensemble." },
       { q: "Qu’ont montré Schularick et Taylor sur 14 pays depuis 1870 ?",
         o: ["Que la hausse de la dette publique est le meilleur signal avancé des crises", "Qu’une forte croissance du crédit bancaire est le meilleur signal des crises", "Que les crises surviennent au hasard, sans signal annonciateur dans les données", "Que la hausse de l’inflation précède la plupart des krachs financiers"], c: 1,
-        e: "Le boom du crédit, en particulier immobilier, précède la plupart des crises financières et les rend plus graves." },
+        e: "Le boom du crédit précède la plupart des crises financières ; des travaux ultérieurs montrent qu’il les rend plus graves, surtout le crédit immobilier." },
       { q: "Que désigne l’expression « moment Minsky » ?",
         o: ["Le début d’une longue période d’euphorie où les prix des actifs s’envolent", "Quand des emprunteurs trop endettés doivent vendre leurs actifs en masse", "Le moment où la banque centrale baisse ses taux pour relancer le crédit", "La fin d’une récession, lorsque l’emploi et le crédit repartent ensemble"], c: 1,
         e: "Forgée par Paul McCulley en 1998, l’expression désigne le basculement d’un boom fondé sur la dette en ventes forcées et en effondrement des prix." },

@@ -139,8 +139,8 @@ ${hysterese}` },
           o: ["Parce que trouver le bon poste prend du temps après un diplôme ou un licenciement", "Parce que les salaires sont trop élevés pour que les entreprises embauchent", "Parce que l’État interdit aux entreprises d’embaucher en période de croissance", "Parce que les chômeurs refusent les emplois qu’on leur propose, par confort"], c: 0,
           e: "Ce chômage de recherche existe toujours : c’est une partie du taux naturel." },
         { q: "Selon Friedman, que faut-il faire pour réduire durablement le chômage ?",
-          o: ["Améliorer le marché du travail par la formation et la mise en relation", "Injecter de l’argent dans l’économie pour relancer la demande des ménages", "Laisser monter l’inflation pour que les salaires réels diminuent peu à peu", "Fermer les frontières pour protéger les emplois des travailleurs du pays"], c: 0,
-          e: "Relancer la demande au-delà du taux naturel ne donne que de l’inflation ; seules la formation et la mise en relation font reculer le chômage durable." }
+          o: ["Lever les obstacles du marché du travail et mieux informer sur les emplois", "Injecter de l’argent dans l’économie pour relancer la demande des ménages", "Laisser monter l’inflation pour que les salaires réels diminuent peu à peu", "Fermer les frontières pour protéger les emplois des travailleurs du pays"], c: 0,
+          e: "Relancer la demande au-delà du taux naturel ne donne que de l’inflation ; pour Friedman, le chômage durable recule si l’on améliore l’information sur les emplois et si l’on réduit les rigidités, comme le salaire minimum." }
       ],
       duree: 5,
       html: `
@@ -286,10 +286,10 @@ ${verres}
     decouvrir: {
       questions: [
         { q: "Pourquoi le cinquième verre d’eau du randonneur est-il à peine utile ?",
-          o: ["Parce que l’eau de ce verre est de moins bonne qualité que la première", "Parce que chaque verre en plus apporte moins de satisfaction", "Parce que l’eau devient plus chère à chaque verre qu’on achète en plus", "Parce que le randonneur n’a plus du tout soif dès le premier verre"], c: 0,
+          o: ["Parce que l’eau de ce verre est de moins bonne qualité que la première", "Parce que chaque verre en plus apporte moins de satisfaction", "Parce que l’eau devient plus chère à chaque verre qu’on achète en plus", "Parce que le randonneur n’a plus du tout soif dès le premier verre"], c: 1,
           e: "C’est l’utilité marginale décroissante." },
         { q: "Selon les marginalistes, de quoi dépend la valeur d’un bien ?",
-          o: ["Du travail qu’il a fallu pour le produire", "Du désir qu’on en a et de sa rareté", "De son poids ou de son volume sur le marché", "Du prix que l’État fixe pour chaque bien"], c: 0,
+          o: ["Du travail qu’il a fallu pour le produire", "Du désir qu’on en a et de sa rareté", "De son poids ou de son volume sur le marché", "Du prix que l’État fixe pour chaque bien"], c: 1,
           e: "La valeur ne dépend plus du travail, mais de l’utilité de la dernière unité." }
       ],
       duree: 5,

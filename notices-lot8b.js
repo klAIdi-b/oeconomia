@@ -145,7 +145,7 @@ ${mecanismes}
         { q: "Que veut dire l’image de la balle qui ne retombe pas au fond du bol ?",
           o: ["Qu’après une crise, l’économie ne retrouve pas forcément son état d’avant", "Que les crises passent sans laisser de trace sur l’emploi ou la production", "Que la croissance suit une trajectoire régulière, quel que soit le choc", "Que les prix remontent après chaque crise jusqu’à leur niveau antérieur"], c: 0,
           e: "C’est l’hystérèse : un choc temporaire laisse des traces durables." },
-        { q: "Pourquoi les jeunes qui terminent leurs études en pleine crise sont-ils pénalisés ?",
+        { q: "Qu’arrive-t-il souvent aux jeunes qui terminent leurs études en pleine crise ?",
           o: ["Ils gagnent moins pendant une dizaine d’années", "Ils gagnent plus, car il y a moins de concurrence", "Ils ne sont pas affectés", "Ils retrouvent aussitôt le même salaire que les autres"], c: 0,
           e: "Un mauvais départ laisse des cicatrices sur toute une carrière." }
       ],

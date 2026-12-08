@@ -96,7 +96,7 @@ ${formes}
         e: "Pendant la plus grande partie de l’histoire, le marché n’était qu’une forme d’échange parmi d’autres." },
       { q: "Quelles sont les trois formes d’organisation de l’économie selon Polanyi ?",
         o: ["L’offre, la demande et la formation du prix d’équilibre", "La réciprocité, la redistribution et l’échange marchand", "L’agriculture, l’industrie et les services, selon leur poids", "Le capital, le travail et la terre, comme facteurs de production"], c: 1,
-        e: "Toutes les sociétés les combinent, dans des proportions différentes." },
+        e: "Toutes les sociétés les combinent. En 1944, Polanyi y ajoutait l’administration domestique." },
       { q: "Pourquoi le travail est-il une « marchandise fictive » ?",
         o: ["Parce qu’il n’a pas de prix, puisque chacun travaille d’abord par devoir", "Parce qu’il n’est pas produit pour la vente, étant la vie humaine même", "Parce qu’il est illégal de le vendre dans la plupart des pays", "Parce que son prix est fixé par l’État et non par le marché lui-même"], c: 1,
         e: "Il en va de même pour la terre et la monnaie." },
@@ -105,7 +105,7 @@ ${formes}
         e: "L’encastrement devient une propriété de toute vie économique." },
       { q: "Que soutient Richard Titmuss à propos du don du sang ?",
         o: ["Que payer les donneurs augmente la quantité et la qualité du sang recueilli", "Qu’un système payant attire des donneurs plus à risque et change le sens du don", "Que le don du sang devrait être interdit, car il exploite les donneurs", "Que les donneurs bénévoles donnent un sang de moins bonne qualité"], c: 1,
-        e: "Introduire un prix peut modifier le sens d’un acte." }
+        e: "Introduire un prix peut modifier le sens d’un acte. Des études récentes discutent toutefois cette conclusion." }
     ],
     transfert: { q: "Un pays envisage d’autoriser la vente d’organes pour réduire les listes d’attente de greffes. Quelle question l’approche de Polanyi invite-t-elle à poser ?",
       o: ["Qu’est-ce qui doit rester, en partie, hors du marché ?", "Quel prix maximise le profit des vendeurs et des hôpitaux ?", "Comment supprimer toute règle sociale sur les greffes ?", "Comment exporter les organes vers les pays les plus riches ?"], c: 0,
@@ -127,7 +127,7 @@ ${formes}
           o: ["Le partage familial, les services rendus et les prélèvements du seigneur", "Les prix fixés par un marché autorégulé, comme dans les économies actuelles", "La planification centrale, décidée par un pouvoir politique unique", "Le commerce international et la concurrence entre les pays"], c: 0,
           e: "L’économie était « encastrée » dans la société." },
         { q: "Comment la société réagit-elle quand le XIXe siècle tente de tout confier au marché ?",
-          o: ["Elle se protège avec des lois sociales, des syndicats, des protections", "Elle accepte sans réagir, convaincue que le marché s’ajustera seul", "Elle supprime la monnaie pour revenir à des échanges directs", "Elle revient au troc dans la plupart des échanges quotidiens"], c: 0,
+          o: ["Elle se protège avec des lois sociales, des syndicats et des droits de douane", "Elle accepte sans réagir, convaincue que le marché s’ajustera seul", "Elle supprime la monnaie pour revenir à des échanges directs", "Elle revient au troc dans la plupart des échanges quotidiens"], c: 0,
           e: "C’est ce que Polanyi appelle le « double mouvement »." }
       ],
       duree: 5,

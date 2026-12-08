@@ -286,7 +286,7 @@ ${tournoi}
         o: ["Que la coopération est l’issue certaine du jeu répété", "Que beaucoup d’issues différentes peuvent être des équilibres", "Que donnant-donnant est la meilleure stratégie possible", "Que les jeux répétés n’ont pas d’équilibre stable"], c: 1,
         e: "La répétition rend la coopération possible, sans la garantir." },
       { q: "Pourquoi une version généreuse de donnant-donnant est-elle utile ?",
-        o: ["Parce qu’elle bat chacun de ses adversaires dans chaque partie", "Parce qu’elle oblige l’autre joueur à coopérer à chaque tour", "Parce qu’elle évite les représailles sans fin après une erreur", "Parce qu’elle laisse passer les trahisons de l’autre joueur"], c: 2,
+        o: ["Parce qu’elle bat chacun de ses adversaires dans chaque partie", "Parce qu’elle oblige l’autre joueur à coopérer à chaque tour", "Parce qu’elle évite les représailles sans fin après une erreur", "Parce qu’elle ne riposte jamais aux trahisons de l’autre"], c: 2,
         e: "Pardonner de temps en temps casse les spirales de vengeance déclenchées par un malentendu." }
     ],
     transfert: { q: "Un restaurant situé près d’une gare sert surtout des voyageurs de passage, un autre surtout des habitués du quartier. Lequel a le plus intérêt à soigner la qualité, selon la théorie des jeux répétés ?",

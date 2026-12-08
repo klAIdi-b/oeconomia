@@ -102,7 +102,7 @@ ${heures}
         o: ["Environ un quart", "Environ la moitié", "Environ les trois quarts", "La quasi-totalité"], c: 2,
         e: "Les femmes assurent environ les trois quarts des heures de travail de soin non rémunéré dans le monde, avec de fortes différences entre pays." },
       { q: "Que sont les « comptes satellites » ?",
-        o: ["Des comptes tenus par les cantons et les communes pour leur budget", "Des comptes tenus à côté du PIB pour mesurer le travail domestique", "Des comptes de la banque centrale destinés à surveiller les banques", "Des comptes qui remplacent le PIB dans les statistiques officielles"], c: 1,
+        o: ["Des comptes tenus par les cantons et les communes pour leur budget", "Des comptes tenus à côté du PIB, par exemple pour le travail domestique", "Des comptes de la banque centrale destinés à surveiller les banques", "Des comptes qui remplacent le PIB dans les statistiques officielles"], c: 1,
         e: "Ils sont prévus par le système de comptabilité nationale depuis 1993." }
     ],
     transfert: { q: "Une commune ferme une crèche publique pour économiser, et des parents réduisent leur temps de travail payé pour garder leurs enfants. Que montre une analyse qui tient compte du travail non rémunéré ?",
@@ -123,7 +123,7 @@ ${heures}
       questions: [
         { q: "Pourquoi le même travail de cuisine peut-il compter ou non dans le PIB ?",
           o: ["Il compte s’il est payé, mais pas s’il est fait gratuitement", "Il compte seulement s’il est fait le week-end, hors des heures de bureau", "Il ne compte jamais, car la cuisine relève de la vie privée des ménages", "Il compte seulement s’il est fait par un cuisinier diplômé et déclaré"], c: 0,
-          e: "Le PIB ne mesure que ce qui donne lieu à un paiement." },
+          e: "Le PIB laisse de côté les services que les ménages se rendent gratuitement." },
         { q: "Pourquoi ce travail non compté peut-il fausser certaines décisions ?",
           o: ["Parce que ce qui est reporté sur les familles paraît gratuit", "Parce qu’il fait baisser les impôts des ménages qui l’accomplissent", "Parce qu’il est déjà payé par l’État sous forme d’allocations familiales", "Parce qu’il n’a aucune valeur pour les familles ni pour la société"], c: 0,
           e: "Ce qui n’est pas compté pèse moins dans les décisions." }

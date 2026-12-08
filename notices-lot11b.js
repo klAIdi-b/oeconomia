@@ -273,7 +273,7 @@ ${malediction}
       { q: "Dans l’enchère de Vickrey, combien paie le gagnant ?",
         o: ["Exactement ce qu’il a lui-même offert", "Le montant de la deuxième offre la plus élevée", "La moyenne des offres remises par les acheteurs", "Un prix fixé à l’avance par le vendeur"], c: 1,
         e: "Offrir sa vraie valeur devient alors le meilleur choix, quoi que fassent les autres." },
-      { q: "Pourquoi offre-t-on moins que sa valeur dans une enchère sous pli scellé ?",
+      { q: "Pourquoi offre-t-on moins que sa valeur dans une enchère au premier prix sous pli scellé ?",
         o: ["Parce que les autres connaissent déjà notre offre", "Parce que le vendeur rembourse une partie de l’offre", "Parce que la loi plafonne les offres sous pli scellé", "Parce qu’on paie son offre et qu’offrir sa valeur ne rapporte rien"], c: 3,
         e: "Il faut parier sur les offres des autres pour garder un gain si l’on gagne." },
       { q: "Qu’est-ce que la malédiction du vainqueur ?",

@@ -145,10 +145,10 @@ ${transfo}
     decouvrir: {
       questions: [
         { q: "Selon Ricardo, que contient un poisson, en plus du travail du pêcheur ?",
-          o: ["Une part de la valeur de la mer où le poisson a grandi", "Une part du travail qui a servi à fabriquer son filet", "Une part du prix que le marché fixera lors de la vente", "Rien d’autre que le travail du pêcheur le jour de la pêche"], c: 0,
+          o: ["Une part de la valeur de la mer où le poisson a grandi", "Une part du travail qui a servi à fabriquer son filet", "Une part du prix que le marché fixera lors de la vente", "Rien d’autre que le travail du pêcheur le jour de la pêche"], c: 1,
           e: "Tout bien incorpore du travail direct et du travail passé." },
         { q: "Quelle difficulté la théorie de la valeur-travail rencontre-t-elle avec les prix réels ?",
-          o: ["Ils varient avec les modes et les goûts, ce qui rend le travail sans importance", "Ils s’écartent des quantités de travail, car le capital doit aussi être rémunéré", "Ils sont fixés par l’État et ne reflètent donc pas le travail fourni", "Ils changent trop vite pour qu’on puisse mesurer le travail qu’ils contiennent"], c: 0,
+          o: ["Ils varient avec les modes et les goûts, ce qui rend le travail sans importance", "Ils s’écartent des quantités de travail, car le capital doit aussi être rémunéré", "Ils sont fixés par l’État et ne reflètent donc pas le travail fourni", "Ils changent trop vite pour qu’on puisse mesurer le travail qu’ils contiennent"], c: 1,
           e: "Les entreprises qui utilisent beaucoup de machines doivent aussi verser un profit sur leur capital." }
       ],
       duree: 5,
@@ -269,7 +269,7 @@ ${gravitation}
         e: "Les profits supérieurs à la normale attirent de nouveaux producteurs jusqu’à ce que le prix revienne vers le prix naturel." },
       { q: "Qu’est-ce que la « demande effective » chez Smith ?",
         o: ["Toute envie d’un bien, même quand on n’a pas les moyens de l’acheter", "La demande de ceux qui sont prêts à payer le prix naturel", "La demande des administrations publiques pour leurs propres besoins", "La demande totale de l’économie, au sens que lui donne Keynes"], c: 1,
-        e: "Le désir sans les moyens de payer ne compte pas : le mendiant qui rêve d’un carrosse n’exprime pas une demande effective." },
+        e: "Le désir sans les moyens de payer ne compte pas : l’homme très pauvre qui rêve d’un carrosse à six chevaux n’exprime pas une demande effective." },
       { q: "Que montre le théorème de la toile d’araignée ?",
         o: ["Que les prix se rapprochent de leur niveau d’équilibre dès la première année", "Qu’une production qui réagit avec retard fait osciller les prix", "Que les prix agricoles sont fixés par l’État et ne bougent pas", "Que l’offre s’ajuste immédiatement aux variations des prix du marché"], c: 1,
         e: "Les éleveurs produisent selon le prix de l’année précédente, ce qui crée des cycles de surproduction et de pénurie." },
@@ -294,10 +294,10 @@ ${gravitation}
     decouvrir: {
       questions: [
         { q: "Pourquoi le prix du drap noir montait-il brusquement à la mort d’un membre de la famille royale ?",
-          o: ["Parce que le coût de production du drap noir augmentait beaucoup d’un coup", "Parce que tout le monde portait le deuil en même temps, d’où une demande soudaine", "Parce que le roi fixait lui-même le prix du drap noir pour tout le royaume", "Parce que les tisserands étaient en grève et produisaient moins de drap"], c: 0,
+          o: ["Parce que le coût de production du drap noir augmentait beaucoup d’un coup", "Parce que tout le monde portait le deuil en même temps, d’où une demande soudaine", "Parce que le roi fixait lui-même le prix du drap noir pour tout le royaume", "Parce que les tisserands étaient en grève et produisaient moins de drap"], c: 1,
           e: "Le prix de marché s’écartait du prix naturel, puis y revenait." },
         { q: "Qu’est-ce qui ramène le prix vers son niveau naturel quand un produit se vend plus cher qu’il ne coûte ?",
-          o: ["L’État intervient en fixant un prix plafond pour tous les vendeurs", "De nouveaux producteurs se lancent, l’offre augmente et le prix redescend", "Les consommateurs se mettent d’accord pour ne plus acheter ce produit", "Les producteurs déjà en place baissent leurs prix pour fidéliser leurs clients"], c: 0,
+          o: ["L’État intervient en fixant un prix plafond pour tous les vendeurs", "De nouveaux producteurs se lancent, l’offre augmente et le prix redescend", "Les consommateurs se mettent d’accord pour ne plus acheter ce produit", "Les producteurs déjà en place baissent leurs prix pour fidéliser leurs clients"], c: 1,
           e: "C’est la « gravitation » du prix de marché autour du prix naturel." }
       ],
       duree: 5,

@@ -139,7 +139,7 @@ ${thunen}
           o: ["À cause de la valeur du terrain et de son emplacement", "Parce que les matériaux sont plus chers en ville", "Parce que les ouvriers sont mieux payés en ville", "Parce que l’appartement est plus solide"], c: 0,
           e: "Le propriétaire n’a rien fait pour créer cette valeur : c’est une rente." },
         { q: "Quelle est la conclusion surprenante de Ricardo sur la rente ?",
-          o: ["La rente fait baisser le prix du blé, car elle pousse les fermiers à produire davantage", "La rente ne rend pas le blé cher, c’est le blé cher qui crée la rente", "Les propriétaires fixent le prix du blé en exigeant des rentes élevées", "La rente récompense le travail du propriétaire, qui améliore ses terres"], c: 0,
+          o: ["La rente fait baisser le prix du blé, car elle pousse les fermiers à produire davantage", "La rente ne rend pas le blé cher, c’est le blé cher qui crée la rente", "Les propriétaires fixent le prix du blé en exigeant des rentes élevées", "La rente récompense le travail du propriétaire, qui améliore ses terres"], c: 1,
           e: "Le prix couvre le coût sur la plus mauvaise terre ; les meilleures dégagent un surplus." }
       ],
       duree: 5,
@@ -285,7 +285,7 @@ ${paradoxe}
     decouvrir: {
       questions: [
         { q: "Que raconte la fable des abeilles de Mandeville ?",
-          o: ["Une ruche s’appauvrit quand toutes les abeilles se mettent à épargner", "Une ruche s’enrichit parce que chaque abeille met du miel de côté", "Les abeilles économes chassent les abeilles dépensières de la ruche", "Une ruche partage son miel avec les ruches voisines en temps de disette"], c: 0,
+          o: ["Une ruche s’appauvrit quand toutes les abeilles renoncent au luxe et au vice", "Une ruche s’enrichit parce que chaque abeille met du miel de côté", "Les abeilles économes chassent les abeilles dépensières de la ruche", "Une ruche partage son miel avec les ruches voisines en temps de disette"], c: 0,
           e: "Quand tout le monde dépense moins, les artisans perdent leurs clients." },
         { q: "En temps normal, que devient l’épargne selon la notice ?",
           o: ["Elle est prêtée à ceux qui investissent, ce qui enrichit la société", "Elle sort de l’économie dès qu’elle est déposée dans une banque", "Elle provoque une crise dès que les ménages épargnent plus de 10 % de leur revenu", "Elle est prélevée par l’État pour rembourser la dette publique"], c: 0,

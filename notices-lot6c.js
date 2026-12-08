@@ -115,7 +115,7 @@ ${enU}
         e: "Elle se vérifie pour plusieurs polluants locaux, beaucoup moins pour le CO₂." },
       { q: "Pourquoi la baisse des émissions suisses depuis 1990 ne suffit-elle pas à confirmer la courbe environnementale ?",
         o: ["Parce que cette courbe a été réfutée par les économistes, donc aucun pays ne peut la confirmer", "Parce qu’une grande part de l’empreinte suisse est émise à l’étranger, via les importations", "Parce que les émissions sur le territoire suisse ont en réalité augmenté depuis 1990", "Parce que la population suisse a diminué, ce qui réduit mécaniquement les émissions"], c: 1,
-        e: "Près des deux tiers de l’empreinte de la consommation suisse sont émis hors du pays." }
+        e: "Environ deux tiers de l’empreinte de la consommation suisse sont émis hors du pays." }
     ],
     transfert: { q: "Dans un pays qui s’industrialise rapidement, la population quitte les campagnes pour les villes, où les salaires sont plus élevés mais très dispersés. Que prévoyait Kuznets pour cette première phase ?",
       o: ["Une hausse des inégalités", "Une baisse immédiate des inégalités", "Aucun changement des inégalités", "La disparition de la pauvreté urbaine"], c: 0,

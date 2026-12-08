@@ -274,7 +274,7 @@ ${durees}
         e: "C’est l’image du cheval à bascule frappé au hasard." },
       { q: "Selon la théorie des cycles réels, qu’est-ce qui cause surtout les fluctuations ?",
         o: ["La politique monétaire, lorsque la banque centrale se trompe dans le réglage des taux", "Des chocs de productivité, auxquels les agents s’adaptent au mieux", "La spéculation, qui gonfle des bulles puis les fait éclater", "Le pouvoir des syndicats, qui bloquent la baisse des salaires"], c: 1,
-        e: "Kydland et Prescott (1982) en tirent que la stabilisation est inutile." },
+        e: "Pour Kydland et Prescott, la stabilisation devient alors peu utile. Cette conclusion reste très discutée." },
       { q: "Combien de temps a duré en moyenne une expansion américaine entre 1945 et 2009 ?",
         o: ["Environ 11 mois", "Environ 5 ans", "Environ 20 ans", "Environ 6 mois"], c: 1,
         e: "Près de 58 mois en moyenne, contre environ 11 mois pour les récessions." }

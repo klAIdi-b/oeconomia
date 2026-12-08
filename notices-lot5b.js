@@ -293,7 +293,7 @@ ${trois}
         e: "On ne peut pas évaluer une nouvelle politique avec des régularités observées sous l’ancienne." },
       { q: "Quelle solution découle des travaux de Kydland et Prescott sur l’incohérence temporelle ?",
         o: ["Laisser le gouvernement ajuster la politique monétaire au cas par cas selon la conjoncture", "Confier la politique monétaire à une banque indépendante, à objectif clair", "Confier la politique monétaire à un comité d’élus renouvelé à chaque législature", "Changer souvent d’objectif pour surprendre les marchés et les salariés"], c: 1,
-        e: "Une banque centrale indépendante n’a pas la tentation de créer de l’inflation surprise, ce qui rend son objectif crédible." },
+        e: "Une règle claire, confiée à une banque centrale indépendante, résiste mieux à la tentation de l’inflation surprise ; l’objectif devient crédible." },
       { q: "Que montre Sargent en étudiant la fin des hyperinflations des années 1920 ?",
         o: ["Que l’inflation diminue lentement, au rythme des réformes budgétaires", "Qu’un changement de régime crédible peut stopper l’inflation vite, à coût limité", "Qu’il faut plusieurs années de chômage élevé pour parvenir à l’arrêter", "Qu’une forte baisse des salaires est nécessaire pour l’arrêter, au prix d’une récession"], c: 1,
         e: "Dès que la réforme est crédible, les anticipations changent et l’inflation s’arrête en quelques semaines." }

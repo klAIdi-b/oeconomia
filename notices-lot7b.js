@@ -294,7 +294,7 @@ ${plage}
         e: "C’est un dilemme du prisonnier : l’intérêt collectif contredit l’intérêt individuel." },
       { q: "Que montre le modèle de la plage de Hotelling ?",
         o: ["Que deux concurrents s’installent aux deux extrémités pour se partager la clientèle", "Que deux concurrents se rapprochent du centre et proposent des produits semblables", "Que la concurrence entre deux vendeurs fait baisser les prix jusqu’à leur coût", "Que les monopoles sont efficaces parce qu’ils n’ont pas de rivaux à suivre"], c: 1,
-        e: "Le même mécanisme explique le recentrage des partis politiques." },
+        e: "Le même mécanisme explique le recentrage des partis politiques, dont les « prix » ne varient pas." },
       { q: "Pour quel motif la COMCO a-t-elle condamné BMW en 2012 ?",
         o: ["Pour des émissions de gaz d’échappement supérieures aux normes", "Pour avoir empêché les importations parallèles de voitures vers la Suisse", "Pour fraude fiscale dans la déclaration de ses bénéfices en Suisse", "Pour publicité mensongère sur la consommation de carburant de ses modèles"], c: 1,
         e: "Cloisonner le marché suisse permettait de maintenir des prix plus élevés qu’à l’étranger." }

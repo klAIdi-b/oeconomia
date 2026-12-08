@@ -114,7 +114,7 @@ ${fuites}
         e: "1 / (1 − 0,75) = 1 / 0,25 = 4." },
       { q: "Qui a publié en 1931 l’article qui fait connaître le multiplicateur d’emploi ?",
         o: ["Keynes", "Richard Kahn", "Samuelson", "Friedman"], c: 1,
-        e: "Kahn, élève de Keynes, calcule les emplois secondaires créés par un emploi sur un chantier public. Des calculs voisins existaient déjà, par exemple en Australie à la fin des années 1920." },
+        e: "Kahn, élève de Keynes, calcule les emplois secondaires créés par un emploi sur un chantier public. Des calculs voisins existaient déjà, par exemple en Australie vers 1930." },
       { q: "Pourquoi le multiplicateur est-il plus faible en Suisse qu’aux États-Unis ?",
         o: ["Parce que les Suisses épargnent moins", "Parce qu’une grande part de la dépense part en importations", "Parce que la dette publique suisse est très élevée", "Parce que les taux d’intérêt suisses sont très élevés"], c: 1,
         e: "Les importations sont une fuite : la dépense crée des revenus à l’étranger plutôt que dans le pays." },
@@ -142,7 +142,7 @@ ${fuites}
     decouvrir: {
       questions: [
         { q: "Pourquoi une dépense publique de 100 millions peut-elle augmenter le revenu du pays de plus de 100 millions ?",
-          o: ["Parce que ceux qui la reçoivent en dépensent une partie, qui devient le revenu d’autres", "Parce que l’État verse deux fois la somme aux entreprises bénéficiaires", "Parce que les prix montent et gonflent mécaniquement le revenu exprimé en euros", "Parce que les impôts baissent automatiquement et que les ménages dépensent plus"], c: 0,
+          o: ["Parce que ceux qui la reçoivent en dépensent une partie, qui devient le revenu d’autres", "Parce que l’État verse deux fois la somme aux entreprises bénéficiaires", "Parce que les prix montent et gonflent mécaniquement le revenu exprimé en francs", "Parce que les impôts baissent automatiquement et que les ménages dépensent plus"], c: 0,
           e: "C’est le multiplicateur." },
         { q: "Qu’est-ce qui réduit le multiplicateur ?",
           o: ["Les « fuites » que sont les impôts, l’épargne et les importations", "La hausse de la consommation des ménages après la dépense publique", "Les grands travaux financés par l’État dans les infrastructures", "Le chômage élevé, qui laisse des travailleurs disponibles pour produire"], c: 0,
