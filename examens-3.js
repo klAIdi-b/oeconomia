@@ -1,4 +1,4 @@
-/* Œconomia, examens blancs du niveau Avancé (2 h, 80 points chacun), niveau fin de Bachelor première année.
+/* Œconomia, examens blancs du niveau Avancé (2 h, 80 points chacun), niveau d’un examen de première année d’université.
    Moteur et format des questions : voir examens.js. Les réponses des calculs sont recalculées ici à partir des données de l’énoncé ;
    outils/mesure-examens.js vérifie qu’elles figurent dans la correction et que les barèmes tombent juste. */
 (function () {

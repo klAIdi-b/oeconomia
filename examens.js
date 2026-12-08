@@ -15,8 +15,8 @@
   const NIV = { 1: "Découverte", 2: "Intermédiaire", 3: "Avancé" };
   const PUBLIC = {
     1: "Reconnaître une notion, l’appliquer à un cas concret, calculer en une ou deux étapes et défendre un avis argumenté. Au niveau d’une fin d’apprentissage de commerce ou d’une maturité professionnelle.",
-    2: "Raisonner avec des modèles, enchaîner des calculs, lire des données réelles et confronter deux points de vue. Au niveau d’une maturité ou d’un baccalauréat exigeant, ou d’un début de Bachelor.",
-    3: "Manier des modèles formalisés, interpréter des séries longues et comparer les écoles de pensée. Au niveau d’un examen de première ou de deuxième année de Bachelor."
+    2: "Raisonner avec des modèles, enchaîner des calculs, lire des données réelles et confronter deux points de vue. Au niveau d’une maturité ou d’un baccalauréat exigeant, ou d’un début d’études universitaires.",
+    3: "Manier des modèles formalisés, interpréter des séries longues et comparer les écoles de pensée. Au niveau d’un examen des premières années d’université en économie."
   };
   const TYPES = { qcm: "Choix multiple", vf: "Vrai ou faux", calcul: "Calcul", court: "Réponse courte", redaction: "Argumentation" };
   const L = "ABCDEFGH";

@@ -11,8 +11,8 @@
   /* ce qu’exige chaque niveau, en une phrase */
   const NIV_DESC = {
     1: "<b>Découverte</b> : reconnaître une notion, l’appliquer à un cas concret et calculer en une étape, au niveau d’une fin d’apprentissage de commerce ou d’une maturité professionnelle.",
-    2: "<b>Intermédiaire</b> : raisonner avec un modèle, calculer en plusieurs étapes, lire des graphiques et des données, au niveau d’une fin de secondaire II exigeante ou d’une première année de Bachelor.",
-    3: "<b>Avancé</b> : manier des modèles formalisés et des données réelles, argumenter en comparant plusieurs écoles, au niveau d’une deuxième ou troisième année de Bachelor."
+    2: "<b>Intermédiaire</b> : raisonner avec un modèle, calculer en plusieurs étapes, lire des graphiques et des données, au niveau d’une fin d’études secondaires exigeante ou d’un début d’études universitaires.",
+    3: "<b>Avancé</b> : manier des modèles formalisés et des données réelles, argumenter en comparant plusieurs écoles, au niveau des cours d’introduction à la microéconomie et à la macroéconomie des premières années d’université."
   };
   /* question normative (« faut-il… ? ») : le corrigé n’est qu’une conclusion possible */
   const NORMATIF = (it) => it.normatif != null ? !!it.normatif : /faut-il|faudrait-il|devrait-on|doit-on|souhaitable/i.test(it.titre + " " + (typeof it.enonce === "string" ? it.enonce : ""));
