@@ -876,6 +876,10 @@ dfn{font-style:normal; border-bottom:1.5px dotted var(--gold); cursor:help}
 .next-card small{display:block; color:var(--ink-soft); font-size:12px}
 .next-card .ico{width:40px; height:40px; flex:none; border-radius:var(--r-btn); display:grid; place-items:center; background:var(--note-soft); color:var(--note); font:700 12px/1 var(--f-mono)}
 /* Icônes du site (audit-annexes/design/icones) : trait à la couleur du texte, un détail en or (--gic) */
+/* Portraits (photos libres de droits en bichromie) : disque, anneau à la couleur de l’école (--anneau, posé par app.js) */
+img[src*="images/portraits/"]{border-radius:50%; object-fit:cover; background:var(--card); --al:2px; outline:var(--al) solid var(--anneau, var(--line)); outline-offset:calc(-1 * var(--al))}
+img[src*="images/portraits/"]:is([width="40"], [width="42"], [width="48"], [width="62"]){--al:3px}
+img[src*="images/portraits/"]:is([width="84"], [width="110"], [width="170"]){--al:4px}
 .ic{width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; --gic:var(--gold); flex:none}
 .next-card img{width:34px; height:34px; flex:none}
 .face-list{display:flex; flex-wrap:wrap; gap:6px}
@@ -1817,6 +1821,43 @@ a.xm-carte:hover, a.xm-carte:focus-visible{border-color:var(--note)}
           <li><b>Novembre 2026, quatrième étape.</b> Les exercices ont fait l’objet de quatre relectures spécialisées, en économie politique, en économie d’entreprise, en pédagogie et pour les calculs, menées avec Claude puis arbitrées par l’auteur, et ils ont été corrigés. Chaque thème compte désormais douze exercices par niveau, soit 324 au total, avec davantage de graphiques, de documents et de calculs, et un niveau avancé qui vise les premières années d’université. Les séries à imprimer et les fichiers Word utilisent la police Aptos, en 11 points au moins, et ne laissent plus de titre seul en bas de page.</li>
         </ul>
 
+        <h3>Portraits des économistes</h3>
+        <p>Les portraits viennent de Wikimedia Commons et sont tous dans le domaine public ou sous licence libre (CC0, CC BY, CC BY-SA). Ils ont été recadrés et passés en deux tons pour le site ; chacun reste sous sa propre licence. Faute de portrait d’époque ou de licence sûre, Ibn Khaldoun, Thomas Mun, Friedrich Hayek, Hyman Minsky, Michał Kalecki et Michel Aglietta sont représentés par leurs initiales.</p>
+        <details><summary>Auteurs et licences des 33 portraits</summary><ul>
+          <li>Aristote : d’après Lysippe, domaine public, <a href="https://commons.wikimedia.org/wiki/File:Aristotle_Altemps_Inv8575.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+          <li>François Quesnay : peintre non identifié, domaine public, <a href="https://commons.wikimedia.org/wiki/File:Quesnay_Portrait.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+          <li>Adam Smith : gravure de Cadell et Davies (1811), John Horsburgh (1828) ou R. C. Bell (1872), domaine public, <a href="https://commons.wikimedia.org/wiki/File:AdamSmith.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+          <li>Thomas Malthus : John Linnell, CC BY 4.0, <a href="https://commons.wikimedia.org/wiki/File:Thomas_Robert_Malthus_Wellcome_L0069037_-crop.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+          <li>Jean-Baptiste Say : auteur inconnu, domaine public, <a href="https://commons.wikimedia.org/wiki/File:Jean-Baptiste_Say.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+          <li>David Ricardo : Thomas Phillips, domaine public, <a href="https://commons.wikimedia.org/wiki/File:Portrait_of_David_Ricardo_by_Thomas_Phillips.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+          <li>John Stuart Mill : London Stereoscopic Company, domaine public, <a href="https://commons.wikimedia.org/wiki/File:John_Stuart_Mill_by_London_Stereoscopic_Company,_c1870.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+          <li>Karl Marx : John Jabez Edwin Mayall, domaine public, <a href="https://commons.wikimedia.org/wiki/File:Karl_Marx_001_restored.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+          <li>Léon Walras : auteur inconnu, domaine public, <a href="https://commons.wikimedia.org/wiki/File:L%C3%A9on_Walras.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+          <li>Alfred Marshall : Emery Walker, domaine public, <a href="https://commons.wikimedia.org/wiki/File:Alfred_Marshall.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+          <li>Vilfredo Pareto : auteur inconnu, domaine public, <a href="https://commons.wikimedia.org/wiki/File:Vilfredo_Pareto_1870s2.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+          <li>Thorstein Veblen : auteur inconnu, domaine public, <a href="https://commons.wikimedia.org/wiki/File:Veblen3a.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+          <li>Ludwig von Mises : Ludwig von Mises Institute, CC BY-SA 3.0, <a href="https://commons.wikimedia.org/wiki/File:Ludwig_von_Mises.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+          <li>Joseph Schumpeter : auteur inconnu, domaine public, <a href="https://commons.wikimedia.org/wiki/File:Joseph_Schumpeter_ekonomialaria.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+          <li>John Maynard Keynes : auteur inconnu, domaine public, <a href="https://commons.wikimedia.org/wiki/File:Keynes_1933.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+          <li>Joan Robinson : W. Punt (Anefo), CC0, <a href="https://commons.wikimedia.org/wiki/File:Joan_Robinson_(1973).jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+          <li>John Kenneth Galbraith : Houghton Mifflin Company, photographe inconnu, domaine public, <a href="https://commons.wikimedia.org/wiki/File:John_Kenneth_Galbraith_from_the_back_cover_of_%22The_Affluent_Society%22.jpeg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+          <li>Milton Friedman : Bachrach Studios, domaine public, <a href="https://commons.wikimedia.org/wiki/File:Portrait_Of_Milton_Friedman_(cropped).jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+          <li>Paul Samuelson : Innovation &amp; Business Architectures, Inc., CC BY 1.0, <a href="https://commons.wikimedia.org/wiki/File:Paul_Samuelson.gif" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+          <li>Elinor Ostrom : Holger Motzkau, CC BY-SA 3.0, <a href="https://commons.wikimedia.org/wiki/File:Nobel_Prize_2009-Press_Conference_KVA-30.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+          <li>Amartya Sen : Fronteiras do Pensamento, CC BY-SA 2.0, <a href="https://commons.wikimedia.org/wiki/File:Amartya_Sen_2012.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+          <li>Daniel Kahneman : nrkbeta, CC BY-SA 2.0, <a href="https://commons.wikimedia.org/wiki/File:Daniel_Kahneman_(3283955327)_(cropped).jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+          <li>Robert Lucas : Centro de Estudios Públicos, CC BY 3.0, <a href="https://commons.wikimedia.org/wiki/File:La_Revoluci%C3%B3n_Industrial_Pasado_y_Futuro,_Robert_E._Lucas_Jr._screenshot_(cropped).jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+          <li>Paul Krugman : David Shankbone, CC BY 3.0, <a href="https://commons.wikimedia.org/wiki/File:Paul_Krugman_2_BBF_2010_Shankbone.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+          <li>Larry Summers : Département du Trésor des États-Unis, domaine public, <a href="https://commons.wikimedia.org/wiki/File:Lawrence_Summers_Treasury_portrait.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+          <li>Daron Acemoglu : MeJudice, CC BY 3.0, <a href="https://commons.wikimedia.org/wiki/File:Acemoglu_2016.png" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+          <li>Thomas Piketty : Librairie Mollat, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Thomas_Piketty2.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+          <li>Esther Duflo : M.s.klop, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Esther_Duflo_en_Abhijit_Banerjee_(cropped).jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+          <li>Joseph Stiglitz : Jérémy Barande, CC BY-SA 2.0, <a href="https://commons.wikimedia.org/wiki/File:Joseph_E._Stiglitz,_2019_(cropped).jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+          <li>Mariana Mazzucato : Université Simon Fraser, CC BY 2.0, <a href="https://commons.wikimedia.org/wiki/File:Mariana_Mazzucato_2016_(cropped).jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+          <li>Karl Polanyi : auteur inconnu, domaine public, <a href="https://commons.wikimedia.org/wiki/File:Pol%C3%A1nyi_K%C3%A1roly.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+          <li>Marilyn Waring : Gouvernement néo-zélandais, cabinet du gouverneur général, CC BY 4.0, <a href="https://commons.wikimedia.org/wiki/File:Marilyn_Waring_2020_(cropped).jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+          <li>Stephanie Kelton : Stephanie Kelton, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Kelton_Ring_Photo.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+        </ul></details>
         <h3>Réutiliser et citer le site</h3>
         <p>Le site peut être consulté et partagé librement, y compris pour apprendre ou enseigner. Les citations d’auteurs sont courtes et accompagnées de leur source. Pour un travail écrit, citez le site comme une ressource en ligne (« Œconomia, notice “Avantage comparatif”, consultée le … »), mais appuyez vos affirmations importantes sur les sources d’origine indiquées dans les notices et sur cette page. Les textes, les exercices et le code peuvent aussi être repris et adaptés, sous la licence CC BY-SA 4.0 : voir la page <a href="#apropos">À propos</a>.</p>
       </article>

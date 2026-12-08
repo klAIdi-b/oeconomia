@@ -78,7 +78,6 @@
     document.querySelectorAll("img").forEach((im) => { const n = neuf[im.getAttribute("src")]; if (n) im.setAttribute("src", n); });
   }
   function hash(s) { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
-  function rng(seed) { let s = seed || 1; return () => ((s = Math.imul(s ^ (s >>> 15), 2246822507) ^ Math.imul(s ^ (s >>> 13), 3266489909)) >>> 0) / 4294967296; }
   /* Les rosaces sont dessinées sur un canevas puis encodées en PNG : c’est coûteux (plus d’une seconde sur un téléphone moyen
      pour toutes celles d’une page). On affiche d’abord une version légère (cercle et initiales, en SVG), et la vraie rosace
      est dessinée quand le navigateur est inoccupé, puis remplace la version légère partout où elle est affichée. */
@@ -101,11 +100,19 @@
     else poser(toUrl(c));
   }
   function esquisse(id) {
-    const e = ECO[id], col = schoolColor(id), card = cssVar("--card"), ink = cssVar("--ink");
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240"><!--${id}--><circle cx="120" cy="120" r="112" fill="none" stroke="${col}" stroke-width="1.4"/><circle cx="120" cy="120" r="86" fill="none" stroke="${col}" stroke-opacity=".3" stroke-width="10"/><circle cx="120" cy="120" r="50" fill="${card}" stroke="${col}" stroke-width="2"/><text x="120" y="132" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-weight="700" font-size="34" fill="${ink}">${e.ini}</text></svg>`;
+    const e = ECO[id], col = schoolColor(id), card = cssVar("--card"), ink = cssVar("--ink"), gold = cssVar("--gold");
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240"><!--${id}--><circle cx="120" cy="120" r="113" fill="${card}" stroke="${col}" stroke-width="9"/><text x="120" y="140" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="80" fill="${ink}">${e.ini}</text><rect x="94" y="158" width="52" height="3.5" fill="${gold}"/></svg>`;
     return "data:image/svg+xml," + encodeURIComponent(svg);
   }
+  /* Portraits libres de droits (images/portraits, crédits sur la page Sources) : photo en bichromie, anneau à la couleur
+     de l’école posé en CSS. Sans portrait sûr, un médaillon à initiales dessiné ci-dessous. */
+  const PHOTOS = new Set(["acemoglu","aristote","duflo","friedman","galbraith","kahneman","kelton","keynes","krugman","lucas","malthus","marshall","marx","mazzucato","mill","mises","ostrom","pareto","piketty","polanyi","quesnay","ricardo","robinson","samuelson","say","schumpeter","sen","smith","stiglitz","summers","veblen","walras","waring"]);
+  (function anneaux() {
+    const css = [...PHOTOS].filter((id) => ECO[id]).map((id) => `img[src$="portraits/${id}.jpg"]{--anneau:var(${OEC.schools[ECO[id].ecole].token})}`).join("");
+    document.head.appendChild(Object.assign(document.createElement("style"), { textContent: css }));
+  })();
   function portrait(id) {
+    if (PHOTOS.has(id)) return "images/portraits/" + id + ".jpg";
     const key = id + (isDark() ? "d" : "l");
     if (portraitCache[key]) return portraitCache[key];
     const leger = esquisse(id); URL_ID[leger] = id; portraitCache[key] = leger;
@@ -113,42 +120,16 @@
     return leger;
   }
   function dessiner(id) {
-    const e = ECO[id];
-    const S = 240, c = document.createElement("canvas");
+    const e = ECO[id], S = 240, c = document.createElement("canvas");
     c.width = c.height = S;
-    const g = c.getContext("2d");
-    const col = schoolColor(id), card = cssVar("--card"), ink = cssVar("--ink");
-    const R = rng(hash(id));
-    if (document.fonts && !document.fonts.check("700 34px Cinzel")) avantPolices = true;
-    const cx = S / 2, cy = S / 2;
-    g.lineWidth = 0.7;
-    const petals = 7 + Math.floor(R() * 9), petals2 = 11 + Math.floor(R() * 14);
-    for (let L = 0; L < 4; L++) {
-      const base = 62 + L * 13, amp = 6 + R() * 7, k = L % 2 ? petals : petals2;
-      for (let m = 0; m < 3; m++) {
-        g.beginPath();
-        for (let i = 0; i <= 360; i++) {
-          const t = (i / 360) * Math.PI * 2;
-          const r = base + amp * Math.sin(k * t + m * 2.1) + 3 * Math.sin((k * 3) * t);
-          const x = cx + r * Math.cos(t), y = cy + r * Math.sin(t);
-          i ? g.lineTo(x, y) : g.moveTo(x, y);
-        }
-        g.strokeStyle = col; g.globalAlpha = 0.35 + 0.15 * (L % 2);
-        g.stroke();
-      }
-    }
-    g.globalAlpha = 1;
-    g.beginPath(); g.arc(cx, cy, 112, 0, Math.PI * 2); g.strokeStyle = col; g.lineWidth = 1.4; g.stroke();
-    for (let i = 0; i < 96; i++) {
-      const a = (i / 96) * Math.PI * 2;
-      g.beginPath(); g.moveTo(cx + 106 * Math.cos(a), cy + 106 * Math.sin(a)); g.lineTo(cx + (i % 4 ? 109 : 113) * Math.cos(a), cy + (i % 4 ? 109 : 113) * Math.sin(a));
-      g.lineWidth = 0.8; g.stroke();
-    }
-    g.beginPath(); g.arc(cx, cy, 50, 0, Math.PI * 2); g.fillStyle = card; g.fill(); g.lineWidth = 2; g.strokeStyle = col; g.stroke();
-    g.beginPath(); g.arc(cx, cy, 44, 0, Math.PI * 2); g.lineWidth = 0.7; g.stroke();
-    g.fillStyle = ink; g.textAlign = "center"; g.textBaseline = "middle";
-    g.font = "700 34px Cinzel, Georgia, serif";
-    g.fillText(e.ini, cx, cy + 2);
+    const g = c.getContext("2d"), col = schoolColor(id), cx = S / 2;
+    if (document.fonts && !document.fonts.check("italic 400 92px \"Instrument Serif\"")) avantPolices = true;
+    g.beginPath(); g.arc(cx, cx, 114, 0, Math.PI * 2); g.fillStyle = cssVar("--card"); g.fill();
+    g.lineWidth = 9; g.strokeStyle = col; g.beginPath(); g.arc(cx, cx, 113, 0, Math.PI * 2); g.stroke();
+    g.fillStyle = cssVar("--ink"); g.textAlign = "center"; g.textBaseline = "alphabetic";
+    g.font = "italic 400 92px \"Instrument Serif\", Georgia, serif";
+    g.fillText(e.ini, cx, 140);
+    g.fillStyle = cssVar("--gold"); g.fillRect(cx - 26, 158, 52, 3.5);
     return c;
   }
   window.OECAPP.portrait = portrait;
