@@ -372,7 +372,7 @@
         ["#questions", "Grandes questions", `${n(OEC.questions)} dossiers`, `D’où vient la valeur ? Pourquoi le chômage ? ${OEC.lettres(OEC.totaux().questions, true)} énigmes suivies d’Aristote à aujourd’hui.`],
         ["#concepts", "Concepts", `${n(OEC.concepts)} notions expliquées`, "Avantage comparatif, trappe à liquidité… Chaque notion expliquée simplement, en version courte ou en profondeur."],
         ["#pantheon", "Économistes", `${n(OEC.economists)} portraits`, "Qui étaient vraiment Smith, Marx ou Keynes ? Leur vie, leurs idées, et ceux qui les ont inspirés."],
-        ["#crises", "Crises", `${n(OEC.crises)} grandes crises`, "Des tulipes de 1637 aux subprimes de 2008, la même histoire en cinq actes. Saurez-vous reconnaître la prochaine ?"]]],
+        ["#crises", "Crises", `${n(OEC.crises)} grandes crises`, "Des tulipes de 1637 aux subprimes de 2008, la même histoire en cinq actes. Apprenez à reconnaître ses cinq phases."]]],
       ["Débattre", "Écoutez les camps s’affronter, puis tranchez.", [
         ["#controverses", "Controverses", `${n(OEC.debates)} débats, sources à l’appui`, "Keynes contre Hayek, Smith contre Marx : suivez le duel réplique par réplique, puis donnez votre verdict."],
         ["#actualite", "Actualité", "L’économie en train de se faire", "Un fait économique récent décrypté : ce qui s’est passé, pourquoi, et ce que vous en pensez."],

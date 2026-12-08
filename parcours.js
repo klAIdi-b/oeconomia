@@ -43,7 +43,7 @@
         ["c:preteur-dernier-ressort", "Ce que font les banques centrales quand tout s’effondre, et ce que cela coûte."],
         ["debat:keynes-hayek", "Relancer ou laisser l’économie se purger ? Le grand débat des années 1930."],
         ["exs:fi3-bulle,fi2-levier,fi3-minsky,fi2-panique", "Un exercice par objectif : <a href=#ex-fi3-bulle>reconnaître une bulle</a>, <a href=#ex-fi2-levier>l’effet de levier</a>, <a href=#ex-fi3-minsky>les trois financements de Minsky</a> et <a href=#ex-fi2-panique>arrêter une panique bancaire</a>."]] },
-    { id: "commerce", titre: "Le commerce mondial : qui gagne, qui perd ?", accroche: "Le libre-échange enrichit-il vraiment tout le monde ? La réponse va vous surprendre.",
+    { id: "commerce", titre: "Le commerce mondial : qui gagne, qui perd ?", accroche: "Le libre-échange enrichit-il tout le monde ? Qui y gagne, qui y perd, et pourquoi.",
       intro: "La Suisse vit largement de ses échanges avec le reste du monde. Pourquoi les pays commercent-ils entre eux ? Tout le monde y gagne-t-il ? Ce parcours va de l’idée la plus célèbre de l’économie, l’avantage comparatif, aux débats actuels sur la mondialisation.",
       objectifs: ["Expliquer l’avantage comparatif avec un exemple chiffré", "Comprendre pourquoi des pays semblables échangent entre eux", "Identifier les gagnants et les perdants de l’ouverture"],
       etapes: [

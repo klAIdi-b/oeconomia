@@ -44,8 +44,18 @@
     if (e) out.push([`#eco-${e.id}`, "Votre test", `Vous pensez comme ${e.nom}`, "Lire sa fiche →"]);
     else out.push(["#boussole", "Pas encore fait", "Quel économiste êtes-vous ?", "Dix situations, environ 5 minutes →"]);
     const a = (OEC.actualites || [])[0], vu = get("oec-actu-vue", 0);
-    if (a && a.n > vu) out.push(["#actualite", "Nouveau", a.titre, "Lire l’actualité →"]);
+    if (a && a.n > vu && recente(a)) out.push(["#actualite", "Nouveau", a.titre, "Lire l’actualité →"]);
     return out.slice(0, 3);
+  }
+  /* « Nouveau » seulement pendant 15 jours après la fin de la période couverte (date tirée de « periode », ou du champ « publie » s’il existe) */
+  function recente(a) {
+    const M = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+    let t = a.publie ? Date.parse(a.publie) : NaN;
+    if (isNaN(t)) {
+      const m = [...String(a.periode || "").matchAll(/(\d{1,2})(?:er)?\s+([a-zéû]+)\s+(\d{4})/g)].pop();
+      if (m && M.indexOf(m[2]) >= 0) t = new Date(+m[3], M.indexOf(m[2]), +m[1]).getTime();
+    }
+    return isNaN(t) || Date.now() - t <= 15 * 864e5;
   }
   /* Le bloc se place en haut de l’accueil, dans le héros, pour être vu sans défiler */
   function render() {
