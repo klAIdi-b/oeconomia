@@ -8,6 +8,8 @@
   const LEGACY = { frise: "histoire", ring: "controverses", genealogie: "pantheon", boussole: "pantheon", top: "accueil" };
   const NAV_OF = { question: "questions", eco: "pantheon", concept: "concepts", familles: "pantheon", revision: "entrainement", positionnement: "entrainement", examens: "entrainement" };
   const CONCEPT = {}; (OEC.concepts || []).forEach((c) => (CONCEPT[c.id] = c));
+  /* Icône du jeu du site (symboles #i-… dans index.html) */
+  const ICONE = (n) => `<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-${n}"/></svg>`;
   let pending = null;
 
   const life = (e) => e.vie[0] < 0 ? `${-e.vie[0]}–${-e.vie[1]} av. J.-C.` : `${e.vie[0]}–${e.vie[1] ?? ""}`;
@@ -320,12 +322,12 @@
   const conceptChips = (ids) => ids.filter((id) => CONCEPT[id]).length
     ? `<div class="cchips">${ids.filter((id) => CONCEPT[id]).map((id) => `<a href="#c-${id}">${CONCEPT[id].nom}</a>`).join("")}</div>` : "";
   const debateCard = (d) => `<a class="next-card" href="#controverses" data-debat="${d.id}"><img src="${A.portrait(d.a)}" alt="" width="34" height="34"><span><small>Controverse · ${d.annee}</small>${debateTitle(d)} : ${d.titre}</span></a>`;
-  const labCard = (i) => `<a class="next-card" href="#labo" data-lab="${i}"><span class="ico">LAB</span><span><small>Simulateur</small>${OEC.labNames[i]}</span></a>`;
-  const crisisCard = (c) => `<a class="next-card" href="#crises" data-crisis="${c.id}"><span class="ico" style="background:color-mix(in srgb, var(--serial) 14%, transparent); color:var(--serial)">−%</span><span><small>Crise · ${c.annee}</small>${c.nom}</span></a>`;
+  const labCard = (i) => `<a class="next-card" href="#labo" data-lab="${i}"><span class="ico">${ICONE("simulateurs")}</span><span><small>Simulateur</small>${OEC.labNames[i]}</span></a>`;
+  const crisisCard = (c) => `<a class="next-card" href="#crises" data-crisis="${c.id}"><span class="ico" style="background:color-mix(in srgb, var(--serial) 14%, transparent); color:var(--serial)">${ICONE("crises")}</span><span><small>Crise · ${c.annee}</small>${c.nom}</span></a>`;
   /* Dossiers liés à une série de la page « Les chiffres » */
   const CHIFFRES_Q = { monnaie: ["inflation", "L’inflation"], croissance: ["croissance", "La croissance du PIB"], chomage: ["chomage", "Le chômage"], dette: ["dette", "La dette publique"], "ia-emploi": ["chomage", "Le chômage"] };
-  const chiffresCard = (c) => `<a class="next-card" href="#chiffres-${c[0]}"><span class="ico">%</span><span><small>Les chiffres</small>${c[1]} dans dix économies, sur longue période</span></a>`;
-  const questionCard = (q) => `<a class="next-card" href="#q-${q.id}"><span class="ico">?</span><span><small>Grande question</small>${q.titre}</span></a>`;
+  const chiffresCard = (c) => `<a class="next-card" href="#chiffres-${c[0]}"><span class="ico">${ICONE("chiffres")}</span><span><small>Les chiffres</small>${c[1]} dans dix économies, sur longue période</span></a>`;
+  const questionCard = (q) => `<a class="next-card" href="#q-${q.id}"><span class="ico">${ICONE("questions")}</span><span><small>Grande question</small>${q.titre}</span></a>`;
   const tlCard = (ev, i) => `<a class="next-card" href="#histoire" data-tl="${i}"><span class="ico">${ev.y < 0 ? "−" + Math.abs(ev.y) : ev.y}</span><span><small>Sur la frise</small>${ev.t}</span></a>`;
   const qCardBig = (q) => `<a class="qcard" href="#q-${q.id}"><span class="k">${q.court} · ${minutes(words(q.html))} min ${readPill("q-" + q.id)}</span><b>${q.titre}</b><p>${q.chapo}</p><span class="faces">${q.auteurs.slice(0, 7).map((id) => `<img src="${A.portrait(id)}" alt="" width="30" height="30" title="${ECO[id].nom}">`).join("")}</span></a>`;
 
@@ -464,13 +466,13 @@
     const from = OEC.influences.filter((l) => l[1] === id).map((l) => l[0]);
     const to = OEC.influences.filter((l) => l[0] === id).map((l) => l[1]);
     const inSite = [];
-    inSite.push(`<a class="next-card" href="#tutorat" data-tutor="${id}"><span class="ico">?!</span><span><small>ŒconoChat</small>${["sen", "krugman", "summers", "acemoglu", "piketty", "duflo", "stiglitz", "mazzucato", "waring", "kelton"].includes(id) ? "Interroger un guide sur sa pensée" : "Lui poser une question"}</span></a>`);
+    inSite.push(`<a class="next-card" href="#tutorat" data-tutor="${id}"><span class="ico">${ICONE("oeconochat")}</span><span><small>ŒconoChat</small>${["sen", "krugman", "summers", "acemoglu", "piketty", "duflo", "stiglitz", "mazzucato", "waring", "kelton"].includes(id) ? "Interroger un guide sur sa pensée" : "Lui poser une question"}</span></a>`);
     OEC.debates.filter((d) => d.a === id || d.b === id).forEach((d) => inSite.push(debateCard(d)));
     if (OEC.labOf[id] != null) inSite.push(labCard(OEC.labOf[id]));
     OEC.crises.filter((c) => c.theorie === id).forEach((c) => inSite.push(crisisCard(c)));
     OEC.questions.filter((q) => q.auteurs.includes(id)).forEach((q) => inSite.push(questionCard(q)));
     OEC.timeline.forEach((ev, k) => { if (ev.who === id) inSite.push(tlCard(ev, k)); });
-    inSite.push(`<a class="next-card" href="#pantheon" data-map="${id}"><span class="ico">↗</span><span><small>Généalogie</small>Voir sa lignée sur la carte</span></a>`);
+    inSite.push(`<a class="next-card" href="#pantheon" data-map="${id}"><span class="ico">${ICONE("economistes")}</span><span><small>Généalogie</small>Voir sa lignée sur la carte</span></a>`);
     const concepts = OEC.concepts.filter((c) => c.auteurs.includes(id)).map((c) => c.id);
     const lect = (OEC.lectures[id] || []);
     const inner = $("#ecopageInner");
@@ -601,7 +603,7 @@
           <div id="cToc"></div>
           <div><h4>Auteurs</h4>${faceList(c.auteurs)}</div>
           ${c.voir.length ? `<div><h4>Voir aussi</h4>${conceptChips(c.voir)}</div>` : ""}
-          ${more.length || tutorId ? `<div><h4>Pour continuer</h4><div class="stack">${tutorId ? `<a class="next-card" href="#tutorat" data-tutor="${tutorId}"><span class="ico">?!</span><span><small>ŒconoChat</small>En discuter avec ${["sen", "krugman", "summers", "acemoglu", "piketty", "duflo"].includes(tutorId) ? "un guide sur " : ""}${ECO[tutorId].nom}</span></a>` : ""}${more.join("")}</div></div>` : ""}
+          ${more.length || tutorId ? `<div><h4>Pour continuer</h4><div class="stack">${tutorId ? `<a class="next-card" href="#tutorat" data-tutor="${tutorId}"><span class="ico">${ICONE("oeconochat")}</span><span><small>ŒconoChat</small>En discuter avec ${["sen", "krugman", "summers", "acemoglu", "piketty", "duflo"].includes(tutorId) ? "un guide sur " : ""}${ECO[tutorId].nom}</span></a>` : ""}${more.join("")}</div></div>` : ""}
         </aside>
       </div>
       ${OEC.lazy && OEC.lazy.chiffresDe(id) ? `<section class="chiffres-encart" aria-label="Les chiffres réels"><span class="eyebrow">Les chiffres réels</span><div data-chiffres></div></section>` : ""}
