@@ -81,6 +81,12 @@
     "trappe-liquidite": { s: ["taux"], p: ["JP", "CH", "EA", "US"], debut: 1990 },
     "r-g": { s: ["croissance", "pibhab"], p: ["US", "FR", "GB", "JP"] }
   };
+  /* Arrivée directe sur une rubrique chargée à la demande : ses scripts sont téléchargés tout de suite, en parallèle
+     des autres (préchargement seul ; ils s’exécutent quand la rubrique s’ouvre) */
+  const A_LA_DEMANDE = { labo: ["jeux.js", "labs.js", "simulateurs-guide.js"], tutorat: ["tutorat.js"] };
+  (A_LA_DEMANDE[location.hash.slice(1)] || []).forEach((f) => {
+    const l = document.createElement("link"); l.rel = "preload"; l.as = "script"; l.href = f; document.head.appendChild(l);
+  });
   OEC.lazy = {
     chiffresDe: (id) => CHIFFRES_DE[id],
     chiffres: () => (OEC.chiffres ? Promise.resolve() : busy(script("series.js").then(() => script("chiffres.js")))),
@@ -94,6 +100,7 @@
     notice(id) { const f = NOTICES[id]; if (!f || (OEC.notices && OEC.notices[id])) return Promise.resolve(); return busy(script("notices.js").then(() => script(f))); },
     portrait(id) { const f = PORTRAITS[id]; if (!f || (OEC.portraits && OEC.portraits[id])) return Promise.resolve(); return busy(script(f)); },
     theme(id) { const t = EXERCICES.find((x) => x.id === id); if (!t) return Promise.resolve(); return busy(script(t.file)); },
+    labo() { return busy(Promise.all(A_LA_DEMANDE.labo.map(script))).then(() => window.OECLABS.init()); },
     ready(r) {             /* ce qu’il faut charger avant d’afficher une page */
       if (r.v === "concept" && NOTICES[r.id] && !(OEC.notices && OEC.notices[r.id])) return this.notice(r.id);
       if (r.v === "eco") {
@@ -102,9 +109,11 @@
         if (!OEC.deep) p.push(busy(script("approfondissements.js")));          /* contexte et héritage de chaque auteur */
         return p.length ? Promise.all(p) : null;
       }
-      if (r.v === "labo" && !OEC.labGuide)                                      /* mode d’emploi des simulateurs */
-        return busy(script("simulateurs-guide.js")).then(() => { if (window.OECLABS && OECLABS.again) OECLABS.again(); });
-      if (r.v === "enseigner" && !charges.has("enseigner.js")) return busy(script("enseigner.js"));
+      /* Simulateurs : moteur des jeux, simulateurs et mode d’emploi, chargés et construits à la première ouverture */
+      if (r.v === "labo" && !(window.OECLABS && OECLABS.pret)) return this.labo();
+      /* ŒconoChat : chargé et construit à la première ouverture */
+      if (r.v === "tutorat" && !(window.OECTUTOR && OECTUTOR.pret)) return busy(script("tutorat.js")).then(() => window.OECTUTOR.init());
+      if (r.v === "enseigner" && !charges.has("enseigner.js")) return busy(script("jeux.js").then(() => script("enseigner.js")));
       if (r.v === "chiffres" && !OEC.chiffres) return this.chiffres();
       if (r.v === "positionnement" && !charges.has("positionnement.js")) return busy(script("positionnement.js"));
       if (r.v === "examens" && !charges.has("examens.js")) return busy(script("examens.js"));

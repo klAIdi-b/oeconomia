@@ -89,6 +89,7 @@
     const wait = !retrying && OEC.lazy && OEC.lazy.ready(r);
     if (wait) { wait.then(() => route(), () => { retrying = true; route(); retrying = false; loadError(r); }); return; }
     const retour = fromPop && typeof fromPop.oecY === "number" ? fromPop : null; fromPop = null;
+    if (A.construire) A.construire(r.v);
     document.body.dataset.view = r.v;
     readKey = null;
     if (r.v === "eco") { renderEco(r.id); readKey = "eco-" + r.id; }
@@ -317,11 +318,11 @@
 
   /* ---------- Cartes réutilisables ---------- */
   const faceList = (ids) => ids.length
-    ? `<div class="face-list">${ids.map((id) => `<a href="#eco-${id}"><img src="${A.portrait(id)}" alt="" width="24" height="24">${ECO[id].nom}</a>`).join("")}</div>`
+    ? `<div class="face-list">${ids.map((id) => `<a href="#eco-${id}"><img loading="lazy" src="${A.portrait(id)}" alt="" width="24" height="24">${ECO[id].nom}</a>`).join("")}</div>`
     : `<p class="muted" style="font-size:13px">Aucun auteur de ce panthéon.</p>`;
   const conceptChips = (ids) => ids.filter((id) => CONCEPT[id]).length
     ? `<div class="cchips">${ids.filter((id) => CONCEPT[id]).map((id) => `<a href="#c-${id}">${CONCEPT[id].nom}</a>`).join("")}</div>` : "";
-  const debateCard = (d) => `<a class="next-card" href="#controverses" data-debat="${d.id}"><img src="${A.portrait(d.a)}" alt="" width="34" height="34"><span><small>Controverse · ${d.annee}</small>${debateTitle(d)} : ${d.titre}</span></a>`;
+  const debateCard = (d) => `<a class="next-card" href="#controverses" data-debat="${d.id}"><img loading="lazy" src="${A.portrait(d.a)}" alt="" width="34" height="34"><span><small>Controverse · ${d.annee}</small>${debateTitle(d)} : ${d.titre}</span></a>`;
   const labCard = (i) => `<a class="next-card" href="#labo" data-lab="${i}"><span class="ico">${ICONE("simulateurs")}</span><span><small>Simulateur</small>${OEC.labNames[i]}</span></a>`;
   const crisisCard = (c) => `<a class="next-card" href="#crises" data-crisis="${c.id}"><span class="ico" style="background:color-mix(in srgb, var(--serial) 14%, transparent); color:var(--serial)">${ICONE("crises")}</span><span><small>Crise · ${c.annee}</small>${c.nom}</span></a>`;
   /* Dossiers liés à une série de la page « Les chiffres » */
@@ -329,7 +330,7 @@
   const chiffresCard = (c) => `<a class="next-card" href="#chiffres-${c[0]}"><span class="ico">${ICONE("chiffres")}</span><span><small>Les chiffres</small>${c[1]} dans dix économies, sur longue période</span></a>`;
   const questionCard = (q) => `<a class="next-card" href="#q-${q.id}"><span class="ico">${ICONE("questions")}</span><span><small>Grande question</small>${q.titre}</span></a>`;
   const tlCard = (ev, i) => `<a class="next-card" href="#histoire" data-tl="${i}"><span class="ico">${ev.y < 0 ? "−" + Math.abs(ev.y) : ev.y}</span><span><small>Sur la frise</small>${ev.t}</span></a>`;
-  const qCardBig = (q) => `<a class="qcard" href="#q-${q.id}"><span class="k">${q.court} · ${minutes(words(q.html))} min ${readPill("q-" + q.id)}</span><b>${q.titre}</b><p>${q.chapo}</p><span class="faces">${q.auteurs.slice(0, 7).map((id) => `<img src="${A.portrait(id)}" alt="" width="30" height="30" title="${ECO[id].nom}">`).join("")}</span></a>`;
+  const qCardBig = (q) => `<a class="qcard" href="#q-${q.id}"><span class="k">${q.court} · ${minutes(words(q.html))} min ${readPill("q-" + q.id)}</span><b>${q.titre}</b><p>${q.chapo}</p><span class="faces">${q.auteurs.slice(0, 7).map((id) => `<img loading="lazy" src="${A.portrait(id)}" alt="" width="30" height="30" title="${ECO[id].nom}">`).join("")}</span></a>`;
 
   /* Sommaire : numérote les intertitres et produit la liste */
   /* Découpe le texte d’un dossier en blocs repliables, un par chapitre (titre h3).
@@ -391,7 +392,7 @@
       ["#controverses", "Pour débattre", "Les controverses", "Deux camps, sources à l’appui, et votre verdict"], ["#entrainement", "Pour s’exercer", "L’entraînement", "Des exercices corrigés sur trois niveaux"]];
     const ouvert = !(window.matchMedia && matchMedia("(max-width: 720px)").matches);
     $("#doors").outerHTML = `<div class="plan" id="doors"><p class="eyebrow">Les plus utilisés</p><div class="plan-top">${top.map(([h, k, t, p]) => `<a href="${h}"><small>${k}</small><b>${t}</b><span>${p}</span></a>`).join("")}</div><p class="eyebrow">Le plan complet</p>${familles.map(([titre, sous, portes]) => `<details class="plan-fam"${ouvert ? " open" : ""}><summary><header><h3>${titre}</h3><p>${sous}</p></header></summary><div class="doors">${portes.map(([href, k, t, p]) => `<a class="door" href="${href}"><span class="k">${k}</span><b>${t}</b><p>${p}</p><span class="go">Entrer →</span></a>`).join("")}</div></details>`).join("")}</div>`;
-    const tf = $("#tutoFaces"); if (tf) tf.innerHTML = ["keynes", "smith", "hayek", "ostrom", "marx"].map((id) => `<img src="${A.portrait(id)}" alt="" width="42" height="42">`).join("");
+    const tf = $("#tutoFaces"); if (tf) tf.innerHTML = ["keynes", "smith", "hayek", "ostrom", "marx"].map((id) => `<img loading="lazy" src="${A.portrait(id)}" alt="" width="42" height="42">`).join("");
     $("#qIndex").innerHTML = OEC.questions.map(qCardBig).join("");
     const hc = $("#homeConcepts");
     if (hc) hc.innerHTML = ["avantage-comparatif", "demande-effective", "destruction-creatrice", "trappe-liquidite", "plus-value", "externalite", "instabilite-financiere", "r-g", "aversion-pertes", "biens-communs"].map((id) => `<a href="#c-${id}">${CONCEPT[id].nom}</a>`).join("");
@@ -495,7 +496,7 @@
     inner.innerHTML = `
       <nav class="crumb"><a href="#accueil">Accueil</a><span>/</span><a href="#pantheon">Économistes</a><span>/</span><span>${e.nom}</span></nav>
       <header class="eco-hero">
-        <img src="${A.portrait(id)}" alt="" width="170" height="170">
+        <img loading="lazy" src="${A.portrait(id)}" alt="" width="170" height="170">
         <div class="article-head"><p class="eyebrow" style="color:${schoolVar(e)}">${OEC.schools[e.ecole].label} · ${P ? (level === "decouvrir" ? "lecture découverte" : "portrait complet") : minutes(words(body)) + " min de lecture"} ${readPill("eco-" + id)}</p><h1>${e.nom}</h1>
           <p class="mono muted" style="margin-top:10px; font-size:14px">${life(e)} · ${e.pays} · <i>${e.oeuvre[0]}</i> (${e.oeuvre[1]})</p><p class="chapo">${e.devise}</p></div>
       </header>
@@ -560,7 +561,7 @@
         .sort((a, b) => a.nom.localeCompare(b.nom, "fr"));
       if (!items.length) return "";
       return `<div class="cgroup"><h3>${OEC.conceptCats[cat]}</h3><div class="cgrid">${items.map((c) =>
-        `<a class="ccard${hasN(c.id) ? " full" : ""}" href="#c-${c.id}">${hasN(c.id) ? `<span class="fullbadge">Notice complète</span>` : ""}<b>${c.nom} ${readPill("c-" + c.id)}</b><p>${c.court}</p><span class="faces">${c.auteurs.slice(0, 4).map((id) => `<img src="${A.portrait(id)}" alt="" width="22" height="22" title="${ECO[id].nom}">`).join("")}</span></a>`).join("")}</div></div>`;
+        `<a class="ccard${hasN(c.id) ? " full" : ""}" href="#c-${c.id}">${hasN(c.id) ? `<span class="fullbadge">Notice complète</span>` : ""}<b>${c.nom} ${readPill("c-" + c.id)}</b><p>${c.court}</p><span class="faces">${c.auteurs.slice(0, 4).map((id) => `<img loading="lazy" src="${A.portrait(id)}" alt="" width="22" height="22" title="${ECO[id].nom}">`).join("")}</span></a>`).join("")}</div></div>`;
     }).join("") || `<p class="muted">Aucune notion ne correspond à cette recherche.</p>`;
   }
   function renderConcept(id) {
@@ -753,7 +754,7 @@
     const RANG = ["Concepts", "Économistes", "Grandes questions", "Parcours guidés"];
     const rang = (t) => (meilleur[t] >= 25 ? 0 : 1) * 100 + (RANG.includes(t) ? RANG.indexOf(t) : RANG.length);
     out.innerHTML = Object.entries(groups).sort((a, b) => rang(a[0]) - rang(b[0])).map(([t, items]) => `<div class="sgroup"><h4>${t}</h4>${items.slice(0, 6).map((it) =>
-      `<a class="sres" href="${it.href}" ${it.attr || ""}>${it.img ? `<img src="${A.portrait(it.img)}" alt="" width="30" height="30">` : ""}<span><b>${it.label}</b><small>${it.sub.replace(/<[^>]+>/g, "").slice(0, 110)}${it.sub.length > 110 ? "…" : ""}</small></span></a>`).join("")}</div>`).join("");
+      `<a class="sres" href="${it.href}" ${it.attr || ""}>${it.img ? `<img loading="lazy" src="${A.portrait(it.img)}" alt="" width="30" height="30">` : ""}<span><b>${it.label}</b><small>${it.sub.replace(/<[^>]+>/g, "").slice(0, 110)}${it.sub.length > 110 ? "…" : ""}</small></span></a>`).join("")}</div>`).join("");
   }
   function searchUI() {
     const dlg = $("#searchDlg"), input = $("#searchInput");

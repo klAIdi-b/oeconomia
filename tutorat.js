@@ -112,7 +112,7 @@ ${e.citation ? (e.type === "formule" ? `- Formule qui résume ta pensée, rédig
   function build() {
     const sec = $("#tutorat .wrap");
     const opts = OEC.economists.map((e) => `<option value="${e.id}">${e.nom} (${e.vie[0] < 0 ? -e.vie[0] + " av. J.-C." : e.vie[0]})</option>`).join("");
-    $("#tutoPick").innerHTML = OEC.economists.map((e) => `<button class="tpick" data-id="${e.id}" title="${e.nom}"><img src="${A.portrait(e.id)}" alt="" width="40" height="40"><span>${e.nom.split(" ").slice(-1)[0]}</span></button>`).join("");
+    $("#tutoPick").innerHTML = OEC.economists.map((e) => `<button class="tpick" data-id="${e.id}" title="${e.nom}"><img loading="lazy" src="${A.portrait(e.id)}" alt="" width="40" height="40"><span>${e.nom.split(" ").slice(-1)[0]}</span></button>`).join("");
     $("#tutoB").innerHTML = opts;
     $("#tutoThemes").innerHTML = THEMES.map(([t, q], i) => `<button class="chip" data-t="${i}">${t}</button>`).join("");
     $("#tutoPick").addEventListener("click", (ev) => { const b = ev.target.closest(".tpick"); if (b) selectTutor(b.dataset.id); });
@@ -143,7 +143,7 @@ ${e.citation ? (e.type === "formule" ? `- Formule qui résume ta pensée, rédig
   function chatHead(id) {
     const e = ECO[id], alive = VIVANTS.has(id);
     return `<header class="tchat-head" style="--sc:var(${OEC.schools[e.ecole].token})">
-      <img src="${A.portrait(id)}" alt="" width="48" height="48">
+      <img loading="lazy" src="${A.portrait(id)}" alt="" width="48" height="48">
       <div><b>${e.nom}</b><small>${alive ? "Un guide présente sa pensée" : "Reconstitution à partir de ses écrits"}</small></div>
       <a href="#eco-${id}" class="view-link">Sa fiche</a></header>`;
   }
@@ -271,6 +271,8 @@ ${e.citation ? (e.type === "formule" ? `- Formule qui résume ta pensée, rédig
 
   window.OECTUTOR = {
     init() {
+      if (this.pret) return;
+      this.pret = true;
       build();
       const cl = window.claude;
       if (!cl || !cl.use) { sample = false; status("absent"); return; }

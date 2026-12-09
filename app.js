@@ -209,7 +209,7 @@
     const acts = el("div", { class: "acts" });
     if (ev.who) {
       const e = ECO[ev.who];
-      acts.appendChild(el("a", { class: "btn small", href: "#eco-" + ev.who }, `<img src="${portrait(ev.who)}" alt="" width="22" height="22"> ${e.nom}`));
+      acts.appendChild(el("a", { class: "btn small", href: "#eco-" + ev.who }, `<img loading="lazy" src="${portrait(ev.who)}" alt="" width="22" height="22"> ${e.nom}`));
     }
     if (ev.crisis) acts.appendChild(el("a", { class: "btn small", href: "#crises", "data-crisis": ev.crisis }, "Anatomie de la crise →"));
     d.appendChild(acts);
@@ -242,7 +242,7 @@
       .filter((e) => (filterSchool === "all" || e.ecole === filterSchool) && (!q || norm(e.nom + " " + e.devise + " " + e.idees.join(" ")).includes(q)))
       .forEach((e) => {
         const b = el("button", { class: "eco", style: `--sc:var(${OEC.schools[e.ecole].token})`, onclick: () => openEco(e.id) },
-          `<img src="${portrait(e.id)}" alt="" width="84" height="84"><div><div class="n">${e.nom}</div><div class="v" style="margin-top:6px">${lifespan(e)}</div></div><p class="d">${e.devise}</p><span class="sch">${OEC.schools[e.ecole].label}</span>`);
+          `<img loading="lazy" src="${portrait(e.id)}" alt="" width="84" height="84"><div><div class="n">${e.nom}</div><div class="v" style="margin-top:6px">${lifespan(e)}</div></div><p class="d">${e.devise}</p><span class="sch">${OEC.schools[e.ecole].label}</span>`);
         g.appendChild(b);
       });
     if (!g.children.length) g.appendChild(el("p", { class: "muted" }, "Aucun économiste ne correspond à cette recherche."));
@@ -275,9 +275,9 @@
     if (!debate) return;
     const A = ECO[debate.a], B = ECO[debate.b];
     $("#arenaHead").innerHTML = `
-      <div class="fighter"><img src="${portrait(A.id)}" alt="" width="62" height="62"><div><a href="#eco-${A.id}" style="color:inherit; text-decoration:none"><b>${A.nom}</b></a><small>${lifespan(A)}</small></div></div>
+      <div class="fighter"><img loading="lazy" src="${portrait(A.id)}" alt="" width="62" height="62"><div><a href="#eco-${A.id}" style="color:inherit; text-decoration:none"><b>${A.nom}</b></a><small>${lifespan(A)}</small></div></div>
       <div class="vs-badge">VS</div>
-      <div class="fighter r"><img src="${portrait(B.id)}" alt="" width="62" height="62"><div>${B.idees ? `<a href="#eco-${B.id}" style="color:inherit; text-decoration:none"><b>${B.nom}</b></a>` : `<b>${B.nom}</b>`}<small>${lifespan(B)}</small></div></div>`;
+      <div class="fighter r"><img loading="lazy" src="${portrait(B.id)}" alt="" width="62" height="62"><div>${B.idees ? `<a href="#eco-${B.id}" style="color:inherit; text-decoration:none"><b>${B.nom}</b></a>` : `<b>${B.nom}</b>`}<small>${lifespan(B)}</small></div></div>`;
   }
   function selectDebate(id) {
     playToken++; clearTimeout(autoTimer);
@@ -367,7 +367,7 @@
     OEC.roundtable[i].r.forEach(([id, txt], k) => {
       const e = ECO[id];
       g.appendChild(el("article", { class: "rt-card", style: `animation-delay:${k * 90}ms; border-top:3px solid var(${OEC.schools[e.ecole].token})` },
-        `<header><img src="${portrait(id)}" alt="" width="40" height="40"><div><a href="#eco-${id}" style="color:inherit; text-decoration:none"><b>${e.nom}</b></a><div class="mono muted" style="font-size:11px; margin-top:3px">${lifespan(e)}</div></div></header><p>${txt}</p>`));
+        `<header><img loading="lazy" src="${portrait(id)}" alt="" width="40" height="40"><div><a href="#eco-${id}" style="color:inherit; text-decoration:none"><b>${e.nom}</b></a><div class="mono muted" style="font-size:11px; margin-top:3px">${lifespan(e)}</div></div></header><p>${txt}</p>`));
     });
   }
 
@@ -486,7 +486,7 @@
       const id = focus.id, e = focus.e, L = lineage(id);
       const parents = OEC.influences.filter(([, t]) => t === id), kids = OEC.influences.filter(([s]) => s === id);
       const nUp = L.up.size - 1, nDown = L.down.size - 1;
-      info.innerHTML = `<header><img src="${portrait(id)}" alt="" width="48" height="48"><div><h3>${e.nom}</h3><div class="mono muted" style="font-size:12px; margin-top:3px">${lifespan(e)} · ${OEC.schools[e.ecole].label}</div></div></header>
+      info.innerHTML = `<header><img loading="lazy" src="${portrait(id)}" alt="" width="48" height="48"><div><h3>${e.nom}</h3><div class="mono muted" style="font-size:12px; margin-top:3px">${lifespan(e)} · ${OEC.schools[e.ecole].label}</div></div></header>
         <p style="margin:12px 0 0">${e.devise}</p>
         <p class="muted" style="margin:8px 0 0; font-size:13.5px">Sur la carte, sa lignée remonte à <b>${nUp}</b> auteur${nUp > 1 ? "s" : ""} et se prolonge chez <b>${nDown}</b> autre${nDown > 1 ? "s" : ""}.</p>
         <div class="mi-cols">
@@ -562,7 +562,7 @@
     $("#crisisNum").textContent = crisis.chiffre;
     $("#crisisNumLbl").textContent = crisis.chiffreLabel;
     const th = ECO[crisis.theorie];
-    $("#crisisLesson").innerHTML = `<b>La leçon.</b> ${crisis.lecon} <br><br><button class="btn small ghost" id="crisisEco"><img src="${portrait(th.id)}" alt="" width="22" height="22"> Lire ${th.nom}</button>`;
+    $("#crisisLesson").innerHTML = `<b>La leçon.</b> ${crisis.lecon} <br><br><button class="btn small ghost" id="crisisEco"><img loading="lazy" src="${portrait(th.id)}" alt="" width="22" height="22"> Lire ${th.nom}</button>`;
     $("#crisisEco").onclick = () => openEco(th.id);
     setPhase(0, true);
   }
@@ -657,7 +657,7 @@
       const loin = OEC.economists.filter((o) => o.x != null).sort((p, q) => Math.hypot(q.x - ux, q.y - uy) - Math.hypot(p.x - ux, p.y - uy))[0];
       box.innerHTML = `<div class="progress"><i style="width:100%"></i></div>
         <p class="eyebrow">Votre résultat</p>
-        <div class="result" style="margin-top:16px"><img src="${portrait(e.id)}" alt="" width="110" height="110"><div><p class="muted" style="font-size:14px">Vous pensez comme</p><h3 style="font-size:40px; margin:4px 0 0">${e.nom}</h3><p class="pct mono" style="font-size:20px; margin-top:6px">${prox}</p></div></div>
+        <div class="result" style="margin-top:16px"><img loading="lazy" src="${portrait(e.id)}" alt="" width="110" height="110"><div><p class="muted" style="font-size:14px">Vous pensez comme</p><h3 style="font-size:40px; margin:4px 0 0">${e.nom}</h3><p class="pct mono" style="font-size:20px; margin-top:6px">${prox}</p></div></div>
         <p style="margin-top:16px">${e.devise}</p>
         ${e.citation ? `<p style="margin-top:12px; font:italic 20px/1.35 var(--f-display)">${e.type === "formule" ? e.citation : `« ${e.citation} »`}</p><p class="muted" style="font-size:13px; margin-top:4px">${e.type === "formule" ? `Formule qui résume sa pensée, d’après ${e.source}. Ce ne sont pas ses mots exacts.` : e.source}</p>` : ""}
         ${second ? `<p class="muted" style="margin-top:12px; font-size:14px">Vous n’êtes pas loin non plus de <a href="#eco-${second.id}" style="font-weight:700">${second.nom}</a>.</p>` : ""}
@@ -680,10 +680,17 @@
   }
 
   /* ---------- Démarrage ---------- */
+  /* Les rubriques lourdes ne sont construites qu’à leur première ouverture : pages.js (route) appelle OECAPP.construire
+     avant d’afficher la vue. Les simulateurs et ŒconoChat sont en outre chargés à la demande (chargement.js). */
+  const A_CONSTRUIRE = { histoire: [timeline], pantheon: [pantheon, genealogy, compass], controverses: [ring], crises: [crises] };
+  const construites = new Set();
+  window.OECAPP.construire = (v) => {
+    if (!A_CONSTRUIRE[v] || construites.has(v)) return;
+    construites.add(v);
+    A_CONSTRUIRE[v].forEach((f) => { try { f(); } catch (e) { console.error(e); } });
+  };
   function start() {
-    hero(); ticker(); timeline(); pantheon(); ring(); genealogy(); crises(); compass();
-    if (window.OECLABS) window.OECLABS.init();
-    if (window.OECTUTOR) window.OECTUTOR.init();
+    hero(); ticker();
     if (window.OECPAGES) window.OECPAGES.init();
   }
   testBlob().then(() => {

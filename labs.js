@@ -16,7 +16,7 @@
   }
   function credit(id, txt) {
     const A = window.OECAPP;
-    return `<button class="btn small ghost" data-eco="${id}" style="align-self:flex-start"><img src="${A.portrait(id)}" alt="" width="22" height="22"> ${txt}</button>`;
+    return `<button class="btn small ghost" data-eco="${id}" style="align-self:flex-start"><img loading="lazy" src="${A.portrait(id)}" alt="" width="22" height="22"> ${txt}</button>`;
   }
   function wireCredits(root) { root.querySelectorAll("[data-eco]").forEach((b) => (b.onclick = () => window.OECAPP.openEco(b.dataset.eco))); }
   function setupCanvas(cv, h) {
@@ -980,6 +980,8 @@
     show,
     again: () => show(courant),
     init() {
+      if (this.pret) return;
+      this.pret = true;
       const tabs = document.getElementById("labTabs");
       LABS.forEach((l, i) => {
         const b = document.createElement("button");
