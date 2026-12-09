@@ -49,7 +49,7 @@ OEC.actualites = [
         </div>
         <aside class="actu-side">
           <div class="actu-chiffre"><b>${esc(a.chiffre.valeur)}</b><small>${esc(a.chiffre.legende)}</small></div>
-          ${CONCEPT[main] ? `<a class="next-card" href="#c-${main}"><span class="ico">Œ</span><span><small>La notion à lire</small>${esc(CONCEPT[main].nom)}</span></a>` : ""}
+          ${CONCEPT[main] ? `<a class="next-card" href="#c-${main}"><span class="ico"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-notions"/></svg></span><span><small>La notion à lire</small>${esc(CONCEPT[main].nom)}</span></a>` : ""}
           ${autres.length ? `<p class="actu-plus">Pour aller plus loin : ${autres.map(conceptLink).join(", ")}</p>` : ""}
         </aside>
       </div>
