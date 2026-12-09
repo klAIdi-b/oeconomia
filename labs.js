@@ -411,6 +411,8 @@
     }
     function anim() {
       if (!alive) return;
+      /* page quittée (simulateur masqué) : on attend qu’il soit de nouveau visible */
+      if (cv.clientWidth < 20) { requestAnimationFrame(anim); return; }
       const H = Math.min(300, Math.max(220, cv.clientWidth * 0.5));
       const { g, w, h } = setupCanvas(cv, H), css = window.OECAPP.cssVar;
       const grd = g.createLinearGradient(0, 0, 0, h); grd.addColorStop(0, css("--note-soft")); grd.addColorStop(1, css("--paper-2"));
@@ -984,10 +986,11 @@
       this.pret = true;
       const tabs = document.getElementById("labTabs");
       LABS.forEach((l, i) => {
-        const b = document.createElement("button");
-        b.className = "tab"; b.setAttribute("role", "tab");
+        /* un lien par simulateur (#simulateur-…) : il s’ouvre aussi dans un nouvel onglet */
+        const b = document.createElement("a");
+        b.className = "tab"; b.setAttribute("role", "tab"); if (OEC.labIds) b.href = "#simulateur-" + OEC.labIds[i];
         b.innerHTML = `<b>${l.t}</b><small>${l.s}</small>`;
-        b.onclick = () => show(i);
+        b.onclick = (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return; e.preventDefault(); e.stopPropagation(); show(i); if (window.OECAPP && window.OECAPP.sousAdresse && OEC.labIds) window.OECAPP.sousAdresse("simulateur-" + OEC.labIds[i]); };
         tabs.appendChild(b);
       });
       show(0);

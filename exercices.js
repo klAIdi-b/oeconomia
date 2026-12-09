@@ -339,7 +339,23 @@
   }
   const methodeLink = (it, lib) => { const id = methodeFor(it); const f = id && (OEC.methode || []).find((x) => x.id === id); return f ? `<p class="ex-revoir">${lib || "Fiche méthode :"} <a href="#methode-${f.id}">${f.titre}</a></p>` : ""; };
 
-  function body(it) {
+  /* Grand écran : énoncé, documents et données à gauche ; question, réponse et corrigé à droite.
+     Seulement quand l’énoncé porte un document (tableau, graphique, image) ou dépasse quelques lignes. */
+  function body(it) { corps(it); const card = cardOf(it); if (card) colonnes($(".ex-body", card)); }
+  function colonnes(b) {
+    if (!b || b.querySelector(":scope > .ex-cols")) return;
+    const noeuds = [...b.childNodes], REP = ".qopts, .ex-vf, form, textarea, select, input, .qopt, button";
+    const k = noeuds.findIndex((x) => x.nodeType === 1 && (x.matches(REP) || x.querySelector(REP)));
+    if (k <= 0) return;
+    const gauche = noeuds.slice(0, k), texte = gauche.map((x) => x.textContent).join(" ").trim().length;
+    const riche = gauche.some((x) => x.nodeType === 1 && (x.matches("figure, table, svg, img, canvas") || x.querySelector("figure, table, svg, img, canvas")));
+    if (!riche && texte < 400) return;
+    const cols = document.createElement("div"), g = document.createElement("div"), d = document.createElement("div");
+    cols.className = "ex-cols"; g.className = "ex-gauche"; d.className = "ex-droite";
+    gauche.forEach((x) => g.appendChild(x)); noeuds.slice(k).forEach((x) => d.appendChild(x));
+    cols.append(g, d); b.appendChild(cols);
+  }
+  function corps(it) {
     const card = cardOf(it); if (!card) return;
     const b = $(".ex-body", card);
     const fig = it.fig ? (typeof it.fig === "function" ? it.fig() : it.fig) : "";

@@ -243,16 +243,16 @@ p{margin:0}
 .nav.fade-l.fade-r{-webkit-mask-image:linear-gradient(90deg, transparent, #000 56px, #000 calc(100% - 56px), transparent); mask-image:linear-gradient(90deg, transparent, #000 56px, #000 calc(100% - 56px), transparent)}
 .nav::-webkit-scrollbar{display:none}
 .nav a{white-space:nowrap; text-decoration:none; color:var(--ink-soft); font-weight:600; font-size:14px; padding:7px 9px; border-radius:99px}
-.nav a:hover, .nav a.on{color:var(--ink); background:var(--note-soft)}
+.nav a.on{color:var(--ink); background:var(--note-soft)} @media (hover:hover) and (pointer:fine){ .nav a:hover{color:var(--ink); background:var(--note-soft)} }
 @media (max-width: 1480px) and (min-width: 721px){ .nav a{padding:7px 7px} }
 @media (max-width: 1400px) and (min-width: 721px){ .nav a, .nav-drop{padding:6px 6px; font-size:13px} .chat-btn{padding:6px 12px 6px 9px; font-size:13px} .top .wrap{gap:6px} .top .theme-btn{width:34px; height:34px} }
 .nav-drop{flex:none; display:inline-flex; align-items:center; gap:5px; border:0; background:transparent; font:600 14px var(--f-body); color:var(--ink-soft); padding:7px 9px; border-radius:99px; cursor:pointer; white-space:nowrap}
-.nav-drop:hover, .nav-drop.on, .nav-drop[aria-expanded="true"]{color:var(--ink); background:var(--note-soft)}
+.nav-drop.on, .nav-drop[aria-expanded="true"]{color:var(--ink); background:var(--note-soft)} @media (hover:hover) and (pointer:fine){ .nav-drop:hover{color:var(--ink); background:var(--note-soft)} }
 .nav-drop svg{transition:transform .2s}
 .nav-drop[aria-expanded="true"] svg{transform:rotate(180deg)}
 .nav-menu{position:absolute; z-index:60; width:min(320px, calc(100vw - 24px)); background:var(--card); border:1px solid var(--line); border-radius:14px; padding:6px; box-shadow:0 14px 34px rgba(0,0,0,.14)}
 .nav-menu a{display:flex; flex-direction:column; gap:2px; padding:10px 12px; border-radius:10px; text-decoration:none; color:var(--ink)}
-.nav-menu a:hover, .nav-menu a:focus-visible, .nav-menu a.on{background:var(--note-soft)}
+.nav-menu a:focus-visible, .nav-menu a.on{background:var(--note-soft)} @media (hover:hover) and (pointer:fine){ .nav-menu a:hover{background:var(--note-soft)} }
 .nav-menu b{font-size:14.5px}
 .nav-menu small{font-size:12.5px; color:var(--ink-soft); line-height:1.35}
 .menu-btn{display:none; flex:none; align-items:center; gap:6px; border:1px solid var(--line); background:transparent; color:var(--ink); border-radius:99px; height:32px; padding:0 11px 0 9px; font:700 12.5px var(--f-body); cursor:pointer}
@@ -277,11 +277,11 @@ p{margin:0}
 .mnav-foot a{color:var(--ink-soft)}
 html.mnav-open{overflow:hidden}
 .chat-btn{position:relative; flex:none; display:inline-flex; align-items:center; gap:7px; padding:7px 14px 7px 11px; border-radius:var(--r-btn); background:var(--ink); color:var(--paper); font:700 14px var(--f-body); text-decoration:none; white-space:nowrap; transition:transform .15s, filter .15s}
-.chat-btn:hover{filter:brightness(1.1); transform:translateY(-1px)}
+@media (hover:hover) and (pointer:fine){ .chat-btn:hover{filter:brightness(1.1); transform:translateY(-1px)} }
 .chat-btn.on{box-shadow:0 0 0 2px var(--paper), 0 0 0 4px var(--note)}
 /* Version hébergée : ŒconoChat n’y répond pas, le bouton passe en secondaire */
 .hors-claude .chat-btn{background:transparent; color:var(--ink); box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--ink) 35%, transparent)}
-.hors-claude .chat-btn:hover{filter:none; background:var(--note-soft)}
+@media (hover:hover) and (pointer:fine){ .hors-claude .chat-btn:hover{filter:none; background:var(--note-soft)} }
 .fam-intro{display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap:14px; margin:0 0 8px}
 .fam-intro > div{background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:16px 18px}
 .fam-intro b{font:400 22px/1.2 var(--f-display); color:var(--ink)}
@@ -299,10 +299,12 @@ html.mnav-open{overflow:hidden}
 .fam-chips .chip{text-decoration:none}
 .fam-more{margin-top:26px; font-size:15px; color:var(--ink-soft)}
 .fam-link{display:inline-block; margin:-8px 0 22px; font-size:14.5px; font-weight:700; color:var(--note)}
+.fam-link + .fam-link{margin-left:28px}
+@media (max-width:720px){ .fam-link + .fam-link{display:block; margin:-12px 0 22px} }
 .test-cta{text-decoration:none; color:inherit; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 20px; margin:0 0 22px; padding:16px 20px; border:1px solid var(--line); border-left:4px solid var(--gold); border-radius:0 var(--r) var(--r) 0; background:var(--card)}
 .test-cta b{display:block; font:400 24px/1.15 var(--f-display); color:var(--ink)}
 .test-cta > span > span{font-size:14.5px; color:var(--ink-soft)}
-.test-cta:hover b{color:var(--note)}
+@media (hover:hover) and (pointer:fine){ .test-cta:hover b{color:var(--note)} }
 @media (max-width: 1210px) and (min-width: 721px){ .nav a, .nav-drop{padding:5px 4px; font-size:12.5px} .top .brand{--lh:23px} .chat-btn{padding:5px 10px 5px 8px; font-size:12.5px; gap:5px} .top .wrap{gap:5px} .top .theme-btn{width:32px; height:32px} }
 .theme-btn{border:1px solid var(--line); background:transparent; border-radius:99px; width:36px; height:36px; cursor:pointer; flex:none; display:grid; place-items:center}
 
@@ -315,7 +317,7 @@ html.mnav-open{overflow:hidden}
 .profils{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:18px}
 .profils-l{font-size:14px; color:var(--ink-soft); margin-right:2px}
 .profils button{font:600 14px var(--f-body); padding:8px 14px; min-height:40px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--ink); cursor:pointer}
-.profils button:hover, .profils button[aria-pressed="true"]{border-color:var(--note); color:var(--note)}
+.profils button[aria-pressed="true"]{border-color:var(--note); color:var(--note)} @media (hover:hover) and (pointer:fine){ .profils button:hover{border-color:var(--note); color:var(--note)} }
 .foot-lic{font-size:13px; margin-top:12px; opacity:.85}
 .profils-test{font-size:14px; color:var(--note); margin-left:4px}
 .pos-theme{font:600 11px/1.2 var(--f-engr); letter-spacing:.12em; text-transform:uppercase; color:var(--gold)}
@@ -330,7 +332,7 @@ html.mnav-open{overflow:hidden}
 .pos-note, .pos-avant{font-size:14.5px; color:var(--ink-soft)}
 .plan-top{display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap:10px; margin:0 0 22px}
 .plan-top a{display:flex; flex-direction:column; gap:4px; padding:14px 16px; border-radius:var(--r); border:1px solid var(--line); background:var(--card); text-decoration:none; color:var(--ink)}
-.plan-top a:hover, .plan-top a:focus-visible{border-color:var(--note)}
+.plan-top a:focus-visible{border-color:var(--note)} @media (hover:hover) and (pointer:fine){ .plan-top a:hover{border-color:var(--note)} }
 .plan-top small{font:600 11px/1 var(--f-engr); letter-spacing:.14em; text-transform:uppercase; color:var(--gold)}
 .plan-top b{font:400 22px/1.1 var(--f-display)}
 .plan-top span{font-size:14px; color:var(--ink-soft)}
@@ -353,7 +355,7 @@ html.mnav-open{overflow:hidden}
 .pg-nom{display:block; font-size:14px; margin:6px 0 10px} .pg-nom input{margin-left:6px; padding:5px 8px; border:1px solid var(--line); border-radius:6px; background:var(--paper); color:var(--ink)}
 .pg-msg{font-size:14px; color:var(--note); font-weight:600}
 .btn{display:inline-flex; align-items:center; gap:8px; border:1px solid var(--ink); background:var(--ink); color:var(--paper); padding:12px 20px; border-radius:var(--r-btn); font-weight:700; font-size:15px; cursor:pointer; text-decoration:none; transition:transform .15s}
-.btn:hover{transform:translateY(-1px)}
+@media (hover:hover) and (pointer:fine){ .btn:hover{transform:translateY(-1px)} }
 .btn.ghost{background:transparent; color:var(--ink); border-color:color-mix(in srgb, var(--ink) 35%, transparent)}
 /* Rôles des couleurs (audit-annexes/design/DESIGN.md) : bouton principal à l’encre, vert pour les liens et l’état actif, or pour l’identité seulement */
 .btn:focus-visible, .chat-btn:focus-visible{outline:2px solid var(--gold); outline-offset:2px}
@@ -384,7 +386,7 @@ html.mnav-open{overflow:hidden}
 /* Bande défilante de citations */
 .ticker{border-block:1px solid var(--line); background:var(--paper-2); overflow:hidden; position:relative}
 .ticker-track{display:flex; gap:56px; width:max-content; padding-block:14px; animation:tick 320s linear infinite}
-.ticker:hover .ticker-track, .ticker.paused .ticker-track{animation-play-state:paused}
+.ticker.paused .ticker-track{animation-play-state:paused} @media (hover:hover) and (pointer:fine){ .ticker:hover .ticker-track{animation-play-state:paused} }
 .ticker-pause{position:absolute; right:max(8px, env(safe-area-inset-right,0px)); top:50%; transform:translateY(-50%); width:44px; height:44px; border-radius:99px; border:1px solid var(--line); background:var(--paper-2); color:var(--ink); font:600 13px/1 var(--f-body); cursor:pointer; box-shadow:-14px 0 14px var(--paper-2)}
 .ticker-item{white-space:nowrap; font:500 16px/1.4 var(--f-body); color:var(--ink); letter-spacing:.005em}
 .ticker-item b{font:600 11px/1 var(--f-engr); font-style:normal; letter-spacing:.16em; color:var(--gold); margin-left:12px}
@@ -436,10 +438,10 @@ body[data-view="concepts"] [data-view="concepts"], body[data-view="concept"] [da
 .readstats{margin-top:14px; font-size:13px; color:var(--ink-soft)}
 .toc{margin:0; padding-left:20px; display:grid; gap:6px; font-size:14px; line-height:1.4}
 .toc a{color:var(--ink); text-decoration:none}
-.toc a:hover{color:var(--note); text-decoration:underline}
+@media (hover:hover) and (pointer:fine){ .toc a:hover{color:var(--note); text-decoration:underline} }
 .cchips{display:flex; flex-wrap:wrap; gap:6px}
 .cchips a{font-size:13px; font-weight:600; padding:5px 11px; border-radius:99px; border:1px solid var(--line); background:var(--card); color:var(--ink); text-decoration:none}
-.cchips a:hover{border-color:var(--gold)}
+@media (hover:hover) and (pointer:fine){ .cchips a:hover{border-color:var(--gold)} }
 .cchips.big a{font-size:14px; padding:8px 14px}
 .example{margin:22px 0; padding:16px 20px; border-radius:10px; background:var(--paper-2); border-left:3px solid var(--gold); font-size:16px}
 .example span{display:block; font:600 11px/1 var(--f-engr); letter-spacing:.16em; text-transform:uppercase; color:var(--gold); margin-bottom:8px}
@@ -452,7 +454,7 @@ section.block[id]{scroll-margin-top:64px}
 .cgroup h3{font-size:28px; margin-bottom:14px}
 .cgrid{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:10px}
 .ccard{display:flex; flex-direction:column; gap:8px; padding:16px 18px; border-radius:var(--r); border:1px solid var(--line); background:var(--card); color:var(--ink); text-decoration:none}
-.ccard:hover{border-color:var(--gold)}
+@media (hover:hover) and (pointer:fine){ .ccard:hover{border-color:var(--gold)} }
 .ccard b{font:400 21px/1.15 var(--f-display)}
 .ccard p{font-size:13.5px; color:var(--ink-soft); line-height:1.5}
 .ccard .faces{display:flex; margin-top:auto}
@@ -465,7 +467,7 @@ section.block[id]{scroll-margin-top:64px}
 .search-out{max-height:60vh; overflow-y:auto; padding:8px 12px 14px}
 .sgroup h4{margin:12px 4px 6px; font:600 11px/1 var(--f-engr); letter-spacing:.16em; text-transform:uppercase; color:var(--gold)}
 .sres{display:flex; gap:10px; align-items:center; padding:9px 10px; border-radius:8px; text-decoration:none; color:var(--ink)}
-.sres:hover, .sres:focus{background:var(--note-soft); outline:none}
+.sres:focus{background:var(--note-soft); outline:none} @media (hover:hover) and (pointer:fine){ .sres:hover{background:var(--note-soft); outline:none} }
 .sres img{width:30px; height:30px; flex:none}
 .sres b{display:block; font-weight:600; font-size:15px}
 .sres small{display:block; font-size:12.5px; color:var(--ink-soft); line-height:1.4}
@@ -485,7 +487,7 @@ section.block[id]{scroll-margin-top:64px}
 .quizq .qq{margin:0 0 10px}
 .qopts{display:grid; gap:6px}
 .qopt{text-align:left; border:1px solid var(--line); background:transparent; border-radius:8px; padding:10px 12px; font-size:15px; cursor:pointer}
-.qopt:hover:not(:disabled):not([aria-disabled="true"]){background:var(--note-soft); border-color:var(--note)}
+@media (hover:hover) and (pointer:fine){ .qopt:hover:not(:disabled):not([aria-disabled="true"]){background:var(--note-soft); border-color:var(--note)} }
 .qopt:disabled, .qopt[aria-disabled="true"]{cursor:default; opacity:.75}
 /* Juste ou faux se lit aussi sans les couleurs, et s’entend avec un lecteur d’écran */
 .qopt.right::before{content:"✓ "; content:"✓ " / "Bonne réponse : "; font-weight:700; color:var(--note)}
@@ -514,7 +516,7 @@ table.positions td:last-child{color:var(--ink-soft); width:26%}
 .oec-bar span{color:var(--ink-soft)}
 .oec-bar .oec-count{font-weight:700; color:var(--ink)}
 .oec-editing .oec-editable{outline:1px dashed color-mix(in srgb, var(--gold) 55%, transparent); outline-offset:3px; border-radius:3px; cursor:text}
-.oec-editing .oec-editable:hover{background:color-mix(in srgb, var(--gold) 8%, transparent)}
+@media (hover:hover) and (pointer:fine){ .oec-editing .oec-editable:hover{background:color-mix(in srgb, var(--gold) 8%, transparent)} }
 .oec-editing .oec-editable:focus{outline:2px solid var(--gold); background:color-mix(in srgb, var(--gold) 10%, transparent)}
 .oec-editing .oec-modifie{box-shadow:inset 3px 0 0 var(--note)}
 .oec-toast{position:fixed; left:50%; bottom:18px; transform:translate(-50%, 20px); z-index:61; padding:10px 16px; border-radius:99px; background:var(--ink); color:var(--paper); font:600 14px var(--f-body); opacity:0; pointer-events:none; transition:opacity .2s, transform .2s}
@@ -656,7 +658,7 @@ body.oec-loading .top::after{content:""; position:absolute; left:0; bottom:-1px;
 .ex-wait{padding:24px 0; color:var(--ink-soft)}
 .ex-lien{margin-left:auto; border:1px solid var(--line); background:transparent; color:var(--ink-soft); border-radius:99px; padding:3px 10px; font:600 12px var(--f-body); cursor:pointer}
 .ex-intro .ex-lien, .fiche-obj .ex-lien{margin-left:6px; vertical-align:middle}
-.ex-lien:hover{color:var(--ink); border-color:var(--ink-soft)}
+@media (hover:hover) and (pointer:fine){ .ex-lien:hover{color:var(--ink); border-color:var(--ink-soft)} }
 .lien-manuel{display:block; width:100%; margin-top:6px; padding:6px 8px; border:1px solid var(--gold); border-radius:6px; font:12px var(--f-mono); background:var(--paper); color:var(--ink)}
 .ex-card.ex-cible{box-shadow:0 0 0 3px var(--gold)}
 .ex-imprimer{margin:6px 0 0; font-size:14px}
@@ -713,7 +715,7 @@ main, footer{zoom:var(--oec-zoom, 1)}
 .skip-link{position:absolute; left:12px; top:-60px; z-index:100; padding:10px 16px; border-radius:8px; background:var(--ink); color:var(--paper); font-weight:700; text-decoration:none}
 .skip-link:focus{top:10px}
 .home-search{display:flex; align-items:center; gap:10px; width:100%; max-width:520px; margin-top:16px; padding:12px 16px; border:1px solid var(--line); border-radius:99px; background:var(--card); color:var(--ink-soft); font:500 15px var(--f-body); text-align:left; cursor:text}
-.home-search:hover{border-color:var(--ink-soft)}
+@media (hover:hover) and (pointer:fine){ .home-search:hover{border-color:var(--ink-soft)} }
 .home-search span{flex:1}
 .home-search kbd{font:600 12px var(--f-mono); padding:2px 7px; border:1px solid var(--line); border-radius:5px}
 @media (max-width: 720px){ .home-search kbd{display:none} }
@@ -737,7 +739,7 @@ main, footer{zoom:var(--oec-zoom, 1)}
 .bloc[open]{border-color:color-mix(in srgb, var(--gold) 50%, var(--line))}
 .bloc summary{list-style:none; display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:14px; align-items:center; padding:14px 18px; cursor:pointer}
 .bloc summary::-webkit-details-marker{display:none}
-.bloc summary:hover{background:var(--note-soft)}
+@media (hover:hover) and (pointer:fine){ .bloc summary:hover{background:var(--note-soft)} }
 .bnum{font:600 13px/1 var(--f-mono); color:var(--gold)}
 .btxt b{display:block; font:400 22px/1.15 var(--f-display)}
 .btxt small{display:block; margin-top:4px; font-size:13px; color:var(--ink-soft); line-height:1.4}
@@ -757,7 +759,7 @@ main, footer{zoom:var(--oec-zoom, 1)}
 .tuto-banner p{font-size:14px; opacity:.8; margin-top:4px}
 .tuto-banner .go{font-weight:700; white-space:nowrap}
 .ens-banner{display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:18px; align-items:center; margin-top:28px; padding:18px 22px; border-radius:var(--r); border:1.5px solid var(--gold); background:var(--card); color:var(--ink); text-decoration:none}
-.ens-banner:hover{background:var(--note-soft)}
+@media (hover:hover) and (pointer:fine){ .ens-banner:hover{background:var(--note-soft)} }
 .ens-head{max-width:760px; margin-bottom:22px}
 .ens-head h1{margin:10px 0 16px}
 .ens-intro{font-size:18px; line-height:1.65; color:var(--ink-soft); max-width:62ch; margin:0}
@@ -769,13 +771,13 @@ main, footer{zoom:var(--oec-zoom, 1)}
 @media (max-width: 720px){ .ens-banner{grid-template-columns:auto minmax(0,1fr); padding:16px} .ens-banner .go{grid-column:1 / -1; min-height:44px; display:flex; align-items:center} }
 @media (max-width: 380px){ .ens-banner{grid-template-columns:minmax(0,1fr)} .ens-banner .ens-ico{width:40px; height:40px} }
 .ens-link{flex:none; display:inline-flex; align-items:center; padding:6px 12px; border:1.5px solid var(--gold); border-radius:99px; color:var(--ink); font:700 13.5px var(--f-body); text-decoration:none; white-space:nowrap}
-.ens-link:hover, .ens-link.on{background:var(--note-soft); color:var(--note)}
+.ens-link.on{background:var(--note-soft); color:var(--note)} @media (hover:hover) and (pointer:fine){ .ens-link:hover{background:var(--note-soft); color:var(--note)} }
 @media (max-width: 1210px) and (min-width: 721px){ .ens-link{padding:5px 9px; font-size:12.5px} }
 /* de 721 à 1080 px, ŒconoChat se réduit à son icône pour laisser la place à toutes les rubriques et à « Enseigner » */
 @media (max-width: 1080px) and (min-width: 721px){ .chat-btn span{display:none} .chat-btn{padding:6px 9px} }
 /* de 721 à 1000 px (téléphone en paysage, tablette, petite fenêtre) : les rubriques passent dans le menu, comme sur téléphone,
    pour qu’aucune ne soit cachée hors de la barre. « Enseigner » et ŒconoChat restent dans l’en-tête. */
-@media (min-width: 721px) and (max-width: 1000px){ .top .nav, .nav-menu, .top #sizeBtn, .top #themeBtn{display:none!important} .menu-btn{display:inline-flex; height:44px} .top .brand{flex:1; min-width:0} .chat-btn, .ens-link{min-height:44px} .top .theme-btn{width:44px; height:44px} }
+@media (min-width: 721px) and (max-width: 1023px){ .top .nav, .nav-menu, .top #sizeBtn, .top #themeBtn{display:none!important} .menu-btn{display:inline-flex; height:44px} .top .brand{flex:1; min-width:0} .chat-btn, .ens-link{min-height:44px} .top .theme-btn{width:44px; height:44px} }
 @media (max-width: 720px){ .ens-link{display:none} }
 .tuto-layout{display:grid; grid-template-columns:300px minmax(0,1fr); gap:22px; align-items:start}
 .tuto-side{display:flex; flex-direction:column; gap:18px; position:sticky; top:calc(env(safe-area-inset-top,0px) + 76px); min-width:0}
@@ -783,7 +785,7 @@ main, footer{zoom:var(--oec-zoom, 1)}
 .tpick-grid{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:6px; max-height:330px; overflow-y:auto; padding:2px}
 .tpick{display:flex; flex-direction:column; align-items:center; gap:4px; padding:6px 2px; border:1px solid transparent; border-radius:8px; background:transparent; cursor:pointer; font-size:11px; font-weight:600; color:var(--ink-soft); min-width:0}
 .tpick span{max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
-.tpick:hover{background:var(--note-soft)}
+@media (hover:hover) and (pointer:fine){ .tpick:hover{background:var(--note-soft)} }
 .tpick.on{border-color:var(--ink); color:var(--ink); background:var(--card)}
 .tmode{display:flex; flex-direction:column; gap:6px; font-size:14px}
 .tmode label{display:flex; gap:8px; align-items:center; cursor:pointer}
@@ -839,7 +841,7 @@ main, footer{zoom:var(--oec-zoom, 1)}
 .plan .door{padding:18px}
 .plan .door b{font-size:24px}
 .door{display:flex; flex-direction:column; gap:10px; padding:22px; border-radius:var(--r); border:1px solid var(--line); background:var(--card); text-decoration:none; color:var(--ink); transition:transform .2s, border-color .2s}
-.door:hover{transform:translateY(-3px); border-color:var(--note)}
+@media (hover:hover) and (pointer:fine){ .door:hover{transform:translateY(-3px); border-color:var(--note)} }
 .door .k{font:600 11px/1 var(--f-engr); letter-spacing:.18em; text-transform:uppercase; color:var(--gold)}
 .door b{font:400 28px/1.05 var(--f-display)}
 .door p{font-size:14px; color:var(--ink-soft); line-height:1.5}
@@ -848,7 +850,7 @@ main, footer{zoom:var(--oec-zoom, 1)}
 .more{font-weight:700; font-size:14px; text-decoration:none}
 .qgrid{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px}
 .qcard{display:flex; flex-direction:column; gap:10px; padding:20px; border-radius:var(--r); border:1px solid var(--line); background:var(--card); text-decoration:none; color:var(--ink)}
-.qcard:hover{border-color:var(--ink-soft)}
+@media (hover:hover) and (pointer:fine){ .qcard:hover{border-color:var(--ink-soft)} }
 .qcard .k{font:600 11px/1 var(--f-engr); letter-spacing:.16em; text-transform:uppercase; color:var(--gold)}
 .qcard b{font:400 24px/1.12 var(--f-display)}
 .qcard p{font-size:14px; color:var(--ink-soft); line-height:1.5}
@@ -876,7 +878,7 @@ dfn{font-style:normal; border-bottom:1.5px dotted var(--gold); cursor:help}
 .aside h4{margin:0 0 10px; font:600 11px/1 var(--f-engr); letter-spacing:.18em; text-transform:uppercase; color:var(--gold)}
 .aside .stack{display:flex; flex-direction:column; gap:8px}
 .next-card{display:flex; gap:12px; align-items:center; padding:12px 14px; border:1px solid var(--line); border-radius:10px; background:var(--card); text-decoration:none; color:var(--ink); font-size:14px; line-height:1.35}
-.next-card:hover{border-color:var(--note)}
+@media (hover:hover) and (pointer:fine){ .next-card:hover{border-color:var(--note)} }
 .next-card small{display:block; color:var(--ink-soft); font-size:12px}
 .next-card .ico{width:40px; height:40px; flex:none; border-radius:var(--r-btn); display:grid; place-items:center; background:var(--note-soft); color:var(--note); font:700 12px/1 var(--f-mono)}
 /* Icônes du site (audit-annexes/design/icones) : trait à la couleur du texte, un détail en or (--gic) */
@@ -927,7 +929,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus{outline:none}
 .tl-controls{display:flex; gap:10px; align-items:center; margin-bottom:14px; flex-wrap:wrap}
 .tl-era-legend{display:flex; gap:6px; flex-wrap:wrap; margin-left:auto}
 .tl-era-legend button{border:1px solid var(--line); background:transparent; border-radius:99px; padding:5px 11px; font-size:12px; font-weight:600; cursor:pointer; color:var(--ink-soft)}
-.tl-era-legend button:hover{color:var(--ink); border-color:var(--ink-soft)}
+@media (hover:hover) and (pointer:fine){ .tl-era-legend button:hover{color:var(--ink); border-color:var(--ink-soft)} }
 .tl-scroller{overflow-x:auto; border-radius:var(--r); background:var(--card); border:1px solid var(--line); cursor:grab; scrollbar-width:thin; overscroll-behavior-x:contain}
 .tl-scroller.drag{cursor:grabbing; user-select:none}
 .tl-track{position:relative; height:250px}
@@ -939,8 +941,8 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus{outline:none}
 .tl-ev .ttl{display:block; font-size:12.5px; line-height:1.25; font-weight:600; margin-top:8px; height:48px; overflow:hidden; color:var(--ink)}
 .tl-ev .dot{position:absolute; left:50%; top:98px; width:14px; height:14px; margin-left:-7px; border-radius:50%; background:var(--paper); border:2px solid var(--note); transition:transform .2s}
 .tl-ev.crisis .dot{border-color:var(--serial); border-radius:2px; transform:rotate(45deg)}
-.tl-ev:hover .dot, .tl-ev.on .dot{transform:scale(1.4); background:var(--note)}
-.tl-ev.crisis:hover .dot, .tl-ev.crisis.on .dot{transform:rotate(45deg) scale(1.4); background:var(--serial)}
+.tl-ev.on .dot{transform:scale(1.4); background:var(--note)} @media (hover:hover) and (pointer:fine){ .tl-ev:hover .dot{transform:scale(1.4); background:var(--note)} }
+.tl-ev.crisis.on .dot{transform:rotate(45deg) scale(1.4); background:var(--serial)} @media (hover:hover) and (pointer:fine){ .tl-ev.crisis:hover .dot{transform:rotate(45deg) scale(1.4); background:var(--serial)} }
 .tl-ev .stem{position:absolute; left:50%; top:76px; width:1px; height:22px; background:var(--line)}
 .tl-ev.on .ttl{color:var(--note)}
 .tl-detail{display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:28px; align-items:center; margin-top:18px; padding:26px; border-radius:var(--r); border:1px solid var(--line); background:var(--card)}
@@ -957,7 +959,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus{outline:none}
 .search{margin-left:auto; border:1px solid var(--line); background:var(--card); border-radius:99px; padding:8px 14px; min-width:0; width:220px; color:var(--ink); font:inherit; font-size:14px}
 .grid-eco{display:grid; grid-template-columns:repeat(auto-fill, minmax(200px,1fr)); gap:14px}
 .eco{background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:18px; text-align:left; cursor:pointer; display:flex; flex-direction:column; gap:10px; transition:transform .2s, border-color .2s}
-.eco:hover{transform:translateY(-3px); border-color:var(--sc)}
+@media (hover:hover) and (pointer:fine){ .eco:hover{transform:translateY(-3px); border-color:var(--sc)} }
 .eco img{width:84px; height:84px}
 .eco .n{font:400 23px/1.05 var(--f-display)}
 .eco .v{font:500 12px/1 var(--f-mono); color:var(--ink-soft)}
@@ -1220,7 +1222,7 @@ input[type=range]{width:100%; accent-color:var(--note)}
 .qctx p{margin:0; font-size:15px; line-height:1.55; color:var(--ink-soft)}
 .opts{display:grid; gap:8px}
 .opt{border:1px solid var(--line); background:transparent; border-radius:10px; padding:13px 16px; text-align:left; cursor:pointer; font-size:15px; transition:background .15s}
-.opt:hover{background:var(--note-soft); border-color:var(--note)}
+@media (hover:hover) and (pointer:fine){ .opt:hover{background:var(--note-soft); border-color:var(--note)} }
 .compass{background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:14px}
 .result{display:grid; grid-template-columns:auto minmax(0,1fr); gap:18px; align-items:center}
 .result img{width:110px; height:110px}
@@ -1266,7 +1268,7 @@ footer .brand{--lh:34px}
 .xm-public{margin:0 0 12px; color:var(--ink-soft); font-size:15px; max-width:800px}
 .xm-cartes{display:grid; grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); gap:14px}
 .xm-carte{display:flex; flex-direction:column; gap:6px; padding:18px 20px; border-radius:var(--r); background:var(--card); border:1px solid var(--line); color:inherit; text-decoration:none}
-a.xm-carte:hover, a.xm-carte:focus-visible{border-color:var(--note)}
+a.xm-carte:focus-visible{border-color:var(--note)} @media (hover:hover) and (pointer:fine){ a.xm-carte:hover{border-color:var(--note)} }
 .xm-carte b{font-size:19px; line-height:1.25}
 .xm-carte > span{font-size:14px; color:var(--ink-soft)}
 .xm-carte > .xm-cnum{font:600 11px/1.3 var(--f-engr); letter-spacing:.12em; text-transform:uppercase; color:var(--gold)}
@@ -1327,6 +1329,293 @@ a.xm-carte:hover, a.xm-carte:focus-visible{border-color:var(--note)}
 .ex-tomethode .xm-lien{font-weight:600}
 @media (max-width:760px){.xm-cadre{grid-template-columns:1fr}.xm-ptitre{font-size:19px}.xm-niv h2{font-size:22px}}
 @media print{.xm-timer{display:none !important}}
+
+/* ===== Grand écran, lot 1 : jetons, grille, en-tête et méga-menu (PROPOSITION_GRAND_ECRAN.md) ===== */
+:root{ --w-page:1440px; --gut:24px; --marge:clamp(16px, 4vw, 64px); --mesure:29em; --h-entete:64px;
+  --ombre-flottant:0 14px 34px rgba(0,0,0,.14); --z-entete:50; --z-menu:60; --z-palette:80; --duree:160ms; --courbe:cubic-bezier(.2,.7,.2,1) }
+@media (min-width:1440px){ :root{ --gut:32px } }
+@media (prefers-reduced-motion: reduce){ :root{ --duree:0ms } }
+.g12{display:grid; grid-template-columns:minmax(0,1fr); column-gap:var(--gut)}
+@media (min-width:1024px){
+  .g12{grid-template-columns:repeat(12, minmax(0,1fr))}
+  .g12 > .s2{grid-column:span 2} .g12 > .s3{grid-column:span 3} .g12 > .s4{grid-column:span 4} .g12 > .s5{grid-column:span 5}
+  .g12 > .s6{grid-column:span 6} .g12 > .s7{grid-column:span 7} .g12 > .s8{grid-column:span 8} .g12 > .s12{grid-column:1 / -1}
+}
+.aff{position:relative; flex:none}
+.aff-btn span{font:700 14px/1 var(--f-body)} .aff-btn small{font-size:11px}
+.aff-menu{position:absolute; right:0; top:calc(100% + 10px); z-index:var(--z-menu); min-width:230px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px; box-shadow:var(--ombre-flottant)}
+.aff-menu[hidden]{display:none}
+.aff-t{font:600 11px/1.4 var(--f-engr, var(--f-body)); letter-spacing:.14em; text-transform:uppercase; color:var(--gold); margin:0 0 8px}
+.aff-row{display:flex; align-items:center; gap:8px; font-size:13px; color:var(--ink-soft)} .aff-row > span{flex:1}
+.search-btn span, .search-btn kbd{display:none}
+.mm{position:absolute; left:0; right:0; top:100%; z-index:var(--z-menu); background:var(--card); border-bottom:1px solid var(--line); box-shadow:var(--ombre-flottant)}
+.mm[hidden]{display:none}
+.mm-in{display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:var(--gut); max-width:var(--maxw); margin:0 auto; padding:22px max(16px, env(safe-area-inset-right,0px)) 26px max(16px, env(safe-area-inset-left,0px))}
+.mm .eyebrow{margin:0 0 10px}
+.mm-list{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:4px 16px}
+.mm-list a{display:flex; gap:12px; align-items:flex-start; padding:10px 12px; border-radius:10px; text-decoration:none; color:var(--ink)}
+.mm-ic{display:grid; place-items:center; width:36px; height:36px; border-radius:9px; background:var(--note-soft); color:var(--note); flex:none}
+.mm-list b{display:block; font-size:15px; line-height:1.3} .mm-list small{display:block; font-size:13px; line-height:1.4; color:var(--ink-soft); margin-top:2px}
+.mm-list a.on{background:var(--note-soft); box-shadow:inset 3px 0 0 var(--note)} .mm-list a.on b{font-weight:800}
+.mm-side{border-left:1px solid var(--line); padding-left:var(--gut)}
+.mm-side ul{list-style:none; margin:0 0 14px; padding:0}
+.mm-side li a{display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding:9px 0; border-bottom:1px solid var(--line); color:var(--ink); text-decoration:none; font-weight:600; font-size:14.5px}
+.mm-side small{font:500 12px var(--f-mono, monospace); color:var(--ink-soft); white-space:nowrap}
+.mm-tout{font-weight:700; font-size:14px; color:var(--note)}
+.mm a:focus-visible{outline:2px solid var(--gold); outline-offset:2px}
+@media (hover:hover) and (pointer:fine){ .mm-list a:hover{background:var(--note-soft)} .mm-side li a:hover{color:var(--note)} }
+@media (min-width:1024px){
+  .top .wrap{max-width:var(--maxw); height:var(--h-entete); gap:16px}
+  .top .brand{--lh:28px}
+  .top .nav{flex:1; overflow:visible; gap:2px; -webkit-mask-image:none; mask-image:none}
+  .top .nav a, .top .nav-drop{position:relative; font-size:15px; padding:8px 10px; border-radius:8px; color:var(--ink); background:transparent}
+  .top .nav-drop[aria-expanded="true"]{background:var(--note-soft)}
+  .top .nav a.on::after, .top .nav-drop.on::after{content:""; position:absolute; left:10px; right:10px; bottom:-13px; height:2px; background:var(--gold)}
+  .top .theme-btn{width:40px; height:40px}
+  .top .chat-btn{width:40px; height:40px; padding:0; justify-content:center; background:transparent; color:var(--ink); box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--ink) 35%, transparent)}
+  .top .chat-btn span{display:none}
+  .hors-claude .top .chat-btn{display:none}
+}
+@media (min-width:1024px) and (hover:hover) and (pointer:fine){ .top .nav a:hover, .top .nav-drop:hover{background:var(--note-soft)} .top .chat-btn:hover{filter:none; transform:none; background:var(--note-soft)} }
+@media (min-width:1280px){
+  .top .search-btn{display:flex; align-items:center; gap:10px; width:224px; height:40px; padding:0 8px 0 12px; border-radius:var(--r-btn); background:var(--card); color:var(--ink-soft); font:500 14px var(--f-body)}
+  .top .search-btn span{display:block; flex:1; text-align:left}
+  .top .search-btn kbd{display:inline-block; align-self:center; height:auto; font:500 11px/1 var(--f-mono, monospace); padding:4px 6px; border:1px solid var(--line); border-bottom-width:2px; border-radius:5px; color:var(--ink-soft); background:var(--paper)}
+}
+@media (max-width:1023px){ .top .aff, .mm{display:none!important} }
+
+body[data-view="decouvrir"] [data-view="decouvrir"], body[data-view="comprendre"] [data-view="comprendre"], body[data-view="debattre"] [data-view="debattre"], body[data-view="s-entrainer"] [data-view="s-entrainer"], body[data-view="genealogie"] [data-view="genealogie"]{display:block}
+/* ===== Grand écran, lot 2 : pages d’entrée, fil d’Ariane, précédent et suivant, retour en haut, plan du pied de page ===== */
+.fil-bar{padding-top:18px}
+.fil{display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px; list-style:none; margin:0; padding:0; font-size:13.5px; color:var(--ink-soft)}
+.fil li{display:flex; align-items:center; gap:8px}
+.fil li + li::before{content:"›"; color:var(--ink-soft)}
+.fil a{color:var(--ink-soft); text-underline-offset:3px}
+.fil [aria-current]{color:var(--ink)}
+.fil-bar + .block, .fil-bar + * + .block{padding-top:18px}
+@media (max-width:1023px){
+  .fil li{display:none} .fil li.parent{display:flex} .fil li.parent::before{content:none}
+  .fil li.parent a{display:inline-flex; align-items:center; min-height:44px; text-decoration:none; font-weight:600}
+  .fil li.parent a::before{content:"‹"; margin-right:6px; font-size:18px}
+}
+.entree-g{display:grid; gap:var(--gut); margin-top:8px}
+.entree .mm-list{grid-template-columns:minmax(0,1fr)}
+.entree .mm-list a{background:var(--card); border:1px solid var(--line); padding:14px 16px}
+.entree .mm-side{border-left:0; padding-left:0}
+@media (min-width:720px){ .entree .mm-list{grid-template-columns:repeat(2, minmax(0,1fr))} }
+@media (min-width:1024px){ .entree-g{grid-template-columns:minmax(0,2fr) minmax(0,1fr)} .entree .mm-side{border-left:1px solid var(--line); padding-left:var(--gut)} }
+@media (pointer:coarse){ .entree .mm-side li a{min-height:44px} }
+.pager kbd.racc{font:500 10px/1 var(--f-mono, monospace); padding:2px 5px; margin-left:4px; border:1px solid var(--line); border-bottom-width:2px; border-radius:4px; text-transform:none; letter-spacing:0}
+@media (pointer:coarse){ .pager kbd.racc{display:none} }
+html.sans-racc .pager kbd.racc{display:none}
+.aff-racc{display:flex; align-items:center; gap:8px; font-size:13px; color:var(--ink); margin:0 0 10px; cursor:pointer}
+.aff-racc input{accent-color:var(--note); margin:0}
+.haut-btn{position:fixed; z-index:40; right:calc(16px + env(safe-area-inset-right, 0px)); bottom:calc(16px + env(safe-area-inset-bottom, 0px)); width:44px; height:44px; border-radius:50%; border:1px solid var(--line); background:var(--card); color:var(--ink); display:grid; place-items:center; box-shadow:var(--ombre-flottant); cursor:pointer; opacity:0; visibility:hidden; transition:opacity var(--duree) var(--courbe)}
+.haut-btn.vu{opacity:1; visibility:visible}
+.haut-btn:focus-visible{outline:2px solid var(--gold); outline-offset:2px}
+.pied-plan{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:28px var(--gut); max-width:var(--maxw); margin:0 auto; padding:40px max(16px, env(safe-area-inset-right, 0px)) 8px max(16px, env(safe-area-inset-left, 0px)); border-bottom:1px solid var(--line)}
+.pied-t{font:600 11px/1.4 var(--f-engr, var(--f-body)); letter-spacing:.14em; text-transform:uppercase; color:var(--gold); margin:0 0 10px}
+.pied-plan ul{list-style:none; margin:0 0 24px; padding:0}
+.pied-plan li{margin:6px 0}
+.pied-plan a{color:var(--ink); text-decoration:none; font-size:14px}
+@media (pointer:coarse){ .pied-plan li{margin:0} .pied-plan a{display:inline-flex; align-items:center; min-height:44px} }
+@media (min-width:1024px){ .pied-plan{grid-template-columns:repeat(6, minmax(0,1fr))} }
+@media (hover:hover) and (pointer:fine){ .pied-plan a:hover{color:var(--note)} .haut-btn:hover{background:var(--note-soft)} }
+footer{padding-bottom:56px}
+@media print{ .haut-btn, .fil-bar, .pied-plan{display:none!important} }
+/* ---------- Grand écran, lot 3 : notice et portrait ---------- */
+.theme-nav{display:none}
+.theme-list h4{margin:0 0 6px; font:600 11px/1 var(--f-engr); letter-spacing:.18em; text-transform:uppercase; color:var(--gold)}
+.theme-titre{margin:0 0 10px; font:400 20px/1.2 var(--f-display); color:var(--ink)}
+.theme-list ol{list-style:none; margin:0; padding:0; display:grid; gap:2px; font-size:14px; line-height:1.35}
+.theme-list a{display:block; padding:6px 10px; border-radius:8px; color:var(--ink-soft); text-decoration:none; border-left:2px solid transparent}
+.theme-list a[aria-current="page"]{color:var(--ink); font-weight:600; background:var(--note-soft); border-left-color:var(--note)}
+@media (hover:hover) and (pointer:fine){ .theme-list a:hover{color:var(--ink); background:var(--paper-2)} }
+.toc-mobile{margin:22px 0 0; border:1px solid var(--line); border-radius:var(--r); padding:0 14px; background:var(--paper-2)}
+.toc-mobile summary{min-height:44px; display:flex; align-items:center; cursor:pointer; font:600 12px/1 var(--f-engr); letter-spacing:.14em; text-transform:uppercase; color:var(--gold)}
+.toc-mobile .toc{padding:0 0 14px 20px}
+.toc a.on{color:var(--note); font-weight:600}
+@media (max-width:1023px){ .aside .toc-bloc{display:none} }
+@media (min-width:1024px){
+  .toc-mobile{display:none}
+  #cpage .prose, #ecopage .prose{max-width:none}
+  #cpage .prose :is(p, ul, ol, h3, h4, blockquote, dl), #ecopage .prose :is(p, ul, ol, h3, h4, blockquote, dl){max-width:28em}
+  .theme-nav{display:block; position:relative; margin:0 0 14px}
+  .theme-menu-btn{min-height:44px; padding:0 14px; border:1px solid var(--line); border-radius:var(--r-btn); background:var(--paper-2); color:var(--ink); font:600 14px/1 var(--f-body); cursor:pointer}
+  .theme-nav.ouvert .theme-menu-btn{border-color:var(--note)}
+  .theme-list{display:none; position:absolute; z-index:30; top:calc(100% + 6px); left:0; width:min(360px, 90vw); max-height:60vh; overflow:auto; padding:14px 12px; background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:0 18px 40px rgba(0,0,0,.28)}
+  .theme-nav.ouvert .theme-list{display:block}
+}
+@media (min-width:1280px){
+  #cpageInner, #ecopageInner{max-width:var(--maxw); display:grid; grid-template-columns:minmax(0,3fr) minmax(0,6fr) minmax(0,3fr); column-gap:var(--gut); align-items:start}
+  #cpageInner > *, #ecopageInner > *{grid-column:2 / 4; min-width:0}
+  #cpageInner > .theme-nav, #ecopageInner > .theme-nav{grid-column:1; grid-row:1 / span 12; position:sticky; top:calc(var(--h-entete) + 24px); max-height:calc(100vh - var(--h-entete) - 48px); overflow:auto; margin:0; padding-right:8px}
+  .theme-menu-btn{display:none}
+  .theme-list{display:block; position:static; width:auto; max-height:none; overflow:visible; padding:0; background:none; border:0; box-shadow:none}
+  #cpageInner .article-layout, #ecopageInner .article-layout{display:contents}
+  #cpageInner .prose, #ecopageInner .prose{grid-column:2; margin-top:40px}
+  #cpageInner .aside, #ecopageInner .aside{grid-column:3; margin-top:40px}
+  #ecopageInner .eco-hero{gap:24px}
+  #ecopageInner .eco-hero img{width:120px; height:120px}
+}
+@media print{ .theme-nav, .toc-mobile{display:none !important} }
+/* ---------- Grand écran, lot 4 : listes (Économistes, Notions, Exercices) ---------- */
+.ccard p, .eco .d{display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+.md-apercu{display:none}
+.filtre-tri{display:none}
+@media (max-width:1023px){
+  .filtre-btn{min-height:44px; padding:0 16px; border:1px solid var(--line); border-radius:var(--r-btn); background:var(--paper-2); color:var(--ink); font:600 14px/1 var(--f-body); cursor:pointer}
+  .filtre-btn::after{content:" ▾"}
+  .filters.ouvert .filtre-btn{border-color:var(--note)}
+  .filtre-chips{display:none; width:100%; flex-wrap:wrap; gap:8px}
+  .filters.ouvert .filtre-chips{display:flex}
+  .filtre-chips .chip{min-height:44px}
+}
+@media (min-width:1024px){
+  .filtre-btn{display:none}
+  .md{display:grid; grid-template-columns:minmax(0,3fr) minmax(0,5fr) minmax(0,4fr); column-gap:var(--gut); align-items:start}
+  .md > .filters{position:sticky; top:calc(var(--h-entete) + 24px); max-height:calc(100vh - var(--h-entete) - 48px); overflow:auto; display:flex; flex-direction:column; align-items:stretch; gap:12px; margin:0; padding:2px}
+  .md > .filters .search{width:100%; min-width:0}
+  .filtre-chips{display:flex; flex-direction:column; gap:2px}
+  .filtre-chips .chip{justify-content:flex-start; text-align:left; border-color:transparent; border-radius:8px; padding:8px 10px; line-height:1.3}
+  .filtre-chips .chip.on{border-color:transparent; background:var(--note-soft); color:var(--ink)}
+  .filtre-tri{display:flex; align-items:center; gap:10px; font-size:13px; color:var(--ink-soft)}
+  .filtre-tri select{flex:1; min-height:36px; padding:0 8px; border:1px solid var(--line); border-radius:8px; background:var(--paper-2); color:var(--ink); font:inherit}
+  .md-apercu{display:block; position:sticky; top:calc(var(--h-entete) + 24px); padding:22px; border:1px solid var(--line); border-radius:var(--r); background:var(--card); min-width:0}
+  .md-apercu .eyebrow{color:var(--sc, var(--gold))}
+  .md-apercu h2{font-size:34px; line-height:1.05; margin:6px 0 0}
+  .md-apercu .mono{font:500 12px/1.4 var(--f-mono); color:var(--ink-soft); margin-top:6px}
+  .md-tete{display:grid; grid-template-columns:56px minmax(0,1fr); gap:14px; align-items:center}
+  .md-tete img{width:56px; height:56px; border-radius:50%}
+  .md-devise{font:400 20px/1.35 var(--f-display); color:var(--ink); margin:16px 0 0}
+  .md-texte{font-size:14.5px; line-height:1.6; color:var(--ink-soft); margin:12px 0 0}
+  .md-idees{margin:14px 0 0; padding-left:18px; display:grid; gap:8px; font-size:14.5px; line-height:1.5; color:var(--ink-soft)}
+  .md-auteurs{margin-top:14px}
+  .md-btns{display:flex; flex-wrap:wrap; gap:8px; margin-top:18px}
+  /* liste compacte : une ligne par économiste */
+  .md .grid-eco{grid-template-columns:minmax(0,1fr); gap:4px}
+  .md .eco{flex-direction:row; align-items:center; gap:12px; padding:8px 12px}
+  .md .eco img{width:28px; height:28px; flex:none}
+  .md .eco > div{display:flex; align-items:baseline; gap:10px; min-width:0; flex-wrap:wrap}
+  .md .eco .n{font-size:19px}
+  .md .eco .v{margin-top:0 !important}
+  .md .eco .d{display:none}
+  .md .eco .sch{margin:0 0 0 auto; text-align:right}
+  /* notions : une ligne et son résumé */
+  .md .cgroup{margin-bottom:24px}
+  .md .cgroup h3{font-size:22px; margin-bottom:8px}
+  .md .cgrid{grid-template-columns:minmax(0,1fr); gap:4px}
+  .md .ccard{padding:10px 14px; gap:4px}
+  .md .ccard b{font-size:19px}
+  .md .ccard .faces{display:none}
+  .md .ccard p{-webkit-line-clamp:1}
+  /* exercices : thèmes en colonne à gauche */
+  #exRoot{display:grid; grid-template-columns:minmax(0,3fr) minmax(0,9fr); column-gap:var(--gut); align-items:start}
+  #exRoot > *{grid-column:2; min-width:0}
+  #exRoot > .ex-themes{grid-column:1; grid-row:1 / span 8; position:sticky; top:calc(var(--h-entete) + 24px); flex-direction:column; flex-wrap:nowrap; gap:2px; margin:0}
+  #exRoot > .ex-themes .chip{justify-content:flex-start; text-align:left; border-color:transparent; border-radius:8px; padding:8px 10px; line-height:1.3}
+  #exRoot > .ex-themes .chip.on{border-color:transparent; background:var(--note-soft); color:var(--ink)}
+}
+@media (min-width:1024px) and (hover:hover) and (pointer:fine){ .md .eco:hover, .md .ccard:hover{transform:none; border-color:var(--note)} }
+/* ---------- Grand écran, lot 5 : frise et généalogie ---------- */
+.tl-ev{width:min(120px, calc(2 * var(--step, 150px) - 14px))}
+.tl-zoom, .map-zoom{display:none}
+@media (min-width:1024px){
+  .tl-zoom{display:flex; gap:6px}
+  .tl-zoom .btn, .map-zoom .btn{min-width:40px; justify-content:center; font-size:17px}
+  .tl-zone{display:grid; grid-template-columns:minmax(0,8fr) minmax(0,4fr); column-gap:var(--gut); align-items:start}
+  .tl-zone .tl-detail{margin-top:0; grid-template-columns:minmax(0,1fr); gap:14px; position:sticky; top:calc(var(--h-entete) + 24px); padding:22px}
+  .tl-zone .tl-detail .big-yr{font-size:72px}
+  .tl-zone .tl-detail h3{font-size:26px}
+  .tl-zone .tl-detail .acts{flex-direction:row; flex-wrap:wrap}
+  .tl-track{height:300px}
+  .tl-axis{top:160px}
+  .tl-ev{top:55px}
+  .tl-ev.bas{top:153px; padding-top:40px}
+  .tl-ev.bas .dot{top:0}
+  .tl-ev.bas .stem{top:14px}
+  .map-zoom{display:flex; gap:6px; align-items:center; margin:0 0 10px; font-size:13px}
+  .map-zoom .muted{margin-left:8px}
+  .map-zone{display:grid; grid-template-columns:minmax(0,8fr) minmax(0,4fr); column-gap:var(--gut); align-items:start}
+  .map-col{min-width:0}
+  .map-wrap canvas{height:min(80vh, 880px); cursor:grab}
+  .map-wrap canvas:focus-visible{outline:2px solid var(--note); outline-offset:-2px}
+  .map-zone .map-info{margin-top:0; position:sticky; top:calc(var(--h-entete) + 24px)}
+  .map-zone .map-info .mi-cols{grid-template-columns:minmax(0,1fr)}
+}
+/* ---------- Grand écran, lot 6 : exercices et simulateurs ---------- */
+/* curseurs : 44 px de haut, poignée de 28 px */
+.lab input[type=range]{-webkit-appearance:none; appearance:none; height:44px; background:transparent; cursor:pointer}
+.lab input[type=range]::-webkit-slider-runnable-track{height:6px; border-radius:3px; background:color-mix(in srgb, var(--ink-soft) 45%, transparent)}
+.lab input[type=range]::-moz-range-track{height:6px; border-radius:3px; background:color-mix(in srgb, var(--ink-soft) 45%, transparent)}
+.lab input[type=range]::-webkit-slider-thumb{-webkit-appearance:none; width:28px; height:28px; margin-top:-11px; border-radius:50%; background:var(--note); border:3px solid var(--card); box-shadow:0 0 0 1px var(--note)}
+.lab input[type=range]::-moz-range-thumb{width:22px; height:22px; border-radius:50%; background:var(--note); border:3px solid var(--card); box-shadow:0 0 0 1px var(--note)}
+.lab input[type=range]:focus-visible{outline:none}
+.lab input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px var(--note-soft), 0 0 0 5px var(--note)}
+.lab input[type=range]:focus-visible::-moz-range-thumb{box-shadow:0 0 0 3px var(--note-soft), 0 0 0 5px var(--note)}
+.tabs a.tab{color:var(--ink); text-decoration:none}
+.tabs a.tab.on{color:var(--paper)}
+/* champs de réponse des exercices : bord plus contrasté */
+.ex-body :is(input:not([type=checkbox]):not([type=radio]), textarea, select){border-color:var(--ink-soft)}
+@media (max-width:1023px){
+  /* simulateurs en pastilles de 44 px, sur deux rangées */
+  #labTabs{display:grid; grid-auto-flow:column; grid-template-rows:repeat(2, auto); grid-auto-columns:max-content; overflow-x:auto; gap:6px; padding-bottom:6px}
+  #labTabs .tab{min-width:0; min-height:44px; display:inline-flex; align-items:center; padding:8px 14px; border-radius:99px}
+  #labTabs .tab small{display:none}
+}
+@media (min-width:1024px){
+  .ex-cols{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:var(--gut); align-items:start}
+  .ex-gauche{position:sticky; top:calc(var(--h-entete) + 24px); min-width:0}
+  .ex-droite{min-width:0}
+  .ex-gauche > :first-child{margin-top:0}
+  .lab-zone{display:grid; grid-template-columns:minmax(0,2fr) minmax(0,10fr); column-gap:var(--gut); align-items:start}
+  #labTabs{flex-direction:column; overflow:visible; gap:4px; margin:0; position:sticky; top:calc(var(--h-entete) + 24px)}
+  #labTabs .tab{min-width:0; padding:10px 12px}
+  #labStage{min-width:0}
+  #labStage .lab{grid-template-columns:minmax(0,3fr) minmax(0,7fr); gap:var(--gut)}
+  #labStage .lab > .side{order:-1}
+}
+/* ---------- Grand écran, lot 7 : accueil ---------- */
+.portes5{padding:0 0 28px}
+.portes5-g{display:grid; grid-template-columns:minmax(0,1fr); gap:10px}
+.porte{position:relative; display:flex; flex-direction:column; gap:10px; padding:16px 18px; border:1px solid var(--line); border-radius:var(--r); background:var(--card)}
+.porte-lien{display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:12px; align-items:center; color:var(--ink); text-decoration:none}
+.porte-lien::after{content:""; position:absolute; inset:0; border-radius:var(--r)}
+.porte-lien:focus-visible{outline:none}
+.porte:has(.porte-lien:focus-visible){outline:2px solid var(--note); outline-offset:2px}
+.porte-lien .mm-ic{grid-row:span 2}
+.porte-lien b{font:400 26px/1.05 var(--f-display)}
+.porte-lien small{font-size:13.5px; line-height:1.4; color:var(--ink-soft)}
+.porte-acces{position:relative; z-index:1; list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:6px}
+.porte-acces a{display:inline-flex; align-items:center; min-height:44px; padding:0 14px; border:1px solid var(--line); border-radius:99px; color:var(--ink); text-decoration:none; font-size:13.5px; font-weight:600; background:var(--paper)}
+@media (hover:hover) and (pointer:fine){ .porte:hover{border-color:var(--note)} .porte-acces a:hover{border-color:var(--note); color:var(--note)} }
+.edito{display:grid; grid-template-columns:minmax(0,1fr); gap:14px; margin-bottom:8px}
+.edito .actu-home{max-width:none}
+.duel-home{display:flex; flex-direction:column; gap:8px; height:100%; padding:20px; border:1px solid var(--line); border-radius:var(--r); background:var(--card); color:var(--ink); text-decoration:none}
+.duel-home b{font:400 24px/1.15 var(--f-display)}
+.duel-home p{font-size:14px; line-height:1.5; color:var(--ink-soft); display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden}
+.duel-home .go{margin-top:auto; font-weight:700; color:var(--note)}
+@media (hover:hover) and (pointer:fine){ .duel-home:hover{border-color:var(--note)} }
+@media (min-width:720px) and (max-width:1023px){ .portes5-g{grid-template-columns:repeat(2, minmax(0,1fr))} }
+@media (min-width:1024px){
+  .hero .wrap{grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:var(--gut); padding-block:28px 24px}
+  .hero h1{font-size:clamp(46px, 5.2vw, 76px)}
+  .hero .lede{margin-top:16px}
+  .hero .cta-row, .hero .stats{display:none}
+  .bill{box-shadow:0 34px 70px -28px rgba(0,0,0,.45), 0 2px 6px rgba(0,0,0,.08)}
+  .bill .serial{color:var(--gold)}
+  .portes5-g{grid-template-columns:repeat(5, minmax(0,1fr)); gap:12px}
+  .porte{padding:14px 14px 12px}
+  .porte-lien{grid-template-columns:minmax(0,1fr)}
+  .porte-lien .mm-ic{grid-row:auto; margin-bottom:6px}
+  .porte-lien b{font-size:24px}
+  .porte-lien small{margin-top:4px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+  .porte-acces{flex-direction:column; flex-wrap:nowrap; gap:0; border-top:1px solid var(--line); padding-top:6px}
+  .porte-acces a{min-height:30px; padding:0; border:0; border-radius:0; background:none; font-weight:500; color:var(--ink-soft)}
+  .edito{grid-template-columns:minmax(0,6fr) minmax(0,3fr) minmax(0,3fr); gap:var(--gut); align-items:stretch}
+  .edito > *{min-width:0}
+  .edito .defi-slot{margin:0}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="oec-logo" viewBox="2.3 16.3 251.1 59"><path style="fill:var(--note)" d="M14 64.6Q8.8 64.6 6.1 60.4Q3.3 56.1 3.3 49Q3.3 44.9 4.2 40.5Q5.1 36.1 6.9 32Q8.6 27.8 11.3 24.5Q13.9 21.2 17.3 19.3Q20.7 17.3 24.8 17.3Q26.8 17.3 28.3 17.6Q29.9 17.9 32.1 17.9H50Q51.6 17.9 51.3 19.4L49.4 30Q49.2 31.1 48.4 31.1Q47.6 31.1 47.6 30.3L47.7 27.9Q47.9 24 46.5 21.8Q45.1 19.5 40.8 19.5Q38.2 19.5 37.1 20.3Q35.9 21 35.5 22.8L31.9 38.3Q31.7 39.2 32.6 39.2H35.8Q38.6 39.2 39.9 36.2L41.4 33Q41.8 32.1 42.4 32.1Q43.3 32.1 43.1 33.2L39.7 47.6Q39.6 48.7 38.7 48.7Q37.9 48.7 37.9 47.9L38 44.7Q38 42.5 37.4 41.8Q36.8 41.1 35.3 41.1H32.2Q31.2 41.1 31 42L27.3 58Q26.8 60.4 27.8 61.4Q28.9 62.4 31.9 62.4Q35.1 62.4 37.7 60.8Q40.4 59.1 42.3 54.7L43.9 50.9Q44.2 50 44.9 50Q45.2 50 45.5 50.3Q45.7 50.6 45.6 51.1L42.3 62.5Q41.9 64 40.4 64H21.4Q19.3 64 17.6 64.3Q15.9 64.6 14 64.6ZM14.6 62.8Q17.8 62.8 20.1 61.3Q22.5 59.7 23.2 56.6L30.3 25.3Q31 22.5 29.7 20.8Q28.5 19.1 24.7 19.1Q21.6 19.1 19.1 20.8Q16.6 22.5 14.8 25.3Q12.9 28.2 11.5 31.8Q10.2 35.5 9.3 39.2Q8.5 43 8.1 46.6Q7.7 50.1 7.7 52.9Q7.7 57.5 9.4 60.2Q11.1 62.8 14.6 62.8Z"/><path style="fill:var(--ink)" d="M57.7 64.6Q54.1 64.6 51.8 61.7Q49.5 58.8 49.5 54.2Q49.5 49.9 50.9 45.8Q52.3 41.7 54.6 38.3Q57 34.9 59.8 33Q62.7 31 65.5 31Q68.6 31 70.7 32.6Q71 32.9 71.1 33.1Q71.2 33.2 71 33.7L69.3 42.1Q69.1 43 68.5 43Q67.8 43 67.6 42L67.3 37.5Q67.1 34.6 66.5 33.7Q65.8 32.8 64.5 32.8Q62.7 32.8 60.9 34.5Q59 36.3 57.4 39.3Q55.9 42.2 54.9 45.9Q54 49.5 54 53.2Q54 61.2 59.3 61.2Q61.8 61.2 63.8 58.9Q65.8 56.6 67.5 51.8Q67.7 51.1 68.4 51.1Q68.8 51.1 68.9 51.4Q68.9 51.7 68.7 52.5Q68.1 56.1 66.4 58.8Q64.8 61.4 62.5 63Q60.2 64.6 57.7 64.6ZM80.9 64.6Q76.9 64.6 74.6 61.3Q72.3 58 72.3 52.4Q72.3 48.2 73.7 44.4Q75 40.5 77.2 37.5Q79.4 34.5 82.1 32.7Q84.9 31 87.6 31Q91.6 31 93.9 34.2Q96.2 37.5 96.2 43.2Q96.2 47.4 94.8 51.2Q93.5 55 91.3 58Q89.1 61.1 86.4 62.8Q83.6 64.6 80.9 64.6ZM80.8 63Q82.8 63 84.8 61.1Q86.7 59.1 88.3 55.8Q89.9 52.5 90.9 48.5Q91.8 44.5 91.8 40.5Q91.8 32.5 87.7 32.5Q85.7 32.5 83.7 34.5Q81.7 36.4 80.2 39.7Q78.6 42.9 77.6 46.9Q76.7 50.9 76.7 55Q76.7 63 80.8 63ZM100.9 63.2 107 37.6Q107.3 36.2 107.1 35.4Q106.9 34.6 105.9 34.6Q104.8 34.6 103.4 36.3Q102 38 100.3 42.8Q100 43.6 99.4 43.6Q98.4 43.6 98.9 42.4Q100.3 38 101.9 35.5Q103.4 33 105 32Q106.6 31 108 31Q110.1 31 111 32.5Q111.9 34.1 111 37.7L109.4 44.6Q109.4 45.1 109.6 45.1Q109.9 45.2 110.1 44.8Q112.6 39.6 114.9 36.6Q117.2 33.5 119.2 32.3Q121.3 31 122.9 31Q125.3 31 126.4 32.9Q127.5 34.8 126.4 38.8L121.5 57.3Q121.1 59.1 121.5 60Q121.9 60.9 122.9 60.9Q124.2 60.9 125.4 59.2Q126.7 57.5 128 52.8Q128.2 52.1 128.8 52.1Q129.3 52.1 129.4 52.5Q129.5 52.9 129.4 53.4Q128.2 57.7 126.8 60.2Q125.4 62.7 123.9 63.6Q122.5 64.6 121 64.6Q118.7 64.6 117.6 62.7Q116.4 60.7 117.4 56.7L122.4 38.1Q123.1 35.6 122.6 34.7Q122.1 33.7 121.2 33.7Q119.8 33.7 118 35.5Q116.2 37.2 114.4 40.3Q112.5 43.3 110.7 47.2Q108.9 51 107.5 55.2Q106 59.3 105.2 63.3Q105 64 104.3 64H101.6Q100.7 64 100.9 63.2ZM140.7 64.6Q136.8 64.6 134.5 61.3Q132.2 58 132.2 52.4Q132.2 48.2 133.5 44.4Q134.8 40.5 137.1 37.5Q139.3 34.5 142 32.7Q144.7 31 147.5 31Q151.4 31 153.7 34.2Q156 37.5 156 43.2Q156 47.4 154.7 51.2Q153.3 55 151.1 58Q148.9 61.1 146.2 62.8Q143.5 64.6 140.7 64.6ZM140.6 63Q142.7 63 144.6 61.1Q146.6 59.1 148.2 55.8Q149.8 52.5 150.7 48.5Q151.7 44.5 151.7 40.5Q151.7 32.5 147.5 32.5Q145.5 32.5 143.6 34.5Q141.6 36.4 140 39.7Q138.4 42.9 137.5 46.9Q136.5 50.9 136.5 55Q136.5 63 140.6 63ZM195.2 64.6Q192.9 64.6 191.7 62.7Q190.6 60.7 191.6 56.7L196.5 38.1Q197.2 35.6 196.8 34.7Q196.3 33.7 195.4 33.7Q194.1 33.7 192.4 35.5Q190.8 37.2 189 40.3Q187.1 43.3 185.4 47.1Q183.7 50.9 182.2 55.1Q180.7 59.3 179.8 63.3Q179.6 64 178.9 64H176.4Q175.5 64 175.7 63.2L181.6 38.1Q182.1 35.6 181.7 34.7Q181.3 33.7 180.4 33.7Q179.2 33.7 177.5 35.5Q175.9 37.2 174.1 40.3Q172.3 43.3 170.6 47.1Q168.8 50.9 167.4 55.1Q165.9 59.3 165 63.3Q164.8 64 164.1 64H161.5Q160.6 64 160.8 63.2L166.8 37.6Q167.2 36.2 166.9 35.4Q166.7 34.6 165.8 34.6Q164.6 34.6 163.2 36.3Q161.9 38 160.1 42.8Q159.9 43.6 159.2 43.6Q158.3 43.6 158.7 42.4Q160.1 38 161.7 35.5Q163.3 33 164.9 32Q166.5 31 167.8 31Q169.9 31 170.8 32.5Q171.7 34.1 170.9 37.7L169.3 44.6Q169.2 45.1 169.5 45.1Q169.7 45.2 169.9 44.8Q173.6 37.1 176.6 34Q179.6 31 182.1 31Q184.5 31 185.5 32.9Q186.5 34.8 185.6 38.8L184.3 44.6Q184.2 45.1 184.4 45.1Q184.7 45.2 184.9 44.8Q187.3 39.6 189.5 36.6Q191.6 33.5 193.5 32.3Q195.5 31 197.1 31Q199.5 31 200.6 32.9Q201.7 34.8 200.6 38.8L195.7 57.3Q195.3 59.1 195.6 60Q196 60.9 197.1 60.9Q198.3 60.9 199.6 59.2Q200.8 57.5 202.2 52.8Q202.4 52.1 203 52.1Q203.5 52.1 203.6 52.5Q203.7 52.9 203.6 53.4Q202.4 57.7 201 60.2Q199.6 62.7 198.1 63.6Q196.7 64.6 195.2 64.6ZM218.1 25.3Q216.9 25.3 216.1 24.4Q215.3 23.6 215.3 22.3Q215.3 20.6 216.4 19.6Q217.4 18.6 218.8 18.6Q220 18.6 220.9 19.4Q221.8 20.2 221.8 21.4Q221.8 23.2 220.7 24.3Q219.6 25.3 218.1 25.3ZM212.9 64.6Q210.8 64.6 209.9 63.1Q209 61.5 209.8 57.9L214.5 37.6Q214.8 36.2 214.6 35.4Q214.4 34.6 213.4 34.6Q212.3 34.6 210.9 36.3Q209.5 38 207.8 42.8Q207.6 43.6 206.9 43.6Q206 43.6 206.4 42.4Q207.8 38 209.4 35.5Q210.9 33 212.5 32Q214.1 31 215.5 31Q217.7 31 218.6 32.5Q219.5 34.1 218.7 37.7L214 58Q213.6 59.4 213.9 60.2Q214.1 61 215 61Q216.2 61 217.6 59.3Q218.9 57.6 220.7 52.9Q220.9 52 221.6 52Q222.5 52 222.1 53.2Q220.7 57.5 219.1 60.1Q217.5 62.6 215.9 63.6Q214.3 64.6 212.9 64.6ZM229.2 64.6Q226.9 64.6 225.6 62.6Q224.3 60.6 224.3 56.8Q224.3 53.1 225.3 49.4Q226.4 45.8 228.2 42.4Q230 39.1 232.2 36.5Q234.5 34 237 32.5Q239.6 31 242 31Q243.3 31 244.4 31.5Q245.4 31.9 246.1 33Q246.5 33.5 246.9 33.5Q247.3 33.5 247.7 33Q248.4 31.9 248.8 31.6Q249.3 31.4 249.7 31.4Q250.5 31.4 250.3 32.3L244.6 56.8Q243.6 60.9 245.9 60.9Q247.4 60.9 248.5 58.9Q249.7 57 250.9 52.8Q251.1 52.1 251.8 52.1Q252.2 52.1 252.4 52.5Q252.5 52.9 252.4 53.4Q251.1 59.4 249.1 62Q247 64.6 244.2 64.6Q241.7 64.6 240.6 62.5Q239.6 60.4 240.4 56.7L241.2 53.2Q241.3 52.7 241.1 52.7Q240.8 52.6 240.6 53Q237.1 59.5 234.3 62Q231.6 64.6 229.2 64.6ZM230.8 61.3Q232.3 61.3 234.2 59.5Q236 57.6 237.9 54.7Q239.7 51.7 241.2 48.3Q242.8 44.9 243.7 41.8Q244.6 38.7 244.6 36.5Q244.6 32.6 241.9 32.6Q240.2 32.6 238.3 34.1Q236.5 35.6 234.8 38.1Q233.1 40.7 231.7 43.9Q230.3 47.2 229.5 50.7Q228.7 54.1 228.7 57.5Q228.7 59.7 229.2 60.5Q229.8 61.3 230.8 61.3Z"/><rect style="fill:var(--gold)" x="5.3" y="72.5" width="247.8" height="1.8"/></symbol><symbol id="i-actualite" viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h10A1.5 1.5 0 0 1 17 5.5V18a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"/><path d="M17 8.5h2.5V18a1.5 1.5 0 0 1-3 0"/><path style="stroke:var(--gic, #7D5C0F)" d="M7 8h7"/><path d="M7 11.5h7M7 14.5h4.5"/></symbol><symbol id="i-chiffres" viewBox="0 0 24 24"><path d="M3.5 20h17"/><rect x="5" y="12.5" width="3" height="7.5" rx=".6"/><rect x="10.5" y="8" width="3" height="12" rx=".6"/><rect style="stroke:var(--gic, #7D5C0F)" x="16" y="4.5" width="3" height="15.5" rx=".6"/></symbol><symbol id="i-controverses" viewBox="0 0 24 24"><path d="M3.5 6.2A1.7 1.7 0 0 1 5.2 4.5h7.6a1.7 1.7 0 0 1 1.7 1.7v4.6a1.7 1.7 0 0 1-1.7 1.7H8.5L5.5 15v-2.5h-.3a1.7 1.7 0 0 1-1.7-1.7z"/><path style="stroke:var(--gic, #7D5C0F)" d="M17.5 8.5h1.3a1.7 1.7 0 0 1 1.7 1.7v4.6a1.7 1.7 0 0 1-1.7 1.7h-.3v2.5l-3-2.5h-4.3a1.7 1.7 0 0 1-1.7-1.7v-.3"/></symbol><symbol id="i-crises" viewBox="0 0 24 24"><path d="M4 4v16h16"/><path d="M6.5 9.5 9.5 7l3 2.5"/><path style="stroke:var(--gic, #7D5C0F)" d="m12.5 9.5 4.5 7"/><path style="stroke:var(--gic, #7D5C0F)" d="M14.6 16.9 17 16.5l.3-2.4"/></symbol><symbol id="i-economistes" viewBox="0 0 24 24"><circle style="stroke:var(--gic, #7D5C0F)" cx="12" cy="12" r="9.2"/><circle cx="12" cy="10" r="3"/><path d="M6.6 18.1c1.2-2.4 3.1-3.5 5.4-3.5s4.2 1.1 5.4 3.5"/></symbol><symbol id="i-enseigner" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="m8.5 20 2-4M15.5 20l-2-4"/><path style="stroke:var(--gic, #7D5C0F)" d="m6.5 12.5 3-3 2.5 2 4.5-4"/></symbol><symbol id="i-examens" viewBox="0 0 24 24"><path d="M14 18.5H5.5A1.5 1.5 0 0 1 4 17V4.5A1.5 1.5 0 0 1 5.5 3h8A1.5 1.5 0 0 1 15 4.5V10"/><path d="M7 7h5M7 10h5M7 13h3"/><circle style="stroke:var(--gic, #7D5C0F)" cx="16.5" cy="16.5" r="4.2"/><path style="stroke:var(--gic, #7D5C0F)" d="M16.5 14.4v2.2l1.4.9"/></symbol><symbol id="i-exercices" viewBox="0 0 24 24"><path style="stroke:var(--gic, #7D5C0F)" d="m4 12.5 3 3 5-6"/><path d="m13.5 18.5 6.3-6.3a1.6 1.6 0 0 0-2.3-2.3l-6.3 6.3-.6 2.9z"/><path d="M4 20h6"/></symbol><symbol id="i-histoire" viewBox="0 0 24 24"><path d="M6.5 3h11M6.5 21h11"/><path d="M8 3v2.4c0 2.6 4 4 4 6.6s-4 4-4 6.6V21M16 3v2.4c0 2.6-4 4-4 6.6s4 4 4 6.6V21"/><path style="stroke:var(--gic, #7D5C0F)" d="M9.6 19.6h4.8M12 14.2v2.6"/></symbol><symbol id="i-jeux" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1.8"/><path d="M12 4v16M4 12h16"/><circle style="fill:var(--gic, #7D5C0F);stroke:none" cx="16" cy="16" r="2"/><path d="M7 7.6h2M7.6 15.5h1.4"/></symbol><symbol id="i-methode" viewBox="0 0 24 24"><path d="M4 20V4.5L19.5 20z"/><path d="M7.5 16.5v-5.2l5.2 5.2z"/><path style="stroke:var(--gic, #7D5C0F)" d="M8 20v-1.7M11.5 20v-1.7M15 20v-1.7"/></symbol><symbol id="i-notions" viewBox="0 0 24 24"><path d="M12 7c-2.1-1.5-5.1-2-8.5-1.5v12.6c3.4-.5 6.4 0 8.5 1.5 2.1-1.5 5.1-2 8.5-1.5V5.5C17.1 5 14.1 5.5 12 7z"/><path d="M12 7v12.6"/><path style="stroke:var(--gic, #7D5C0F)" d="M15.5 5.3v4.6l1.25-1 1.25 1V5.1"/></symbol><symbol id="i-oeconochat" viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V16A2.5 2.5 0 0 1 4 13.5z"/><circle style="fill:currentColor;stroke:none" cx="8.5" cy="10" r="1"/><circle style="fill:var(--gic, #7D5C0F);stroke:none" cx="12" cy="10" r="1"/><circle style="fill:currentColor;stroke:none" cx="15.5" cy="10" r="1"/></symbol><symbol id="i-parcours" viewBox="0 0 24 24"><circle cx="6" cy="19" r="1.8"/><path d="M7.8 19c4.2 0 10.7-.5 10.7-4s-12-2.5-12-6.5c0-2 2-3 4.5-3"/><path style="stroke:var(--gic, #7D5C0F)" d="M13 3v5.5M13 3.3h4.6l-1.3 1.5 1.3 1.5H13"/></symbol><symbol id="i-questions" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path d="M9.3 9.4a2.8 2.8 0 1 1 3.9 2.6c-.75.33-1.2 1-1.2 1.8v.7"/><circle style="fill:var(--gic, #7D5C0F);stroke:none" cx="12" cy="17.2" r="1.15"/></symbol><symbol id="i-simulateurs" viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h16"/><circle style="fill:currentColor;stroke:none" cx="9" cy="6.5" r="2.1"/><circle style="fill:var(--gic, #7D5C0F);stroke:none" cx="15.5" cy="12" r="2.3"/><circle style="fill:currentColor;stroke:none" cx="7" cy="17.5" r="2.1"/></symbol></svg>
@@ -1334,55 +1623,141 @@ a.xm-carte:hover, a.xm-carte:focus-visible{border-color:var(--note)}
   <div class="wrap">
     <a class="brand" href="#accueil" aria-label="Œconomia, accueil"><svg class="logo" aria-hidden="true" focusable="false"><use href="#oec-logo"/></svg></a>
     <nav class="nav" id="nav" aria-label="Rubriques">
-      <a href="#histoire" data-nav="histoire" title="L’histoire de la pensée économique, de l’Antiquité à aujourd’hui, en onze époques et une frise" data-tpl-title="L’histoire de la pensée économique, de l’Antiquité à aujourd’hui, en {epoques:l} époques et une frise">Histoire</a>
-      <a href="#questions" data-nav="questions" title="Neuf énigmes qui divisent depuis des siècles : la valeur, la monnaie, les crises, le commerce, les inégalités…" data-tpl-title="{questions:L} énigmes qui divisent depuis des siècles : la valeur, la monnaie, les crises, le commerce, les inégalités…">Grandes questions</a>
-      <a href="#concepts" data-nav="concepts" title="Le dictionnaire : 56 notions expliquées, avec deux niveaux de lecture" data-tpl-title="Le dictionnaire : {notions} notions expliquées, avec deux niveaux de lecture">Concepts</a>
-      <a href="#pantheon" data-nav="pantheon" title="39 portraits d’Aristote à Stephanie Kelton, leur généalogie, et le test « Quel économiste êtes-vous ? »" data-tpl-title="{economistes} portraits d’Aristote à Stephanie Kelton, leur généalogie, et le test « Quel économiste êtes-vous ? »">Économistes</a>
-      <a href="#crises" data-nav="crises" title="L’anatomie des grandes crises financières, des tulipes à 2008">Crises</a>
-      <a href="#controverses" data-nav="controverses" title="Des duels entre économistes, réplique par réplique, sources à l’appui">Controverses</a>
-      <a href="#actualite" data-nav="actualite" title="Un fait économique récent expliqué, avec trois questions pour réfléchir">Actualité</a>
-      <button type="button" class="nav-drop" id="navDrop" aria-expanded="false" aria-controls="navMenu">S’exercer<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5L5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="nav-drop" data-mm="decouvrir" aria-expanded="false" aria-controls="mm-decouvrir">Découvrir<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5L5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="nav-drop" data-mm="comprendre" aria-expanded="false" aria-controls="mm-comprendre">Comprendre<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5L5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="nav-drop" data-mm="economistes" aria-expanded="false" aria-controls="mm-economistes">Économistes<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5L5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="nav-drop" data-mm="debattre" aria-expanded="false" aria-controls="mm-debattre">Débattre<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5L5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="nav-drop" data-mm="s-entrainer" aria-expanded="false" aria-controls="mm-s-entrainer">S’entraîner<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5L5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <a href="#enseigner" data-nav="enseigner">Enseigner</a>
     </nav>
-    <a href="#enseigner" data-nav="enseigner" class="ens-link" title="Séquences prêtes à l’emploi, jeux en classe, fiches élèves Word et exercices corrigés">Enseigner</a>
     <a class="chat-btn" href="#tutorat" data-nav="tutorat" aria-label="ŒconoChat, interroger un économiste" title="Posez vos questions à Keynes, Smith, Hayek ou Ostrom : Claude vous répond en s’inspirant de leurs écrits. Nécessite un compte Claude connecté."><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v7h-6l-3.2 2.6v-2.6H2.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="5.6" cy="7" r=".9" fill="currentColor"/><circle cx="8" cy="7" r=".9" fill="currentColor"/><circle cx="10.4" cy="7" r=".9" fill="currentColor"/></svg><span>ŒconoChat</span></a>
-    <button class="theme-btn" id="searchBtn" aria-label="Rechercher (raccourci : /)" title="Rechercher (raccourci : /)">
-      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    <button type="button" class="theme-btn search-btn" id="searchBtn" aria-label="Rechercher (Ctrl K ou /)" title="Rechercher (Ctrl K ou /)">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Rechercher…</span><kbd>Ctrl K</kbd>
     </button>
-    <button class="theme-btn" id="themeBtn" aria-label="Changer de thème" title="Changer de thème">
+    <div class="aff">
+      <button type="button" class="theme-btn aff-btn" id="affBtn" aria-expanded="false" aria-controls="affMenu" aria-label="Affichage : taille du texte et thème" title="Affichage : taille du texte et thème"><span aria-hidden="true">A<small>a</small></span></button>
+      <div class="aff-menu" id="affMenu" hidden>
+        <p class="aff-t">Affichage</p>
+        <label class="aff-racc"><input type="checkbox" id="raccBox" checked> Raccourcis P et S (précédent, suivant)</label>
+        <div class="aff-row"><span>Taille du texte, puis thème</span><button class="theme-btn" id="themeBtn" aria-label="Changer de thème" title="Changer de thème">
       <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg>
-    </button>
+    </button></div>
+      </div>
+    </div>
     <button type="button" class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4h11M2.5 8h11M2.5 12h11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Menu</span></button>
   </div>
-  <div class="nav-menu" id="navMenu" hidden>
-    <a href="#labo" data-nav="labo"><b>Simulateurs</b><small><span data-total="simulateurs:L">Huit</span> modèles à manipuler, avec des expériences guidées</small></a>
-    <a href="#entrainement" data-nav="entrainement"><b>Entraînement</b><small><span data-total="exercices">360</span> exercices corrigés, sur trois niveaux</small></a>
-    <a href="#methode" data-nav="methode"><b>Méthode</b><small><span data-total="fiches:L">Douze</span> fiches pour calculer, lire des données et argumenter</small></a>
-    <a href="#chiffres" data-nav="chiffres"><b>Les chiffres</b><small>Inflation, chômage, croissance et dette de dix économies</small></a>
+  <div class="mm" id="mm-decouvrir" hidden>
+    <div class="mm-in">
+      <div class="mm-rub"><p class="eyebrow">Découvrir · Commencer sans savoir par où</p>
+        <div class="mm-list">
+          <a href="#parcours" data-nav="parcours"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-parcours"/></svg></span><span><b>Parcours guidés</b><small>Un sujet, étape par étape, sans prérequis</small></span></a>
+          <a href="#boussole"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-jeux"/></svg></span><span><b>Quel économiste êtes-vous ?</b><small>Dix situations, environ cinq minutes</small></span></a>
+          <a href="#positionnement"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-examens"/></svg></span><span><b>Test de niveau</b><small>Trois minutes pour savoir par où commencer</small></span></a>
+          <a href="#actualite" data-nav="actualite"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-actualite"/></svg></span><span><b>Actualité</b><small>Un fait récent expliqué, trois questions</small></span></a>
+        </div>
+      </div>
+      <div class="mm-side"><p class="eyebrow">Accès direct</p>
+        <ul><li><a href="#parcours-inflation">Comprendre l’inflation<small>parcours</small></a></li><li><a href="#parcours-crises">Pourquoi les crises reviennent<small>parcours</small></a></li><li><a href="#parcours-marche">Comment se forment les prix<small>parcours</small></a></li></ul>
+        <a class="mm-tout" href="#parcours">Tous les parcours →</a>
+      </div>
+    </div>
+  </div>
+  <div class="mm" id="mm-comprendre" hidden>
+    <div class="mm-in">
+      <div class="mm-rub"><p class="eyebrow">Comprendre · Apprendre une idée, un fait</p>
+        <div class="mm-list">
+          <a href="#concepts" data-nav="concepts"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-notions"/></svg></span><span><b>Notions</b><small><span data-total="notions">56</span> notions, en lecture courte ou complète</small></span></a>
+          <a href="#questions" data-nav="questions"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-questions"/></svg></span><span><b>Grandes questions</b><small><span data-total="questions:L">Neuf</span> énigmes qui divisent depuis des siècles</small></span></a>
+          <a href="#histoire" data-nav="histoire"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-histoire"/></svg></span><span><b>Histoire</b><small>Onze époques et une frise de vingt-quatre siècles</small></span></a>
+          <a href="#crises" data-nav="crises"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-crises"/></svg></span><span><b>Crises</b><small><span data-total="krachs:L">Cinq</span> krachs, phase par phase</small></span></a>
+          <a href="#chiffres" data-nav="chiffres"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chiffres"/></svg></span><span><b>Les chiffres</b><small>Inflation, chômage, croissance et dette de dix économies</small></span></a>
+        </div>
+      </div>
+      <div class="mm-side"><p class="eyebrow">Accès direct</p>
+        <ul><li><a href="#parcours-inflation">L’inflation<small>parcours</small></a></li><li><a href="#c-pib">Le PIB et ses limites<small>notion</small></a></li><li><a href="#c-multiplicateur">Le multiplicateur<small>notion</small></a></li></ul>
+        <a class="mm-tout" href="#concepts">Toutes les notions →</a>
+      </div>
+    </div>
+  </div>
+  <div class="mm" id="mm-economistes" hidden>
+    <div class="mm-in">
+      <div class="mm-rub"><p class="eyebrow">Économistes · Connaître les auteurs</p>
+        <div class="mm-list">
+          <a href="#pantheon" data-nav="pantheon"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-economistes"/></svg></span><span><b>Portraits</b><small><span data-total="economistes">39</span> auteurs, d’Aristote à Stephanie Kelton</small></span></a>
+          <a href="#familles"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-questions"/></svg></span><span><b>Familles de pensée</b><small>Orthodoxes et hétérodoxes</small></span></a>
+          <a href="#genealogie"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-histoire"/></svg></span><span><b>Généalogie des idées</b><small>Qui a influencé qui, sur une carte</small></span></a>
+        </div>
+      </div>
+      <div class="mm-side"><p class="eyebrow">Accès direct</p>
+        <ul><li><a href="#eco-keynes">John Maynard Keynes<small>1883-1946</small></a></li><li><a href="#eco-smith">Adam Smith<small>1723-1790</small></a></li><li><a href="#eco-ostrom">Elinor Ostrom<small>1933-2012</small></a></li></ul>
+        <a class="mm-tout" href="#pantheon">Tous les économistes →</a>
+      </div>
+    </div>
+  </div>
+  <div class="mm" id="mm-debattre" hidden>
+    <div class="mm-in">
+      <div class="mm-rub"><p class="eyebrow">Débattre · Confronter les thèses</p>
+        <div class="mm-list">
+          <a href="#controverses" data-nav="controverses"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-controverses"/></svg></span><span><b>Controverses</b><small>Des duels entre économistes, réplique par réplique</small></span></a>
+          <a href="#tutorat" data-nav="tutorat"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-oeconochat"/></svg></span><span><b>ŒconoChat</b><small>Interroger un économiste (compte Claude requis)</small></span></a>
+        </div>
+      </div>
+      <div class="mm-side"><p class="eyebrow">Accès direct</p>
+        <ul><li><a href="#controverses">Keynes contre Hayek<small>duel</small></a></li><li><a href="#boussole">Quel économiste êtes-vous ?<small>test</small></a></li><li><a href="#actualite">L’actualité en débat<small>chaque mois</small></a></li></ul>
+        <a class="mm-tout" href="#controverses">Toutes les controverses →</a>
+      </div>
+    </div>
+  </div>
+  <div class="mm" id="mm-s-entrainer" hidden>
+    <div class="mm-in">
+      <div class="mm-rub"><p class="eyebrow">S’entraîner · Vérifier ce qu’on a compris</p>
+        <div class="mm-list">
+          <a href="#entrainement" data-nav="entrainement"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-exercices"/></svg></span><span><b>Exercices</b><small><span data-total="exercices">360</span> exercices corrigés, sur trois niveaux</small></span></a>
+          <a href="#labo" data-nav="labo"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-simulateurs"/></svg></span><span><b>Simulateurs</b><small><span data-total="simulateurs:L">Huit</span> modèles à manipuler</small></span></a>
+          <a href="#methode" data-nav="methode"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-methode"/></svg></span><span><b>Méthode</b><small><span data-total="fiches:L">Douze</span> fiches pour calculer et argumenter</small></span></a>
+          <a href="#examens"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-examens"/></svg></span><span><b>Examens blancs</b><small>Une épreuve complète, avec barème et minuteur</small></span></a>
+          <a href="#revision"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-jeux"/></svg></span><span><b>Révision du jour</b><small>Quelques exercices déjà faits, à revoir</small></span></a>
+          <a href="#progression" data-nav="progression"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-parcours"/></svg></span><span><b>Ma progression</b><small>Le chemin parcouru, ce qui reste</small></span></a>
+        </div>
+      </div>
+      <div class="mm-side"><p class="eyebrow">Accès direct</p>
+        <ul><li><a href="#positionnement">Test de niveau<small>3 min</small></a></li><li><a href="#methode-graphiques">Lire un graphique<small>méthode</small></a></li><li><a href="#methode-multiplicateur">Calculer un multiplicateur<small>méthode</small></a></li></ul>
+        <a class="mm-tout" href="#entrainement">Tous les exercices →</a>
+      </div>
+    </div>
   </div>
   <div class="readbar"><i id="readbar"></i></div>
 </header>
 <div class="mnav" id="mnav" hidden role="dialog" aria-modal="true" aria-label="Menu du site">
   <div class="mnav-top"><span class="brand" role="img" aria-label="Œconomia"><svg class="logo" aria-hidden="true" focusable="false"><use href="#oec-logo"/></svg></span><button type="button" class="mnav-x" id="mnavClose" aria-label="Fermer le menu">×</button></div>
-  <a class="mnav-start" href="#parcours"><b>Par où commencer ?</b><small>Les parcours guidés : un sujet, étape par étape</small></a>
+  <div class="mnav-fam"><p class="eyebrow">Découvrir</p>
+    <a href="#parcours" data-nav="parcours"><b>Parcours guidés</b><small>Un sujet, étape par étape</small></a>
+    <a href="#boussole"><b>Quel économiste êtes-vous ?</b><small>Dix situations, environ cinq minutes</small></a>
+    <a href="#positionnement" data-nav="positionnement"><b>Test de niveau</b><small>Trois minutes pour savoir par où commencer</small></a>
+    <a href="#actualite" data-nav="actualite"><b>Actualité</b><small>Un fait récent expliqué</small></a>
+  </div>
   <div class="mnav-fam"><p class="eyebrow">Comprendre</p>
-    <a href="#histoire" data-nav="histoire"><b>Histoire</b><small>De la cité grecque à nos jours</small></a>
+    <a href="#concepts" data-nav="concepts"><b>Notions</b><small><span data-total="notions">56</span> notions expliquées simplement</small></a>
     <a href="#questions" data-nav="questions"><b>Grandes questions</b><small><span data-total="questions:L">Neuf</span> énigmes qui divisent depuis des siècles</small></a>
-    <a href="#concepts" data-nav="concepts"><b>Concepts</b><small><span data-total="notions">56</span> notions expliquées simplement</small></a>
-    <a href="#pantheon" data-nav="pantheon"><b>Économistes</b><small><span data-total="economistes">39</span> portraits, d’Aristote à aujourd’hui</small></a>
+    <a href="#histoire" data-nav="histoire"><b>Histoire</b><small>De la cité grecque à nos jours</small></a>
     <a href="#crises" data-nav="crises"><b>Crises</b><small><span data-total="krachs:L">Cinq</span> krachs, phase par phase</small></a>
-    <a href="#familles" data-nav="familles"><b>Les familles de pensée</b><small>Orthodoxes et hétérodoxes</small></a>
+    <a href="#chiffres" data-nav="chiffres"><b>Les chiffres</b><small>Données réelles de dix économies</small></a>
+  </div>
+  <div class="mnav-fam"><p class="eyebrow">Économistes</p>
+    <a href="#pantheon" data-nav="pantheon"><b>Portraits</b><small><span data-total="economistes">39</span> portraits, d’Aristote à aujourd’hui</small></a>
+    <a href="#familles" data-nav="familles"><b>Familles de pensée</b><small>Orthodoxes et hétérodoxes</small></a>
+    <a href="#genealogie"><b>Généalogie des idées</b><small>Qui a influencé qui</small></a>
   </div>
   <div class="mnav-fam"><p class="eyebrow">Débattre</p>
     <a href="#controverses" data-nav="controverses"><b>Controverses</b><small>Des duels réplique par réplique</small></a>
-    <a href="#actualite" data-nav="actualite"><b>Actualité</b><small>Un fait récent expliqué</small></a>
     <a href="#tutorat" data-nav="tutorat"><b>ŒconoChat</b><small>Posez votre question à Keynes (compte Claude requis)</small></a>
-    <a href="#boussole"><b>Quel économiste êtes-vous ?</b><small>Dix situations, environ cinq minutes</small></a>
   </div>
-  <div class="mnav-fam"><p class="eyebrow">S’exercer</p>
+  <div class="mnav-fam"><p class="eyebrow">S’entraîner</p>
+    <a href="#entrainement" data-nav="entrainement"><b>Exercices</b><small><span data-total="exercices">360</span> exercices corrigés</small></a>
     <a href="#labo" data-nav="labo"><b>Simulateurs</b><small><span data-total="simulateurs:L">Huit</span> modèles à manipuler</small></a>
-    <a href="#entrainement" data-nav="entrainement"><b>Entraînement</b><small><span data-total="exercices">360</span> exercices corrigés</small></a>
     <a href="#methode" data-nav="methode"><b>Méthode</b><small><span data-total="fiches:L">Douze</span> fiches pour calculer et argumenter</small></a>
-    <a href="#chiffres" data-nav="chiffres"><b>Les chiffres</b><small>Données réelles de dix économies</small></a>
+    <a href="#examens" data-nav="examens"><b>Examens blancs</b><small>Une épreuve complète, barème et minuteur</small></a>
+    <a href="#revision" data-nav="revision"><b>Révision du jour</b><small>Quelques exercices à revoir</small></a>
     <a href="#progression" data-nav="progression"><b>Ma progression</b><small>Le chemin parcouru</small></a>
   </div>
   <div class="mnav-fam"><p class="eyebrow">Enseigner</p>
@@ -1393,12 +1768,13 @@ a.xm-carte:hover, a.xm-carte:focus-visible{border-color:var(--note)}
 </div>
 
 <main id="top">
+  <div class="fil-bar" id="filBar" hidden><div class="wrap"><nav aria-label="Fil d’Ariane"><ol class="fil" id="filOl"></ol></nav></div></div>
   <section class="hero" data-view="accueil">
     <div class="wrap">
       <div>
         <p class="eyebrow">D’Aristote à aujourd’hui</p>
         <h1>Vingt-quatre siècles de <em>disputes</em> sur l’argent.</h1>
-        <p class="lede">Pourquoi certains pays sont-ils riches et d’autres pauvres ? Pourquoi les crises reviennent-elles ? Qui doit décider, le marché ou l’État ? Depuis Aristote, les plus grands esprits s’affrontent sur ces questions. Ici, vous les écoutez débattre, vous testez leurs idées, et vous vous faites votre propre avis.</p>
+        <p class="lede">Pourquoi certains pays sont-ils riches, pourquoi les crises reviennent-elles, qui doit décider, du marché ou de l’État ? Depuis Aristote, les plus grands esprits s’affrontent sur ces questions : écoutez-les débattre, testez leurs idées et faites-vous votre propre avis.</p>
         <div id="retourSlot"></div>
         <div class="cta-row">
           <a class="btn" href="#boussole">Quel économiste êtes-vous ?</a>
@@ -1433,20 +1809,21 @@ a.xm-carte:hover, a.xm-carte:focus-visible{border-color:var(--note)}
     </div>
   </section>
 
+  <!-- ACCUEIL : LES CINQ PORTES (construites d’après le méga-menu) -->
+  <section class="portes5" data-view="accueil" aria-label="Les cinq entrées du site"><div class="wrap"><div class="portes5-g" id="portesG"></div></div></section>
+
   <div class="ticker" data-view="accueil" aria-label="Citations d’économistes"><div class="ticker-track" id="ticker"></div></div>
 
   <!-- ACCUEIL : PORTES -->
   <section class="block" data-view="accueil" id="portes">
     <div class="wrap">
-      <div class="sec-head">
-        <div><p class="eyebrow">Le plan du site</p><h2>Tout ce que vous pouvez faire ici</h2></div>
-        <p>Comprendre, débattre, vous exercer : choisissez une porte. Chaque page vous mène naturellement à la suivante.</p>
+      <div class="edito">
+        <div class="edito-actu" id="homeActu"></div>
+        <div class="edito-duel" id="homeDuel"></div>
+        <div class="edito-defi"><div class="defi-slot" data-defi="accueil"></div></div>
       </div>
-      <div class="doors" id="doors"></div>
       <p class="readstats" id="readStats" hidden></p>
-      <div class="defi-slot" data-defi="accueil"></div>
       <a class="tuto-banner" href="#tutorat"><span class="faces" id="tutoFaces"></span><span><b>Interroger un économiste</b><p>Posez vos questions d’actualité à Keynes, Smith, Hayek ou Ostrom, ou confrontez deux avis opposés. Nécessite un compte Claude connecté.</p></span><span class="go">ŒconoChat →</span></a>
-      <div id="homeActu"></div>
       <div class="qstrip-head"><p class="eyebrow">Dix notions pour commencer</p><a href="#concepts" class="more">Tout le dictionnaire →</a></div>
       <div class="cchips big" id="homeConcepts"></div>
       <a class="ens-banner" href="#enseigner" aria-labelledby="ensBanT ensBanGo"><span class="ens-ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M3 9l9-5 9 5-9 5-9-5z M7 11.5v4.5c0 1.5 2.5 3 5 3s5-1.5 5-3v-4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><div><b id="ensBanT">Vous enseignez l’économie ?</b><p>Des séquences prêtes à l’emploi, des jeux à mener en classe avec un tableau à projeter, des fiches élèves Word à modifier, et <span data-total="exercices">360</span> exercices corrigés.</p></div><span class="go" id="ensBanGo">Enseigner avec Œconomia →</span></a>
@@ -1467,16 +1844,108 @@ a.xm-carte:hover, a.xm-carte:focus-visible{border-color:var(--note)}
   <section class="block" data-view="question" id="qpage"><div class="wrap" id="qpageInner"></div></section>
   <section class="block" data-view="eco" id="ecopage"><div class="wrap" id="ecopageInner"></div></section>
 
+  <!-- ENTRÉE DÉCOUVRIR -->
+  <section class="block entree" data-view="decouvrir" id="decouvrir">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow">Découvrir</p><h1>Commencer sans savoir par où</h1></div>
+        <p>Pas besoin de savoir par où commencer : suivez un parcours guidé, faites le test, ou partez d’un fait d’actualité.</p>
+      </div>
+      <div class="entree-g">
+        <div class="mm-list">
+          <a href="#parcours" data-nav="parcours"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-parcours"/></svg></span><span><b>Parcours guidés</b><small>Un sujet, étape par étape, sans prérequis</small></span></a>
+          <a href="#boussole"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-jeux"/></svg></span><span><b>Quel économiste êtes-vous ?</b><small>Dix situations, environ cinq minutes</small></span></a>
+          <a href="#positionnement"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-examens"/></svg></span><span><b>Test de niveau</b><small>Trois minutes pour savoir par où commencer</small></span></a>
+          <a href="#actualite" data-nav="actualite"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-actualite"/></svg></span><span><b>Actualité</b><small>Un fait récent expliqué, trois questions</small></span></a>
+        </div>
+        <div class="mm-side"><p class="eyebrow">Accès direct</p>
+        <ul><li><a href="#parcours-inflation">Comprendre l’inflation<small>parcours</small></a></li><li><a href="#parcours-crises">Pourquoi les crises reviennent<small>parcours</small></a></li><li><a href="#parcours-marche">Comment se forment les prix<small>parcours</small></a></li></ul>
+        <a class="mm-tout" href="#parcours">Tous les parcours →</a>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENTRÉE COMPRENDRE -->
+  <section class="block entree" data-view="comprendre" id="comprendre">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow">Comprendre</p><h1>Apprendre une idée, un fait</h1></div>
+        <p>Les notions, les grandes questions, l’histoire des idées, les crises et les chiffres réels : de quoi comprendre une idée ou un fait, à son rythme.</p>
+      </div>
+      <div class="entree-g">
+        <div class="mm-list">
+          <a href="#concepts" data-nav="concepts"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-notions"/></svg></span><span><b>Notions</b><small><span data-total="notions">56</span> notions, en lecture courte ou complète</small></span></a>
+          <a href="#questions" data-nav="questions"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-questions"/></svg></span><span><b>Grandes questions</b><small><span data-total="questions:L">Neuf</span> énigmes qui divisent depuis des siècles</small></span></a>
+          <a href="#histoire" data-nav="histoire"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-histoire"/></svg></span><span><b>Histoire</b><small>Onze époques et une frise de vingt-quatre siècles</small></span></a>
+          <a href="#crises" data-nav="crises"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-crises"/></svg></span><span><b>Crises</b><small><span data-total="krachs:L">Cinq</span> krachs, phase par phase</small></span></a>
+          <a href="#chiffres" data-nav="chiffres"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chiffres"/></svg></span><span><b>Les chiffres</b><small>Inflation, chômage, croissance et dette de dix économies</small></span></a>
+        </div>
+        <div class="mm-side"><p class="eyebrow">Accès direct</p>
+        <ul><li><a href="#parcours-inflation">L’inflation<small>parcours</small></a></li><li><a href="#c-pib">Le PIB et ses limites<small>notion</small></a></li><li><a href="#c-multiplicateur">Le multiplicateur<small>notion</small></a></li></ul>
+        <a class="mm-tout" href="#concepts">Toutes les notions →</a>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENTRÉE DÉBATTRE -->
+  <section class="block entree" data-view="debattre" id="debattre">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow">Débattre</p><h1>Confronter les thèses</h1></div>
+        <p>Les économistes ne sont pas d’accord entre eux : suivez leurs duels réplique par réplique, ou posez vos questions à l’un d’eux.</p>
+      </div>
+      <div class="entree-g">
+        <div class="mm-list">
+          <a href="#controverses" data-nav="controverses"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-controverses"/></svg></span><span><b>Controverses</b><small>Des duels entre économistes, réplique par réplique</small></span></a>
+          <a href="#tutorat" data-nav="tutorat"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-oeconochat"/></svg></span><span><b>ŒconoChat</b><small>Interroger un économiste (compte Claude requis)</small></span></a>
+        </div>
+        <div class="mm-side"><p class="eyebrow">Accès direct</p>
+        <ul><li><a href="#controverses">Keynes contre Hayek<small>duel</small></a></li><li><a href="#boussole">Quel économiste êtes-vous ?<small>test</small></a></li><li><a href="#actualite">L’actualité en débat<small>chaque mois</small></a></li></ul>
+        <a class="mm-tout" href="#controverses">Toutes les controverses →</a>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENTRÉE S’ENTRAÎNER -->
+  <section class="block entree" data-view="s-entrainer" id="s-entrainer">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow">S’entraîner</p><h1>Vérifier ce qu’on a compris</h1></div>
+        <p>Des exercices corrigés, des simulateurs, des fiches de méthode et des examens blancs, pour vérifier ce que l’on a compris.</p>
+      </div>
+      <div class="entree-g">
+        <div class="mm-list">
+          <a href="#entrainement" data-nav="entrainement"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-exercices"/></svg></span><span><b>Exercices</b><small><span data-total="exercices">360</span> exercices corrigés, sur trois niveaux</small></span></a>
+          <a href="#labo" data-nav="labo"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-simulateurs"/></svg></span><span><b>Simulateurs</b><small><span data-total="simulateurs:L">Huit</span> modèles à manipuler</small></span></a>
+          <a href="#methode" data-nav="methode"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-methode"/></svg></span><span><b>Méthode</b><small><span data-total="fiches:L">Douze</span> fiches pour calculer et argumenter</small></span></a>
+          <a href="#examens"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-examens"/></svg></span><span><b>Examens blancs</b><small>Une épreuve complète, avec barème et minuteur</small></span></a>
+          <a href="#revision"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-jeux"/></svg></span><span><b>Révision du jour</b><small>Quelques exercices déjà faits, à revoir</small></span></a>
+          <a href="#progression" data-nav="progression"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-parcours"/></svg></span><span><b>Ma progression</b><small>Le chemin parcouru, ce qui reste</small></span></a>
+        </div>
+        <div class="mm-side"><p class="eyebrow">Accès direct</p>
+        <ul><li><a href="#positionnement">Test de niveau<small>3 min</small></a></li><li><a href="#methode-graphiques">Lire un graphique<small>méthode</small></a></li><li><a href="#methode-multiplicateur">Calculer un multiplicateur<small>méthode</small></a></li></ul>
+        <a class="mm-tout" href="#entrainement">Tous les exercices →</a>
+      </div>
+      </div>
+    </div>
+  </section>
+
   <!-- CONCEPTS -->
   <section class="block" data-view="concepts" id="conceptsIndex">
     <div class="wrap">
       <div class="sec-head">
-        <div><p class="eyebrow">Dictionnaire <span id="cReadCount" class="muted"></span></p><h1>Les mots de l’économie, enfin clairs</h1></div>
+        <div><p class="eyebrow">Notions <span id="cReadCount" class="muted"></span></p><h1>Les mots de l’économie, enfin clairs</h1></div>
         <p>Inflation, externalité, trappe à liquidité : chaque notion avec une définition simple, un exemple concret, son histoire et ses débats. Lisez la version courte, ou allez plus loin. Les mots soulignés en pointillés dans les dossiers renvoient ici.</p>
       </div>
       <div class="defi-slot" data-defi="concepts"></div>
-      <div class="filters" id="cFilters"></div>
-      <div id="cGrid"></div>
+      <div class="md">
+        <div class="filters" id="cFilters"></div>
+        <div id="cGrid"></div>
+        <aside class="md-apercu" id="cApercu" aria-label="Aperçu" aria-live="polite"></aside>
+      </div>
     </div>
   </section>
   <section class="block" data-view="concept" id="cpage"><div class="wrap" id="cpageInner"></div></section>
@@ -1554,10 +2023,13 @@ a.xm-carte:hover, a.xm-carte:focus-visible{border-color:var(--note)}
       <div class="tl-controls">
         <button class="btn small ghost" id="tlPrev" aria-label="Événement précédent">← Précédent</button>
         <button class="btn small ghost" id="tlNext" aria-label="Événement suivant">Suivant →</button>
+        <div class="tl-zoom" role="group" aria-label="Zoom de la frise"><button class="btn small ghost" id="tlZoomMoins" aria-label="Dézoomer la frise">−</button><button class="btn small ghost" id="tlZoomPlus" aria-label="Zoomer la frise">+</button></div>
         <div class="tl-era-legend" id="tlEras"></div>
       </div>
-      <div class="tl-scroller" id="tlScroller"><div class="tl-track" id="tlTrack"><div class="tl-axis"></div></div></div>
-      <div class="tl-detail" id="tlDetail"></div>
+      <div class="tl-zone">
+        <div class="tl-scroller" id="tlScroller"><div class="tl-track" id="tlTrack"><div class="tl-axis"></div></div></div>
+        <div class="tl-detail" id="tlDetail"></div>
+      </div>
       <div class="era-panel" id="tlEra"></div>
       <div class="defi-slot" data-defi="histoire"></div>
       <div id="recits"></div>
@@ -1572,9 +2044,13 @@ a.xm-carte:hover, a.xm-carte:focus-visible{border-color:var(--note)}
         <p>D’Aristote à Stephanie Kelton, <span data-total="economistes:l">trente-neuf</span> auteurs, des grands classiques aux voix hétérodoxes. Qui étaient-ils, que cherchaient-ils à comprendre, et pourquoi leurs idées comptent-elles encore ? Chaque fiche raconte leur vie, leurs idées, leurs héritiers et leurs adversaires.</p>
       </div>
       <a class="fam-link" href="#familles">Orthodoxes, hétérodoxes : voir comment se situent ces auteurs →</a>
+      <a class="fam-link" href="#genealogie">Qui a influencé qui : la généalogie des idées, sur une carte →</a>
       <a class="test-cta" href="#boussole"><span><b>Quel économiste êtes-vous ?</b><span>Plutôt Smith, Marx ou Keynes ? Dix situations concrètes, environ cinq minutes.</span></span><span class="btn small">Faire le test →</span></a>
-      <div class="filters" id="filters"></div>
-      <div class="grid-eco" id="gridEco"></div>
+      <div class="md">
+        <div class="filters" id="filters"></div>
+        <div class="grid-eco" id="gridEco"></div>
+        <aside class="md-apercu" id="ecoApercu" aria-label="Aperçu" aria-live="polite"></aside>
+      </div>
     </div>
   </section>
 
@@ -1582,7 +2058,7 @@ a.xm-carte:hover, a.xm-carte:focus-visible{border-color:var(--note)}
   <section class="block" data-view="controverses" id="ring">
     <div class="wrap">
       <div class="sec-head">
-        <div><p class="eyebrow">Le Ring</p><h1>Ils ne sont pas d’accord. Jugez vous-même.</h1></div>
+        <div><p class="eyebrow">Controverses</p><h1>Ils ne sont pas d’accord. Jugez vous-même.</h1></div>
         <p>Choisissez une affiche et lancez le duel. Chaque réplique vient de leurs livres, articles ou lettres, source à l’appui. Cliquez sur « Convaincant » quand un argument vous touche, puis comparez votre verdict à celui de l’histoire.</p>
       </div>
       <div class="defi-slot" data-defi="controverses"></div>
@@ -1621,14 +2097,16 @@ a.xm-carte:hover, a.xm-carte:focus-visible{border-color:var(--note)}
         <div><p class="eyebrow">Simulateurs</p><h1>Jouez avec l’économie</h1></div>
         <p>Que se passe-t-il si l’État dépense davantage ? Si deux pays se mettent à commercer ? Huit petits modèles pour le découvrir par vous-même. Chacun propose des expériences guidées. Le simulateur se règle pour vous, vous demande de prédire puis d’observer le résultat, et vous l’explique. Ensuite, à vous de jouer. Comme tout modèle, chacun simplifie la réalité ; ses limites sont indiquées en bas de page.</p>
       </div>
+      <div class="lab-zone">
+        <div class="tabs" id="labTabs" role="tablist" aria-label="Les huit simulateurs"></div>
+        <div id="labStage"></div>
+      </div>
       <div class="defi-slot" data-defi="labo"></div>
-      <div class="tabs" id="labTabs" role="tablist"></div>
-      <div id="labStage"></div>
     </div>
   </section>
 
   <!-- GENEALOGIE -->
-  <section class="block" data-view="pantheon" id="genealogie">
+  <section class="block" data-view="genealogie" id="genealogie">
     <div class="wrap">
       <div class="sec-head">
         <div><p class="eyebrow">Généalogie</p><h2>Qui a influencé qui ?</h2></div>
@@ -1642,15 +2120,19 @@ a.xm-carte:hover, a.xm-carte:focus-visible{border-color:var(--note)}
         </ol>
         <div class="map-start"><span class="eyebrow">Essayez avec</span><div class="map-start-chips" id="mapStart"></div><label class="map-pick">Ou choisissez dans la liste <select id="mapPick" aria-label="Choisir un économiste pour afficher sa lignée"><option value="">Tous les économistes…</option></select></label></div>
       </div>
-      <div class="map-wrap"><canvas id="mapCanvas" role="img" aria-label="Carte des influences entre économistes : de gauche à droite, le temps ; chaque trait relie un auteur à celui qu’il a influencé. La liste déroulante au-dessus et le panneau en dessous donnent les mêmes informations en texte."></canvas><div class="map-tip" id="mapTip"></div><div class="map-hint" id="mapHint">Touchez un nom pour faire apparaître sa lignée</div></div>
+      <div class="map-zoom" role="group" aria-label="Zoom de la carte"><button class="btn small ghost" id="mapZoomMoins" aria-label="Dézoomer la carte" disabled>−</button><button class="btn small ghost" id="mapZoomPlus" aria-label="Zoomer la carte">+</button><span class="muted">Glisser pour déplacer, flèches pour passer d’un auteur à l’autre</span></div>
+      <div class="map-zone"><div class="map-col">
+      <div class="map-wrap"><canvas id="mapCanvas" tabindex="0" role="img" aria-label="Carte des influences entre économistes : de gauche à droite, le temps ; chaque trait relie un auteur à celui qu’il a influencé. La liste déroulante au-dessus et le panneau en dessous donnent les mêmes informations en texte."></canvas><div class="map-tip" id="mapTip"></div><div class="map-hint" id="mapHint">Touchez un nom pour faire apparaître sa lignée</div></div>
       <p class="map-read">Comment lire la carte : de gauche à droite, le temps (de l’Antiquité à nos jours) ; chaque point est un économiste, coloré selon son école ; un trait plein marque un héritage, un trait pointillé une critique. Faites glisser la carte vers la droite pour voir les contemporains.</p>
       <div class="map-legend" id="mapLegend"></div>
+      </div>
       <div class="map-info" id="mapInfo" aria-live="polite"></div>
+      </div>
     </div>
   </section>
 
   <!-- LE TEST -->
-  <section class="block" data-view="pantheon" id="boussole">
+  <section class="block" data-view="boussole" id="boussole">
     <div class="wrap">
       <div class="sec-head">
         <div><p class="eyebrow">Le test</p><h2>Quel économiste êtes-vous ?</h2></div>
@@ -1698,7 +2180,7 @@ a.xm-carte:hover, a.xm-carte:focus-visible{border-color:var(--note)}
   <section class="block" data-view="positionnement" id="positionnement">
     <div class="wrap">
       <div class="sec-head">
-        <div><p class="eyebrow">Par où commencer ?</p><h1>Le test de positionnement</h1></div>
+        <div><p class="eyebrow">Découvrir</p><h1>Le test de niveau</h1></div>
         <p>Six questions de difficulté croissante, deux pour chacun des trois niveaux des exercices. À la fin, Œconomia vous suggère un point de départ, avec la version courte ou complète des notions et le niveau des exercices. Ce n’est qu’une indication, que vous êtes libre de suivre ou non.</p>
       </div>
       <div id="posRoot"></div>
@@ -1729,19 +2211,19 @@ a.xm-carte:hover, a.xm-carte:focus-visible{border-color:var(--note)}
   <section class="block" data-view="entrainement" id="entrainement">
     <div class="wrap">
       <div class="sec-head">
-        <div><p class="eyebrow">Entraînement</p><h1>Vérifiez que vous avez compris</h1></div>
+        <div><p class="eyebrow">Exercices</p><h1>Vérifiez que vous avez compris</h1></div>
         <p>QCM, vrai ou faux, calculs, graphiques et rédactions corrigées par Claude, sur trois niveaux. Les chiffres changent à chaque essai : recommencez autant que vous voulez. Bloqué sur une question ? Chaque exercice renvoie à la notice utile.</p>
       </div>
-      <div class="defi-slot" data-defi="entrainement"></div>
-      <p class="ex-tomethode">Besoin d’un rappel pour calculer un taux de variation, lire un graphique ou construire une argumentation ? Consultez la <a href="#methode">boîte à outils de méthode</a>. Pour voir où vous en êtes : <a href="#progression">ma progression</a>. Et chaque jour, la <a href="#revision">révision du jour</a> vous propose de revoir quelques exercices déjà faits. Prêt pour une épreuve complète, avec un barème et un minuteur ? Essayez les <a class="xm-lien" href="#examens">examens blancs</a>.</p>
+      <p class="ex-tomethode">Besoin d’un rappel pour calculer un taux de variation, lire un graphique ou construire une argumentation ? Consultez les <a href="#methode">fiches de méthode</a>. Pour voir où vous en êtes : <a href="#progression">ma progression</a>. Et chaque jour, la <a href="#revision">révision du jour</a> vous propose de revoir quelques exercices déjà faits. Prêt pour une épreuve complète, avec un barème et un minuteur ? Essayez les <a class="xm-lien" href="#examens">examens blancs</a>.</p>
       <div id="exRoot"></div>
+      <div class="defi-slot" data-defi="entrainement"></div>
     </div>
   </section>
 
   <section class="block" data-view="methode" id="methode">
     <div class="wrap">
       <div class="sec-head">
-        <div><p class="eyebrow">Boîte à outils</p><h1>Les savoir-faire de l’économiste</h1></div>
+        <div><p class="eyebrow">Méthode</p><h1>Les savoir-faire de l’économiste</h1></div>
         <p>Calculer un pourcentage sans se tromper, lire un graphique, construire un argument : <span data-total="fiches:l">douze</span> fiches courtes, avec la méthode pas à pas, un exemple résolu, les pièges à éviter et deux questions pour vérifier. Les exercices renvoient à la fiche utile, et les <a href="#examens">examens blancs</a> permettent de tout mettre en pratique sur une épreuve complète. D’où viennent les chiffres du site ? Voir <a href="#sources">Sources et méthode</a>.</p>
       </div>
       <div class="defi-slot" data-defi="methode"></div>
@@ -2013,9 +2495,17 @@ a.xm-carte:hover, a.xm-carte:focus-visible{border-color:var(--note)}
 </main>
 
 <footer>
+  <nav class="pied-plan" aria-label="Plan du site">
+    <div><p class="pied-t">Découvrir</p><ul><li><a href="#parcours">Parcours guidés</a></li><li><a href="#boussole">Quel économiste êtes-vous ?</a></li><li><a href="#positionnement">Test de niveau</a></li><li><a href="#actualite">Actualité</a></li></ul></div>
+    <div><p class="pied-t">Comprendre</p><ul><li><a href="#concepts">Notions</a></li><li><a href="#questions">Grandes questions</a></li><li><a href="#histoire">Histoire</a></li><li><a href="#crises">Crises</a></li><li><a href="#chiffres">Les chiffres</a></li></ul></div>
+    <div><p class="pied-t">Économistes</p><ul><li><a href="#pantheon">Portraits</a></li><li><a href="#familles">Familles de pensée</a></li><li><a href="#genealogie">Généalogie des idées</a></li></ul></div>
+    <div><p class="pied-t">Débattre</p><ul><li><a href="#controverses">Controverses</a></li><li><a href="#tutorat">ŒconoChat</a></li></ul></div>
+    <div><p class="pied-t">S’entraîner</p><ul><li><a href="#entrainement">Exercices</a></li><li><a href="#labo">Simulateurs</a></li><li><a href="#methode">Méthode</a></li><li><a href="#examens">Examens blancs</a></li><li><a href="#revision">Révision du jour</a></li><li><a href="#progression">Ma progression</a></li></ul></div>
+    <div><p class="pied-t">Enseigner</p><ul><li><a href="#enseigner">Enseigner avec Œconomia</a></li><li><a href="#apropos">À propos</a></li><li><a href="#sources">Sources et méthode</a></li></ul></div>
+  </nav>
   <div class="wrap">
     <div><a class="brand" href="#accueil" aria-label="Œconomia, accueil"><svg class="logo" aria-hidden="true" focusable="false"><use href="#oec-logo"/></svg></a><p style="margin-top:10px">L’histoire des idées économiques, à vivre plutôt qu’à réciter.</p></div>
-    <div><p>Les citations sont traduites en français et parfois abrégées. Les débats sont des dialogues reconstitués à partir des écrits et des positions connues de chaque auteur ; ils ne reproduisent pas des échanges mot pour mot. Les simulateurs sont des modèles pédagogiques simplifiés.</p><p class="foot-links"><a href="#familles" class="foot-link">Les familles de pensée →</a><a href="#apropos" class="foot-link">À propos →</a><a href="#sources" class="foot-link">Sources et méthode →</a><a href="#enseigner" class="foot-link">Enseigner avec Œconomia →</a></p><p class="foot-lic">© 2026 klAIdi-b · Textes et code sous licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener license">CC BY-SA 4.0</a> · <a href="https://github.com/klAIdi-b/oeconomia" target="_blank" rel="noopener">Code source</a></p></div>
+    <div><p>Les citations sont traduites en français et parfois abrégées. Les débats sont des dialogues reconstitués à partir des écrits et des positions connues de chaque auteur ; ils ne reproduisent pas des échanges mot pour mot. Les simulateurs sont des modèles pédagogiques simplifiés.</p><p class="foot-lic">© 2026 klAIdi-b · Textes et code sous licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener license">CC BY-SA 4.0</a> · <a href="https://github.com/klAIdi-b/oeconomia" target="_blank" rel="noopener">Code source</a></p></div>
   </div>
 </footer>
 
@@ -2053,6 +2543,7 @@ a.xm-carte:hover, a.xm-carte:focus-visible{border-color:var(--note)}
 <script src="impression.js"></script>
 <script src="progression.js"></script>
 <script src="parcours.js"></script>
+<script src="synonymes.js"></script>
 <script src="outils-lecture.js"></script>
 <script src="confort.js"></script>
 <script src="bienvenue.js"></script>

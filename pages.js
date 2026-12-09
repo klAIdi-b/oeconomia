@@ -4,8 +4,10 @@
   "use strict";
   const A = window.OECAPP;
   const { $, $$, ECO } = A;
-  const VIEWS = ["accueil", "histoire", "questions", "concepts", "controverses", "pantheon", "labo", "crises", "tutorat", "actualite", "entrainement", "methode", "sources", "progression", "parcours", "enseigner", "apropos", "familles", "revision", "positionnement", "chiffres", "examens"];
-  const LEGACY = { frise: "histoire", ring: "controverses", genealogie: "pantheon", boussole: "pantheon", top: "accueil" };
+  const VIEWS = ["accueil", "histoire", "questions", "concepts", "controverses", "pantheon", "labo", "crises", "tutorat", "actualite", "entrainement", "methode", "sources", "progression", "parcours", "enseigner", "apropos", "familles", "revision", "positionnement", "chiffres", "examens", "decouvrir", "comprendre", "debattre", "s-entrainer", "genealogie", "boussole"];
+  const LEGACY = { frise: "histoire", ring: "controverses", top: "accueil" };
+  /* Entrée de l’en-tête (méga-menu) à laquelle appartient chaque rubrique */
+  const ENTREE = { parcours: "decouvrir", actualite: "decouvrir", histoire: "comprendre", questions: "comprendre", concepts: "comprendre", crises: "comprendre", chiffres: "comprendre", pantheon: "economistes", controverses: "debattre", tutorat: "debattre", labo: "s-entrainer", entrainement: "s-entrainer", methode: "s-entrainer", progression: "s-entrainer", decouvrir: "decouvrir", comprendre: "comprendre", debattre: "debattre", "s-entrainer": "s-entrainer", genealogie: "economistes", boussole: "decouvrir" };
   const NAV_OF = { question: "questions", eco: "pantheon", concept: "concepts", familles: "pantheon", revision: "entrainement", positionnement: "entrainement", examens: "entrainement" };
   const CONCEPT = {}; (OEC.concepts || []).forEach((c) => (CONCEPT[c.id] = c));
   /* Icône du jeu du site (symboles #i-… dans index.html) */
@@ -40,6 +42,10 @@
     if (h.startsWith("q-") && OEC.questions.some((q) => q.id === h.slice(2))) return { v: "question", id: h.slice(2) };
     if (h.startsWith("c-") && CONCEPT[h.slice(2)]) return { v: "concept", id: h.slice(2) };
     if (h.startsWith("ep-")) return { v: "histoire", anchor: h };
+    /* un duel, une crise ou un simulateur précis : la rubrique, avec l’élément choisi */
+    if (h.startsWith("controverse-") && OEC.debates.some((d) => d.id === h.slice(12))) return { v: "controverses", debat: h.slice(12) };
+    if (h.startsWith("crise-") && OEC.crises.some((c) => c.id === h.slice(6))) return { v: "crises", crise: h.slice(6) };
+    if (h.startsWith("simulateur-") && (OEC.labIds || []).includes(h.slice(11))) return { v: "labo", lab: OEC.labIds.indexOf(h.slice(11)) };
     const [base, ...sub] = h.split("/");
     if (sub.length && (base === "entrainement" || base === "methode")) return { v: base, sub: sub.join("/") };
     if (h.startsWith("ex-")) return { v: "entrainement", sub: h.slice(3) };
@@ -48,7 +54,8 @@
     if (h.startsWith("chiffres-")) return { v: "chiffres", sub: h.slice(9) };
     if (h.startsWith("examens-")) return { v: "examens", sub: h.slice(8) };
     if (VIEWS.includes(h)) return { v: h };
-    if (LEGACY[h]) return { v: LEGACY[h], anchor: h === "genealogie" || h === "boussole" ? h : null };
+    if (h === "economistes") return { v: "pantheon" };
+    if (LEGACY[h]) return { v: LEGACY[h] };
     return { v: "accueil" };
   }
   let readKey = null;
@@ -98,7 +105,8 @@
     if (r.v === "chiffres" && OEC.chiffres) OEC.chiffres.page($("#chiffresZone"), r.sub);
     const navKey = NAV_OF[r.v] || r.v;
     $$("[data-nav]").forEach((a) => { const on = a.dataset.nav === navKey; a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
-    const drop = $("#navDrop"); if (drop) drop.classList.toggle("on", ["labo", "entrainement", "methode", "chiffres"].includes(navKey));
+    const entree = r.v === "positionnement" ? "decouvrir" : ENTREE[navKey];
+    $$("[data-mm]").forEach((b) => b.classList.toggle("on", b.dataset.mm === entree));
     if (A.navMenu) A.navMenu(false);
     if (navKey === "tutorat") { try { localStorage.setItem("oec-chat-vu", "1"); } catch (e) {} }
     const on = $("#nav a.on") || $("#nav .nav-drop.on"), nav = $("#nav");
@@ -116,6 +124,11 @@
       if (target) setTimeout(toTarget, 150);
     }
     document.title = titleFor(r);
+    filAriane(r); suiteNav(r);
+    /* duel, crise ou simulateur donné par l’adresse : choisi une fois la rubrique affichée, puis amené sous l’en-tête */
+    const choix = r.debat ? [() => A.selectDebate && A.selectDebate(r.debat), "#arena"] : r.crise ? [() => A.showCrisis && A.showCrisis(r.crise), "#crisisTabs"]
+      : r.lab != null ? [() => window.OECLABS && window.OECLABS.show(r.lab), "#labTabs"] : null;
+    if (choix && !pending) pending = () => { choix[0](); const el = document.querySelector(choix[1]); if (el && el.offsetParent) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - A.headH(), behavior: "instant" }); };
     live.textContent = document.title.replace(/ · Œconomia$/, "");
     adressePropre();
     /* Version hébergée : le texte statique de la page reste affiché jusqu’ici, puis laisse la place à la page rendue,
@@ -190,11 +203,72 @@
       box.innerHTML = BOX[p](); box.hidden = false;
     }));
   }
+  /* ---------- Fil d’Ariane : entrée › rubrique › contenu (le thème et le niveau des exercices sont des filtres, pas des étages) ---------- */
+  const ENTREES = { decouvrir: ["Découvrir", "decouvrir"], comprendre: ["Comprendre", "comprendre"], economistes: ["Économistes", "pantheon"], debattre: ["Débattre", "debattre"], "s-entrainer": ["S’entraîner", "s-entrainer"] };
+  const RUBRIQUE = { parcours: "Parcours guidés", actualite: "Actualité", positionnement: "Test de niveau", genealogie: "Généalogie des idées", concepts: "Notions", questions: "Grandes questions", histoire: "Histoire", crises: "Crises", chiffres: "Les chiffres", familles: "Familles de pensée", controverses: "Controverses", tutorat: "ŒconoChat", entrainement: "Exercices", labo: "Simulateurs", methode: "Méthode", examens: "Examens blancs", revision: "Révision du jour", progression: "Ma progression", genealogie: "Généalogie des idées", boussole: "Quel économiste êtes-vous ?" };
+  const RUB_DE = { question: "questions", concept: "concepts", eco: "pantheon" };
+  function filAriane(r) {
+    const bar = $("#filBar"), ol = $("#filOl"); if (!bar || !ol) return;
+    const rub = RUB_DE[r.v] || r.v, ent = r.v === "positionnement" ? "decouvrir" : ENTREE[NAV_OF[rub] || rub];
+    const items = [];
+    if (ENTREES[ent] && ENTREES[ent][1] !== r.v) items.push([ENTREES[ent][0], ENTREES[ent][1]]);
+    if (RUBRIQUE[rub]) items.push([RUBRIQUE[rub], rub]);
+    const t = document.title.replace(/ · Œconomia$/, "");
+    if ((RUB_DE[r.v] || r.debat || r.crise || r.lab != null) && t && t !== "Œconomia" && t !== RUBRIQUE[rub]) items.push([t, null]);
+    if (items.length < 2) { bar.hidden = true; ol.innerHTML = ""; return; }
+    ol.innerHTML = items.map(([n, v], i) => i === items.length - 1
+      ? `<li aria-current="page">${n}</li>`
+      : `<li${i === items.length - 2 ? ' class="parent"' : ""}><a href="#${v}">${n}</a></li>`).join("");
+    bar.hidden = false;
+  }
+  /* ---------- Précédent et suivant (notions d’un même thème, économistes), raccourcis P et S ---------- */
+  let suite = null;
+  const raccOff = () => { try { return localStorage.getItem("oec-raccourcis") === "0"; } catch (e) { return false; } };
+  function suiteNav(r) {
+    suite = null;
+    if (!["concept", "eco", "question"].includes(r.v)) return;
+    const sec = $$(`section[data-view="${r.v}"]`)[0], pager = sec && sec.querySelector(".pager"); if (!pager) return;
+    const liens = [...pager.querySelectorAll("a")], vers = (a) => a && (a.getAttribute("href") || "").slice(1);
+    const prec = liens.find((a) => /^←/.test(a.textContent.trim()) && !/Retour/.test(a.textContent)), suiv = liens.find((a) => /→/.test((a.querySelector("small") || a).textContent) && a !== prec && !/Retour|Toutes/.test(a.textContent));
+    [[prec, "P"], [suiv, "S"]].forEach(([a, k]) => { const s = a && a.querySelector("small"); if (s && !s.querySelector("kbd")) s.insertAdjacentHTML("beforeend", ` <kbd class="racc">${k}</kbd>`); });
+    if (prec) prec.rel = "prev"; if (suiv) suiv.rel = "next";
+    suite = { prec: prec && [vers(prec)], suiv: suiv && [vers(suiv)] };
+  }
+  document.addEventListener("keydown", (e) => {
+    if (!suite || e.ctrlKey || e.altKey || e.metaKey || e.defaultPrevented || raccOff()) return;
+    if (e.target.closest && e.target.closest("input, textarea, select, [contenteditable]")) return;
+    if (document.querySelector("dialog[open]") || !$("#mnav").hidden) return;
+    const k = (e.key || "").toLowerCase(), x = k === "p" ? suite.prec : k === "s" ? suite.suiv : null;
+    if (x) { e.preventDefault(); location.hash = x[0]; }
+  });
+  (function () {
+    const box = $("#raccBox"); if (!box) return;
+    const maj = () => { box.checked = !raccOff(); document.documentElement.classList.toggle("sans-racc", raccOff()); };
+    box.addEventListener("change", () => { try { localStorage.setItem("oec-raccourcis", box.checked ? "1" : "0"); } catch (e) {} maj(); });
+    maj();
+  })();
+  /* ---------- Retour en haut, après deux écrans de défilement ---------- */
+  (function () {
+    const b = document.createElement("button"); b.type = "button"; b.className = "haut-btn"; b.setAttribute("aria-label", "Retour en haut de la page"); b.title = "Retour en haut";
+    b.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 10l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    b.addEventListener("click", () => { window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" }); const m = $(".top .brand"); if (m) m.focus({ preventScroll: true }); });
+    document.body.appendChild(b);
+    let t = 0; window.addEventListener("scroll", () => { if (t) return; t = requestAnimationFrame(() => { t = 0; b.classList.toggle("vu", window.scrollY > 2 * window.innerHeight); }); }, { passive: true });
+  })();
+  /* Sous-adresse choisie dans la page (onglet d’un duel, d’une crise, d’un simulateur) : l’adresse, le titre et le fil suivent, sans recharger */
+  A.sousAdresse = (h) => {
+    if (location.hash === "#" + h) return;
+    try { history.replaceState(history.state, "", "#" + h); } catch (e) { return; }
+    const r = parse(location.hash); document.title = titleFor(r); filAriane(r); adressePropre();
+  };
   function titleFor(r) {
+    if (r.debat) return `${debateTitle(OEC.debates.find((d) => d.id === r.debat))} · Œconomia`;
+    if (r.crise) return `${OEC.crises.find((c) => c.id === r.crise).nom} · Œconomia`;
+    if (r.lab != null && OEC.labNames) return `${OEC.labNames[r.lab]} · Œconomia`;
     if (r.v === "eco") return `${ECO[r.id].nom} · Œconomia`;
     if (r.v === "question") return `${OEC.questions.find((q) => q.id === r.id).court} · Œconomia`;
     if (r.v === "concept") return `${CONCEPT[r.id].nom} · Œconomia`;
-    const names = { histoire: "Histoire", questions: "Grandes questions", concepts: "Concepts", controverses: "Controverses", pantheon: "Économistes", labo: "Simulateurs", crises: "Crises", boussole: "Quel économiste êtes-vous ?", tutorat: "ŒconoChat", actualite: "Actualité", entrainement: "Entraînement", methode: "Boîte à outils", sources: "Sources et méthode", progression: "Ma progression", parcours: "Parcours guidés", enseigner: "Enseigner avec Œconomia", apropos: "À propos", familles: "Les familles de pensée", revision: "Révision du jour", positionnement: "Test de positionnement", chiffres: "Les chiffres", examens: "Examens blancs" };
+    const names = { decouvrir: "Découvrir", comprendre: "Comprendre", debattre: "Débattre", "s-entrainer": "S’entraîner", histoire: "Histoire", questions: "Grandes questions", concepts: "Notions", controverses: "Controverses", pantheon: "Économistes", labo: "Simulateurs", crises: "Crises", boussole: "Quel économiste êtes-vous ?", tutorat: "ŒconoChat", actualite: "Actualité", entrainement: "Exercices", methode: "Méthode", sources: "Sources et méthode", progression: "Ma progression", parcours: "Parcours guidés", enseigner: "Enseigner avec Œconomia", apropos: "À propos", familles: "Les familles de pensée", revision: "Révision du jour", positionnement: "Test de niveau", genealogie: "Généalogie des idées", chiffres: "Les chiffres", examens: "Examens blancs" };
     return names[r.v] ? `${names[r.v]} · Œconomia` : "Œconomia";
   }
   function go(hash, fn) {
@@ -211,44 +285,53 @@
   }
   if ($("#nav")) { $("#nav").addEventListener("scroll", navFade, { passive: true }); window.addEventListener("resize", navFade); setTimeout(navFade, 0); }
   A.navFade = navFade;
-  /* Menu déroulant « S’exercer » : le panneau est placé dans l’en-tête, hors de la barre qui défile, pour ne pas être coupé */
+  /* Méga-menu de l’en-tête : un panneau par entrée, ouvert au clic (et au survol à la souris), fermé par Échap,
+     au clic dehors ou en quittant le panneau ; motif « disclosure navigation » de l’APG du W3C */
   (function () {
-    const drop = $("#navDrop"), menu = $("#navMenu"), top = document.querySelector(".top");
-    if (!drop || !menu || !top) return;
-    let timer = null;
-    const place = () => {
-      const t = top.getBoundingClientRect(), r = drop.getBoundingClientRect();
-      menu.style.top = (r.bottom - t.top + 6) + "px";
-      const w = menu.offsetWidth;
-      menu.style.left = Math.max(12, Math.min(r.left - t.left, t.width - w - 12)) + "px";
-    };
-    const show = (o) => {
+    const drops = $$("[data-mm]");
+    if (!drops.length) return;
+    const panneau = (b) => document.getElementById(b.getAttribute("aria-controls"));
+    let cur = null, timer = null, depuis = 0;
+    const show = (b, o, focus) => {
       clearTimeout(timer);
-      if (!o && menu.hidden) return;
-      menu.hidden = !o; drop.setAttribute("aria-expanded", o ? "true" : "false");
-      if (o) place();
+      drops.forEach((d) => { const on = !!o && d === b, pn = panneau(d); if (pn) pn.hidden = !on; d.setAttribute("aria-expanded", on ? "true" : "false"); });
+      cur = o ? b : null; if (o) depuis = Date.now();
+      if (o && focus) { const f = panneau(b).querySelector("a"); if (f) f.focus(); }
     };
-    A.navMenu = show;
-    drop.addEventListener("click", (e) => { e.stopPropagation(); show(menu.hidden); if (!menu.hidden && e.detail === 0) { const f = menu.querySelector("a"); if (f) f.focus(); } });
-    const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    if (fine) {
-      drop.addEventListener("mouseenter", () => show(true));
-      [drop, menu].forEach((el) => {
-        el.addEventListener("mouseleave", () => { timer = setTimeout(() => show(false), 220); });
-        el.addEventListener("mouseenter", () => clearTimeout(timer));
+    A.navMenu = (o) => { if (!o && cur) show(cur, false); };
+    drops.forEach((b) => b.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (cur === b && Date.now() - depuis < 400) return; /* déjà ouvert par le survol, juste avant le clic */
+      show(b, cur !== b, e.detail === 0);
+    }));
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      const quitte = () => { clearTimeout(timer); timer = setTimeout(() => { if (cur) show(cur, false); }, 250); };
+      drops.forEach((b) => {
+        b.addEventListener("mouseenter", () => { clearTimeout(timer); timer = setTimeout(() => show(b, true), cur ? 0 : 150); });
+        b.addEventListener("mouseleave", quitte);
       });
+      $$(".mm").forEach((pn) => { pn.addEventListener("mouseenter", () => clearTimeout(timer)); pn.addEventListener("mouseleave", quitte); });
     }
-    document.addEventListener("click", (e) => { if (!menu.hidden && !menu.contains(e.target) && e.target !== drop) show(false); });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !menu.hidden) { show(false); drop.focus(); } });
-    menu.addEventListener("keydown", (e) => {
-      const items = [...menu.querySelectorAll("a")], i = items.indexOf(document.activeElement);
-      if (e.key === "ArrowDown") { e.preventDefault(); items[(i + 1) % items.length].focus(); }
-      if (e.key === "ArrowUp") { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+    document.addEventListener("click", (e) => { if (cur && !panneau(cur).contains(e.target)) show(cur, false); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && cur) { const b = cur; show(b, false); b.focus(); } });
+    $$(".mm").forEach((pn) => {
+      pn.addEventListener("keydown", (e) => {
+        if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+        const items = [...pn.querySelectorAll("a")], i = items.indexOf(document.activeElement);
+        e.preventDefault(); items[(i + (e.key === "ArrowDown" ? 1 : items.length - 1)) % items.length].focus();
+      });
+      pn.addEventListener("focusout", (e) => { if (cur && !pn.contains(e.relatedTarget) && e.relatedTarget !== cur) show(cur, false); });
     });
-    menu.addEventListener("focusout", (e) => { if (!menu.contains(e.relatedTarget) && e.relatedTarget !== drop) show(false); });
-    window.addEventListener("resize", () => { if (!menu.hidden) place(); });
-    $("#nav").addEventListener("scroll", () => { if (!menu.hidden) place(); }, { passive: true });
-    window.addEventListener("scroll", () => { if (!menu.hidden && !fine) show(false); }, { passive: true });
+    /* Affichage : taille du texte et thème dans un petit menu */
+    const aff = $("#affBtn"), affM = $("#affMenu");
+    if (aff && affM) {
+      const ouvre = (o) => { affM.hidden = !o; aff.setAttribute("aria-expanded", o ? "true" : "false"); };
+      aff.addEventListener("click", (e) => { e.stopPropagation(); ouvre(affM.hidden); if (!affM.hidden && e.detail === 0) { const f = affM.querySelector("button"); if (f) f.focus(); } });
+      document.addEventListener("click", (e) => { if (!affM.hidden && !affM.contains(e.target)) ouvre(false); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !affM.hidden) { ouvre(false); aff.focus(); } });
+    }
+    /* Raccourci affiché dans le champ de recherche : ⌘ K sur Mac */
+    if (/Mac|iPhone|iPad/.test(navigator.platform || "")) $$(".search-btn kbd").forEach((k) => (k.textContent = "⌘ K"));
   })();
   /* Téléphone : menu plein écran */
   (function () {
@@ -276,8 +359,8 @@
         else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
       }
     });
-    /* le menu téléphone sert jusqu’à 1000 px de large, comme dans le CSS */
-    window.addEventListener("resize", () => { if (!panel.hidden && !matchMedia("(max-width: 1000px)").matches) open(false); });
+    /* le menu téléphone sert jusqu’à 1023 px de large, comme dans le CSS */
+    window.addEventListener("resize", () => { if (!panel.hidden && !matchMedia("(max-width: 1023px)").matches) open(false); });
   })();
   /* ŒconoChat : un point attire l’œil tant que le visiteur ne l’a pas ouvert */
   /* hauteur réelle de l’en-tête collant (plus haute sur téléphone, où la navigation passe sur une seconde ligne) */
@@ -322,9 +405,9 @@
     : `<p class="muted" style="font-size:13px">Aucun auteur de ce panthéon.</p>`;
   const conceptChips = (ids) => ids.filter((id) => CONCEPT[id]).length
     ? `<div class="cchips">${ids.filter((id) => CONCEPT[id]).map((id) => `<a href="#c-${id}">${CONCEPT[id].nom}</a>`).join("")}</div>` : "";
-  const debateCard = (d) => `<a class="next-card" href="#controverses" data-debat="${d.id}"><img loading="lazy" src="${A.portrait(d.a)}" alt="" width="34" height="34"><span><small>Controverse · ${d.annee}</small>${debateTitle(d)} : ${d.titre}</span></a>`;
-  const labCard = (i) => `<a class="next-card" href="#labo" data-lab="${i}"><span class="ico">${ICONE("simulateurs")}</span><span><small>Simulateur</small>${OEC.labNames[i]}</span></a>`;
-  const crisisCard = (c) => `<a class="next-card" href="#crises" data-crisis="${c.id}"><span class="ico" style="background:color-mix(in srgb, var(--serial) 14%, transparent); color:var(--serial)">${ICONE("crises")}</span><span><small>Crise · ${c.annee}</small>${c.nom}</span></a>`;
+  const debateCard = (d) => `<a class="next-card" href="#controverse-${d.id}" data-debat="${d.id}"><img loading="lazy" src="${A.portrait(d.a)}" alt="" width="34" height="34"><span><small>Controverse · ${d.annee}</small>${debateTitle(d)} : ${d.titre}</span></a>`;
+  const labCard = (i) => `<a class="next-card" href="#simulateur-${OEC.labIds[i]}" data-lab="${i}"><span class="ico">${ICONE("simulateurs")}</span><span><small>Simulateur</small>${OEC.labNames[i]}</span></a>`;
+  const crisisCard = (c) => `<a class="next-card" href="#crise-${c.id}" data-crisis="${c.id}"><span class="ico" style="background:color-mix(in srgb, var(--serial) 14%, transparent); color:var(--serial)">${ICONE("crises")}</span><span><small>Crise · ${c.annee}</small>${c.nom}</span></a>`;
   /* Dossiers liés à une série de la page « Les chiffres » */
   const CHIFFRES_Q = { monnaie: ["inflation", "L’inflation"], croissance: ["croissance", "La croissance du PIB"], chomage: ["chomage", "Le chômage"], dette: ["dette", "La dette publique"], "ia-emploi": ["chomage", "Le chômage"] };
   const chiffresCard = (c) => `<a class="next-card" href="#chiffres-${c[0]}"><span class="ico">${ICONE("chiffres")}</span><span><small>Les chiffres</small>${c[1]} dans dix économies, sur longue période</span></a>`;
@@ -355,7 +438,7 @@
   function toc(container, label) {
     const hs = $$("h3", container);
     hs.forEach((h, i) => (h.id = `${label}-s${i + 1}`));
-    return hs.length > 2 ? `<div><h4>Sommaire</h4><ol class="toc">${hs.map((h) => `<li><a href="#${location.hash.slice(1)}" data-scroll="${h.id}">${h.textContent}</a></li>`).join("")}</ol></div>` : "";
+    return hs.length > 2 ? `<div class="toc-bloc"><h4>Sommaire</h4><ol class="toc">${hs.map((h) => `<li><a href="#${location.hash.slice(1)}" data-scroll="${h.id}">${h.textContent}</a></li>`).join("")}</ol></div>` : "";
   }
   document.addEventListener("click", (e) => {
     const a = e.target.closest("a[data-scroll]"); if (!a) return;
@@ -364,34 +447,60 @@
     if (t) window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - A.headH(), behavior: A.reduced ? "auto" : "smooth" });
   }, true);
 
+  /* Colonne « Dans ce thème » des notices et portraits : les pages sœurs, la page ouverte marquée.
+     Sur grand écran une colonne fixe à gauche ; entre 1024 et 1279 px un menu sous le fil d’Ariane ; absente en dessous. */
+  function themeNav(titre, items, actif) {
+    return `<nav class="theme-nav" aria-label="Dans ce thème"><button class="theme-menu-btn" type="button" aria-expanded="false">Dans ce thème <span aria-hidden="true">▾</span></button>
+      <div class="theme-list"><h4>Dans ce thème</h4><p class="theme-titre">${titre}</p><ol>${items.map(([h, l]) => `<li><a href="#${h}"${h === actif ? ' aria-current="page"' : ""}>${l}</a></li>`).join("")}</ol></div></nav>`;
+  }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest(".theme-menu-btn"), ouvert = $(".theme-nav.ouvert");
+    if (ouvert && (!b || b.parentNode !== ouvert) && !e.target.closest(".theme-nav.ouvert .theme-list")) { ouvert.classList.remove("ouvert"); $(".theme-menu-btn", ouvert).setAttribute("aria-expanded", "false"); }
+    else if (ouvert && b && b.parentNode === ouvert) { ouvert.classList.remove("ouvert"); b.setAttribute("aria-expanded", "false"); return; }
+    if (b && b.parentNode !== ouvert) { b.parentNode.classList.add("ouvert"); b.setAttribute("aria-expanded", "true"); }
+  });
+  document.addEventListener("keydown", (e) => { const o = $(".theme-nav.ouvert"); if (e.key === "Escape" && o) { o.classList.remove("ouvert"); const b = $(".theme-menu-btn", o); b.setAttribute("aria-expanded", "false"); b.focus(); } });
+  /* Listes, sous 1024 px : le bouton « Filtrer par… » ouvre ou ferme les pastilles */
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest(".filtre-btn"); if (!b) return;
+    const o = b.parentNode.classList.toggle("ouvert"); b.setAttribute("aria-expanded", o ? "true" : "false");
+  });
+  /* Sur téléphone et tablette, le sommaire se replie sous l’en-tête au lieu d’attendre la fin de la page */
+  function tocMobile(inner) {
+    const ol = $(".aside .toc", inner), lay = $(".article-layout", inner); if (!ol || !lay) return;
+    const d = document.createElement("details"); d.className = "toc-mobile";
+    d.innerHTML = `<summary>Sommaire (${ol.children.length})</summary>`; d.appendChild(ol.cloneNode(true)); lay.before(d);
+  }
+  /* Sommaire : la section en cours de lecture est marquée */
+  let spyRaf = 0;
+  function spy() {
+    spyRaf = 0; const liens = $$(".toc a[data-scroll]"); if (!liens.length) return;
+    const lim = A.headH() + 40; let cur = null;
+    liens.forEach((a) => { const t = document.getElementById(a.dataset.scroll); if (t && t.offsetParent && t.getBoundingClientRect().top <= lim) cur = a.dataset.scroll; });
+    liens.forEach((a) => { const on = a.dataset.scroll === cur; a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current"); });
+  }
+  window.addEventListener("scroll", () => { if (!spyRaf) spyRaf = requestAnimationFrame(spy); }, { passive: true });
+
   /* ---------- Accueil ---------- */
+  /* Les cinq portes de l’accueil, tirées du méga-menu : titre, ligne, icône et trois accès directs */
+  function portes() {
+    const g = $("#portesG"); if (!g) return;
+    g.innerHTML = ["decouvrir", "comprendre", "economistes", "debattre", "s-entrainer"].map((id) => {
+      const mm = $("#mm-" + id), bt = $(`[data-mm="${id}"]`); if (!mm || !bt) return "";
+      const ey = $(".mm-rub .eyebrow", mm), ligne = ey ? ey.textContent.split("·").slice(1).join("·").trim() : "";
+      const ic = $(".mm-list .mm-ic", mm), acces = $$(".mm-side ul a", mm).slice(0, 3);
+      return `<article class="porte"><a class="porte-lien" href="#${id}">${ic ? ic.outerHTML : ""}<b>${bt.textContent.trim()}</b><small>${ligne}</small></a>
+        <ul class="porte-acces" aria-label="Accès directs">${acces.map((a) => `<li><a href="${a.getAttribute("href")}">${(a.firstChild && a.firstChild.nodeType === 3 ? a.firstChild.textContent : a.textContent).trim()}</a></li>`).join("")}</ul></article>`;
+    }).join("");
+  }
+  /* La controverse du moment : une par semaine, à tour de rôle */
+  function duelDuMoment() {
+    const z = $("#homeDuel"); if (!z || !OEC.debates.length) return;
+    const d = OEC.debates[Math.floor(Date.now() / 6048e5) % OEC.debates.length];
+    z.innerHTML = `<a class="duel-home" href="#controverse-${d.id}"><span class="eyebrow">Controverse du moment</span><b>${debateTitle(d)}</b><p>${d.titre}. ${String(d.contexte).replace(/<[^>]+>/g, "")}</p><span class="go">Voir le duel →</span></a>`;
+  }
   function home() {
-    const n = (a) => (a || []).length;
-    const nbEx = OEC.exo && OEC.exo.count ? OEC.exo.count() : 0;
-    const familles = [
-      ["Comprendre", "Les idées qui façonnent votre quotidien, et ceux qui les ont eues.", [
-        ["#parcours", "Parcours guidés", `${n(OEC.parcours && OEC.parcours.list)} itinéraires pour débuter`, "Pourquoi les prix grimpent ? Pourquoi les krachs reviennent ? Choisissez votre question : on vous guide pas à pas, en étapes courtes."],
-        ["#histoire", "Histoire", "De la cité grecque à nos jours", `De la cité grecque aux banques centrales : ${OEC.lettres(OEC.totaux().epoques)} époques racontées comme un récit, et une frise à parcourir.`],
-        ["#questions", "Grandes questions", `${n(OEC.questions)} dossiers`, `D’où vient la valeur ? Pourquoi le chômage ? ${OEC.lettres(OEC.totaux().questions, true)} énigmes suivies d’Aristote à aujourd’hui.`],
-        ["#concepts", "Concepts", `${n(OEC.concepts)} notions expliquées`, "Avantage comparatif, trappe à liquidité… Chaque notion expliquée simplement, en version courte ou en profondeur."],
-        ["#pantheon", "Économistes", `${n(OEC.economists)} portraits`, "Qui étaient vraiment Smith, Marx ou Keynes ? Leur vie, leurs idées, et ceux qui les ont inspirés."],
-        ["#crises", "Crises", `${n(OEC.crises)} grandes crises`, "Des tulipes de 1637 aux subprimes de 2008, la même histoire en cinq actes. Apprenez à reconnaître ses cinq phases."]]],
-      ["Débattre", "Écoutez les camps s’affronter, puis tranchez.", [
-        ["#controverses", "Controverses", `${n(OEC.debates)} débats, sources à l’appui`, "Keynes contre Hayek, Smith contre Marx : suivez le duel réplique par réplique, puis donnez votre verdict."],
-        ["#actualite", "Actualité", "L’économie en train de se faire", "Un fait économique récent décrypté : ce qui s’est passé, pourquoi, et ce que vous en pensez."],
-        ["#tutorat", "ŒconoChat", "Interroger un économiste", "Posez votre question à Keynes, Smith ou Ostrom : Claude vous répond en s’inspirant de leurs écrits. Nécessite un compte Claude connecté."],
-        ["#boussole", "Le test", "Quel économiste êtes-vous ?", "Plutôt Smith, Marx ou Keynes ? Dix situations concrètes et cinq minutes pour le découvrir."]]],
-      ["S’exercer", "Testez, calculez, vérifiez que vous avez compris.", [
-        ["#labo", "Simulateurs", `${n(OEC.labNames)} modèles à manipuler`, "Que se passe-t-il si l’État dépense un milliard de plus ? Faites l’expérience vous-même, en quelques clics."],
-        ["#entrainement", "Entraînement", `${nbEx || OEC.totaux().exercices} exercices`, "Trois niveaux, des chiffres nouveaux à chaque essai et des corrigés pas à pas : vérifiez que vous avez vraiment compris."],
-        ["#methode", "Méthode", `${n(OEC.methode) || 12} fiches`, "Calculer un pourcentage, lire un graphique, argumenter : les réflexes de base, expliqués simplement."],
-        ["#progression", "Ma progression", "Votre parcours", "Le chemin parcouru, vos points forts, et ce qui vous attend ensuite."]]]
-    ];
-    /* en haut, les quatre entrées les plus utiles ; en dessous, le plan complet, replié sur téléphone */
-    const top = [["#parcours", "Pour débuter", "Les parcours guidés", "Un sujet, étape par étape, sans prérequis"], ["#boussole", "En cinq minutes", "Quel économiste êtes-vous ?", "Dix situations concrètes"],
-      ["#controverses", "Pour débattre", "Les controverses", "Deux camps, sources à l’appui, et votre verdict"], ["#entrainement", "Pour s’exercer", "L’entraînement", "Des exercices corrigés sur trois niveaux"]];
-    const ouvert = !(window.matchMedia && matchMedia("(max-width: 720px)").matches);
-    $("#doors").outerHTML = `<div class="plan" id="doors"><p class="eyebrow">Les plus utilisés</p><div class="plan-top">${top.map(([h, k, t, p]) => `<a href="${h}"><small>${k}</small><b>${t}</b><span>${p}</span></a>`).join("")}</div><p class="eyebrow">Le plan complet</p>${familles.map(([titre, sous, portes]) => `<details class="plan-fam"${ouvert ? " open" : ""}><summary><header><h3>${titre}</h3><p>${sous}</p></header></summary><div class="doors">${portes.map(([href, k, t, p]) => `<a class="door" href="${href}"><span class="k">${k}</span><b>${t}</b><p>${p}</p><span class="go">Entrer →</span></a>`).join("")}</div></details>`).join("")}</div>`;
+    portes(); duelDuMoment();
     const tf = $("#tutoFaces"); if (tf) tf.innerHTML = ["keynes", "smith", "hayek", "ostrom", "marx"].map((id) => `<img loading="lazy" src="${A.portrait(id)}" alt="" width="42" height="42">`).join("");
     $("#qIndex").innerHTML = OEC.questions.map(qCardBig).join("");
     const hc = $("#homeConcepts");
@@ -439,7 +548,6 @@
           <button class="${blocs ? "on" : ""}" aria-pressed="${blocs}" data-set="oec-blocs" data-val="blocs">Blocs repliables</button>
         </div>${blocs ? `<div class="seg"><button data-allblocs="1">Tout ouvrir</button><button data-allblocs="0">Tout fermer</button></div>` : ""}</div>`;
     inner.innerHTML = `
-      <nav class="crumb"><a href="#accueil">Accueil</a><span>/</span><a href="#questions">Grandes questions</a></nav>
       <header class="article-head"><p class="eyebrow">Grande question · ${q.court} · ${minutes(words(q.html))} min de lecture ${readPill("q-" + id)}</p><h1>${q.titre}</h1><p class="chapo">${q.chapo}</p>${pres}</header>
       <div class="article-layout">
         <article class="prose">${corps}${quizDossier}</article>
@@ -473,7 +581,7 @@
     OEC.crises.filter((c) => c.theorie === id).forEach((c) => inSite.push(crisisCard(c)));
     OEC.questions.filter((q) => q.auteurs.includes(id)).forEach((q) => inSite.push(questionCard(q)));
     OEC.timeline.forEach((ev, k) => { if (ev.who === id) inSite.push(tlCard(ev, k)); });
-    inSite.push(`<a class="next-card" href="#pantheon" data-map="${id}"><span class="ico">${ICONE("economistes")}</span><span><small>Généalogie</small>Voir sa lignée sur la carte</span></a>`);
+    inSite.push(`<a class="next-card" href="#genealogie" data-map="${id}"><span class="ico">${ICONE("economistes")}</span><span><small>Généalogie</small>Voir sa lignée sur la carte</span></a>`);
     const concepts = OEC.concepts.filter((c) => c.auteurs.includes(id)).map((c) => c.id);
     const lect = (OEC.lectures[id] || []);
     const inner = $("#ecopageInner");
@@ -493,8 +601,11 @@
       <ul class="lect">${(D ? D.textes : [e.oeuvre[0] + ", " + e.oeuvre[1]]).map((x) => `<li>${x}</li>`).join("")}</ul>
       <h3>Pour aller plus loin</h3>
       <ul class="lect">${lect.map((x) => `<li>${x}</li>`).join("")}${OEC.lecturesGenerales.map((x) => `<li>${x}</li>`).join("")}</ul>`;
+    let soeurs = list.filter((x) => x.famille === e.famille);
+    if (soeurs.length < 2) soeurs = list.filter((x) => x.ecole === e.ecole);
+    const famT = $(`#familles [data-famille="${e.famille}"] h3`), famTitre = soeurs.length > 1 && soeurs.every((x) => x.famille === e.famille) && famT ? famT.textContent : OEC.schools[e.ecole].label;
     inner.innerHTML = `
-      <nav class="crumb"><a href="#accueil">Accueil</a><span>/</span><a href="#pantheon">Économistes</a><span>/</span><span>${e.nom}</span></nav>
+      ${themeNav(famTitre, soeurs.slice().sort((a, b) => a.vie[0] - b.vie[0]).map((x) => ["eco-" + x.id, x.nom]), "eco-" + id)}
       <header class="eco-hero">
         <img loading="lazy" src="${A.portrait(id)}" alt="" width="170" height="170">
         <div class="article-head"><p class="eyebrow" style="color:${schoolVar(e)}">${OEC.schools[e.ecole].label} · ${P ? (level === "decouvrir" ? "lecture découverte" : "portrait complet") : minutes(words(body)) + " min de lecture"} ${readPill("eco-" + id)}</p><h1>${e.nom}</h1>
@@ -514,6 +625,7 @@
       <div><h4>Dans Œconomia</h4><div class="stack">${inSite.join("")}</div></div>
       <div><h4>Ses inspirations</h4>${faceList(from)}</div>
       <div><h4>Ses héritiers et contradicteurs</h4>${faceList(to)}</div>`;
+    tocMobile(inner); spy();
     if (P) wireControls(inner, () => renderEco(id));
   }
 
@@ -545,12 +657,24 @@
   let cFilter = "all", cText = "";
   function conceptsIndex() {
     const f = $("#cFilters");
-    f.innerHTML = `<button class="chip on" data-cat="all">Toutes les notions</button>` +
-      Object.entries(OEC.conceptCats).map(([k, v]) => `<button class="chip" data-cat="${k}">${v}</button>`).join("") +
-      `<input class="search" id="cSearch" type="search" placeholder="Chercher une notion…" aria-label="Chercher une notion">`;
+    f.innerHTML = `<input class="search" id="cSearch" type="search" placeholder="Chercher une notion…" aria-label="Chercher une notion">` +
+      `<button class="filtre-btn" type="button" aria-expanded="false" aria-controls="cChips">Filtrer par thème (${Object.keys(OEC.conceptCats).length})</button><div class="filtre-chips" id="cChips">` +
+      `<button class="chip on" data-cat="all">Toutes les notions</button>` +
+      Object.entries(OEC.conceptCats).map(([k, v]) => `<button class="chip" data-cat="${k}">${v}</button>`).join("") + `</div>`;
+    const g = $("#cGrid");
+    const survol = (e) => { const a = e.target.closest(".ccard[href^='#c-']"); if (a && window.matchMedia("(min-width:1024px)").matches) apercuNotion(a.getAttribute("href").slice(3)); };
+    g.addEventListener("mouseover", survol); g.addEventListener("focusin", survol);
     f.addEventListener("click", (e) => { const b = e.target.closest("[data-cat]"); if (!b) return; cFilter = b.dataset.cat; $$("[data-cat]", f).forEach((x) => x.classList.toggle("on", x === b)); renderConceptGrid(); });
     $("#cSearch").addEventListener("input", (e) => { cText = norm(e.target.value); renderConceptGrid(); });
     renderConceptGrid();
+  }
+  /* Grand écran : aperçu de la notion survolée ou choisie */
+  function apercuNotion(id) {
+    const a = $("#cApercu"), c = CONCEPT[id]; if (!a || !c || a.dataset.id === id) return; a.dataset.id = id;
+    const txt = String(c.texte || "").replace(/<[^>]+>/g, ""), court = txt.length > 320 ? txt.slice(0, txt.lastIndexOf(" ", 300)) + " …" : txt;
+    a.innerHTML = `<p class="eyebrow">${OEC.conceptCats[c.cat]}</p><h2>${c.nom}</h2><p class="md-devise">${c.court}</p><p class="md-texte">${court}</p>
+      ${c.auteurs.length ? `<div class="md-auteurs">${faceList(c.auteurs.slice(0, 4))}</div>` : ""}
+      <div class="md-btns"><a class="btn small" href="#c-${id}">${hasN(id) ? "Lire la notice" : "Lire la définition"}</a>${c.lab != null && OEC.labIds ? `<a class="btn small ghost" href="#simulateur-${OEC.labIds[c.lab]}">Simulateur</a>` : ""}</div>`;
   }
   const hasN = (id) => (OEC.notices || {})[id] || (OEC.lazy && OEC.lazy.hasNotice(id));
   function renderConceptGrid() {
@@ -563,6 +687,8 @@
       return `<div class="cgroup"><h3>${OEC.conceptCats[cat]}</h3><div class="cgrid">${items.map((c) =>
         `<a class="ccard${hasN(c.id) ? " full" : ""}" href="#c-${c.id}">${hasN(c.id) ? `<span class="fullbadge">Notice complète</span>` : ""}<b>${c.nom} ${readPill("c-" + c.id)}</b><p>${c.court}</p><span class="faces">${c.auteurs.slice(0, 4).map((id) => `<img loading="lazy" src="${A.portrait(id)}" alt="" width="22" height="22" title="${ECO[id].nom}">`).join("")}</span></a>`).join("")}</div></div>`;
     }).join("") || `<p class="muted">Aucune notion ne correspond à cette recherche.</p>`;
+    const prem = $(".ccard[href^='#c-']", g), ap = $("#cApercu");
+    if (ap && prem && !$(`.ccard[href="#c-${ap.dataset.id}"]`, g)) apercuNotion(prem.getAttribute("href").slice(3));
   }
   function renderConcept(id) {
     const c = CONCEPT[id];
@@ -595,7 +721,7 @@
         ${blocs ? `<div class="seg"><button data-allblocs="1">Tout ouvrir</button><button data-allblocs="0">Tout fermer</button></div>` : ""}
       </div>` : "";
     inner.innerHTML = `
-      <nav class="crumb"><a href="#accueil">Accueil</a><span>/</span><a href="#concepts">Concepts</a><span>/</span><span>${OEC.conceptCats[c.cat]}</span></nav>
+      ${themeNav(OEC.conceptCats[c.cat], list.map((x) => ["c-" + x.id, x.nom]), "c-" + id)}
       <header class="article-head"><p class="eyebrow">${OEC.conceptCats[c.cat]}${N ? ` · ${level === "decouvrir" ? "lecture découverte" : "notice complète"}` : ""} ${readPill("c-" + id)}</p><h1>${c.nom}</h1><p class="chapo">${c.court}</p></header>
       ${controls}
       <div class="article-layout">
@@ -616,6 +742,7 @@
     if (zone) OEC.lazy.chiffres().then(() => { if (zone.isConnected) OEC.chiffres.encart(zone, enc); }, () => { zone.innerHTML = `<p class="muted">Le graphique n’a pas pu être chargé. <a href="#chiffres">Ouvrir Les chiffres</a></p>`; });
     if (N) {
       $("#cToc").innerHTML = blocs ? "" : toc($(".prose", inner), "c");
+      tocMobile(inner); spy();
       wireQuiz(inner);
       $$("[data-set]", inner).forEach((b) => b.addEventListener("click", () => { setPref(b.dataset.set, b.dataset.val); renderConcept(id); window.scrollTo(0, 0); }));
       $$("[data-allblocs]", inner).forEach((b) => b.addEventListener("click", () => $$("details.bloc", inner).forEach((d) => (d.open = b.dataset.allblocs === "1"))));
@@ -725,33 +852,52 @@
   function buildIndex() {
     INDEX = [];
     OEC.economists.forEach((e) => INDEX.push({ t: "Économistes", label: e.nom, sub: e.devise, href: "#eco-" + e.id, txt: norm(e.nom + " " + e.devise + " " + e.idees.join(" ") + " " + e.oeuvre[0]), img: e.id }));
-    OEC.concepts.forEach((c) => INDEX.push({ t: "Concepts", label: c.nom, sub: c.court, href: "#c-" + c.id, txt: norm(c.nom + " " + c.court + " " + c.texte) }));
+    OEC.concepts.forEach((c) => INDEX.push({ t: "Notions", label: c.nom, sub: c.court, href: "#c-" + c.id, txt: norm(c.nom + " " + c.court + " " + c.texte) }));
     OEC.questions.forEach((q) => INDEX.push({ t: "Grandes questions", label: q.titre, sub: q.chapo, href: "#q-" + q.id, txt: norm(q.titre + " " + q.chapo + " " + q.html) }));
-    OEC.debates.forEach((d) => INDEX.push({ t: "Controverses", label: `${debateTitle(d)} : ${d.titre}`, sub: d.contexte, href: "#controverses", attr: `data-debat="${d.id}"`, txt: norm(debateTitle(d) + " " + d.titre + " " + d.contexte + " " + d.rounds.map((r) => r[1]).join(" ")) }));
-    OEC.crises.forEach((c) => INDEX.push({ t: "Crises", label: c.nom, sub: `${c.lieu} · ${c.annee}`, href: "#crises", attr: `data-crisis="${c.id}"`, txt: norm(c.nom + " " + c.phases.join(" ") + " " + c.lecon) }));
+    OEC.debates.forEach((d) => INDEX.push({ t: "Controverses", label: `${debateTitle(d)} : ${d.titre}`, sub: d.contexte, href: "#controverse-" + d.id, attr: `data-debat="${d.id}"`, txt: norm(debateTitle(d) + " " + d.titre + " " + d.contexte + " " + d.rounds.map((r) => r[1]).join(" ")) }));
+    OEC.crises.forEach((c) => INDEX.push({ t: "Crises", label: c.nom, sub: `${c.lieu} · ${c.annee}`, href: "#crise-" + c.id, attr: `data-crisis="${c.id}"`, txt: norm(c.nom + " " + c.phases.join(" ") + " " + c.lecon) }));
     OEC.timeline.forEach((ev, i) => INDEX.push({ t: "Frise", label: `${ev.y < 0 ? "−" + Math.abs(ev.y) : ev.y} · ${ev.t}`, sub: ev.d, href: "#histoire", attr: `data-tl="${i}"`, txt: norm(ev.y + " " + ev.t + " " + ev.d) }));
     INDEX.push({ t: "Pages", label: "Les familles de pensée", sub: "Orthodoxes et hétérodoxes : comment se situent les économistes", href: "#familles", txt: norm("familles de pensée orthodoxie hétérodoxie hétérodoxe courant dominant post-keynésiens institutionnalistes régulation féministe école autrichienne marxisme néoclassiques") });
     ((OEC.parcours && OEC.parcours.list) || []).forEach((p) => INDEX.push({ t: "Parcours guidés", label: p.titre, sub: p.accroche, href: "#parcours-" + p.id, txt: norm(p.titre + " " + p.accroche + " " + p.intro) }));
     (OEC.recits || []).forEach((r) => INDEX.push({ t: "Époques", label: `${r.era} : ${r.titre}`, sub: r.periode, href: "#" + A.eraSlug(r.era), txt: norm(r.era + " " + r.titre + " " + r.texte.join(" ")) }));
+    /* Rubriques et pages d’entrée, d’après le méga-menu (titre, ligne d’explication) */
+    const vues = new Set(); $$(".mm .mm-list a, .mm-tout").forEach((a) => { const h = a.getAttribute("href"); if (vues.has(h)) return; vues.add(h); const b = a.querySelector("b"), s = a.querySelector("small"); if (!b) return; INDEX.push({ t: "Pages", label: b.textContent, sub: s ? s.textContent : "", href: h, txt: norm(b.textContent + " " + (s ? s.textContent : "")) }); });
+    [["#decouvrir", "Découvrir", "Parcours guidés, test, actualité"], ["#comprendre", "Comprendre", "Notions, grandes questions, histoire, crises, chiffres"], ["#debattre", "Débattre", "Controverses et ŒconoChat"], ["#s-entrainer", "S’entraîner", "Exercices, simulateurs, méthode, examens"], ["#enseigner", "Enseigner avec Œconomia", "Séquences, jeux en classe, fiches élèves Word"], ["#apropos", "À propos", "Qui fait ce site"], ["#sources", "Sources et méthode", "Comment ce site est construit"]].forEach(([h, l, s]) => INDEX.push({ t: "Pages", label: l, sub: s, href: h, txt: norm(l + " " + s) }));
+    (OEC.labNames || []).forEach((l, i) => INDEX.push({ t: "Simulateurs", label: l, sub: "Simulateur", href: "#simulateur-" + OEC.labIds[i], attr: `data-lab="${i}"`, txt: norm(l + " simulateur") }));
+    (OEC.methode || []).forEach((m) => INDEX.push({ t: "Méthode", label: m.titre, sub: m.court || "Fiche de méthode", href: "#methode-" + m.id, txt: norm(m.titre + " " + (m.court || "")) }));
+    Object.values(OEC.schools || {}).forEach((s) => INDEX.push({ t: "Familles de pensée", label: s.label, sub: "École de pensée", href: "#familles", txt: norm(s.label) }));
+    ((OEC.lazy && OEC.lazy.examens) || []).forEach((x) => x.titre && INDEX.push({ t: "Examens", label: `Épreuve ${x.num || ""} : ${x.titre}`, sub: x.themes || "Examen blanc", href: "#examens-" + x.id, txt: norm(x.titre + " " + (x.themes || "") + " examen blanc") }));
+    INDEX.push({ t: "Pages", label: "Généalogie des idées", sub: "Qui a influencé qui, sur une carte", href: "#genealogie", txt: norm("généalogie des idées influence carte") });
+  }
+  /* vrai si a et b diffèrent d’une lettre au plus (ajout, retrait ou remplacement) */
+  function unEcart(a, b) {
+    if (a === b) return true; if (Math.abs(a.length - b.length) > 1) return false;
+    let i = 0, j = 0, d = 0;
+    while (i < a.length && j < b.length) { if (a[i] === b[j]) { i++; j++; continue; } if (++d > 1) return false; if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; } }
+    return d + (a.length - i) + (b.length - j) <= 1;
   }
   function search(q) {
     const n = norm(q).trim();
     const out = $("#searchOut");
     if (n.length < 2) { out.innerHTML = `<p class="muted" style="padding:14px 4px">Tapez au moins deux lettres : un auteur, une notion, une date, un mot.</p>`; return; }
     const terms = n.split(/\s+/);
+    /* Ordre : titre exact, puis début de titre, puis synonyme (synonymes.js), puis texte. Une lettre d’écart est tolérée pour les mots de cinq lettres et plus. */
+    const SYN = OEC.synonymes || {}, syn = [].concat(SYN[n] || [], ...terms.map((t) => SYN[t] || [])).map(norm);
+    const proche = (t, l) => t.length >= 5 && l.split(/[^a-z0-9]+/).some((w) => Math.abs(w.length - t.length) <= 1 && unEcart(t, w));
     const scored = INDEX.map((it) => {
       const l = norm(it.label); let s = 0;
-      if (!terms.every((t) => it.txt.includes(t) || l.includes(t))) return null;
-      if (l.startsWith(n)) s += 50; if (l.includes(n)) s += 25;
+      const exact = terms.every((t) => it.txt.includes(t) || l.includes(t)), parSyn = syn.length && syn.some((x) => l.includes(x)), flou = !exact && terms.every((t) => it.txt.includes(t) || l.includes(t) || proche(t, l));
+      if (!exact && !parSyn && !flou) return null;
+      if (l === n) s += 100; if (l.startsWith(n)) s += 50; if (parSyn) s += 40; if (l.includes(n)) s += 25; if (flou) s += 10;
       terms.forEach((t) => { if (l.includes(t)) s += 8; });
       return { it, s };
-    }).filter(Boolean).sort((a, b) => b.s - a.s).slice(0, 30);
+    }).filter(Boolean).sort((a, b) => b.s - a.s).slice(0, 40);
     if (!scored.length) { out.innerHTML = `<p class="muted" style="padding:14px 4px">Aucun résultat pour « ${q.replace(/[<>&]/g, "")} ».</p>`; return; }
     const groups = {}, meilleur = {};
     scored.forEach(({ it, s }) => { (groups[it.t] = groups[it.t] || []).push(it); meilleur[it.t] = Math.max(meilleur[it.t] || 0, s); });
     /* Ordre des groupes : d’abord ceux dont un titre contient le mot cherché, puis les autres ; dans chaque cas,
        notions, économistes, dossiers et parcours avant les controverses, la frise et le reste */
-    const RANG = ["Concepts", "Économistes", "Grandes questions", "Parcours guidés"];
+    const RANG = ["Pages", "Notions", "Économistes", "Grandes questions", "Parcours guidés", "Controverses", "Crises", "Simulateurs", "Méthode", "Examens", "Familles de pensée"];
     const rang = (t) => (meilleur[t] >= 25 ? 0 : 1) * 100 + (RANG.includes(t) ? RANG.indexOf(t) : RANG.length);
     out.innerHTML = Object.entries(groups).sort((a, b) => rang(a[0]) - rang(b[0])).map(([t, items]) => `<div class="sgroup"><h4>${t}</h4>${items.slice(0, 6).map((it) =>
       `<a class="sres" href="${it.href}" ${it.attr || ""}>${it.img ? `<img loading="lazy" src="${A.portrait(it.img)}" alt="" width="30" height="30">` : ""}<span><b>${it.label}</b><small>${it.sub.replace(/<[^>]+>/g, "").slice(0, 110)}${it.sub.length > 110 ? "…" : ""}</small></span></a>`).join("")}</div>`).join("");

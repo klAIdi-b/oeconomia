@@ -160,16 +160,17 @@
   let tlIndex = 7;
   function timeline() {
     const track = $("#tlTrack"), scroller = $("#tlScroller"), STEP = 150, PAD = 90;
-    track.style.width = PAD * 2 + (OEC.timeline.length - 1) * STEP + "px";
+    /* L’écart entre deux repères (--step) change avec le zoom, réservé aux grands écrans */
+    track.style.setProperty("--step", STEP + "px");
+    track.style.width = `calc(${PAD * 2}px + ${OEC.timeline.length - 1} * var(--step))`;
     let lastEra = null;
     const eraFirst = {};
     OEC.timeline.forEach((ev, i) => {
-      const x = PAD + i * STEP;
       if (ev.era !== lastEra) {
-        track.appendChild(el("div", { class: "tl-era", style: `left:${x - STEP / 2}px` }, `<span>${ev.era}</span>`));
+        track.appendChild(el("div", { class: "tl-era", style: `left:calc(${PAD}px + ${i - 0.5} * var(--step))` }, `<span data-nom="${ev.era}">${ev.era}</span>`));
         eraFirst[ev.era] = i; lastEra = ev.era;
       }
-      const b = el("button", { class: "tl-ev" + (ev.crisis ? " crisis" : ""), style: `left:${x}px`, "data-i": i, "aria-label": `${fmtYear(ev.y)} : ${ev.t}` },
+      const b = el("button", { class: "tl-ev" + (ev.crisis ? " crisis" : "") + (i % 2 ? " bas" : ""), style: `left:calc(${PAD}px + ${i} * var(--step))`, "data-i": i, "aria-label": `${fmtYear(ev.y)} : ${ev.t}` },
         `<span class="yr">${ev.y < 0 ? "−" + Math.abs(ev.y) : ev.y}</span><span class="ttl">${ev.t}</span><span class="stem"></span><span class="dot"></span>`);
       b.addEventListener("click", () => { if (!moved) selectTl(i, true); });
       track.appendChild(b);
@@ -178,7 +179,26 @@
     Object.keys(eraFirst).forEach((era) => legend.appendChild(el("button", { onclick: () => selectTl(eraFirst[era], true) }, era)));
     $("#tlPrev").onclick = () => selectTl(Math.max(0, tlIndex - 1), true);
     $("#tlNext").onclick = () => selectTl(Math.min(OEC.timeline.length - 1, tlIndex + 1), true);
-    scroller.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") { e.preventDefault(); $("#tlNext").click(); } if (e.key === "ArrowLeft") { e.preventDefault(); $("#tlPrev").click(); } });
+    scroller.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") { e.preventDefault(); $("#tlNext").click(); } if (e.key === "ArrowLeft") { e.preventDefault(); $("#tlPrev").click(); }
+      if (grand() && (e.key === "+" || e.key === "=")) { e.preventDefault(); zoom(1); } if (grand() && e.key === "-") { e.preventDefault(); zoom(-1); } });
+    /* Zoom (grand écran) : boutons + et −, Ctrl + molette, touches + et − ; les repères alternent au-dessus et au-dessous de l’axe */
+    const ZOOM = [70, 100, 150, 220]; let zi = 2;
+    function ajusterEres() {
+      const eres = $$(".tl-era", track);
+      eres.forEach((d, k) => { const s = d.firstElementChild, nom = s.dataset.nom; s.textContent = nom;
+        const place = (k < eres.length - 1 ? eres[k + 1].offsetLeft : track.offsetWidth) - d.offsetLeft - 16;
+        if (s.offsetWidth > place) { s.textContent = nom.slice(0, 3) + "."; s.title = nom; } else s.removeAttribute("title"); });
+    }
+    function zoom(d) {
+      const n = Math.max(0, Math.min(ZOOM.length - 1, zi + d)); if (n === zi) return; zi = n;
+      track.style.setProperty("--step", ZOOM[zi] + "px"); ajusterEres();
+      const b = $(`.tl-ev[data-i="${tlIndex}"]`); if (b) scroller.scrollLeft = b.offsetLeft - scroller.clientWidth / 2;
+      $("#tlZoomMoins").disabled = zi === 0; $("#tlZoomPlus").disabled = zi === ZOOM.length - 1;
+    }
+    $("#tlZoomPlus").onclick = () => zoom(1); $("#tlZoomMoins").onclick = () => zoom(-1);
+    scroller.addEventListener("wheel", (e) => { if (!grand() || !e.ctrlKey) return; e.preventDefault(); zoom(e.deltaY < 0 ? 1 : -1); }, { passive: false });
+    window.matchMedia("(min-width:1024px)").addEventListener("change", (m) => { if (!m.matches && zi !== 2) zoom(2 - zi); });
+    requestAnimationFrame(ajusterEres);
     // glisser pour défiler
     let down = false, sx = 0, sl = 0, moved = false;
     scroller.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") return; down = true; moved = false; sx = e.clientX; sl = scroller.scrollLeft; });
@@ -218,13 +238,31 @@
   }
 
   /* ---------- Panthéon ---------- */
-  let filterSchool = "all", filterText = "";
+  let filterSchool = "all", filterText = "", tri = "chrono";
+  /* Grand écran : aperçu de l’économiste survolé ou choisi, à droite de la liste */
+  const grand = () => window.matchMedia("(min-width:1024px)").matches;
+  function apercuEco(id) {
+    const a = $("#ecoApercu"), e = ECO[id]; if (!a || !e || !e.idees) return;
+    if (a.dataset.id === id) return; a.dataset.id = id;
+    const d = OEC.debates.find((x) => x.a === id || x.b === id);
+    a.style.setProperty("--sc", `var(${OEC.schools[e.ecole].token})`);
+    a.innerHTML = `<div class="md-tete"><img src="${portrait(id)}" alt="" width="56" height="56"><div><p class="eyebrow">${OEC.schools[e.ecole].label}</p><h2>${e.nom}</h2><p class="mono">${lifespan(e)} · ${e.pays}</p></div></div>
+      <p class="md-devise">${e.devise}</p><ul class="md-idees">${e.idees.slice(0, 3).map((x) => `<li>${x}</li>`).join("")}</ul>
+      <div class="md-btns"><a class="btn small" href="#eco-${id}">Lire le portrait</a>${d ? `<a class="btn small ghost" href="#controverse-${d.id}">Débats</a>` : ""}<a class="btn small ghost" href="#tutorat" data-tutor="${id}">ŒconoChat</a></div>`;
+  }
   function pantheon() {
     const f = $("#filters");
     const used = [...new Set(OEC.economists.map((e) => e.ecole))];
-    f.appendChild(el("button", { class: "chip on", "data-s": "all" }, "Toutes les écoles"));
-    used.forEach((s) => f.appendChild(el("button", { class: "chip", "data-s": s }, `<i style="background:var(${OEC.schools[s].token})"></i>${OEC.schools[s].label}`)));
     f.appendChild(el("input", { class: "search", id: "ecoSearch", type: "search", placeholder: "Chercher un nom, une idée…", "aria-label": "Chercher un économiste" }));
+    f.appendChild(el("button", { class: "filtre-btn", type: "button", "aria-expanded": "false", "aria-controls": "ecoChips" }, `Filtrer par école (${used.length})`));
+    const chips = el("div", { class: "filtre-chips", id: "ecoChips" }); f.appendChild(chips);
+    chips.appendChild(el("button", { class: "chip on", "data-s": "all" }, "Toutes les écoles"));
+    used.forEach((s) => chips.appendChild(el("button", { class: "chip", "data-s": s }, `<i style="background:var(${OEC.schools[s].token})"></i>${OEC.schools[s].label}`)));
+    f.appendChild(el("label", { class: "filtre-tri" }, `<span>Ordre</span><select id="ecoTri"><option value="chrono">chronologique</option><option value="alpha">alphabétique</option></select>`));
+    $("#ecoTri").addEventListener("change", (e) => { tri = e.target.value; renderGrid(); });
+    const g = $("#gridEco");
+    const survol = (e) => { const b = e.target.closest(".eco[data-id]"); if (b && grand()) apercuEco(b.dataset.id); };
+    g.addEventListener("mouseover", survol); g.addEventListener("focusin", survol);
     f.addEventListener("click", (e) => {
       const b = e.target.closest(".chip"); if (!b) return;
       filterSchool = b.dataset.s; $$(".chip", f).forEach((c) => c.classList.toggle("on", c === b)); renderGrid();
@@ -238,14 +276,17 @@
     const g = $("#gridEco"); g.innerHTML = "";
     const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
     const q = norm(filterText);
-    OEC.economists
+    const nomFamille = (e) => e.nom.split(" ").slice(-1)[0];
+    OEC.economists.slice().sort((a, b) => tri === "alpha" ? nomFamille(a).localeCompare(nomFamille(b), "fr") : a.vie[0] - b.vie[0])
       .filter((e) => (filterSchool === "all" || e.ecole === filterSchool) && (!q || norm(e.nom + " " + e.devise + " " + e.idees.join(" ")).includes(q)))
       .forEach((e) => {
-        const b = el("button", { class: "eco", style: `--sc:var(${OEC.schools[e.ecole].token})`, onclick: () => openEco(e.id) },
+        const b = el("button", { class: "eco", "data-id": e.id, style: `--sc:var(${OEC.schools[e.ecole].token})`, onclick: () => openEco(e.id) },
           `<img loading="lazy" src="${portrait(e.id)}" alt="" width="84" height="84"><div><div class="n">${e.nom}</div><div class="v" style="margin-top:6px">${lifespan(e)}</div></div><p class="d">${e.devise}</p><span class="sch">${OEC.schools[e.ecole].label}</span>`);
         g.appendChild(b);
       });
     if (!g.children.length) g.appendChild(el("p", { class: "muted" }, "Aucun économiste ne correspond à cette recherche."));
+    const prem = g.querySelector(".eco[data-id]"), a = $("#ecoApercu");
+    if (a && prem && !g.querySelector(`.eco[data-id="${a.dataset.id}"]`)) apercuEco(prem.dataset.id);
   }
 
   /* ---------- Fiche : page dédiée (voir pages.js) ---------- */
@@ -257,7 +298,7 @@
   function ring() {
     const box = $("#bouts");
     OEC.debates.forEach((d) => {
-      const b = el("button", { class: "bout", "data-id": d.id, onclick: () => selectDebate(d.id) },
+      const b = el("button", { class: "bout", "data-id": d.id, onclick: () => { selectDebate(d.id); if (window.OECAPP.sousAdresse) window.OECAPP.sousAdresse("controverse-" + d.id); } },
         `<span class="vs">${shortName(ECO[d.a]).toUpperCase()}<em>vs</em>${shortName(ECO[d.b]).toUpperCase()}</span><small>${d.titre}</small><small class="mono">${d.lieu} · ${d.annee}</small>`);
       box.appendChild(b);
     });
@@ -378,7 +419,7 @@
     const nodes = OEC.economists.map((e) => ({ id: e.id, e, x: 0, y: 0, vy: 0 }));
     const byId = {}; nodes.forEach((n) => (byId[n.id] = n));
     const links = OEC.influences.map(([s, t, k]) => ({ s: byId[s], t: byId[t], k }));
-    let W = 0, H = 0, dpr = 1, hover = null, focus = null;
+    let W = 0, H = 0, dpr = 1, hover = null, focus = null, Z = 1;
     const yearToX = (y) => {
       const segs = [[-400, 0], [1350, 0.07], [1550, 0.12], [1700, 0.2], [2010, 1]];
       for (let i = 1; i < segs.length; i++) if (y <= segs[i][0]) { const [a, fa] = segs[i - 1], [b, fb] = segs[i]; return fa + ((y - a) / (b - a)) * (fb - fa); }
@@ -386,7 +427,7 @@
     };
     const flor = (e) => (e.vie[0] < 0 ? e.vie[0] + 40 : e.vie[0] + 38);
     function layout() {
-      const vw = wrap.clientWidth; W = Math.max(1150, vw); H = cv.clientHeight || 600;
+      const vw = wrap.clientWidth; W = Math.max(1150, vw) * (grand() ? Z : 1); H = cv.clientHeight || 600;
       cv.style.width = W + "px";
       dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0);
       const L = 40, Rr = 150;
@@ -461,7 +502,29 @@
       } else tip.style.opacity = 0;
     });
     cv.addEventListener("pointerleave", () => { hover = null; tip.style.opacity = 0; draw(); });
+    /* Grand écran : glisser pour déplacer la carte, zoom (boutons, Ctrl + molette, touches + et −), flèches d’un auteur à l’autre */
+    let pan = null, glisse = false;
+    cv.addEventListener("pointerdown", (ev) => { if (ev.pointerType !== "mouse" || !grand()) return; pan = { x: ev.clientX, sl: wrap.scrollLeft }; glisse = false; });
+    window.addEventListener("pointermove", (ev) => { if (!pan) return; const dx = ev.clientX - pan.x; if (Math.abs(dx) > 4) { glisse = true; cv.style.cursor = "grabbing"; } wrap.scrollLeft = pan.sl - dx; });
+    window.addEventListener("pointerup", () => { pan = null; setTimeout(() => (glisse = false), 0); });
+    function zoomCarte(d) {
+      const nz = Math.max(1, Math.min(3, Z + d * 0.5)); if (nz === Z) return;
+      const r = (wrap.scrollLeft + wrap.clientWidth / 2) / W; Z = nz; layout();
+      wrap.scrollLeft = r * W - wrap.clientWidth / 2;
+      $("#mapZoomMoins").disabled = Z === 1; $("#mapZoomPlus").disabled = Z === 3;
+    }
+    $("#mapZoomPlus").onclick = () => zoomCarte(1); $("#mapZoomMoins").onclick = () => zoomCarte(-1);
+    wrap.addEventListener("wheel", (e) => { if (!grand() || !e.ctrlKey) return; e.preventDefault(); zoomCarte(e.deltaY < 0 ? 1 : -1); }, { passive: false });
+    cv.addEventListener("keydown", (e) => {
+      if (e.key === "+" || e.key === "=") { e.preventDefault(); zoomCarte(1); return; }
+      if (e.key === "-") { e.preventDefault(); zoomCarte(-1); return; }
+      if (e.key === "Enter" && focus) { e.preventDefault(); openEco(focus.id); return; }
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault(); const ord = nodes.slice().sort((a, b) => a.x - b.x), k = focus ? ord.indexOf(focus) : -1;
+      const n = ord[Math.max(0, Math.min(ord.length - 1, k + (e.key === "ArrowRight" ? 1 : -1)))]; setFocus(n.id);
+    });
     cv.addEventListener("click", (ev) => {
+      if (glisse) return;
       const n = pick(ev);
       if (!n) { setFocus(null); return; }
       if (focus === n) openEco(n.id); else setFocus(n.id, false);
@@ -530,7 +593,7 @@
   const PHASE_AT = [0.07, 0.3, 0.5, 0.64, 0.84];
   function crises() {
     const tabs = $("#crisisTabs");
-    OEC.crises.forEach((c) => tabs.appendChild(el("button", { class: "chip", "data-c": c.id, onclick: () => showCrisis(c.id) }, `${c.nom} <span class="mono" style="opacity:.7">${c.annee}</span>`)));
+    OEC.crises.forEach((c) => tabs.appendChild(el("button", { class: "chip", "data-c": c.id, onclick: () => { showCrisis(c.id); if (window.OECAPP.sousAdresse) window.OECAPP.sousAdresse("crise-" + c.id); } }, `${c.nom} <span class="mono" style="opacity:.7">${c.annee}</span>`)));
     const svg = $("#bubbleSvg");
     svg.innerHTML = `
       <defs><linearGradient id="bgr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--serial)" stop-opacity=".28"/><stop offset="1" stop-color="var(--serial)" stop-opacity="0"/></linearGradient></defs>
@@ -682,7 +745,7 @@
   /* ---------- Démarrage ---------- */
   /* Les rubriques lourdes ne sont construites qu’à leur première ouverture : pages.js (route) appelle OECAPP.construire
      avant d’afficher la vue. Les simulateurs et ŒconoChat sont en outre chargés à la demande (chargement.js). */
-  const A_CONSTRUIRE = { histoire: [timeline], pantheon: [pantheon, genealogy, compass], controverses: [ring], crises: [crises] };
+  const A_CONSTRUIRE = { histoire: [timeline], pantheon: [pantheon], genealogie: [genealogy], boussole: [compass], controverses: [ring], crises: [crises] };
   const construites = new Set();
   window.OECAPP.construire = (v) => {
     if (!A_CONSTRUIRE[v] || construites.has(v)) return;

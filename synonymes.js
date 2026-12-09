@@ -1,0 +1,32 @@
+/* Œconomia : synonymes de la recherche (Ctrl K). À gauche le mot tapé, sans accents ni majuscules ;
+   à droite des titres (ou débuts de titres) de pages à proposer aussi. Modifiable sans toucher au code. */
+window.OEC = window.OEC || {};
+OEC.synonymes = {
+  inflation: ["théorie quantitative", "stagflation", "comprendre l’inflation", "planche à billets", "inflation"],
+  prix: ["offre et demande", "comment se forment les prix", "élasticité", "inflation"],
+  chomage: ["courbe de phillips", "hystérèse", "chômage", "salaire minimum"],
+  emploi: ["chômage", "courbe de phillips"],
+  pib: ["produit intérieur brut", "le pib"],
+  croissance: ["modèle de solow", "croissance", "pib"],
+  bourse: ["krach", "bulle", "la crise des subprimes"],
+  krach: ["le krach de 1929", "la bulle internet", "la tulipomanie"],
+  "2008": ["la crise des subprimes"],
+  subprimes: ["la crise des subprimes"],
+  banque: ["politique monétaire", "monnaie", "taux d’intérêt"],
+  taux: ["taux d’intérêt", "politique monétaire", "taux de change"],
+  dette: ["dette publique", "équivalence ricardienne"],
+  etat: ["jusqu’où doit aller l’état", "keynes contre hayek"],
+  commerce: ["avantage comparatif", "libre-échange", "protectionnisme"],
+  inegalites: ["inégalités", "coefficient de gini"],
+  test: ["quel économiste êtes-vous", "test de niveau"],
+  quiz: ["test de niveau", "exercices", "révision du jour"],
+  examen: ["examens blancs"],
+  cours: ["enseigner avec œconomia"],
+  classe: ["enseigner avec œconomia"],
+  prof: ["enseigner avec œconomia"],
+  enseignant: ["enseigner avec œconomia"],
+  graphique: ["lire un graphique"],
+  calcul: ["méthode"],
+  debat: ["controverses"],
+  chat: ["œconochat"],
+};

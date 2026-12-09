@@ -26,9 +26,10 @@
      Le lien partagé pointe alors vers la page statique correspondante (titre, description et adresse propres). */
   const VUES = { histoire: "histoire", questions: "grandes-questions", concepts: "notions", pantheon: "economistes", crises: "crises", controverses: "controverses", actualite: "actualite",
     tutorat: "tutorat", boussole: "boussole", labo: "simulateurs", entrainement: "exercices", methode: "methode", sources: "sources", parcours: "parcours", enseigner: "enseigner", apropos: "a-propos",
-    familles: "familles-de-pensee", genealogie: "economistes", chiffres: "chiffres", examens: "examens", accueil: "index" };
+    familles: "familles-de-pensee", genealogie: "genealogie", frise: "histoire", chiffres: "chiffres", examens: "examens", accueil: "index",
+    decouvrir: "decouvrir", comprendre: "comprendre", debattre: "debattre", "s-entrainer": "s-entrainer", economistes: "economistes" };
   const pageDe = (h) => {
-    const m = h.match(/^(eco|c|q|parcours|methode)-(.+)$/), P = { eco: "economiste", c: "notion", q: "question", parcours: "parcours", methode: "methode" };
+    const m = h.match(/^(eco|c|q|parcours|methode|controverse|crise|simulateur)-(.+)$/), P = { eco: "economiste", c: "notion", q: "question", parcours: "parcours", methode: "methode", controverse: "controverse", crise: "crise", simulateur: "simulateur" };
     if (m) return `${P[m[1]]}-${m[2]}.html`;
     if (h.startsWith("ex-")) return "exercices.html#" + h;
     if (h.startsWith("chiffres-")) return "chiffres.html#" + h;
