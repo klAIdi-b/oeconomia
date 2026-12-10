@@ -4,6 +4,16 @@
 <link rel="preload" href="polices/instrument-serif-oec-romain.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="polices/instrument-serif-oec-italique.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="description" content="L’histoire des idées économiques à vivre : frise, débats entre économistes, simulateurs, généalogie des idées et grandes crises.">
+<!-- Application installable (manifest, icônes, couleur de la barre d’état) : voir application.js et sw.js -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="images/icone-180.png">
+<meta name="theme-color" content="#E7ECE6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1511" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Œconomia">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
 /* Polices hébergées avec le site (Cinzel, Instrument Serif, JetBrains Mono, Manrope ; licence SIL Open Font License). Aucune requête vers Google : rien n’est transmis à un tiers. */
 /* Cinzel, latin-ext */
@@ -2570,4 +2580,5 @@ footer{padding-bottom:56px}
 <script src="pages.js"></script>
 <script src="retour.js"></script>
 <script src="defis.js"></script>
+<script src="application.js"></script>
 
