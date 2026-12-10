@@ -25,6 +25,22 @@ npx serve .
 
 ŒconoChat, l’assistant qui fait parler les économistes, et le mode édition ne fonctionnent que dans la version publiée sur claude.ai.
 
+## Application installable
+
+Le site peut s’installer comme une application, sans passer par un store : bouton « Installer l’application » dans le menu Affichage (Aa) ou dans le menu mobile. Sur Chrome, Edge et Android, l’installation se fait en un clic ; sur iPhone, iPad et Mac (Safari), le bouton affiche la marche à suivre. Une fois installé, Œconomia s’ouvre en plein écran, avec son icône, et reste consultable hors ligne. Le site continue de fonctionner normalement dans le navigateur.
+
+- `manifest.webmanifest` : nom, icônes, couleurs et raccourcis de l’application
+- `sw.js` : le service worker (réseau d’abord pour les pages et les scripts, copie enregistrée en secours ; polices et images enregistrées)
+- `application.js` : bouton d’installation, enregistrement de tout le site pour le hors-ligne (une fois par jour au plus), bandeau hors ligne, bouton Retour dans l’application installée
+
+Après avoir ajouté, renommé ou supprimé un fichier du site, mettre à jour la liste des fichiers enregistrés hors ligne :
+
+```
+python outils/maj-application.py
+```
+
+Rien de tout cela ne s’active dans la version claude.ai.
+
 ## Licence
 
 © 2026 klAIdi-b. Sauf mention contraire, les textes, schémas, exercices et le code sont sous licence [Creative Commons BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr) : réutilisation libre, y compris commerciale, en citant « Œconomia, klAIdi-b » et en partageant les adaptations sous la même licence. Les polices (SIL Open Font License), les citations d’auteurs et les données de sources publiques font exception : voir [LICENSE.md](LICENSE.md).
