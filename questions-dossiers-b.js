@@ -3,10 +3,10 @@
 (function () {
   const { T, S, M, fig, arrow } = OEC.pfx;
   const set = (id, html) => { const q = OEC.questions.find((x) => x.id === id); if (q) q.html = html; };
-  const node = (x, y, w, h, t, sub, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/><text x="${x + w / 2}" y="${y + h / 2 - 3}" text-anchor="middle" style="fill:var(--ink); font:700 12px Manrope, sans-serif">${t}</text><text x="${x + w / 2}" y="${y + h / 2 + 15}" text-anchor="middle" ${S}>${sub}</text>`;
+  const node = (x, y, w, h, t, sub, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/><text x="${x + w / 2}" y="${y + h / 2 - 3}" text-anchor="middle" style="fill:var(--ink); font:700 12px Geist, sans-serif">${t}</text><text x="${x + w / 2}" y="${y + h / 2 + 15}" text-anchor="middle" ${S}>${sub}</text>`;
   const cards = (items, w, h, y0) => items.map(([n, d, c], i) => {
     const x = 20 + i * (w + 10);
-    let s = `<rect x="${x}" y="${y0}" width="${w}" height="${h}" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/><text x="${x + w / 2}" y="${y0 + 28}" text-anchor="middle" style="fill:${c}; font:700 13px Manrope, sans-serif">${n}</text>`;
+    let s = `<rect x="${x}" y="${y0}" width="${w}" height="${h}" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/><text x="${x + w / 2}" y="${y0 + 28}" text-anchor="middle" style="fill:${c}; font:700 13px Geist, sans-serif">${n}</text>`;
     const words = d.split(" "); let line = "", ly = y0 + 56; const max = Math.floor(w / 6.6);
     words.forEach((wd) => { if ((line + wd).length > max) { s += `<text x="${x + w / 2}" y="${ly}" text-anchor="middle" ${S}>${line.trim()}</text>`; ly += 17; line = ""; } line += wd + " "; });
     return s + `<text x="${x + w / 2}" y="${ly}" text-anchor="middle" ${S}>${line.trim()}</text>`;
@@ -21,9 +21,9 @@
      ===================================================================== */
   const figRicardo = fig(290, (() => {
     let s = `<text x="20" y="24" ${T}>L’exemple de Ricardo (1817) : heures de travail pour produire une unité</text>`;
-    s += `<text x="250" y="58" text-anchor="middle" style="fill:var(--ink); font:700 12px Manrope, sans-serif">Drap</text><text x="460" y="58" text-anchor="middle" style="fill:var(--ink); font:700 12px Manrope, sans-serif">Vin</text>`;
-    s += `<text x="40" y="96" style="fill:var(--ink); font:700 12px Manrope, sans-serif">Angleterre</text><text x="40" y="160" style="fill:var(--ink); font:700 12px Manrope, sans-serif">Portugal</text>`;
-    const cell = (x, y, v, c, sub) => `<rect x="${x}" y="${y}" width="180" height="50" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/><text x="${x + 90}" y="${y + 24}" text-anchor="middle" style="fill:var(--ink); font:700 15px Manrope, sans-serif">${v} heures</text><text x="${x + 90}" y="${y + 41}" text-anchor="middle" style="fill:var(--ink-soft); font:11px Manrope, sans-serif">${sub}</text>`;
+    s += `<text x="250" y="58" text-anchor="middle" style="fill:var(--ink); font:700 12px Geist, sans-serif">Drap</text><text x="460" y="58" text-anchor="middle" style="fill:var(--ink); font:700 12px Geist, sans-serif">Vin</text>`;
+    s += `<text x="40" y="96" style="fill:var(--ink); font:700 12px Geist, sans-serif">Angleterre</text><text x="40" y="160" style="fill:var(--ink); font:700 12px Geist, sans-serif">Portugal</text>`;
+    const cell = (x, y, v, c, sub) => `<rect x="${x}" y="${y}" width="180" height="50" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/><text x="${x + 90}" y="${y + 24}" text-anchor="middle" style="fill:var(--ink); font:700 15px Geist, sans-serif">${v} heures</text><text x="${x + 90}" y="${y + 41}" text-anchor="middle" style="fill:var(--ink-soft); font:11px Geist, sans-serif">${sub}</text>`;
     s += cell(160, 68, 100, "var(--gold)", "son avantage comparatif") + cell(370, 68, 120, "var(--line)", "");
     s += cell(160, 132, 90, "var(--line)", "") + cell(370, 132, 80, "var(--note)", "son avantage comparatif");
     s += `<text x="20" y="214" ${S}>Le Portugal est plus productif pour les deux biens. Mais, en Angleterre, un drap « coûte » 0,83 vin,</text>`;
@@ -100,11 +100,11 @@ ${retenir([
     s += `<polyline points="${pts.join(" ")}" style="fill:none; stroke:var(--serial); stroke-width:2.5"/>`;
     s += `<text x="112" y="44" text-anchor="end" ${M}>100 %</text><text x="112" y="264" text-anchor="end" ${M}>0</text><text x="340" y="280" text-anchor="middle" ${M}>100 %</text>`;
     s += `<text x="116" y="296" ${M}>part de la population, des plus pauvres aux plus riches</text>`;
-    s += `<text x="372" y="70" style="fill:var(--ink-soft); font:700 12px Manrope, sans-serif">Diagonale : égalité parfaite</text>`;
+    s += `<text x="372" y="70" style="fill:var(--ink-soft); font:700 12px Geist, sans-serif">Diagonale : égalité parfaite</text>`;
     s += `<text x="372" y="88" ${S}>chacun reçoit la même part du revenu</text>`;
-    s += `<text x="372" y="134" style="fill:var(--serial); font:700 12px Manrope, sans-serif">Courbe de Lorenz</text>`;
+    s += `<text x="372" y="134" style="fill:var(--serial); font:700 12px Geist, sans-serif">Courbe de Lorenz</text>`;
     s += `<text x="372" y="152" ${S}>les 50 % les plus pauvres reçoivent</text><text x="372" y="168" ${S}>ici environ 22 % du revenu</text>`;
-    s += `<text x="372" y="214" style="fill:var(--gold); font:700 12px Manrope, sans-serif">Coefficient de Gini</text>`;
+    s += `<text x="372" y="214" style="fill:var(--gold); font:700 12px Geist, sans-serif">Coefficient de Gini</text>`;
     s += `<text x="372" y="232" ${S}>surface colorée rapportée au triangle :</text><text x="372" y="248" ${S}>de 0 (égalité) à 1 (une personne a tout)</text>`;
     return s;
   })(), "Exemple schématique. Plus la courbe s’éloigne de la diagonale, plus la répartition est inégale. Le coefficient de Gini du revenu disponible, après impôts et prestations, est d’environ 0,25 dans les pays nordiques, 0,30 en Suisse, 0,39 aux États-Unis et dépasse 0,50 en Afrique du Sud ou au Brésil.", "Courbe de Lorenz avec la diagonale d’égalité");
@@ -117,8 +117,8 @@ ${retenir([
     [1900, 1950, 2000].forEach((a) => { s += `<text x="${X(a)}" y="238" text-anchor="middle" ${M}>${a}</text>`; });
     s += `<path d="M${X(1900)},150 C${X(1930)},70 ${X(1950)},70 ${X(1990)},190 L${X(2020)},205" style="fill:none; stroke:var(--note); stroke-width:2.5; stroke-dasharray:7 5"/>`;
     s += `<path d="M${X(1900)},70 C${X(1925)},75 ${X(1940)},175 ${X(1960)},180 C${X(1975)},182 ${X(1985)},175 ${X(2020)},95" style="fill:none; stroke:var(--serial); stroke-width:2.5"/>`;
-    s += `<text x="${X(1931)}" y="58" style="fill:var(--note); font:700 12px Manrope, sans-serif">Kuznets (1955) : la croissance finit par réduire les inégalités</text>`;
-    s += `<text x="${X(2008)}" y="80" text-anchor="end" style="fill:var(--serial); font:700 12px Manrope, sans-serif">Séries fiscales : courbe en U</text>`;
+    s += `<text x="${X(1931)}" y="58" style="fill:var(--note); font:700 12px Geist, sans-serif">Kuznets (1955) : la croissance finit par réduire les inégalités</text>`;
+    s += `<text x="${X(2008)}" y="80" text-anchor="end" style="fill:var(--serial); font:700 12px Geist, sans-serif">Séries fiscales : courbe en U</text>`;
     return s;
   })(), "Schéma sans échelle. Simon Kuznets disposait de données allant jusqu’aux années 1950, qui montraient une baisse des inégalités. Les séries reconstituées depuis les années 2000 par Piketty, Saez et Atkinson montrent que cette baisse a été suivie d’une remontée depuis 1980 : elle n’était pas le produit naturel du développement.", "Comparaison de la courbe de Kuznets et de la courbe en U");
 
@@ -179,8 +179,8 @@ ${retenir([
     [1870, 1913, 1937, 1960, 1980, 1996].forEach((a) => { s += `<text x="${X(a)}" y="258" text-anchor="middle" ${M}>${a}</text>`; });
     s += `<polyline points="${d.map(([a, v]) => `${X(a)},${Y(v)}`).join(" ")}" style="fill:none; stroke:var(--plum); stroke-width:2.5"/>`;
     d.forEach(([a, v]) => { s += `<circle cx="${X(a)}" cy="${Y(v)}" r="4" style="fill:var(--plum)"/>`; });
-    s += `<text x="${X(1870) + 6}" y="${Y(10.7) - 12}" style="fill:var(--plum); font:700 12px Manrope, sans-serif">11 %</text>`;
-    s += `<text x="${X(1996) - 4}" y="${Y(45.6) - 12}" text-anchor="end" style="fill:var(--plum); font:700 12px Manrope, sans-serif">46 %</text>`;
+    s += `<text x="${X(1870) + 6}" y="${Y(10.7) - 12}" style="fill:var(--plum); font:700 12px Geist, sans-serif">11 %</text>`;
+    s += `<text x="${X(1996) - 4}" y="${Y(45.6) - 12}" text-anchor="end" style="fill:var(--plum); font:700 12px Geist, sans-serif">46 %</text>`;
     s += `<text x="${X(1925)}" y="${Y(36)}" ${S}>guerres, crise de 1929,</text><text x="${X(1925)}" y="${Y(36) + 16}" ${S}>État-providence après 1945</text>`;
     return s;
   })(), "D’après Vito Tanzi et Ludger Schuknecht, Public Spending in the 20th Century (2000), moyenne de dix-sept pays industrialisés. En un siècle, la part des dépenses publiques a plus que quadruplé, surtout à cause des retraites, de la santé, de l’éducation et des transferts sociaux. Elle varie aujourd’hui d’environ un tiers du PIB en Suisse à plus de la moitié en France.", "Graphique de la hausse des dépenses publiques de 1870 à 1996");

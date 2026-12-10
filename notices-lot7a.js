@@ -1,8 +1,8 @@
 /* Œconomia — notices longues, lot 7 (a) : offre et demande, surplus */
 (function () {
-  const T = 'style="fill:var(--ink); font:600 13px Manrope, sans-serif"';
-  const S = 'style="fill:var(--ink-soft); font:500 11.5px Manrope, sans-serif"';
-  const M = 'style="fill:var(--ink-soft); font:500 11px \'JetBrains Mono\', monospace"';
+  const T = 'style="fill:var(--ink); font:600 13px Geist, sans-serif"';
+  const S = 'style="fill:var(--ink-soft); font:500 11.5px Geist, sans-serif"';
+  const M = 'style="fill:var(--ink-soft); font:500 11px \'Geist Mono\', monospace"';
   const fig = (h, body, caption, label) => `<figure class="schema"><svg viewBox="0 0 640 ${h}" role="img" aria-label="${label}">${body}</svg><figcaption>${caption}</figcaption></figure>`;
   const axes = (L, R, Top, B, yl, xl) => `<line x1="${L}" y1="${Top}" x2="${L}" y2="${B}" style="stroke:var(--ink-soft)"/><line x1="${L}" y1="${B}" x2="${R}" y2="${B}" style="stroke:var(--ink-soft)"/><text x="${L - 8}" y="${Top + 4}" text-anchor="end" ${M}>${yl}</text><text x="${R}" y="${B + 20}" text-anchor="end" ${M}>${xl}</text>`;
 
@@ -16,9 +16,9 @@
     s += axes(L, R, Top, B, "prix", "quantité");
     const ln = (f, q1, q2, c, w, op) => `<line x1="${X(q1)}" y1="${Y(f(q1))}" x2="${X(q2)}" y2="${Y(f(q2))}" style="stroke:${c}; stroke-width:${w}; opacity:${op}"/>`;
     s += ln((q) => 9 - 0.8 * q, 0.5, 10.5, "var(--serial)", 2.4, 0.45) + ln((q) => 11 - 0.8 * q, 1, 12, "var(--serial)", 2.6, 1) + ln((q) => 1 + 0.8 * q, 0.5, 11.5, "var(--note)", 2.6, 1);
-    s += `<text x="${X(10.5) - 4}" y="${Y(9 - 0.8 * 10.5) + 16}" text-anchor="end" style="fill:var(--serial); font:600 11.5px Manrope, sans-serif; opacity:.7">demande avant</text>`;
-    s += `<text x="${X(12)}" y="${Y(11 - 0.8 * 12) - 8}" text-anchor="end" style="fill:var(--serial); font:700 12px Manrope, sans-serif">demande après</text>`;
-    s += `<text x="${X(11.5)}" y="${Y(1 + 0.8 * 11.5) - 8}" text-anchor="end" style="fill:var(--note); font:700 12px Manrope, sans-serif">offre</text>`;
+    s += `<text x="${X(10.5) - 4}" y="${Y(9 - 0.8 * 10.5) + 16}" text-anchor="end" style="fill:var(--serial); font:600 11.5px Geist, sans-serif; opacity:.7">demande avant</text>`;
+    s += `<text x="${X(12)}" y="${Y(11 - 0.8 * 12) - 8}" text-anchor="end" style="fill:var(--serial); font:700 12px Geist, sans-serif">demande après</text>`;
+    s += `<text x="${X(11.5)}" y="${Y(1 + 0.8 * 11.5) - 8}" text-anchor="end" style="fill:var(--note); font:700 12px Geist, sans-serif">offre</text>`;
     const e1 = [5, 5], e2 = [6.25, 6];
     [[e1, "var(--ink-soft)", "équilibre 1"], [e2, "var(--gold)", "équilibre 2"]].forEach(([[q, p], c, t]) => {
       s += `<line x1="${L}" y1="${Y(p)}" x2="${X(q)}" y2="${Y(p)}" style="stroke:${c}; stroke-dasharray:3 3"/><line x1="${X(q)}" y1="${Y(p)}" x2="${X(q)}" y2="${B}" style="stroke:${c}; stroke-dasharray:3 3"/><circle cx="${X(q)}" cy="${Y(p)}" r="5" style="fill:${c}"/>`;
@@ -35,13 +35,13 @@
     s += axes(L, R, Top, B, "prix", "quantité");
     s += `<line x1="${X(0.5)}" y1="${Y(8.6)}" x2="${X(10.5)}" y2="${Y(0.6)}" style="stroke:var(--serial); stroke-width:2.4"/>`;
     s += `<line x1="${X(0.5)}" y1="${Y(1.4)}" x2="${X(10.5)}" y2="${Y(9.4)}" style="stroke:var(--note); stroke-width:2.4"/>`;
-    s += `<text x="${X(10.5)}" y="${Y(0.6) - 8}" text-anchor="end" style="fill:var(--serial); font:700 12px Manrope, sans-serif">demande</text>`;
-    s += `<text x="${X(10.5)}" y="${Y(9.4) + 16}" text-anchor="end" style="fill:var(--note); font:700 12px Manrope, sans-serif">offre</text>`;
+    s += `<text x="${X(10.5)}" y="${Y(0.6) - 8}" text-anchor="end" style="fill:var(--serial); font:700 12px Geist, sans-serif">demande</text>`;
+    s += `<text x="${X(10.5)}" y="${Y(9.4) + 16}" text-anchor="end" style="fill:var(--note); font:700 12px Geist, sans-serif">offre</text>`;
     s += `<line x1="${L}" y1="${Y(3)}" x2="${R - 20}" y2="${Y(3)}" style="stroke:var(--gold); stroke-width:2.4"/>`;
-    s += `<text x="${R - 20}" y="${Y(3) - 8}" text-anchor="end" style="fill:var(--gold); font:700 12px Manrope, sans-serif">prix plafond légal</text>`;
+    s += `<text x="${R - 20}" y="${Y(3) - 8}" text-anchor="end" style="fill:var(--gold); font:700 12px Geist, sans-serif">prix plafond légal</text>`;
     s += `<circle cx="${X(2.5)}" cy="${Y(3)}" r="5" style="fill:var(--note)"/><circle cx="${X(7.5)}" cy="${Y(3)}" r="5" style="fill:var(--serial)"/>`;
     s += `<line x1="${X(2.5)}" y1="${Y(3)}" x2="${X(2.5)}" y2="${B}" style="stroke:var(--note); stroke-dasharray:3 3"/><line x1="${X(7.5)}" y1="${Y(3)}" x2="${X(7.5)}" y2="${B}" style="stroke:var(--serial); stroke-dasharray:3 3"/>`;
-    s += `<line x1="${X(2.5)}" y1="${B - 18}" x2="${X(7.5)}" y2="${B - 18}" style="stroke:var(--ink); stroke-width:2"/><text x="${X(5)}" y="${B - 24}" text-anchor="middle" style="fill:var(--ink); font:700 12px Manrope, sans-serif">pénurie</text>`;
+    s += `<line x1="${X(2.5)}" y1="${B - 18}" x2="${X(7.5)}" y2="${B - 18}" style="stroke:var(--ink); stroke-width:2"/><text x="${X(5)}" y="${B - 24}" text-anchor="middle" style="fill:var(--ink); font:700 12px Geist, sans-serif">pénurie</text>`;
     s += `<text x="${X(2.5)}" y="${B + 16}" text-anchor="middle" ${M}>offert</text><text x="${X(7.5)}" y="${B + 16}" text-anchor="middle" ${M}>demandé</text>`;
     s += `<text x="20" y="290" ${S}>À ce prix, on demande beaucoup plus qu’on n’offre : files d’attente, marché noir, pots-de-vin, qualité dégradée.</text>`;
     return s;
@@ -194,9 +194,9 @@ ${ciseaux}
     s += `<line x1="${X(0)}" y1="${Y(2)}" x2="${X(7.5)}" y2="${Y(9.5)}" style="stroke:var(--note); stroke-width:2.4"/>`;
     s += `<line x1="${L}" y1="${Y(6)}" x2="${X(4)}" y2="${Y(6)}" style="stroke:var(--ink-soft); stroke-dasharray:3 3"/><line x1="${X(4)}" y1="${Y(6)}" x2="${X(4)}" y2="${B}" style="stroke:var(--ink-soft); stroke-dasharray:3 3"/>`;
     s += `<circle cx="${X(4)}" cy="${Y(6)}" r="5" style="fill:var(--ink)"/>`;
-    s += `<text x="${X(1.1)}" y="${Y(7.1)}" text-anchor="middle" style="fill:var(--ink); font:700 11.5px Manrope, sans-serif">surplus des</text><text x="${X(1.1)}" y="${Y(7.1) + 14}" text-anchor="middle" style="fill:var(--ink); font:700 11.5px Manrope, sans-serif">acheteurs : 8</text>`;
-    s += `<text x="${X(1.1)}" y="${Y(4.6)}" text-anchor="middle" style="fill:var(--ink); font:700 11.5px Manrope, sans-serif">surplus des</text><text x="${X(1.1)}" y="${Y(4.6) + 14}" text-anchor="middle" style="fill:var(--ink); font:700 11.5px Manrope, sans-serif">vendeurs : 8</text>`;
-    s += `<text x="${X(8.5)}" y="${Y(1.5) - 8}" text-anchor="end" style="fill:var(--serial); font:700 12px Manrope, sans-serif">demande</text><text x="${X(7.5) + 4}" y="${Y(9.5) + 4}" style="fill:var(--note); font:700 12px Manrope, sans-serif">offre</text>`;
+    s += `<text x="${X(1.1)}" y="${Y(7.1)}" text-anchor="middle" style="fill:var(--ink); font:700 11.5px Geist, sans-serif">surplus des</text><text x="${X(1.1)}" y="${Y(7.1) + 14}" text-anchor="middle" style="fill:var(--ink); font:700 11.5px Geist, sans-serif">acheteurs : 8</text>`;
+    s += `<text x="${X(1.1)}" y="${Y(4.6)}" text-anchor="middle" style="fill:var(--ink); font:700 11.5px Geist, sans-serif">surplus des</text><text x="${X(1.1)}" y="${Y(4.6) + 14}" text-anchor="middle" style="fill:var(--ink); font:700 11.5px Geist, sans-serif">vendeurs : 8</text>`;
+    s += `<text x="${X(8.5)}" y="${Y(1.5) - 8}" text-anchor="end" style="fill:var(--serial); font:700 12px Geist, sans-serif">demande</text><text x="${X(7.5) + 4}" y="${Y(9.5) + 4}" style="fill:var(--note); font:700 12px Geist, sans-serif">offre</text>`;
     s += `<text x="${L - 8}" y="${Y(6) + 4}" text-anchor="end" ${M}>6</text><text x="${X(4)}" y="${B + 16}" text-anchor="middle" ${M}>4</text>`;
     s += `<text x="20" y="298" ${S}>Les premiers acheteurs auraient payé jusqu’à 10 et paient 6 ; les premiers vendeurs auraient accepté 2.</text>`;
     return s;
@@ -210,8 +210,8 @@ ${ciseaux}
     s += `<polygon points="${X(3)},${Y(7)} ${X(4)},${Y(6)} ${X(3)},${Y(5)}" style="fill:color-mix(in srgb, var(--plum) 55%, transparent)"/>`;
     s += `<line x1="${X(0)}" y1="${Y(10)}" x2="${X(8.5)}" y2="${Y(1.5)}" style="stroke:var(--serial); stroke-width:2.4"/>`;
     s += `<line x1="${X(0)}" y1="${Y(2)}" x2="${X(7.5)}" y2="${Y(9.5)}" style="stroke:var(--note); stroke-width:2.4"/>`;
-    s += `<text x="${X(1.5)}" y="${Y(6) + 4}" text-anchor="middle" style="fill:var(--ink); font:700 11.5px Manrope, sans-serif">recettes : 6</text>`;
-    s += `<line x1="${X(3.4)}" y1="${Y(6)}" x2="${X(5.2)}" y2="${Y(3.2)}" style="stroke:var(--plum)"/><text x="${X(5.3)}" y="${Y(3.2) + 4}" style="fill:var(--plum); font:700 11.5px Manrope, sans-serif">perte sèche : 1</text>`;
+    s += `<text x="${X(1.5)}" y="${Y(6) + 4}" text-anchor="middle" style="fill:var(--ink); font:700 11.5px Geist, sans-serif">recettes : 6</text>`;
+    s += `<line x1="${X(3.4)}" y1="${Y(6)}" x2="${X(5.2)}" y2="${Y(3.2)}" style="stroke:var(--plum)"/><text x="${X(5.3)}" y="${Y(3.2) + 4}" style="fill:var(--plum); font:700 11.5px Geist, sans-serif">perte sèche : 1</text>`;
     s += `<text x="${L - 8}" y="${Y(7) + 4}" text-anchor="end" ${M}>7</text><text x="${L - 8}" y="${Y(5) + 4}" text-anchor="end" ${M}>5</text><text x="${X(3)}" y="${B + 16}" text-anchor="middle" ${M}>3</text><text x="${X(4)}" y="${B + 16}" text-anchor="middle" ${M}>4</text>`;
     s += `<text x="20" y="298" ${S}>Les acheteurs paient 7, les vendeurs reçoivent 5. La quatrième unité, qui créait de la valeur, n’est plus échangée.</text>`;
     return s;

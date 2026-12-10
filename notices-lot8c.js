@@ -1,8 +1,8 @@
 /* Œconomia — notices longues, lot 8 (c) : équivalence ricardienne, rendements croissants */
 (function () {
-  const T = 'style="fill:var(--ink); font:600 13px Manrope, sans-serif"';
-  const S = 'style="fill:var(--ink-soft); font:500 11.5px Manrope, sans-serif"';
-  const M = 'style="fill:var(--ink-soft); font:500 11px \'JetBrains Mono\', monospace"';
+  const T = 'style="fill:var(--ink); font:600 13px Geist, sans-serif"';
+  const S = 'style="fill:var(--ink-soft); font:500 11.5px Geist, sans-serif"';
+  const M = 'style="fill:var(--ink-soft); font:500 11px \'Geist Mono\', monospace"';
   const fig = (h, body, caption, label) => `<figure class="schema"><svg viewBox="0 0 640 ${h}" role="img" aria-label="${label}">${body}</svg><figcaption>${caption}</figcaption></figure>`;
   const arrow = (x1, y1, x2, y2, col = "var(--ink-soft)") => {
     const a = Math.atan2(y2 - y1, x2 - x1), h = 8;
@@ -14,12 +14,12 @@
      ===================================================================== */
   const calendrier = fig(290, (() => {
     let s = `<text x="20" y="24" ${T}>Une baisse d’impôt financée par l’emprunt, vue par un ménage « ricardien » (taux d’intérêt 5 %)</text>`;
-    const col = (x, title, lines, c) => `<rect x="${x}" y="46" width="270" height="150" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/><text x="${x + 135}" y="72" text-anchor="middle" style="fill:${c}; font:700 14px Manrope, sans-serif">${title}</text>` + lines.map((l, i) => `<text x="${x + 18}" y="${100 + i * 22}" ${S}>${l}</text>`).join("");
+    const col = (x, title, lines, c) => `<rect x="${x}" y="46" width="270" height="150" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/><text x="${x + 135}" y="72" text-anchor="middle" style="fill:${c}; font:700 14px Geist, sans-serif">${title}</text>` + lines.map((l, i) => `<text x="${x + 18}" y="${100 + i * 22}" ${S}>${l}</text>`).join("");
     s += col(30, "Cette année", ["L’État baisse l’impôt de 100.", "Il emprunte 100 pour combler le trou.", "Le ménage reçoit 100 de plus…", "… et les place à 5 %."], "var(--note)");
     s += col(340, "L’an prochain", ["L’État doit rembourser 105.", "Il relève l’impôt de 105.", "Le ménage paie 105…", "… avec son épargne devenue 105."], "var(--serial)");
     s += arrow(302, 121, 338, 121);
     s += `<rect x="30" y="214" width="580" height="54" rx="8" style="fill:var(--paper-2); stroke:var(--line)"/>`;
-    s += `<text x="320" y="238" text-anchor="middle" style="fill:var(--ink); font:700 12.5px Manrope, sans-serif">Résultat : la consommation ne change pas. L’emprunt public a simplement remplacé l’impôt.</text>`;
+    s += `<text x="320" y="238" text-anchor="middle" style="fill:var(--ink); font:700 12.5px Geist, sans-serif">Résultat : la consommation ne change pas. L’emprunt public a simplement remplacé l’impôt.</text>`;
     s += `<text x="320" y="256" text-anchor="middle" ${S}>L’épargne privée augmente exactement autant que l’épargne publique diminue.</text>`;
     return s;
   })(), "Le raisonnement de Robert Barro (1974). Si les ménages anticipent parfaitement les impôts futurs et peuvent épargner et emprunter librement, financer une dépense par l’impôt ou par la dette revient au même. Une relance par une baisse d’impôt temporaire ne relance rien.", "Deux colonnes décrivant la baisse d’impôt cette année et la hausse l’an prochain");
@@ -33,7 +33,7 @@
       const y = 58 + i * 46;
       s += `<text x="${L - 12}" y="${y + 18}" text-anchor="end" ${T}>${n}</text>`;
       if (b === 0) s += `<circle cx="${L}" cy="${y + 13}" r="6" style="fill:${c}"/><text x="${L + 12}" y="${y + 18}" ${M}>0</text>`;
-      else s += `<rect x="${L + a / 100 * W}" y="${y}" width="${(b - a) / 100 * W}" height="26" rx="4" style="fill:${c}"/><text x="${L + b / 100 * W + 8}" y="${y + 18}" style="fill:var(--ink); font:700 12px 'JetBrains Mono', monospace">${a} à ${b}</text>`;
+      else s += `<rect x="${L + a / 100 * W}" y="${y}" width="${(b - a) / 100 * W}" height="26" rx="4" style="fill:${c}"/><text x="${L + b / 100 * W + 8}" y="${y + 18}" style="fill:var(--ink); font:700 12px 'Geist Mono', monospace">${a} à ${b}</text>`;
     });
     s += `<text x="20" y="242" ${S}>Fourchettes estimées : les ménages dépensent une bonne part d’un revenu temporaire.</text>`;
     return s;
@@ -198,8 +198,8 @@ ${calendrier}
     [0, 25, 50, 75, 100].forEach((v) => (s += `<line x1="${L}" y1="${Y(v)}" x2="${R}" y2="${Y(v)}" style="stroke:var(--line)"/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end" ${M}>${v} %</text>`));
     s += `<polyline points="${pa.map((p, i) => `${X(i * 5)},${Y(p)}`).join(" ")}" style="fill:none; stroke:var(--note); stroke-width:2.6"/>`;
     s += `<polyline points="${pa.map((p, i) => `${X(i * 5)},${Y(100 - p)}`).join(" ")}" style="fill:none; stroke:var(--serial); stroke-width:2.6"/>`;
-    s += `<text x="${X(100)}" y="${Y(100) - 6}" text-anchor="end" style="fill:var(--note); font:700 12px Manrope, sans-serif">technologie A : domine</text>`;
-    s += `<text x="${X(100)}" y="${Y(20)}" text-anchor="end" style="fill:var(--serial); font:700 12px Manrope, sans-serif">technologie B : marginalisée</text>`;
+    s += `<text x="${X(100)}" y="${Y(100) - 6}" text-anchor="end" style="fill:var(--note); font:700 12px Geist, sans-serif">technologie A : domine</text>`;
+    s += `<text x="${X(100)}" y="${Y(20)}" text-anchor="end" style="fill:var(--serial); font:700 12px Geist, sans-serif">technologie B : marginalisée</text>`;
     s += `<text x="${X(12)}" y="${Y(92)}" ${S}>une petite avance due au hasard…</text>`;
     s += `<text x="${X(50)}" y="${Y(45)}" ${S}>… attire de nouveaux utilisateurs, et s’amplifie</text>`;
     s += `<text x="${R}" y="${B + 20}" text-anchor="end" ${M}>nombre d’adoptions</text>`;

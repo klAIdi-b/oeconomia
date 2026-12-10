@@ -1,8 +1,8 @@
 /* Œconomia — notices longues, lot 3 (a) : préférence pour la liquidité, aversion aux pertes */
 (function () {
-  const T = 'style="fill:var(--ink); font:600 13px Manrope, sans-serif"';
-  const S = 'style="fill:var(--ink-soft); font:500 11.5px Manrope, sans-serif"';
-  const M = 'style="fill:var(--ink-soft); font:500 11px \'JetBrains Mono\', monospace"';
+  const T = 'style="fill:var(--ink); font:600 13px Geist, sans-serif"';
+  const S = 'style="fill:var(--ink-soft); font:500 11.5px Geist, sans-serif"';
+  const M = 'style="fill:var(--ink-soft); font:500 11px \'Geist Mono\', monospace"';
   const fig = (h, body, caption, label) => `<figure class="schema"><svg viewBox="0 0 640 ${h}" role="img" aria-label="${label}">${body}</svg><figcaption>${caption}</figcaption></figure>`;
 
   /* =====================================================================
@@ -11,7 +11,7 @@
   const motifs = fig(230, `
     ${[["Transaction", "payer les dépenses", "courantes", "note", 20], ["Précaution", "faire face", "aux imprévus", "gold", 225], ["Spéculation", "attendre que les titres", "deviennent moins chers", "plum", 430]].map(([a, b, c, col, x]) => `
       <rect x="${x}" y="30" width="190" height="100" rx="10" style="fill:var(--card); stroke:var(--${col}); stroke-width:1.5"/>
-      <text x="${x + 95}" y="60" text-anchor="middle" style="fill:var(--${col}); font:700 15px Manrope, sans-serif">${a}</text>
+      <text x="${x + 95}" y="60" text-anchor="middle" style="fill:var(--${col}); font:700 15px Geist, sans-serif">${a}</text>
       <text x="${x + 95}" y="88" text-anchor="middle" ${S}>${b}</text><text x="${x + 95}" y="106" text-anchor="middle" ${S}>${c}</text>`).join("")}
     <text x="320" y="170" text-anchor="middle" ${T}>Pourquoi garder de la monnaie qui ne rapporte rien ?</text>
     <text x="320" y="194" text-anchor="middle" ${S}>Le taux d’intérêt est le prix à payer pour s’en séparer : plus l’incertitude est grande,</text>
@@ -25,8 +25,8 @@
     const p = []; for (let m = 8; m <= 100; m += 2) { const i = Math.max(0.15, 7.5 * Math.exp(-m / 18)); p.push(sx(m) + "," + sy(i)); }
     s += `<polyline points="${p.join(" ")}" style="fill:none; stroke:var(--note); stroke-width:2.5"/>`;
     s += `<rect x="${sx(58)}" y="${sy(0.9)}" width="${sx(100) - sx(58)}" height="${sy(0) - sy(0.9)}" style="fill:var(--serial); opacity:.12"/>`;
-    s += `<text x="${sx(79)}" y="${sy(0.9) - 10}" text-anchor="middle" style="fill:var(--serial); font:700 12px Manrope, sans-serif">trappe à liquidité</text>`;
-    [[30, "M1"], [55, "M2"], [85, "M3"]].forEach(([m, l]) => { s += `<line x1="${sx(m)}" y1="${B}" x2="${sx(m)}" y2="${Tp}" style="stroke:var(--plum); stroke-dasharray:5 4"/><text x="${sx(m)}" y="${B + 18}" text-anchor="middle" style="fill:var(--plum); font:600 11px 'JetBrains Mono', monospace">${l}</text>`; });
+    s += `<text x="${sx(79)}" y="${sy(0.9) - 10}" text-anchor="middle" style="fill:var(--serial); font:700 12px Geist, sans-serif">trappe à liquidité</text>`;
+    [[30, "M1"], [55, "M2"], [85, "M3"]].forEach(([m, l]) => { s += `<line x1="${sx(m)}" y1="${B}" x2="${sx(m)}" y2="${Tp}" style="stroke:var(--plum); stroke-dasharray:5 4"/><text x="${sx(m)}" y="${B + 18}" text-anchor="middle" style="fill:var(--plum); font:600 11px 'Geist Mono', monospace">${l}</text>`; });
     s += `<text x="${L - 8}" y="${Tp}" text-anchor="end" ${M}>taux</text><text x="${R}" y="${B + 34}" text-anchor="end" ${M}>quantité de monnaie →</text>`;
     s += `<text x="${L + 10}" y="24" ${T}>Demande de monnaie et taux d’intérêt (schéma)</text>`;
     s += `<text x="${L}" y="${B + 54}" ${S}>De M1 à M2, plus de monnaie fait baisser le taux ; de M2 à M3, presque plus rien.</text>`;
@@ -175,8 +175,8 @@ ${motifs}
     s += `<polyline points="${pts.join(" ")}" style="fill:none; stroke:var(--plum); stroke-width:3"/>`;
     s += `<line x1="${cx + 50 * sx}" y1="${cy}" x2="${cx + 50 * sx}" y2="${cy - v(50) * sy}" style="stroke:var(--note); stroke-width:2"/><circle cx="${cx + 50 * sx}" cy="${cy - v(50) * sy}" r="5" style="fill:var(--note)"/>`;
     s += `<line x1="${cx - 50 * sx}" y1="${cy}" x2="${cx - 50 * sx}" y2="${cy - v(-50) * sy}" style="stroke:var(--serial); stroke-width:2"/><circle cx="${cx - 50 * sx}" cy="${cy - v(-50) * sy}" r="5" style="fill:var(--serial)"/>`;
-    s += `<text x="${cx + 50 * sx + 10}" y="${cy - v(50) * sy + 18}" style="fill:var(--note); font:600 12px Manrope, sans-serif">gain de 50 : +${v(50).toFixed(0)}</text>`;
-    s += `<text x="${cx - 50 * sx - 8}" y="${cy - v(-50) * sy + 16}" text-anchor="end" style="fill:var(--serial); font:600 12px Manrope, sans-serif">perte de 50 : ${v(-50).toFixed(0)}</text>`;
+    s += `<text x="${cx + 50 * sx + 10}" y="${cy - v(50) * sy + 18}" style="fill:var(--note); font:600 12px Geist, sans-serif">gain de 50 : +${v(50).toFixed(0)}</text>`;
+    s += `<text x="${cx - 50 * sx - 8}" y="${cy - v(-50) * sy + 16}" text-anchor="end" style="fill:var(--serial); font:600 12px Geist, sans-serif">perte de 50 : ${v(-50).toFixed(0)}</text>`;
     s += `<text x="596" y="${cy - 8}" text-anchor="end" ${M}>gains →</text><text x="44" y="${cy - 8}" ${M}>← pertes</text>`;
     s += `<text x="${cx + 8}" y="32" ${M}>valeur ressentie</text><text x="${cx + 8}" y="${cy + 16}" ${M}>point de référence</text>`;
     return s;

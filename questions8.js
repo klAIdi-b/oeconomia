@@ -5,7 +5,7 @@
   const essentiel = (pts) => `<div class="essentiel"><span>L’essentiel</span><ul>${pts.map((p) => `<li>${p}</li>`).join("")}</ul></div>`;
   const retenir = (pts, liens) => `<div class="essentiel retenir"><span>À retenir</span><ul>${pts.map((p) => `<li>${p}</li>`).join("")}</ul><p class="plusloin"><b>Pour aller plus loin :</b> ${liens}</p></div>`;
   const table = (head, rows) => `<div class="tablewrap"><table class="positions"><thead><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
-  const B = (c) => `style="fill:${c}; font:700 13px Manrope, sans-serif"`;
+  const B = (c) => `style="fill:${c}; font:700 13px Geist, sans-serif"`;
 
   /* Glossaire de secours */
   const G = OEC.glossaire = OEC.glossaire || {};

@@ -2,7 +2,7 @@
 (function () {
   const { T, S, M, fig, arrow, lifeline } = OEC.pfx;
   const LABELS = { cas: "Épisodes marquants", objections: "Critiques et adversaires", ecoles: "Héritiers et postérité" };
-  const node = (x, y, w, h, t, sub, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/><text x="${x + w / 2}" y="${y + h / 2 - 3}" text-anchor="middle" style="fill:var(--ink); font:700 12px Manrope, sans-serif">${t}</text><text x="${x + w / 2}" y="${y + h / 2 + 15}" text-anchor="middle" ${S}>${sub}</text>`;
+  const node = (x, y, w, h, t, sub, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/><text x="${x + w / 2}" y="${y + h / 2 - 3}" text-anchor="middle" style="fill:var(--ink); font:700 12px Geist, sans-serif">${t}</text><text x="${x + w / 2}" y="${y + h / 2 + 15}" text-anchor="middle" ${S}>${sub}</text>`;
 
   /* =====================================================================
      JOSEPH STIGLITZ
@@ -31,7 +31,7 @@
     s += `<text x="600" y="272" text-anchor="end" ${S}>taux d’intérêt demandé</text><text x="78" y="52" ${S}>gain attendu par la banque</text>`;
     s += `<path d="M70,240 C200,150 280,80 340,80 C420,80 500,150 590,230" style="fill:none; stroke:var(--gold); stroke-width:3"/>`;
     s += `<line x1="340" y1="80" x2="340" y2="250" style="stroke:var(--line); stroke-dasharray:4 4"/><circle cx="340" cy="80" r="6" style="fill:var(--gold)"/>`;
-    s += `<text x="340" y="268" text-anchor="middle" style="fill:var(--ink); font:700 12px Manrope, sans-serif">taux choisi</text>`;
+    s += `<text x="340" y="268" text-anchor="middle" style="fill:var(--ink); font:700 12px Geist, sans-serif">taux choisi</text>`;
     s += `<text x="180" y="120" text-anchor="middle" ${S}>les intérêts</text><text x="180" y="136" text-anchor="middle" ${S}>rapportent plus</text>`;
     s += `<text x="500" y="110" text-anchor="middle" ${S}>les prudents renoncent,</text><text x="500" y="126" text-anchor="middle" ${S}>il reste les plus risqués</text>`;
     return s;
@@ -209,9 +209,9 @@ ${asym}
   const iphone = fig(310, (() => {
     let s = `<text x="20" y="24" ${T}>D’où viennent les technologies d’un téléphone intelligent ?</text>`;
     [["Internet", "réseau de l’armée américaine", 30], ["GPS", "satellites militaires", 185], ["Écran tactile", "recherches financées par l’État", 340], ["Assistant vocal", "projet du Pentagone", 495]].forEach(([t, sub, x]) => {
-      s += `<rect x="${x}" y="46" width="130" height="64" rx="10" style="fill:var(--card); stroke:var(--note); stroke-width:2"/><text x="${x + 65}" y="74" text-anchor="middle" style="fill:var(--ink); font:700 12px Manrope, sans-serif">${t}</text>`;
+      s += `<rect x="${x}" y="46" width="130" height="64" rx="10" style="fill:var(--card); stroke:var(--note); stroke-width:2"/><text x="${x + 65}" y="74" text-anchor="middle" style="fill:var(--ink); font:700 12px Geist, sans-serif">${t}</text>`;
       const w = sub.split(" "), mid = Math.ceil(w.length / 2);
-      s += `<text x="${x + 65}" y="92" text-anchor="middle" style="fill:var(--ink-soft); font:500 10px Manrope, sans-serif">${w.slice(0, mid).join(" ")}</text><text x="${x + 65}" y="104" text-anchor="middle" style="fill:var(--ink-soft); font:500 10px Manrope, sans-serif">${w.slice(mid).join(" ")}</text>`;
+      s += `<text x="${x + 65}" y="92" text-anchor="middle" style="fill:var(--ink-soft); font:500 10px Geist, sans-serif">${w.slice(0, mid).join(" ")}</text><text x="${x + 65}" y="104" text-anchor="middle" style="fill:var(--ink-soft); font:500 10px Geist, sans-serif">${w.slice(mid).join(" ")}</text>`;
       s += arrow(x + 65, 114, 320 + (x + 65 - 320) * 0.25, 196, "var(--gold)");
     });
     s += node(200, 200, 240, 62, "Le téléphone", "conçu et assemblé par l’entreprise", "var(--gold)");
@@ -226,7 +226,7 @@ ${asym}
     s += arrow(165, 114, 165, 150) + arrow(475, 114, 475, 150);
     s += node(40, 154, 250, 60, "Faillite en 2011", "la perte est pour le contribuable", "var(--serial)");
     s += node(350, 154, 250, 60, "Succès, prêt remboursé en 2013", "les gains vont aux actionnaires", "var(--note)");
-    s += `<text x="320" y="252" text-anchor="middle" style="fill:var(--ink); font:700 13px Manrope, sans-serif">Risques partagés, gains privés</text>`;
+    s += `<text x="320" y="252" text-anchor="middle" style="fill:var(--ink); font:700 13px Geist, sans-serif">Risques partagés, gains privés</text>`;
     s += `<text x="320" y="272" text-anchor="middle" ${S}>Mazzucato propose que l’État reçoive une part des succès pour couvrir les échecs.</text>`;
     return s;
   })(), "Deux prêts accordés par le ministère américain de l’Énergie en 2009 et 2010. Pour Mazzucato, un investisseur qui supporte les pertes sans jamais partager les gains ne peut pas durer : elle suggère des participations au capital ou des redevances.", "Schéma comparant les prêts publics à Solyndra et à Tesla");

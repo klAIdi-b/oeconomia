@@ -1,8 +1,8 @@
 /* Œconomia, notices longues, lot 11 (b) : menace crédible et induction à rebours, enchères, jeux de l’ultimatum et du dictateur */
 (function () {
-  const T = 'style="fill:var(--ink); font:600 13px Manrope, sans-serif"';
-  const S = 'style="fill:var(--ink-soft); font:500 11.5px Manrope, sans-serif"';
-  const B = (c) => `style="fill:${c}; font:700 12px Manrope, sans-serif"`;
+  const T = 'style="fill:var(--ink); font:600 13px Geist, sans-serif"';
+  const S = 'style="fill:var(--ink-soft); font:500 11.5px Geist, sans-serif"';
+  const B = (c) => `style="fill:${c}; font:700 12px Geist, sans-serif"`;
   const fig = (h, body, caption, label) => `<figure class="schema"><svg viewBox="0 0 640 ${h}" role="img" aria-label="${label}">${body}</svg><figcaption>${caption}</figcaption></figure>`;
 
   /* rangée de cases : [titre, sous-titre, couleur] */
@@ -31,7 +31,7 @@
   const arbre = (titre, j1, j2, c1, c2, gainsG, gainsD, note, label, caption) => fig(330, (() => {
     const N = (x, y, t, c) => `<circle cx="${x}" cy="${y}" r="9" style="fill:${c}"/><text x="${x + 14}" y="${y - 10}" ${B(c)}>${t}</text>`;
     const L = (x1, y1, x2, y2, t, on) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:${on ? "var(--gold)" : "var(--line)"}; stroke-width:${on ? 4 : 2}"/><text x="${(x1 + x2) / 2 + (x2 < x1 ? -12 : 12)}" y="${(y1 + y2) / 2}" text-anchor="${x2 < x1 ? "end" : "start"}" ${S}>${t}</text>`;
-    const G = (x, y, g) => `<text x="${x}" y="${y}" text-anchor="middle" style="fill:var(--note); font:700 13px Manrope, sans-serif">${g[0]}</text><text x="${x}" y="${y + 18}" text-anchor="middle" style="fill:var(--plum); font:700 13px Manrope, sans-serif">${g[1]}</text>`;
+    const G = (x, y, g) => `<text x="${x}" y="${y}" text-anchor="middle" style="fill:var(--note); font:700 13px Geist, sans-serif">${g[0]}</text><text x="${x}" y="${y + 18}" text-anchor="middle" style="fill:var(--plum); font:700 13px Geist, sans-serif">${g[1]}</text>`;
     let s = `<text x="20" y="24" ${T}>${titre}</text>`;
     s += L(320, 60, 170, 160, c1[0], c1[2] === 0) + L(320, 60, 470, 160, c1[1], c1[2] === 1);
     s += L(470, 160, 380, 250, c2[0], c2[2] === 0) + L(470, 160, 560, 250, c2[1], c2[2] === 1);

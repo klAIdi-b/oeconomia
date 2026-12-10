@@ -1,7 +1,7 @@
 /* Œconomia — notices longues, lot 10 (d) : taux de change */
 (function () {
-  const T = 'style="fill:var(--ink); font:600 13px Manrope, sans-serif"';
-  const S = 'style="fill:var(--ink-soft); font:500 11.5px Manrope, sans-serif"';
+  const T = 'style="fill:var(--ink); font:600 13px Geist, sans-serif"';
+  const S = 'style="fill:var(--ink-soft); font:500 11.5px Geist, sans-serif"';
   const fig = (h, body, caption, label) => `<figure class="schema"><svg viewBox="0 0 640 ${h}" role="img" aria-label="${label}">${body}</svg><figcaption>${caption}</figcaption></figure>`;
   const arrow = (x1, y1, x2, y2, col = "var(--ink-soft)") => {
     const a = Math.atan2(y2 - y1, x2 - x1), h = 8;
@@ -34,7 +34,7 @@
     let s = `<text x="20" y="22" ${T}>Le triangle d’incompatibilité : on ne peut avoir que deux des trois</text>`;
     const A = [320, 62], B = [120, 240], C = [520, 240];
     s += `<polygon points="${A} ${B} ${C}" style="fill:none; stroke:var(--line); stroke-width:2"/>`;
-    const sommet = (p, t, dy, anchor = "middle") => `<circle cx="${p[0]}" cy="${p[1]}" r="7" style="fill:var(--gold)"/><text x="${p[0]}" y="${p[1] + dy}" text-anchor="${anchor}" style="fill:var(--ink); font:700 12px Manrope, sans-serif">${t}</text>`;
+    const sommet = (p, t, dy, anchor = "middle") => `<circle cx="${p[0]}" cy="${p[1]}" r="7" style="fill:var(--gold)"/><text x="${p[0]}" y="${p[1] + dy}" text-anchor="${anchor}" style="fill:var(--ink); font:700 12px Geist, sans-serif">${t}</text>`;
     s += sommet(A, "Taux de change fixe", -14);
     s += sommet(B, "Capitaux libres", 24);
     s += sommet(C, "Politique monétaire autonome", 24);

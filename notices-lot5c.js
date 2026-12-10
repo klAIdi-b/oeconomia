@@ -1,8 +1,8 @@
 /* Œconomia — notices longues, lot 5 (c) : prêteur en dernier ressort, théorie des choix publics */
 (function () {
-  const T = 'style="fill:var(--ink); font:600 13px Manrope, sans-serif"';
-  const S = 'style="fill:var(--ink-soft); font:500 11.5px Manrope, sans-serif"';
-  const M = 'style="fill:var(--ink-soft); font:500 11px \'JetBrains Mono\', monospace"';
+  const T = 'style="fill:var(--ink); font:600 13px Geist, sans-serif"';
+  const S = 'style="fill:var(--ink-soft); font:500 11.5px Geist, sans-serif"';
+  const M = 'style="fill:var(--ink-soft); font:500 11px \'Geist Mono\', monospace"';
   const fig = (h, body, caption, label) => `<figure class="schema"><svg viewBox="0 0 640 ${h}" role="img" aria-label="${label}">${body}</svg><figcaption>${caption}</figcaption></figure>`;
   const arrow = (x1, y1, x2, y2, col = "var(--ink-soft)") => {
     const a = Math.atan2(y2 - y1, x2 - x1), h = 8;
@@ -17,8 +17,8 @@
     s += `<rect x="60" y="50" width="240" height="190" rx="6" style="fill:var(--card); stroke:var(--line)"/><rect x="300" y="50" width="240" height="190" rx="6" style="fill:var(--card); stroke:var(--line)"/>`;
     s += `<text x="180" y="72" text-anchor="middle" ${T}>Actif : ce qu’elle possède</text><text x="420" y="72" text-anchor="middle" ${T}>Passif : ce qu’elle doit</text>`;
     s += `<rect x="75" y="85" width="210" height="34" rx="4" style="fill:var(--note-soft); stroke:var(--note)"/><text x="180" y="107" text-anchor="middle" ${S}>Liquidités : 10</text>`;
-    s += `<rect x="75" y="125" width="210" height="100" rx="4" style="fill:color-mix(in srgb, var(--gold) 28%, transparent); stroke:var(--gold)"/><text x="180" y="168" text-anchor="middle" style="fill:var(--ink); font:600 12px Manrope, sans-serif">Prêts à long terme : 90</text><text x="180" y="186" text-anchor="middle" ${S}>bons, mais difficiles à vendre vite</text>`;
-    s += `<rect x="315" y="85" width="210" height="110" rx="4" style="fill:color-mix(in srgb, var(--serial) 18%, transparent); stroke:var(--serial)"/><text x="420" y="132" text-anchor="middle" style="fill:var(--ink); font:600 12px Manrope, sans-serif">Dépôts : 92</text><text x="420" y="150" text-anchor="middle" ${S}>retirables à tout moment</text>`;
+    s += `<rect x="75" y="125" width="210" height="100" rx="4" style="fill:color-mix(in srgb, var(--gold) 28%, transparent); stroke:var(--gold)"/><text x="180" y="168" text-anchor="middle" style="fill:var(--ink); font:600 12px Geist, sans-serif">Prêts à long terme : 90</text><text x="180" y="186" text-anchor="middle" ${S}>bons, mais difficiles à vendre vite</text>`;
+    s += `<rect x="315" y="85" width="210" height="110" rx="4" style="fill:color-mix(in srgb, var(--serial) 18%, transparent); stroke:var(--serial)"/><text x="420" y="132" text-anchor="middle" style="fill:var(--ink); font:600 12px Geist, sans-serif">Dépôts : 92</text><text x="420" y="150" text-anchor="middle" ${S}>retirables à tout moment</text>`;
     s += `<rect x="315" y="201" width="210" height="24" rx="4" style="fill:var(--paper-2); stroke:var(--line)"/><text x="420" y="218" text-anchor="middle" ${S}>Fonds propres : 8</text>`;
     s += `<text x="20" y="266" ${S}>La banque est solvable : ce qu’elle possède (100) dépasse ce qu’elle doit (92). Mais si plus de 10 % des déposants</text>`;
     s += `<text x="20" y="282" ${S}>retirent leur argent en même temps, elle doit vendre ses prêts à perte et peut faire faillite. Chacun a donc</text>`;
@@ -32,11 +32,11 @@
     items.forEach(([n, d, w, c], i) => {
       const x = 14 + i * 206;
       s += `<rect x="${x}" y="46" width="200" height="170" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/>`;
-      s += `<text x="${x + 100}" y="80" text-anchor="middle" style="fill:${c}; font:700 13.5px Manrope, sans-serif">${n}</text>`;
+      s += `<text x="${x + 100}" y="80" text-anchor="middle" style="fill:${c}; font:700 13.5px Geist, sans-serif">${n}</text>`;
       const words = d.split(" "); let line = "", ly = 112;
       words.forEach((wd) => { if ((line + wd).length > 26) { s += `<text x="${x + 100}" y="${ly}" text-anchor="middle" ${S}>${line.trim()}</text>`; ly += 16; line = ""; } line += wd + " "; });
       s += `<text x="${x + 100}" y="${ly}" text-anchor="middle" ${S}>${line.trim()}</text>`;
-      s += `<text x="${x + 100}" y="190" text-anchor="middle" style="fill:var(--ink); font:600 10.5px Manrope, sans-serif">${w}</text>`;
+      s += `<text x="${x + 100}" y="190" text-anchor="middle" style="fill:var(--ink); font:600 10.5px Geist, sans-serif">${w}</text>`;
     });
     return s;
   })(), "La formule résume la doctrine de Walter Bagehot, rédacteur en chef de The Economist. Les banques centrales modernes s’en réclament encore, même si elles s’en écartent souvent en crise : taux bas plutôt que pénalisants, garanties de qualité moindre, aide à des institutions dont la solvabilité est douteuse.", "Trois cartes : prêter librement, à un taux élevé, contre de bonnes garanties");
@@ -184,12 +184,12 @@ ${bagehot}
     voters.forEach(([n, pr], i) => {
       const x = 40 + i * 110;
       s += `<text x="${x + 40}" y="56" text-anchor="middle" ${T}>${n}</text>`;
-      pr.forEach((c, j) => (s += `<rect x="${x + 15}" y="${68 + j * 46}" width="50" height="36" rx="6" style="fill:${col[c]}"/><text x="${x + 40}" y="${92 + j * 46}" text-anchor="middle" style="fill:var(--paper); font:700 15px Manrope, sans-serif">${c}</text>`));
+      pr.forEach((c, j) => (s += `<rect x="${x + 15}" y="${68 + j * 46}" width="50" height="36" rx="6" style="fill:${col[c]}"/><text x="${x + 40}" y="${92 + j * 46}" text-anchor="middle" style="fill:var(--paper); font:700 15px Geist, sans-serif">${c}</text>`));
     });
     s += `<text x="40" y="226" ${M}>1er choix en haut, dernier en bas</text>`;
     const cx = 500, cy = 140, r = 70;
     const P = { A: [cx, cy - r], B: [cx + r * 0.87, cy + r * 0.5], C: [cx - r * 0.87, cy + r * 0.5] };
-    Object.entries(P).forEach(([k, [x, y]]) => (s += `<circle cx="${x}" cy="${y}" r="20" style="fill:${col[k]}"/><text x="${x}" y="${y + 5}" text-anchor="middle" style="fill:var(--paper); font:700 14px Manrope, sans-serif">${k}</text>`));
+    Object.entries(P).forEach(([k, [x, y]]) => (s += `<circle cx="${x}" cy="${y}" r="20" style="fill:${col[k]}"/><text x="${x}" y="${y + 5}" text-anchor="middle" style="fill:var(--paper); font:700 14px Geist, sans-serif">${k}</text>`));
     const ed = (a, b) => { const [x1, y1] = P[a], [x2, y2] = P[b], d = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / d, uy = (y2 - y1) / d; return arrow(x1 + ux * 24, y1 + uy * 24, x2 - ux * 24, y2 - uy * 24); };
     s += ed("A", "B") + ed("B", "C") + ed("C", "A");
     s += `<text x="${cx}" y="${cy + 80}" text-anchor="middle" ${S}>A bat B (2 voix contre 1), B bat C,</text><text x="${cx}" y="${cy + 96}" text-anchor="middle" ${S}>et C bat A : la majorité tourne en rond.</text>`;
@@ -200,14 +200,14 @@ ${bagehot}
   const olson = fig(250, (() => {
     let s = `<text x="20" y="24" ${T}>Pourquoi les petits groupes l’emportent : l’arithmétique d’Olson (exemple chiffré)</text>`;
     s += `<rect x="30" y="50" width="270" height="140" rx="10" style="fill:var(--card); stroke:var(--note); stroke-width:2"/>`;
-    s += `<text x="165" y="78" text-anchor="middle" style="fill:var(--note); font:700 14px Manrope, sans-serif">10 000 producteurs</text>`;
+    s += `<text x="165" y="78" text-anchor="middle" style="fill:var(--note); font:700 14px Geist, sans-serif">10 000 producteurs</text>`;
     s += `<text x="165" y="104" text-anchor="middle" ${S}>gain total d’une protection : 100 millions</text>`;
-    s += `<text x="165" y="138" text-anchor="middle" style="fill:var(--ink); font:700 20px 'JetBrains Mono', monospace">10 000 francs</text>`;
+    s += `<text x="165" y="138" text-anchor="middle" style="fill:var(--ink); font:700 20px 'Geist Mono', monospace">10 000 francs</text>`;
     s += `<text x="165" y="162" text-anchor="middle" ${S}>par producteur : on s’organise</text>`;
     s += `<rect x="340" y="50" width="270" height="140" rx="10" style="fill:var(--card); stroke:var(--serial); stroke-width:2"/>`;
-    s += `<text x="475" y="78" text-anchor="middle" style="fill:var(--serial); font:700 14px Manrope, sans-serif">5 millions de consommateurs</text>`;
+    s += `<text x="475" y="78" text-anchor="middle" style="fill:var(--serial); font:700 14px Geist, sans-serif">5 millions de consommateurs</text>`;
     s += `<text x="475" y="104" text-anchor="middle" ${S}>coût total : 150 millions</text>`;
-    s += `<text x="475" y="138" text-anchor="middle" style="fill:var(--ink); font:700 20px 'JetBrains Mono', monospace">30 francs</text>`;
+    s += `<text x="475" y="138" text-anchor="middle" style="fill:var(--ink); font:700 20px 'Geist Mono', monospace">30 francs</text>`;
     s += `<text x="475" y="162" text-anchor="middle" ${S}>par personne : personne ne bouge</text>`;
     s += `<text x="20" y="222" ${S}>La mesure coûte plus qu’elle ne rapporte (150 contre 100), mais elle a de bonnes chances de passer.</text>`;
     return s;

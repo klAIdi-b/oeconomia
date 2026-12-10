@@ -5,7 +5,7 @@
   const essentiel = (pts) => `<div class="essentiel"><span>L’essentiel</span><ul>${pts.map((p) => `<li>${p}</li>`).join("")}</ul></div>`;
   const retenir = (pts, liens) => `<div class="essentiel retenir"><span>À retenir</span><ul>${pts.map((p) => `<li>${p}</li>`).join("")}</ul><p class="plusloin"><b>Pour aller plus loin :</b> ${liens}</p></div>`;
   const table = (head, rows) => `<div class="tablewrap"><table class="positions"><thead><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
-  const B = (c) => `style="fill:${c}; font:700 13px Manrope, sans-serif"`;
+  const B = (c) => `style="fill:${c}; font:700 13px Geist, sans-serif"`;
   const src = (url, txt) => `<a href="${url}" target="_blank" rel="noopener">${txt}</a>`;
 
   /* Glossaire de secours */
@@ -35,12 +35,12 @@
       return p;
     };
     s += panneau(0, "Avec une taxe");
-    s += `<line x1="50" y1="150" x2="290" y2="150" style="stroke:var(--gold); stroke-width:2.5"/><text x="56" y="144" style="fill:var(--gold); font:700 11.5px Manrope, sans-serif">taxe</text>`;
+    s += `<line x1="50" y1="150" x2="290" y2="150" style="stroke:var(--gold); stroke-width:2.5"/><text x="56" y="144" style="fill:var(--gold); font:700 11.5px Geist, sans-serif">taxe</text>`;
     s += `<line x1="125" y1="150" x2="125" y2="240" style="stroke:var(--ink-soft); stroke-dasharray:2 3"/><line x1="170" y1="150" x2="170" y2="240" style="stroke:var(--ink-soft); stroke-dasharray:2 3"/>`;
     s += `<rect x="125" y="236" width="45" height="8" style="fill:var(--plum); opacity:0.6"/>`;
     s += `<text x="148" y="276" text-anchor="middle" ${S}>réduction incertaine</text>`;
     s += panneau(320, "Avec un plafond de quotas");
-    s += `<line x1="490" y1="64" x2="490" y2="240" style="stroke:var(--gold); stroke-width:2.5"/><text x="496" y="236" style="fill:var(--gold); font:700 11.5px Manrope, sans-serif">plafond</text>`;
+    s += `<line x1="490" y1="64" x2="490" y2="240" style="stroke:var(--gold); stroke-width:2.5"/><text x="496" y="236" style="fill:var(--gold); font:700 11.5px Geist, sans-serif">plafond</text>`;
     s += `<line x1="370" y1="150" x2="490" y2="150" style="stroke:var(--ink-soft); stroke-dasharray:2 3"/><line x1="370" y1="120" x2="490" y2="120" style="stroke:var(--ink-soft); stroke-dasharray:2 3"/>`;
     s += `<rect x="366" y="120" width="8" height="30" style="fill:var(--plum); opacity:0.6"/>`;
     s += `<text x="366" y="276" ${S}>prix incertain</text>`;
@@ -64,7 +64,7 @@
     [0, 50, 100].forEach((v) => { s += `<line x1="${X(v)}" y1="44" x2="${X(v)}" y2="${50 + barres.length * 42}" style="stroke:var(--line); stroke-width:0.6; stroke-dasharray:3 4"/><text x="${X(v)}" y="${66 + barres.length * 42}" text-anchor="middle" ${M}>${v} €</text>`; });
     barres.forEach(([nom, v, lab, date], i) => {
       const y = 52 + i * 42;
-      s += `<text x="220" y="${y + 13}" text-anchor="end" style="fill:var(--ink); font:600 12px Manrope, sans-serif">${nom}</text>`;
+      s += `<text x="220" y="${y + 13}" text-anchor="end" style="fill:var(--ink); font:600 12px Geist, sans-serif">${nom}</text>`;
       s += `<text x="220" y="${y + 28}" text-anchor="end" ${M}>${date}</text>`;
       s += `<rect x="${X(0)}" y="${y}" width="${v * 2}" height="24" rx="4" style="fill:${i === 2 ? "var(--plum)" : i === 4 ? "var(--ink-soft)" : "var(--gold)"}"/>`;
       s += `<text x="${X(v) + 8}" y="${y + 17}" ${S}>${lab}</text>`;
@@ -85,11 +85,11 @@
     paye.forEach((v, i) => {
       s += `<rect x="${X(i) - 24}" y="${Y(v)}" width="48" height="${v * 0.16}" rx="3" style="fill:var(--serial)"/>`;
       const net = dividende - v;
-      s += `<text x="${X(i)}" y="${Y(Math.max(v, dividende)) - 10}" text-anchor="middle" style="fill:${net >= 0 ? "var(--gold)" : "var(--plum)"}; font:700 12px 'JetBrains Mono', monospace">${net > 0 ? "+" : net < 0 ? "−" : ""}${Math.abs(net)}</text>`;
+      s += `<text x="${X(i)}" y="${Y(Math.max(v, dividende)) - 10}" text-anchor="middle" style="fill:${net >= 0 ? "var(--gold)" : "var(--plum)"}; font:700 12px 'Geist Mono', monospace">${net > 0 ? "+" : net < 0 ? "−" : ""}${Math.abs(net)}</text>`;
       s += `<text x="${X(i)}" y="258" text-anchor="middle" ${M}>${i + 1}${i ? "e" : "er"} cinquième</text>`;
     });
     s += `<line x1="70" y1="${Y(dividende)}" x2="620" y2="${Y(dividende)}" style="stroke:var(--gold); stroke-width:2.5; stroke-dasharray:7 4"/>`;
-    s += `<text x="74" y="${Y(dividende) + 16}" style="fill:var(--gold); font:700 11.5px Manrope, sans-serif">dividende égal pour tous</text>`;
+    s += `<text x="74" y="${Y(dividende) + 16}" style="fill:var(--gold); font:700 11.5px Geist, sans-serif">dividende égal pour tous</text>`;
     s += `<text x="120" y="280" text-anchor="middle" ${S}>revenus les plus bas</text><text x="520" y="280" text-anchor="middle" ${S}>revenus les plus hauts</text>`;
     s += `<text x="320" y="300" text-anchor="middle" ${S}>Barres rouges, la taxe payée par ménage et par an. Au-dessus, le gain ou la perte nette.</text>`;
     return s;

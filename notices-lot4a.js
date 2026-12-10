@@ -1,8 +1,8 @@
 /* Œconomia — notices longues, lot 4 (a) : valeur-travail, prix naturel */
 (function () {
-  const T = 'style="fill:var(--ink); font:600 13px Manrope, sans-serif"';
-  const S = 'style="fill:var(--ink-soft); font:500 11.5px Manrope, sans-serif"';
-  const M = 'style="fill:var(--ink-soft); font:500 11px \'JetBrains Mono\', monospace"';
+  const T = 'style="fill:var(--ink); font:600 13px Geist, sans-serif"';
+  const S = 'style="fill:var(--ink-soft); font:500 11.5px Geist, sans-serif"';
+  const M = 'style="fill:var(--ink-soft); font:500 11px \'Geist Mono\', monospace"';
   const fig = (h, body, caption, label) => `<figure class="schema"><svg viewBox="0 0 640 ${h}" role="img" aria-label="${label}">${body}</svg><figcaption>${caption}</figcaption></figure>`;
 
   /* =====================================================================
@@ -16,7 +16,7 @@
     <rect x="235" y="90" width="170" height="60" rx="10" style="fill:var(--card); stroke:var(--note)"/>
     <text x="320" y="116" text-anchor="middle" ${T}>Travail direct</text><text x="320" y="136" text-anchor="middle" ${S}>une journée de pêche : 8 h</text>
     <rect x="450" y="80" width="170" height="80" rx="10" style="fill:var(--note-soft); stroke:var(--note)"/>
-    <text x="535" y="108" text-anchor="middle" ${T}>Valeur du poisson</text><text x="535" y="130" text-anchor="middle" style="fill:var(--note); font:700 14px 'JetBrains Mono', monospace">8 + 0,6 = 8,6 h</text>
+    <text x="535" y="108" text-anchor="middle" ${T}>Valeur du poisson</text><text x="535" y="130" text-anchor="middle" style="fill:var(--note); font:700 14px 'Geist Mono', monospace">8 + 0,6 = 8,6 h</text>
     <line x1="190" y1="170" x2="232" y2="128" style="stroke:var(--ink-soft); stroke-width:1.5"/>
     <line x1="405" y1="120" x2="447" y2="120" style="stroke:var(--ink-soft); stroke-width:1.5"/>
     <line x1="105" y1="100" x2="105" y2="138" style="stroke:var(--line); stroke-dasharray:4 3"/>
@@ -35,11 +35,11 @@
     rows.forEach(([n, c, v], k) => {
       const y = 98 + k * 34, val = c + v + v; C += c; V += v;
       s += `<text x="${xs[0]}" y="${y}" ${T}>${n}</text>`;
-      [c, v, v, val, (c + v) * 1.5].forEach((x, i) => (s += `<text x="${xs[i + 1]}" y="${y}" style="fill:${i === 4 ? "var(--plum)" : i === 3 ? "var(--note)" : "var(--ink-soft)"}; font:600 12.5px 'JetBrains Mono', monospace">${x}</text>`));
+      [c, v, v, val, (c + v) * 1.5].forEach((x, i) => (s += `<text x="${xs[i + 1]}" y="${y}" style="fill:${i === 4 ? "var(--plum)" : i === 3 ? "var(--note)" : "var(--ink-soft)"}; font:600 12.5px 'Geist Mono', monospace">${x}</text>`));
     });
     s += `<line x1="16" y1="182" x2="624" y2="182" style="stroke:var(--line)"/>`;
     s += `<text x="${xs[0]}" y="206" ${T}>Total</text>`;
-    [C, V, V, C + 2 * V, (C + V) * 1.5].forEach((x, i) => (s += `<text x="${xs[i + 1]}" y="206" style="fill:var(--ink); font:700 12.5px 'JetBrains Mono', monospace">${x}</text>`));
+    [C, V, V, C + 2 * V, (C + V) * 1.5].forEach((x, i) => (s += `<text x="${xs[i + 1]}" y="206" style="fill:var(--ink); font:700 12.5px 'Geist Mono', monospace">${x}</text>`));
     s += `<text x="20" y="244" ${S}>Taux de profit moyen = plus-value totale / capital total = 150 / 300 = 50 %. La concurrence égalise les profits :</text>`;
     s += `<text x="20" y="262" ${S}>chaque branche vend à (capital + salaires) × 1,5 : les prix (150) s’écartent des valeurs (120 à 180),</text>`;
     s += `<text x="20" y="280" ${S}>mais la somme des prix égale la somme des valeurs (450) et la somme des profits égale celle des plus-values (150).</text>`;
@@ -183,10 +183,10 @@ ${incorporé}
   const gravitation = fig(290, (() => {
     const L = 60, R = 610, mid = 150, amp = 90;
     let s = `<line x1="${L}" y1="${mid}" x2="${R}" y2="${mid}" style="stroke:var(--gold); stroke-width:2; stroke-dasharray:7 5"/>`;
-    s += `<text x="${R}" y="${mid + 30}" text-anchor="end" style="fill:var(--gold); font:700 12px Manrope, sans-serif">prix naturel (coût de production)</text>`;
+    s += `<text x="${R}" y="${mid + 30}" text-anchor="end" style="fill:var(--gold); font:700 12px Geist, sans-serif">prix naturel (coût de production)</text>`;
     const p = []; for (let x = 0; x <= 1; x += 0.005) { const y = mid - amp * Math.exp(-2.2 * x) * Math.sin(x * 18); p.push((L + x * (R - L)) + "," + y); }
     s += `<polyline points="${p.join(" ")}" style="fill:none; stroke:var(--note); stroke-width:2.5"/>`;
-    s += `<text x="${L + 50}" y="${mid - 82}" style="fill:var(--note); font:600 12px Manrope, sans-serif">prix de marché</text>`;
+    s += `<text x="${L + 50}" y="${mid - 82}" style="fill:var(--note); font:600 12px Geist, sans-serif">prix de marché</text>`;
     s += `<text x="${L + 160}" y="${mid - 98}" ${S}>pénurie : profits élevés,</text><text x="${L + 160}" y="${mid - 84}" ${S}>les capitaux affluent</text>`;
     s += `<text x="${L + 170}" y="${mid + 96}" ${S}>excès d’offre : pertes,</text><text x="${L + 170}" y="${mid + 110}" ${S}>les capitaux se retirent</text>`;
     s += `<text x="${L}" y="24" ${T}>La gravitation du prix de marché autour du prix naturel (schéma)</text>`;

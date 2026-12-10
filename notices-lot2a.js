@@ -1,8 +1,8 @@
 /* Œconomia — notices longues, lot 2 (a) : instabilité financière, plus-value */
 (function () {
-  const T = 'style="fill:var(--ink); font:600 13px Manrope, sans-serif"';
-  const S = 'style="fill:var(--ink-soft); font:500 11.5px Manrope, sans-serif"';
-  const M = 'style="fill:var(--ink-soft); font:500 11px \'JetBrains Mono\', monospace"';
+  const T = 'style="fill:var(--ink); font:600 13px Geist, sans-serif"';
+  const S = 'style="fill:var(--ink-soft); font:500 11.5px Geist, sans-serif"';
+  const M = 'style="fill:var(--ink-soft); font:500 11px \'Geist Mono\', monospace"';
   const fig = (h, body, caption, label) => `<figure class="schema"><svg viewBox="0 0 640 ${h}" role="img" aria-label="${label}">${body}</svg><figcaption>${caption}</figcaption></figure>`;
 
   /* =====================================================================
@@ -11,13 +11,13 @@
   const regimes = fig(250, `
     ${[["Couvert", "Les revenus remboursent", "intérêts et capital", "note", 20], ["Spéculatif", "Les revenus paient les intérêts ;", "le capital doit être refinancé", "gold", 225], ["Ponzi", "Il faut emprunter ou vendre", "pour payer les intérêts", "serial", 430]].map(([a, b, c, col, x]) => `
       <rect x="${x}" y="30" width="190" height="96" rx="10" style="fill:var(--card); stroke:var(--${col}); stroke-width:1.5"/>
-      <text x="${x + 95}" y="58" text-anchor="middle" style="fill:var(--${col}); font:700 15px Manrope, sans-serif">${a}</text>
+      <text x="${x + 95}" y="58" text-anchor="middle" style="fill:var(--${col}); font:700 15px Geist, sans-serif">${a}</text>
       <text x="${x + 95}" y="84" text-anchor="middle" ${S}>${b}</text><text x="${x + 95}" y="100" text-anchor="middle" ${S}>${c}</text>`).join("")}
     <line x1="30" y1="160" x2="610" y2="160" style="stroke:var(--ink-soft); stroke-width:1.5"/>
     <path d="M600,154 L610,160 L600,166" style="fill:none; stroke:var(--ink-soft); stroke-width:1.5"/>
     <text x="30" y="184" ${T}>Années calmes, confiance croissante, marges de sécurité qui s’amenuisent</text>
     <text x="30" y="206" ${S}>Un choc modeste (taux, prix des actifs) provoque alors des ventes forcées en cascade :</text>
-    <text x="30" y="224" style="fill:var(--serial); font:700 12.5px Manrope, sans-serif">le « moment Minsky ».</text>`,
+    <text x="30" y="224" style="fill:var(--serial); font:700 12.5px Geist, sans-serif">le « moment Minsky ».</text>`,
     "Les trois régimes de financement de Minsky. Plus la période de stabilité dure, plus la part des positions spéculatives et Ponzi augmente dans l’économie.",
     "Schéma des trois régimes de financement couvert, spéculatif et Ponzi");
 
@@ -27,7 +27,7 @@
     ys.forEach((v, i) => pts.push([L + i * ((R - L) / (ys.length - 1)), B - v * 160]));
     let s = `<line x1="${L}" y1="${B}" x2="${R}" y2="${B}" style="stroke:var(--line)"/><line x1="${L}" y1="40" x2="${L}" y2="${B}" style="stroke:var(--line)"/>`;
     s += `<polyline points="${pts.map((p) => p.join(",")).join(" ")}" style="fill:none; stroke:var(--plum); stroke-width:2.5"/>`;
-    [5, 11].forEach((i) => { s += `<circle cx="${pts[i][0]}" cy="${pts[i][1]}" r="6" style="fill:var(--serial)"/><text x="${pts[i][0]}" y="${pts[i][1] - 12}" text-anchor="middle" style="fill:var(--serial); font:700 12px Manrope, sans-serif">crise</text>`; });
+    [5, 11].forEach((i) => { s += `<circle cx="${pts[i][0]}" cy="${pts[i][1]}" r="6" style="fill:var(--serial)"/><text x="${pts[i][0]}" y="${pts[i][1] - 12}" text-anchor="middle" style="fill:var(--serial); font:700 12px Geist, sans-serif">crise</text>`; });
     s += `<text x="${L + 6}" y="48" ${M}>fragilité</text><text x="${R}" y="${B + 22}" text-anchor="end" ${M}>temps</text>`;
     s += `<text x="${L + 10}" y="32" ${T}>Profil illustratif d’un cycle financier selon Minsky</text>`;
     return s;
@@ -181,13 +181,13 @@ ${regimes}
 
   const deux = fig(230, `
     <rect x="20" y="30" width="290" height="180" rx="10" style="fill:var(--card); stroke:var(--note)"/>
-    <text x="165" y="58" text-anchor="middle" style="fill:var(--note); font:700 14px Manrope, sans-serif">Plus-value absolue</text>
+    <text x="165" y="58" text-anchor="middle" style="fill:var(--note); font:700 14px Geist, sans-serif">Plus-value absolue</text>
     <text x="165" y="86" text-anchor="middle" ${S}>On allonge la journée de travail</text>
     <rect x="50" y="110" width="140" height="22" rx="4" style="fill:var(--note-soft)"/><rect x="190" y="110" width="70" height="22" rx="4" style="fill:color-mix(in srgb, var(--serial) 14%, transparent)"/>
     <rect x="50" y="146" width="140" height="22" rx="4" style="fill:var(--note-soft)"/><rect x="190" y="146" width="100" height="22" rx="4" style="fill:color-mix(in srgb, var(--serial) 20%, transparent)"/>
     <text x="165" y="196" text-anchor="middle" ${S}>Limite : la fatigue, la loi, la résistance ouvrière</text>
     <rect x="330" y="30" width="290" height="180" rx="10" style="fill:var(--card); stroke:var(--plum)"/>
-    <text x="475" y="58" text-anchor="middle" style="fill:var(--plum); font:700 14px Manrope, sans-serif">Plus-value relative</text>
+    <text x="475" y="58" text-anchor="middle" style="fill:var(--plum); font:700 14px Geist, sans-serif">Plus-value relative</text>
     <text x="475" y="86" text-anchor="middle" ${S}>Les biens de l’ouvrier deviennent moins chers</text>
     <rect x="360" y="110" width="140" height="22" rx="4" style="fill:var(--note-soft)"/><rect x="500" y="110" width="70" height="22" rx="4" style="fill:color-mix(in srgb, var(--serial) 14%, transparent)"/>
     <rect x="360" y="146" width="95" height="22" rx="4" style="fill:var(--note-soft)"/><rect x="455" y="146" width="115" height="22" rx="4" style="fill:color-mix(in srgb, var(--serial) 20%, transparent)"/>

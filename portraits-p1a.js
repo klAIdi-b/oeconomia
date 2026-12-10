@@ -1,7 +1,7 @@
 /* Œconomia — portraits longs, lot 1 (a) : Adam Smith, David Ricardo */
 (function () {
   const { T, S, M, fig, arrow, lifeline } = OEC.pfx;
-  const box = (x, y, w, h, t, sub, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/><text x="${x + w / 2}" y="${y + (sub ? h / 2 - 3 : h / 2 + 5)}" text-anchor="middle" style="fill:var(--ink); font:700 12.5px Manrope, sans-serif">${t}</text>${sub ? `<text x="${x + w / 2}" y="${y + h / 2 + 15}" text-anchor="middle" ${S}>${sub}</text>` : ""}`;
+  const box = (x, y, w, h, t, sub, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/><text x="${x + w / 2}" y="${y + (sub ? h / 2 - 3 : h / 2 + 5)}" text-anchor="middle" style="fill:var(--ink); font:700 12.5px Geist, sans-serif">${t}</text>${sub ? `<text x="${x + w / 2}" y="${y + h / 2 + 15}" text-anchor="middle" ${S}>${sub}</text>` : ""}`;
   const LABELS = { cas: "Épisodes marquants", objections: "Critiques et adversaires", ecoles: "Héritiers et postérité" };
 
   /* =====================================================================
@@ -18,7 +18,7 @@
     items.forEach(([n, d, c], i) => {
       const x = 20 + i * 122;
       s += `<rect x="${x}" y="44" width="112" height="200" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/>`;
-      s += `<text x="${x + 56}" y="72" text-anchor="middle" style="fill:${c}; font:700 13.5px Manrope, sans-serif">${n}</text>`;
+      s += `<text x="${x + 56}" y="72" text-anchor="middle" style="fill:${c}; font:700 13.5px Geist, sans-serif">${n}</text>`;
       const words = d.split(" "); let line = "", ly = 102;
       words.forEach((wd) => { if ((line + wd).length > 15) { s += `<text x="${x + 56}" y="${ly}" text-anchor="middle" ${S}>${line.trim()}</text>`; ly += 17; line = ""; } line += wd + " "; });
       s += `<text x="${x + 56}" y="${ly}" text-anchor="middle" ${S}>${line.trim()}</text>`;
@@ -206,10 +206,10 @@ ${vieSmith}
   const systeme = fig(310, (() => {
     let s = `<text x="20" y="24" ${T}>Le système de Ricardo : vers l’état stationnaire (schéma)</text>`;
     const nodes = [[20, 46, "Population et capital augmentent", "var(--ink-soft)"], [230, 46, "On cultive des terres moins fertiles", "var(--gold)"], [440, 46, "Le prix du blé monte", "var(--gold)"], [440, 150, "La rente augmente", "var(--plum)"], [230, 150, "Les salaires nominaux montent", "var(--plum)"], [20, 150, "Les profits baissent", "var(--serial)"]];
-    nodes.forEach(([x, y, t, c]) => (s += `<rect x="${x}" y="${y}" width="180" height="58" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/>` + (() => { const w = t.split(" "); const half = Math.ceil(w.length / 2); return `<text x="${x + 90}" y="${y + 26}" text-anchor="middle" style="fill:var(--ink); font:600 12px Manrope, sans-serif">${w.slice(0, half).join(" ")}</text><text x="${x + 90}" y="${y + 43}" text-anchor="middle" style="fill:var(--ink); font:600 12px Manrope, sans-serif">${w.slice(half).join(" ")}</text>`; })()));
+    nodes.forEach(([x, y, t, c]) => (s += `<rect x="${x}" y="${y}" width="180" height="58" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/>` + (() => { const w = t.split(" "); const half = Math.ceil(w.length / 2); return `<text x="${x + 90}" y="${y + 26}" text-anchor="middle" style="fill:var(--ink); font:600 12px Geist, sans-serif">${w.slice(0, half).join(" ")}</text><text x="${x + 90}" y="${y + 43}" text-anchor="middle" style="fill:var(--ink); font:600 12px Geist, sans-serif">${w.slice(half).join(" ")}</text>`; })()));
     s += arrow(202, 75, 228, 75) + arrow(412, 75, 438, 75) + arrow(530, 106, 530, 148) + arrow(438, 179, 412, 179) + arrow(228, 179, 202, 179);
     s += arrow(110, 210, 110, 238, "var(--serial)");
-    s += `<rect x="20" y="240" width="380" height="40" rx="8" style="fill:var(--paper-2); stroke:var(--line)"/><text x="210" y="265" text-anchor="middle" style="fill:var(--ink); font:700 12px Manrope, sans-serif">l’accumulation ralentit : état stationnaire</text>`;
+    s += `<rect x="20" y="240" width="380" height="40" rx="8" style="fill:var(--paper-2); stroke:var(--line)"/><text x="210" y="265" text-anchor="middle" style="fill:var(--ink); font:700 12px Geist, sans-serif">l’accumulation ralentit : état stationnaire</text>`;
     s += `<text x="420" y="256" ${S}>Remède : importer du blé</text><text x="420" y="272" ${S}>en abolissant les Corn Laws.</text>`;
     return s;
   })(), "Le raisonnement des Principes (1817), simplifié. Les rendements décroissants de la terre font monter la rente et les salaires nominaux, ce qui comprime les profits, moteur de l’accumulation. Le libre-échange du blé repousse cette évolution en donnant accès aux terres fertiles étrangères.", "Cycle reliant population, terres, prix du blé, rente, salaires et profits");

@@ -264,7 +264,7 @@
 .pc-steps b{display:block; font-size:18px; margin:3px 0 4px}
 .pc-steps .pc-t{color:var(--ink); text-decoration:none} .pc-steps .pc-t:hover{color:var(--note); text-decoration:underline}
 .pc-steps p{margin:0; font-size:15px; color:var(--ink-soft); line-height:1.5}
-.pc-ensuite{margin-top:10px}
+.pc-ensuite{font-size:24px; margin-top:10px}
 .pc-bar{position:fixed; right:16px; bottom:16px; z-index:54; display:flex; align-items:center; gap:14px; max-width:min(560px, calc(100vw - 90px)); padding:10px 10px 10px 16px; border-radius:14px; background:var(--card); color:var(--ink); border:1px solid var(--note); box-shadow:0 8px 24px rgba(0,0,0,.16)}
 .pc-bar[hidden]{display:none}
 body.pc-on footer{padding-bottom:96px}

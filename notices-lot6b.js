@@ -1,8 +1,8 @@
 /* Œconomia — notices longues, lot 6 (b) : aléa moral, biens publics */
 (function () {
-  const T = 'style="fill:var(--ink); font:600 13px Manrope, sans-serif"';
-  const S = 'style="fill:var(--ink-soft); font:500 11.5px Manrope, sans-serif"';
-  const M = 'style="fill:var(--ink-soft); font:500 11px \'JetBrains Mono\', monospace"';
+  const T = 'style="fill:var(--ink); font:600 13px Geist, sans-serif"';
+  const S = 'style="fill:var(--ink-soft); font:500 11.5px Geist, sans-serif"';
+  const M = 'style="fill:var(--ink-soft); font:500 11px \'Geist Mono\', monospace"';
   const fig = (h, body, caption, label) => `<figure class="schema"><svg viewBox="0 0 640 ${h}" role="img" aria-label="${label}">${body}</svg><figcaption>${caption}</figcaption></figure>`;
 
   /* =====================================================================
@@ -16,7 +16,7 @@
       const y = 50 + i * 46, w = v / 100 * W;
       s += `<text x="${L - 12}" y="${y + 20}" text-anchor="end" ${T}>${n}</text>`;
       s += `<rect x="${L}" y="${y}" width="${w}" height="30" rx="4" style="fill:${i === 0 ? "var(--serial)" : "var(--note)"}; opacity:${1 - i * 0.12}"/>`;
-      s += `<text x="${L + w + 8}" y="${y + 20}" style="fill:var(--ink); font:700 13px 'JetBrains Mono', monospace">${v}</text>`;
+      s += `<text x="${L + w + 8}" y="${y + 20}" style="fill:var(--ink); font:700 13px 'Geist Mono', monospace">${v}</text>`;
     });
     s += `<text x="20" y="242" ${S}>* avec un plafond annuel de dépenses à charge, proportionnel au revenu. Valeurs arrondies.</text>`;
     s += `<text x="20" y="258" ${S}>L’état de santé moyen des participants n’a guère différé entre les groupes.</text>`;
@@ -25,7 +25,7 @@
 
   const agent = fig(290, (() => {
     let s = `<text x="20" y="24" ${T}>Le problème principal-agent</text>`;
-    const box = (x, y, w, h, t, sub, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/><text x="${x + w / 2}" y="${y + 26}" text-anchor="middle" style="fill:${c}; font:700 14px Manrope, sans-serif">${t}</text><text x="${x + w / 2}" y="${y + 46}" text-anchor="middle" ${S}>${sub}</text>`;
+    const box = (x, y, w, h, t, sub, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/><text x="${x + w / 2}" y="${y + 26}" text-anchor="middle" style="fill:${c}; font:700 14px Geist, sans-serif">${t}</text><text x="${x + w / 2}" y="${y + 46}" text-anchor="middle" ${S}>${sub}</text>`;
     s += box(30, 50, 220, 64, "Principal", "assureur, employeur, actionnaire", "var(--plum)");
     s += box(390, 50, 220, 64, "Agent", "assuré, salarié, dirigeant", "var(--note)");
     s += `<line x1="252" y1="72" x2="388" y2="72" style="stroke:var(--ink-soft); stroke-width:1.8"/><polygon points="388,72 380,68 380,76" style="fill:var(--ink-soft)"/>`;
@@ -36,7 +36,7 @@
     s += `<text x="50" y="170" ${T}>Le dilemme de l’assurance et de l’incitation</text>`;
     s += `<text x="50" y="194" ${S}>Assurer complètement l’agent le protège, mais supprime son intérêt à faire attention.</text>`;
     s += `<text x="50" y="212" ${S}>Lui faire supporter une partie du risque l’incite à l’effort, mais lui fait porter un risque qu’il redoute.</text>`;
-    s += `<text x="50" y="236" style="fill:var(--ink); font:600 12px Manrope, sans-serif">Le contrat optimal est un compromis : franchise, quote-part, bonus, malus, rémunération variable.</text>`;
+    s += `<text x="50" y="236" style="fill:var(--ink); font:600 12px Geist, sans-serif">Le contrat optimal est un compromis : franchise, quote-part, bonus, malus, rémunération variable.</text>`;
     return s;
   })(), "La théorie des contrats, développée notamment par Bengt Holmström et Oliver Hart (prix Nobel 2016), montre qu’on ne peut pas à la fois assurer parfaitement quelqu’un et l’inciter parfaitement à l’effort quand cet effort est invisible.", "Schéma principal-agent avec contrat et effort non observable");
 
@@ -185,7 +185,7 @@ ${rand}
     cells.forEach(([c, r, t, ex, col]) => {
       const x = x0 + c * cw, y = y0 + r * ch;
       s += `<rect x="${x + 4}" y="${y + 4}" width="${cw - 8}" height="${ch - 8}" rx="10" style="fill:color-mix(in srgb, ${col} 14%, transparent); stroke:${col}; stroke-width:2"/>`;
-      s += `<text x="${x + cw / 2}" y="${y + 46}" text-anchor="middle" style="fill:var(--ink); font:700 14px Manrope, sans-serif">${t}</text>`;
+      s += `<text x="${x + cw / 2}" y="${y + 46}" text-anchor="middle" style="fill:var(--ink); font:700 14px Geist, sans-serif">${t}</text>`;
       s += `<text x="${x + cw / 2}" y="${y + 68}" text-anchor="middle" ${S}>${ex}</text>`;
     });
     s += `<text x="20" y="312" ${S}>Rival : ce que je consomme, tu ne peux plus le consommer.</text><text x="20" y="330" ${S}>Exclusion : on peut empêcher ceux qui ne paient pas d’en profiter.</text>`;
@@ -201,8 +201,8 @@ ${rand}
     s += `<text x="${R}" y="${B + 34}" text-anchor="end" ${M}>tour de jeu</text>`;
     const pl = (a, c) => `<polyline points="${a.map((v, i) => `${X(i + 1)},${Y(v)}`).join(" ")}" style="fill:none; stroke:${c}; stroke-width:2.6"/>` + a.map((v, i) => `<circle cx="${X(i + 1)}" cy="${Y(v)}" r="3" style="fill:${c}"/>`).join("");
     s += pl(sans, "var(--serial)") + pl(avec, "var(--note)");
-    s += `<text x="${L + 10}" y="${Y(87)}" style="fill:var(--serial); font:700 12px Manrope, sans-serif">sans sanction : l’effort s’effondre</text>`;
-    s += `<text x="${L + 10}" y="${Y(95)}" style="fill:var(--note); font:700 12px Manrope, sans-serif">avec possibilité de sanctionner</text>`;
+    s += `<text x="${L + 10}" y="${Y(87)}" style="fill:var(--serial); font:700 12px Geist, sans-serif">sans sanction : l’effort s’effondre</text>`;
+    s += `<text x="${L + 10}" y="${Y(95)}" style="fill:var(--note); font:700 12px Geist, sans-serif">avec possibilité de sanctionner</text>`;
     s += `<text x="${L - 8}" y="40" text-anchor="end" ${M}>part</text><text x="${L - 8}" y="52" text-anchor="end" ${M}>versée</text>`;
     return s;
   })(), "Chaque joueur reçoit une somme et choisit combien verser à un pot commun, qui est multiplié puis partagé entre tous. Le meilleur choix individuel est de ne rien verser ; le meilleur choix collectif est de tout verser. Sans sanction, les contributions déclinent ; quand on peut punir les profiteurs, à ses propres frais, elles se maintiennent. Valeurs arrondies.", "Deux courbes de contribution sur dix tours");

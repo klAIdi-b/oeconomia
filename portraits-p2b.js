@@ -4,7 +4,7 @@
   const LABELS = { cas: "Épisodes marquants", objections: "Critiques et adversaires", ecoles: "Héritiers et postérité" };
   const cards = (items, w, h, y0) => items.map(([n, d, c], i) => {
     const x = 20 + i * (w + 10);
-    let s = `<rect x="${x}" y="${y0}" width="${w}" height="${h}" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/><text x="${x + w / 2}" y="${y0 + 28}" text-anchor="middle" style="fill:${c}; font:700 13px Manrope, sans-serif">${n}</text>`;
+    let s = `<rect x="${x}" y="${y0}" width="${w}" height="${h}" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/><text x="${x + w / 2}" y="${y0 + 28}" text-anchor="middle" style="fill:${c}; font:700 13px Geist, sans-serif">${n}</text>`;
     const words = d.split(" "); let line = "", ly = y0 + 56; const max = Math.floor(w / 6.6);
     words.forEach((wd) => { if ((line + wd).length > max) { s += `<text x="${x + w / 2}" y="${ly}" text-anchor="middle" ${S}>${line.trim()}</text>`; ly += 17; line = ""; } line += wd + " "; });
     return s + `<text x="${x + w / 2}" y="${ly}" text-anchor="middle" ${S}>${line.trim()}</text>`;
@@ -26,9 +26,9 @@
 
   const inconnues = fig(260, (() => {
     let s = `<text x="20" y="24" ${T}>Compter les équations et les inconnues (schéma d’après les Éléments)</text>`;
-    s += `<rect x="20" y="46" width="290" height="150" rx="10" style="fill:var(--card); stroke:var(--note); stroke-width:2"/><text x="165" y="72" text-anchor="middle" style="fill:var(--note); font:700 13px Manrope, sans-serif">Inconnues</text>`;
+    s += `<rect x="20" y="46" width="290" height="150" rx="10" style="fill:var(--card); stroke:var(--note); stroke-width:2"/><text x="165" y="72" text-anchor="middle" style="fill:var(--note); font:700 13px Geist, sans-serif">Inconnues</text>`;
     ["les prix des n biens", "les quantités demandées", "les quantités offertes"].forEach((t, i) => (s += `<text x="40" y="${100 + i * 24}" ${S}>• ${t}</text>`));
-    s += `<rect x="330" y="46" width="290" height="150" rx="10" style="fill:var(--card); stroke:var(--plum); stroke-width:2"/><text x="475" y="72" text-anchor="middle" style="fill:var(--plum); font:700 13px Manrope, sans-serif">Équations</text>`;
+    s += `<rect x="330" y="46" width="290" height="150" rx="10" style="fill:var(--card); stroke:var(--plum); stroke-width:2"/><text x="475" y="72" text-anchor="middle" style="fill:var(--plum); font:700 13px Geist, sans-serif">Équations</text>`;
     ["chaque demande dépend de tous les prix", "chaque offre dépend de tous les prix", "offre = demande sur chaque marché"].forEach((t, i) => (s += `<text x="350" y="${100 + i * 24}" ${S}>• ${t}</text>`));
     s += `<text x="20" y="222" ${S}>Un bien sert de numéraire, et une équation découle des autres (loi de Walras) : autant d’équations que d’inconnues.</text>`;
     s += `<text x="20" y="240" ${S}>Walras en conclut qu’une solution existe ; la démonstration rigoureuse ne viendra qu’en 1954.</text>`;
@@ -206,7 +206,7 @@ ${vieWalras}
     let s = `<text x="20" y="24" ${T}>Le rôle du temps : la même hausse de la demande, trois horizons (schéma)</text>`;
     const panel = (x0, title, supply, sub) => {
       const L = x0 + 20, R = x0 + 180, Top = 60, B = 220;
-      let p = `<text x="${x0 + 100}" y="48" text-anchor="middle" style="fill:var(--ink); font:700 12.5px Manrope, sans-serif">${title}</text>`;
+      let p = `<text x="${x0 + 100}" y="48" text-anchor="middle" style="fill:var(--ink); font:700 12.5px Geist, sans-serif">${title}</text>`;
       p += `<line x1="${L}" y1="${Top}" x2="${L}" y2="${B}" style="stroke:var(--ink-soft)"/><line x1="${L}" y1="${B}" x2="${R}" y2="${B}" style="stroke:var(--ink-soft)"/>`;
       p += `<line x1="${L + 10}" y1="${Top + 30}" x2="${R - 30}" y2="${B - 10}" style="stroke:var(--serial); stroke-width:2; opacity:.45"/>`;
       p += `<line x1="${L + 40}" y1="${Top + 10}" x2="${R}" y2="${B - 30}" style="stroke:var(--serial); stroke-width:2.4"/>`;

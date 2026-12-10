@@ -2,10 +2,10 @@
 (function () {
   const { T, S, M, fig, arrow, lifeline } = OEC.pfx;
   const LABELS = { cas: "Épisodes marquants", objections: "Critiques et adversaires", ecoles: "Héritiers et postérité" };
-  const node = (x, y, w, h, t, sub, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/><text x="${x + w / 2}" y="${y + h / 2 - 3}" text-anchor="middle" style="fill:var(--ink); font:700 12.5px Manrope, sans-serif">${t}</text><text x="${x + w / 2}" y="${y + h / 2 + 15}" text-anchor="middle" ${S}>${sub}</text>`;
+  const node = (x, y, w, h, t, sub, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/><text x="${x + w / 2}" y="${y + h / 2 - 3}" text-anchor="middle" style="fill:var(--ink); font:700 12.5px Geist, sans-serif">${t}</text><text x="${x + w / 2}" y="${y + h / 2 + 15}" text-anchor="middle" ${S}>${sub}</text>`;
   const cards = (items, w, h, y0) => items.map(([n, d, c], i) => {
     const x = 20 + i * (w + 10);
-    let s = `<rect x="${x}" y="${y0}" width="${w}" height="${h}" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/><text x="${x + w / 2}" y="${y0 + 28}" text-anchor="middle" style="fill:${c}; font:700 13px Manrope, sans-serif">${n}</text>`;
+    let s = `<rect x="${x}" y="${y0}" width="${w}" height="${h}" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/><text x="${x + w / 2}" y="${y0 + 28}" text-anchor="middle" style="fill:${c}; font:700 13px Geist, sans-serif">${n}</text>`;
     const words = d.split(" "); let line = "", ly = y0 + 56; const max = Math.floor(w / 6.6);
     words.forEach((wd) => { if ((line + wd).length > max) { s += `<text x="${x + w / 2}" y="${ly}" text-anchor="middle" ${S}>${line.trim()}</text>`; ly += 17; line = ""; } line += wd + " "; });
     return s + `<text x="${x + w / 2}" y="${ly}" text-anchor="middle" ${S}>${line.trim()}</text>`;
@@ -26,7 +26,7 @@
     s += node(450, 60, 170, 64, "Italie, Levant", "revente des épices", "var(--plum)");
     s += arrow(192, 92, 233, 92, "var(--gold)") + arrow(407, 92, 448, 92, "var(--note)");
     s += `<path d="M 535 126 C 535 200, 105 200, 105 128" style="fill:none; stroke:var(--serial); stroke-width:2"/><polygon points="105,128 101,138 109,138" style="fill:var(--serial)"/>`;
-    s += `<text x="320" y="196" text-anchor="middle" style="fill:var(--serial); font:700 12.5px Manrope, sans-serif">retour en Angleterre : 300 en argent</text>`;
+    s += `<text x="320" y="196" text-anchor="middle" style="fill:var(--serial); font:700 12.5px Geist, sans-serif">retour en Angleterre : 300 en argent</text>`;
     s += `<text x="20" y="244" ${S}>Pris isolément, l’envoi d’argent aux Indes appauvrit le royaume ; vu dans l’ensemble du commerce, il l’enrichit.</text>`;
     s += `<text x="20" y="262" ${S}>Ce qui compte, c’est la balance générale du commerce, et non chaque échange pris à part.</text>`;
     return s;
@@ -206,12 +206,12 @@ ${circuit}
     s += node(230, 46, 180, 64, "Propriétaires", "reçoivent la rente : 2", "var(--plum)");
     s += node(30, 200, 190, 64, "Classe productive", "fermiers : produisent 5", "var(--note)");
     s += node(420, 200, 190, 64, "Classe stérile", "artisans, commerçants", "var(--gold)");
-    s += arrow(250, 112, 145, 196, "var(--plum)") + `<text x="168" y="148" text-anchor="end" style="fill:var(--plum); font:700 12px 'JetBrains Mono', monospace">1</text>`;
-    s += arrow(390, 112, 495, 196, "var(--plum)") + `<text x="472" y="148" style="fill:var(--plum); font:700 12px 'JetBrains Mono', monospace">1</text>`;
-    s += arrow(418, 222, 222, 222, "var(--gold)") + `<text x="320" y="214" text-anchor="middle" style="fill:var(--gold); font:700 12px 'JetBrains Mono', monospace">2 : nourriture, matières premières</text>`;
-    s += arrow(222, 246, 418, 246, "var(--note)") + `<text x="320" y="262" text-anchor="middle" style="fill:var(--note); font:700 12px 'JetBrains Mono', monospace">1 : produits manufacturés</text>`;
+    s += arrow(250, 112, 145, 196, "var(--plum)") + `<text x="168" y="148" text-anchor="end" style="fill:var(--plum); font:700 12px 'Geist Mono', monospace">1</text>`;
+    s += arrow(390, 112, 495, 196, "var(--plum)") + `<text x="472" y="148" style="fill:var(--plum); font:700 12px 'Geist Mono', monospace">1</text>`;
+    s += arrow(418, 222, 222, 222, "var(--gold)") + `<text x="320" y="214" text-anchor="middle" style="fill:var(--gold); font:700 12px 'Geist Mono', monospace">2 : nourriture, matières premières</text>`;
+    s += arrow(222, 246, 418, 246, "var(--note)") + `<text x="320" y="262" text-anchor="middle" style="fill:var(--note); font:700 12px 'Geist Mono', monospace">1 : produits manufacturés</text>`;
     s += `<path d="M 110 198 C 110 130, 200 90, 228 80" style="fill:none; stroke:var(--serial); stroke-width:2"/><polygon points="228,80 218,79 222,88" style="fill:var(--serial)"/>`;
-    s += `<text x="70" y="128" style="fill:var(--serial); font:700 12px 'JetBrains Mono', monospace">2 : rente</text>`;
+    s += `<text x="70" y="128" style="fill:var(--serial); font:700 12px 'Geist Mono', monospace">2 : rente</text>`;
     s += `<text x="20" y="302" ${S}>Seule l’agriculture produit un surplus, le « produit net », versé aux propriétaires et dépensé dans toute l’économie.</text>`;
     return s;
   })(), "Une version simplifiée des flux de dépenses entre les trois classes. La classe productive produit 5 ; elle garde 2 pour reconstituer ses avances et verse 2 de rente. Les dépenses circulent et reviennent : l’économie se reproduit d’année en année. Quesnay montre qu’une dépense excessive de luxe ou un impôt mal assis peuvent interrompre ce circuit.", "Schéma du Tableau économique avec trois classes et leurs flux");

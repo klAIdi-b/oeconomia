@@ -1,8 +1,8 @@
 /* Œconomia — notices longues, lot 4 (c) : stagnation séculaire, asymétrie d'information */
 (function () {
-  const T = 'style="fill:var(--ink); font:600 13px Manrope, sans-serif"';
-  const S = 'style="fill:var(--ink-soft); font:500 11.5px Manrope, sans-serif"';
-  const M = 'style="fill:var(--ink-soft); font:500 11px \'JetBrains Mono\', monospace"';
+  const T = 'style="fill:var(--ink); font:600 13px Geist, sans-serif"';
+  const S = 'style="fill:var(--ink-soft); font:500 11.5px Geist, sans-serif"';
+  const M = 'style="fill:var(--ink-soft); font:500 11px \'Geist Mono\', monospace"';
   const fig = (h, body, caption, label) => `<figure class="schema"><svg viewBox="0 0 640 ${h}" role="img" aria-label="${label}">${body}</svg><figcaption>${caption}</figcaption></figure>`;
 
   /* =====================================================================
@@ -25,9 +25,9 @@
     s += `<text x="${X(4.5)}" y="${Y(4.3) - 6}" text-anchor="middle" ${S}>avant : taux d’équilibre positif</text>`;
     s += `<line x1="${X(4.27)}" y1="${Y(-0.83)}" x2="${X(4.27)}" y2="${Y(-4.1)}" style="stroke:var(--gold); stroke-dasharray:2 3"/>`;
     s += `<circle cx="${X(4.27)}" cy="${Y(-0.83)}" r="6" style="fill:var(--gold)"/>`;
-    s += `<text x="${X(4.27)}" y="${Y(-4.1) + 14}" text-anchor="middle" style="fill:var(--ink); font:600 12px Manrope, sans-serif">aujourd’hui : taux d’équilibre négatif</text>`;
-    s += `<text x="${X(8.6)}" y="${Y(4.5) - 6}" style="fill:var(--note); font:700 12px Manrope, sans-serif">Épargne →</text>`;
-    s += `<text x="${X(0.3)}" y="${Y(3) - 8}" style="fill:var(--serial); font:700 12px Manrope, sans-serif">Investissement ←</text>`;
+    s += `<text x="${X(4.27)}" y="${Y(-4.1) + 14}" text-anchor="middle" style="fill:var(--ink); font:600 12px Geist, sans-serif">aujourd’hui : taux d’équilibre négatif</text>`;
+    s += `<text x="${X(8.6)}" y="${Y(4.5) - 6}" style="fill:var(--note); font:700 12px Geist, sans-serif">Épargne →</text>`;
+    s += `<text x="${X(0.3)}" y="${Y(3) - 8}" style="fill:var(--serial); font:700 12px Geist, sans-serif">Investissement ←</text>`;
     s += `<text x="20" y="326" ${S}>Plus d’épargne (vieillissement, inégalités) et moins d’investissement font baisser le taux naturel.</text>`;
     return s;
   })(), "Le cœur de l’hypothèse de Summers. Si le taux d’intérêt qui égalise épargne et investissement au plein emploi devient négatif, et que la banque centrale ne peut pas descendre assez bas, l’économie reste en dessous du plein emploi, ou n’y arrive qu’au prix de bulles financières.", "Courbes d’épargne et d’investissement se croisant sous zéro");
@@ -186,7 +186,7 @@ ${epargneInv}
     rounds.forEach(([i, p, lab]) => {
       const x = L + i * 110, h = p / 6000 * 170;
       s += `<rect x="${x}" y="${B - h}" width="${w}" height="${h}" rx="4" style="fill:${i === 4 ? "var(--serial)" : "var(--note)"}; opacity:${1 - i * 0.12}"/>`;
-      s += `<text x="${x + w / 2}" y="${B - h - 8}" text-anchor="middle" style="fill:var(--ink); font:600 12px 'JetBrains Mono', monospace">${p.toLocaleString("fr-CH")}</text>`;
+      s += `<text x="${x + w / 2}" y="${B - h - 8}" text-anchor="middle" style="fill:var(--ink); font:600 12px 'Geist Mono', monospace">${p.toLocaleString("fr-CH")}</text>`;
       s += `<text x="${x + w / 2}" y="${B + 18}" text-anchor="middle" ${M}>tour ${i + 1}</text>`;
       if (lab) s += `<text x="${x + w / 2}" y="${B + 34}" text-anchor="middle" ${S}>${lab}</text>`;
     });
@@ -200,7 +200,7 @@ ${epargneInv}
     items.forEach(([n, d, ex, col], i) => {
       const x = 20 + i * 155;
       s += `<rect x="${x}" y="44" width="145" height="180" rx="10" style="fill:var(--card); stroke:${col}; stroke-width:2"/>`;
-      s += `<text x="${x + 72}" y="72" text-anchor="middle" style="fill:${col}; font:700 15px Manrope, sans-serif">${n}</text>`;
+      s += `<text x="${x + 72}" y="72" text-anchor="middle" style="fill:${col}; font:700 15px Geist, sans-serif">${n}</text>`;
       const words = d.split(" "); let line = "", ly = 100;
       words.forEach((wd) => { if ((line + wd).length > 22) { s += `<text x="${x + 72}" y="${ly}" text-anchor="middle" ${S}>${line.trim()}</text>`; ly += 16; line = ""; } line += wd + " "; });
       s += `<text x="${x + 72}" y="${ly}" text-anchor="middle" ${S}>${line.trim()}</text>`;

@@ -1,8 +1,8 @@
 /* Œconomia — notices longues, lot 2 (c) : r > g, biens communs */
 (function () {
-  const T = 'style="fill:var(--ink); font:600 13px Manrope, sans-serif"';
-  const S = 'style="fill:var(--ink-soft); font:500 11.5px Manrope, sans-serif"';
-  const M = 'style="fill:var(--ink-soft); font:500 11px \'JetBrains Mono\', monospace"';
+  const T = 'style="fill:var(--ink); font:600 13px Geist, sans-serif"';
+  const S = 'style="fill:var(--ink-soft); font:500 11.5px Geist, sans-serif"';
+  const M = 'style="fill:var(--ink-soft); font:500 11px \'Geist Mono\', monospace"';
   const fig = (h, body, caption, label) => `<figure class="schema"><svg viewBox="0 0 640 ${h}" role="img" aria-label="${label}">${body}</svg><figcaption>${caption}</figcaption></figure>`;
 
   /* =====================================================================
@@ -17,9 +17,9 @@
     const curve = (rate, col, dash) => { const p = []; for (let t = 0; t <= years; t++) p.push(sx(t) + "," + sy(100 * Math.pow(1 + rate, t))); return `<polyline points="${p.join(" ")}" style="fill:none; stroke:var(--${col}); stroke-width:2.5${dash ? "; stroke-dasharray:6 4" : ""}"/>`; };
     s += curve(0.05, "serial") + curve(0.03, "gold", true) + curve(0.015, "note");
     const end = (rate) => Math.round(100 * Math.pow(1 + rate, years));
-    s += `<text x="${R - 4}" y="${sy(end(0.05)) - 8}" text-anchor="end" style="fill:var(--serial); font:600 12px Manrope, sans-serif">Patrimoine entièrement réinvesti à r = 5 % : ${end(0.05)}</text>`;
-    s += `<text x="${R - 4}" y="${sy(end(0.03)) - 8}" text-anchor="end" style="fill:var(--gold); font:600 12px Manrope, sans-serif">Patrimoine dont on consomme 2 points : ${end(0.03)}</text>`;
-    s += `<text x="${R - 4}" y="${sy(end(0.015)) + 18}" text-anchor="end" style="fill:var(--note); font:600 12px Manrope, sans-serif">Revenus du travail, g = 1,5 % : ${end(0.015)}</text>`;
+    s += `<text x="${R - 4}" y="${sy(end(0.05)) - 8}" text-anchor="end" style="fill:var(--serial); font:600 12px Geist, sans-serif">Patrimoine entièrement réinvesti à r = 5 % : ${end(0.05)}</text>`;
+    s += `<text x="${R - 4}" y="${sy(end(0.03)) - 8}" text-anchor="end" style="fill:var(--gold); font:600 12px Geist, sans-serif">Patrimoine dont on consomme 2 points : ${end(0.03)}</text>`;
+    s += `<text x="${R - 4}" y="${sy(end(0.015)) + 18}" text-anchor="end" style="fill:var(--note); font:600 12px Geist, sans-serif">Revenus du travail, g = 1,5 % : ${end(0.015)}</text>`;
     s += `<text x="${L}" y="22" ${T}>Indice 100 au départ, sur cinquante ans (calcul exact)</text>`;
     return s;
   })(), "Illustration arithmétique de r > g. Même en consommant une partie de ses revenus, un patrimoine qui rapporte plus que la croissance de l’économie grossit plus vite que les salaires. Les taux choisis sont des ordres de grandeur historiques retenus par Piketty, non des données.", "Trois courbes de croissance composée sur cinquante ans");
@@ -166,12 +166,12 @@ ${compound}
     const p = []; for (let st = 0; st <= K; st += 10) p.push(sx(st) + "," + sy(r * st * (1 - st / K)));
     s += `<polyline points="${p.join(" ")}" style="fill:none; stroke:var(--note); stroke-width:2.5"/>`;
     s += `<line x1="${sx(500)}" y1="${sy(maxG)}" x2="${sx(500)}" y2="${B}" style="stroke:var(--gold); stroke-dasharray:4 4"/><circle cx="${sx(500)}" cy="${sy(maxG)}" r="6" style="fill:var(--gold)"/>`;
-    s += `<text x="${sx(500)}" y="${sy(maxG) - 28}" text-anchor="middle" style="fill:var(--gold); font:700 12px Manrope, sans-serif">rendement maximal durable</text>`;
+    s += `<text x="${sx(500)}" y="${sy(maxG) - 28}" text-anchor="middle" style="fill:var(--gold); font:700 12px Geist, sans-serif">rendement maximal durable</text>`;
     const effort = (E) => { const pts = []; for (let st = 0; st <= K; st += 50) pts.push(sx(st) + "," + sy(E * st)); return pts.join(" "); };
     s += `<polyline points="${effort(0.1)}" style="fill:none; stroke:var(--plum); stroke-width:1.8; stroke-dasharray:6 4"/>`;
     s += `<polyline points="${effort(0.35)}" style="fill:none; stroke:var(--serial); stroke-width:1.8; stroke-dasharray:6 4"/>`;
-    s += `<text x="${sx(1000) - 4}" y="${sy(100) - 6}" text-anchor="end" style="fill:var(--plum); font:600 11.5px Manrope, sans-serif">pêche modérée</text>`;
-    s += `<text x="${sx(300) + 6}" y="${sy(105) - 4}" style="fill:var(--serial); font:600 11.5px Manrope, sans-serif">pêche intensive</text>`;
+    s += `<text x="${sx(1000) - 4}" y="${sy(100) - 6}" text-anchor="end" style="fill:var(--plum); font:600 11.5px Geist, sans-serif">pêche modérée</text>`;
+    s += `<text x="${sx(300) + 6}" y="${sy(105) - 4}" style="fill:var(--serial); font:600 11.5px Geist, sans-serif">pêche intensive</text>`;
     s += `<text x="${R}" y="${B + 20}" text-anchor="end" ${M}>stock de poissons →</text>`;
     s += `<text x="${L - 6}" y="${Tp - 18}" ${M}>renouvellement annuel</text>`;
     s += `<text x="${L}" y="${B + 44}" ${S}>Le stock se stabilise là où la prise (droites) égale le renouvellement (courbe).</text>`;
@@ -184,7 +184,7 @@ ${compound}
     P.forEach(([n, a, b], i) => {
       const col = i % 4, row = Math.floor(i / 4), x = 20 + col * 152, y = 44 + row * 136;
       s += `<rect x="${x}" y="${y}" width="140" height="122" rx="10" style="fill:var(--card); stroke:var(--note)"/>`;
-      s += `<text x="${x + 14}" y="${y + 34}" style="fill:var(--gold); font:400 30px 'Instrument Serif', Georgia, serif">${n}</text>`;
+      s += `<text x="${x + 14}" y="${y + 34}" style="fill:var(--gold); font:400 30px 'Geist Serif', Georgia, serif">${n}</text>`;
       s += `<text x="${x + 14}" y="${y + 70}" ${T}>${a}</text><text x="${x + 14}" y="${y + 92}" ${S}>${b}</text>`;
     });
     return s;

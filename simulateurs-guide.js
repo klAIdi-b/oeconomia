@@ -406,7 +406,7 @@
 .lg-box dt{font-weight:700; margin-top:8px} .lg-box dd{margin:2px 0 0; color:var(--ink-soft)}
 .lg-exp{border:1.5px solid var(--note); border-radius:var(--r); background:var(--note-soft); padding:14px 16px; display:grid; gap:10px}
 .lg-exp-top{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px}
-.lg-exp-k{margin:0; font:600 11px/1 var(--f-engr); letter-spacing:.16em; text-transform:uppercase; color:var(--note)}
+.lg-exp-k{margin:0; font:600 11px/1 var(--f-engr); letter-spacing:.08em; text-transform:uppercase; color:var(--note)}
 .lg-tabs{display:flex; flex-wrap:wrap; gap:6px}
 .lg-t{width:44px; height:44px; border-radius:50%; border:1.5px solid var(--note); background:transparent; color:var(--note); font-weight:700; cursor:pointer}
 .lg-t.on{background:var(--note); color:var(--paper)}

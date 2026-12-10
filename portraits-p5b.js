@@ -2,7 +2,7 @@
 (function () {
   const { T, S, M, fig, arrow, lifeline } = OEC.pfx;
   const LABELS = { cas: "Épisodes marquants", objections: "Critiques et adversaires", ecoles: "Héritiers et postérité" };
-  const node = (x, y, w, h, t, sub, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/><text x="${x + w / 2}" y="${y + h / 2 - 3}" text-anchor="middle" style="fill:var(--ink); font:700 12px Manrope, sans-serif">${t}</text><text x="${x + w / 2}" y="${y + h / 2 + 15}" text-anchor="middle" ${S}>${sub}</text>`;
+  const node = (x, y, w, h, t, sub, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/><text x="${x + w / 2}" y="${y + h / 2 - 3}" text-anchor="middle" style="fill:var(--ink); font:700 12px Geist, sans-serif">${t}</text><text x="${x + w / 2}" y="${y + h / 2 + 15}" text-anchor="middle" ${S}>${sub}</text>`;
 
   /* =====================================================================
      JOAN ROBINSON
@@ -20,9 +20,9 @@
     s += `<line x1="${X(0)}" y1="${Y(2)}" x2="${X(14)}" y2="${Y(9)}" style="stroke:var(--note); stroke-width:2.4"/>`;
     s += `<line x1="${X(0)}" y1="${Y(2)}" x2="${X(9.5)}" y2="${Y(11.5)}" style="stroke:var(--note); stroke-width:2; stroke-dasharray:6 4"/>`;
     s += `<line x1="${X(0)}" y1="${Y(12)}" x2="${X(14)}" y2="${Y(5)}" style="stroke:var(--serial); stroke-width:2.4"/>`;
-    s += `<text x="${X(14)}" y="${Y(9) - 8}" text-anchor="end" style="fill:var(--note); font:700 11.5px Manrope, sans-serif">offre de travail</text>`;
-    s += `<text x="${X(9.7)}" y="${Y(11.5) + 4}" style="fill:var(--note); font:600 11px Manrope, sans-serif">coût d’un salarié de plus</text>`;
-    s += `<text x="${X(14)}" y="${Y(5) + 18}" text-anchor="end" style="fill:var(--serial); font:700 11.5px Manrope, sans-serif">valeur produite</text>`;
+    s += `<text x="${X(14)}" y="${Y(9) - 8}" text-anchor="end" style="fill:var(--note); font:700 11.5px Geist, sans-serif">offre de travail</text>`;
+    s += `<text x="${X(9.7)}" y="${Y(11.5) + 4}" style="fill:var(--note); font:600 11px Geist, sans-serif">coût d’un salarié de plus</text>`;
+    s += `<text x="${X(14)}" y="${Y(5) + 18}" text-anchor="end" style="fill:var(--serial); font:700 11.5px Geist, sans-serif">valeur produite</text>`;
     s += `<circle cx="${X(6.67)}" cy="${Y(5.33)}" r="5" style="fill:var(--gold)"/><line x1="${X(6.67)}" y1="${Y(8.67)}" x2="${X(6.67)}" y2="${B}" style="stroke:var(--gold); stroke-dasharray:3 3"/>`;
     s += `<line x1="${L}" y1="${Y(5.33)}" x2="${X(6.67)}" y2="${Y(5.33)}" style="stroke:var(--gold); stroke-dasharray:3 3"/>`;
     s += `<circle cx="${X(10)}" cy="${Y(7)}" r="5" style="fill:var(--plum)"/><line x1="${X(10)}" y1="${Y(7)}" x2="${X(10)}" y2="${B}" style="stroke:var(--plum); stroke-dasharray:3 3"/>`;
@@ -34,9 +34,9 @@
 
   const cambridges = fig(260, (() => {
     let s = `<text x="20" y="24" ${T}>La controverse des deux Cambridge sur le capital (années 1950-1960)</text>`;
-    s += `<rect x="20" y="46" width="290" height="160" rx="10" style="fill:var(--card); stroke:var(--plum); stroke-width:2"/><text x="165" y="72" text-anchor="middle" style="fill:var(--plum); font:700 13px Manrope, sans-serif">Cambridge, Angleterre</text>`;
+    s += `<rect x="20" y="46" width="290" height="160" rx="10" style="fill:var(--card); stroke:var(--plum); stroke-width:2"/><text x="165" y="72" text-anchor="middle" style="fill:var(--plum); font:700 13px Geist, sans-serif">Cambridge, Angleterre</text>`;
     ["Joan Robinson, Piero Sraffa, Kaldor", "le « capital » est un ensemble", "de machines hétérogènes : on ne peut", "le mesurer sans connaître le taux", "de profit, qu’il est censé expliquer"].forEach((t, i) => (s += `<text x="40" y="${98 + i * 20}" ${S}>${t}</text>`));
-    s += `<rect x="330" y="46" width="290" height="160" rx="10" style="fill:var(--card); stroke:var(--note); stroke-width:2"/><text x="475" y="72" text-anchor="middle" style="fill:var(--note); font:700 13px Manrope, sans-serif">Cambridge, Massachusetts</text>`;
+    s += `<rect x="330" y="46" width="290" height="160" rx="10" style="fill:var(--card); stroke:var(--note); stroke-width:2"/><text x="475" y="72" text-anchor="middle" style="fill:var(--note); font:700 13px Geist, sans-serif">Cambridge, Massachusetts</text>`;
     ["Paul Samuelson, Robert Solow (MIT)", "une fonction de production agrégée", "relie capital, travail et production ;", "le profit rémunère la productivité", "marginale du capital"].forEach((t, i) => (s += `<text x="350" y="${98 + i * 20}" ${S}>${t}</text>`));
     s += `<text x="20" y="232" ${S}>En 1966, Samuelson donne raison aux Anglais sur le plan logique ; les modèles restent utilisés.</text>`;
     return s;
@@ -212,11 +212,11 @@ ${monopsone}
 
   const sequence = fig(280, (() => {
     let s = `<text x="20" y="24" ${T}>La « filière inversée » selon Galbraith (Le Nouvel État industriel, 1967)</text>`;
-    s += `<text x="165" y="56" text-anchor="middle" style="fill:var(--note); font:700 12.5px Manrope, sans-serif">Filière classique</text>`;
+    s += `<text x="165" y="56" text-anchor="middle" style="fill:var(--note); font:700 12.5px Geist, sans-serif">Filière classique</text>`;
     s += node(20, 70, 130, 54, "Consommateur", "exprime ses goûts", "var(--note)") + node(180, 70, 130, 54, "Marché", "prix et quantités", "var(--note)");
     s += node(20, 150, 290, 54, "Entreprise", "produit ce qui est demandé", "var(--note)");
     s += arrow(152, 97, 178, 97, "var(--note)") + arrow(245, 126, 200, 148, "var(--note)");
-    s += `<text x="475" y="56" text-anchor="middle" style="fill:var(--serial); font:700 12.5px Manrope, sans-serif">Filière inversée</text>`;
+    s += `<text x="475" y="56" text-anchor="middle" style="fill:var(--serial); font:700 12.5px Geist, sans-serif">Filière inversée</text>`;
     s += node(330, 70, 130, 54, "Technostructure", "planifie la production", "var(--serial)") + node(490, 70, 130, 54, "Publicité", "crée la demande", "var(--gold)");
     s += node(330, 150, 290, 54, "Consommateur", "achète ce qui a été planifié", "var(--plum)");
     s += arrow(462, 97, 488, 97, "var(--serial)") + arrow(555, 126, 520, 148, "var(--gold)");

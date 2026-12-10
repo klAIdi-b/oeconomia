@@ -1,8 +1,8 @@
 /* Œconomia — notices longues, lot 8 (b) : hystérèse, fonctions de la monnaie */
 (function () {
-  const T = 'style="fill:var(--ink); font:600 13px Manrope, sans-serif"';
-  const S = 'style="fill:var(--ink-soft); font:500 11.5px Manrope, sans-serif"';
-  const M = 'style="fill:var(--ink-soft); font:500 11px \'JetBrains Mono\', monospace"';
+  const T = 'style="fill:var(--ink); font:600 13px Geist, sans-serif"';
+  const S = 'style="fill:var(--ink-soft); font:500 11.5px Geist, sans-serif"';
+  const M = 'style="fill:var(--ink-soft); font:500 11px \'Geist Mono\', monospace"';
   const fig = (h, body, caption, label) => `<figure class="schema"><svg viewBox="0 0 640 ${h}" role="img" aria-label="${label}">${body}</svg><figcaption>${caption}</figcaption></figure>`;
   const arrow = (x1, y1, x2, y2, col = "var(--ink-soft)") => {
     const a = Math.atan2(y2 - y1, x2 - x1), h = 8;
@@ -21,8 +21,8 @@
     s += `<rect x="${X(2)}" y="${Y(10.5)}" width="${X(4) - X(2)}" height="${Y(0) - Y(10.5)}" style="fill:var(--serial); opacity:.08"/><text x="${X(3)}" y="${Y(10.5) + 14}" text-anchor="middle" ${S}>récession</text>`;
     let d1 = "", d2 = ""; for (let t = 0; t <= 12.001; t += 0.1) { d1 += `${t === 0 ? "M" : "L"} ${X(t)} ${Y(sans(t))} `; d2 += `${t === 0 ? "M" : "L"} ${X(t)} ${Y(avec(t))} `; }
     s += `<path d="${d1}" style="fill:none; stroke:var(--note); stroke-width:2.6"/><path d="${d2}" style="fill:none; stroke:var(--serial); stroke-width:2.6; stroke-dasharray:6 4"/>`;
-    s += `<text x="${X(11.8)}" y="${Y(4) + 18}" text-anchor="end" style="fill:var(--note); font:700 12px Manrope, sans-serif">sans hystérèse : retour au niveau initial</text>`;
-    s += `<text x="${X(11.8)}" y="${Y(9.8)}" text-anchor="end" style="fill:var(--serial); font:700 12px Manrope, sans-serif">avec hystérèse : le chômage reste plus élevé</text>`;
+    s += `<text x="${X(11.8)}" y="${Y(4) + 18}" text-anchor="end" style="fill:var(--note); font:700 12px Geist, sans-serif">sans hystérèse : retour au niveau initial</text>`;
+    s += `<text x="${X(11.8)}" y="${Y(9.8)}" text-anchor="end" style="fill:var(--serial); font:700 12px Geist, sans-serif">avec hystérèse : le chômage reste plus élevé</text>`;
     for (let t = 0; t <= 12; t += 2) s += `<text x="${X(t)}" y="${B + 18}" text-anchor="middle" ${M}>année ${t}</text>`;
     s += `<text x="20" y="286" ${S}>Le choc est le même ; ce qui diffère, c’est la trace qu’il laisse.</text>`;
     return s;
@@ -34,7 +34,7 @@
     items.forEach(([n, d, c], i) => {
       const x = 20 + i * 205;
       s += `<rect x="${x}" y="44" width="190" height="200" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/>`;
-      s += `<text x="${x + 95}" y="74" text-anchor="middle" style="fill:${c}; font:700 13.5px Manrope, sans-serif">${n}</text>`;
+      s += `<text x="${x + 95}" y="74" text-anchor="middle" style="fill:${c}; font:700 13.5px Geist, sans-serif">${n}</text>`;
       const words = d.split(" "); let line = "", ly = 104;
       words.forEach((wd) => { if ((line + wd).length > 27) { s += `<text x="${x + 95}" y="${ly}" text-anchor="middle" ${S}>${line.trim()}</text>`; ly += 17; line = ""; } line += wd + " "; });
       s += `<text x="${x + 95}" y="${ly}" text-anchor="middle" ${S}>${line.trim()}</text>`;
@@ -181,9 +181,9 @@ ${trajets}
   const troc = fig(290, (() => {
     let s = `<text x="20" y="24" ${T}>Le problème du troc : la double coïncidence des besoins</text>`;
     const P = { a: [150, 90, "Boulangère", "a du pain, veut des chaussures"], b: [490, 90, "Cordonnier", "a des chaussures, veut du poisson"], c: [320, 220, "Pêcheur", "a du poisson, veut du pain"] };
-    Object.values(P).forEach(([x, y, n, d]) => (s += `<rect x="${x - 95}" y="${y - 30}" width="190" height="60" rx="10" style="fill:var(--card); stroke:var(--plum); stroke-width:2"/><text x="${x}" y="${y - 6}" text-anchor="middle" style="fill:var(--ink); font:700 13px Manrope, sans-serif">${n}</text><text x="${x}" y="${y + 14}" text-anchor="middle" ${S}>${d}</text>`));
+    Object.values(P).forEach(([x, y, n, d]) => (s += `<rect x="${x - 95}" y="${y - 30}" width="190" height="60" rx="10" style="fill:var(--card); stroke:var(--plum); stroke-width:2"/><text x="${x}" y="${y - 6}" text-anchor="middle" style="fill:var(--ink); font:700 13px Geist, sans-serif">${n}</text><text x="${x}" y="${y + 14}" text-anchor="middle" ${S}>${d}</text>`));
     s += arrow(247, 90, 393, 90, "var(--serial)") + arrow(445, 122, 370, 188, "var(--serial)") + arrow(270, 188, 190, 122, "var(--serial)");
-    s += `<text x="320" y="80" text-anchor="middle" style="fill:var(--serial); font:600 11px Manrope, sans-serif">veut ce qu’a</text>`;
+    s += `<text x="320" y="80" text-anchor="middle" style="fill:var(--serial); font:600 11px Geist, sans-serif">veut ce qu’a</text>`;
     s += `<text x="20" y="276" ${S}>Aucun échange à deux ne convient. Avec une monnaie, chacun vend à l’un et achète à l’autre.</text>`;
     return s;
   })(), "William Stanley Jevons (1875) appelle ce problème l’absence de « double coïncidence des besoins ». La monnaie le résout en séparant la vente et l’achat. Les anthropologues, comme David Graeber, rappellent toutefois qu’aucune société connue n’a fonctionné principalement par le troc : le crédit et les dettes ont souvent précédé la monnaie.", "Triangle de trois personnes dont les besoins ne coïncident pas deux à deux");
@@ -194,11 +194,11 @@ ${trajets}
     items.forEach(([n, d, ex, c], i) => {
       const x = 20 + i * 205;
       s += `<rect x="${x}" y="44" width="190" height="190" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/>`;
-      s += `<text x="${x + 95}" y="74" text-anchor="middle" style="fill:${c}; font:700 13.5px Manrope, sans-serif">${n}</text>`;
+      s += `<text x="${x + 95}" y="74" text-anchor="middle" style="fill:${c}; font:700 13.5px Geist, sans-serif">${n}</text>`;
       const words = d.split(" "); let line = "", ly = 106;
       words.forEach((wd) => { if ((line + wd).length > 26) { s += `<text x="${x + 95}" y="${ly}" text-anchor="middle" ${S}>${line.trim()}</text>`; ly += 17; line = ""; } line += wd + " "; });
       s += `<text x="${x + 95}" y="${ly}" text-anchor="middle" ${S}>${line.trim()}</text>`;
-      s += `<text x="${x + 95}" y="206" text-anchor="middle" style="fill:var(--ink); font:500 11px Manrope, sans-serif; font-style:italic">${ex}</text>`;
+      s += `<text x="${x + 95}" y="206" text-anchor="middle" style="fill:var(--ink); font:500 11px Geist, sans-serif; font-style:italic">${ex}</text>`;
     });
     return s;
   })(), "Une bonne monnaie remplit les trois fonctions à la fois. En période d’hyperinflation, elle perd d’abord sa fonction de réserve de valeur, puis celle d’unité de compte, quand les prix sont affichés en devises étrangères, et enfin celle d’intermédiaire des échanges.", "Trois cartes : unité de compte, intermédiaire des échanges, réserve de valeur");

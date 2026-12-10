@@ -1,7 +1,7 @@
 /* Œconomia — notices longues, lot 10 (a) : élasticité */
 (function () {
-  const T = 'style="fill:var(--ink); font:600 13px Manrope, sans-serif"';
-  const S = 'style="fill:var(--ink-soft); font:500 11.5px Manrope, sans-serif"';
+  const T = 'style="fill:var(--ink); font:600 13px Geist, sans-serif"';
+  const S = 'style="fill:var(--ink-soft); font:500 11.5px Geist, sans-serif"';
   const fig = (h, body, caption, label) => `<figure class="schema"><svg viewBox="0 0 640 ${h}" role="img" aria-label="${label}">${body}</svg><figcaption>${caption}</figcaption></figure>`;
   const arrow = (x1, y1, x2, y2, col = "var(--ink-soft)") => {
     const a = Math.atan2(y2 - y1, x2 - x1), h = 8;
@@ -47,8 +47,8 @@
     s += mark(0.6, "essence, long terme ≈ 0,6", 50, true);
     s += mark(1, "1 : élasticité unitaire", 128, false);
     s += mark(2.5, "une marque parmi d’autres", 72, true);
-    s += `<text x="180" y="164" text-anchor="middle" style="fill:var(--ink); font:700 12px Manrope, sans-serif">Inélastique</text><text x="180" y="182" text-anchor="middle" ${S}>une hausse du prix augmente la recette</text>`;
-    s += `<text x="460" y="164" text-anchor="middle" style="fill:var(--ink); font:700 12px Manrope, sans-serif">Élastique</text><text x="460" y="182" text-anchor="middle" ${S}>une hausse du prix diminue la recette</text>`;
+    s += `<text x="180" y="164" text-anchor="middle" style="fill:var(--ink); font:700 12px Geist, sans-serif">Inélastique</text><text x="180" y="182" text-anchor="middle" ${S}>une hausse du prix augmente la recette</text>`;
+    s += `<text x="460" y="164" text-anchor="middle" style="fill:var(--ink); font:700 12px Geist, sans-serif">Élastique</text><text x="460" y="182" text-anchor="middle" ${S}>une hausse du prix diminue la recette</text>`;
     return s;
   })(), "D’après P. Goodwin, J. Dargay et M. Hanly (Transport Reviews, 2004) pour l’essence, et Banque mondiale (1999) pour le tabac dans les pays à revenu élevé. La valeur donnée pour une marque est illustrative : elle dépend du nombre de substituts proches.", "Échelle des élasticités-prix, de zéro à plus de deux");
 

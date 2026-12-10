@@ -2,7 +2,7 @@
 (function () {
   const { T, S, M, fig, arrow, lifeline } = OEC.pfx;
   const LABELS = { cas: "Épisodes marquants", objections: "Critiques et adversaires", ecoles: "Héritiers et postérité" };
-  const node = (x, y, w, h, t, sub, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/><text x="${x + w / 2}" y="${y + h / 2 - 3}" text-anchor="middle" style="fill:var(--ink); font:700 12px Manrope, sans-serif">${t}</text><text x="${x + w / 2}" y="${y + h / 2 + 15}" text-anchor="middle" ${S}>${sub}</text>`;
+  const node = (x, y, w, h, t, sub, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/><text x="${x + w / 2}" y="${y + h / 2 - 3}" text-anchor="middle" style="fill:var(--ink); font:700 12px Geist, sans-serif">${t}</text><text x="${x + w / 2}" y="${y + h / 2 + 15}" text-anchor="middle" ${S}>${sub}</text>`;
 
   /* =====================================================================
      MARILYN WARING
@@ -18,7 +18,7 @@
     s += node(340, 50, 270, 64, "Garder son propre enfant", "invisible dans le PIB", "var(--serial)");
     s += node(30, 140, 270, 64, "Cuisiner dans un restaurant", "compté dans le PIB", "var(--note)");
     s += node(340, 140, 270, 64, "Cuisiner pour sa famille", "invisible dans le PIB", "var(--serial)");
-    s += `<text x="320" y="240" text-anchor="middle" style="fill:var(--ink); font:700 13px Manrope, sans-serif">Ce qui sépare les deux colonnes, ce n’est pas le travail, c’est le paiement.</text>`;
+    s += `<text x="320" y="240" text-anchor="middle" style="fill:var(--ink); font:700 13px Geist, sans-serif">Ce qui sépare les deux colonnes, ce n’est pas le travail, c’est le paiement.</text>`;
     s += `<text x="320" y="262" text-anchor="middle" ${S}>Et une forêt n’entre dans le PIB que lorsqu’on l’abat.</text>`;
     return s;
   })(), "D’après Counting for Nothing (1988), schéma. La comptabilité nationale ne compte que la production qui passe par un marché. Le travail domestique et les soins, assurés surtout par des femmes, restent hors des comptes, et donc souvent hors des politiques.", "Schéma comparant le travail payé et non payé dans le PIB");

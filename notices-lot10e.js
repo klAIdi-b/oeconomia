@@ -1,7 +1,7 @@
 /* Œconomia — notices longues, lot 10 (e) : équilibre de Nash */
 (function () {
-  const T = 'style="fill:var(--ink); font:600 13px Manrope, sans-serif"';
-  const S = 'style="fill:var(--ink-soft); font:500 11.5px Manrope, sans-serif"';
+  const T = 'style="fill:var(--ink); font:600 13px Geist, sans-serif"';
+  const S = 'style="fill:var(--ink-soft); font:500 11.5px Geist, sans-serif"';
   const fig = (h, body, caption, label) => `<figure class="schema"><svg viewBox="0 0 640 ${h}" role="img" aria-label="${label}">${body}</svg><figcaption>${caption}</figcaption></figure>`;
 
   /* =====================================================================
@@ -11,16 +11,16 @@
   const matrice = (titre, lignes, colonnes, gains, eq, note, label, caption) => fig(300, (() => {
     let s = `<text x="20" y="22" ${T}>${titre}</text>`;
     const x0 = 210, y0 = 80, w = 180, h = 74;
-    s += `<text x="${x0 + w}" y="50" text-anchor="middle" style="fill:var(--plum); font:700 12px Manrope, sans-serif">${colonnes[2]}</text>`;
-    s += `<text x="${x0 - 14}" y="${y0 - 10}" text-anchor="end" style="fill:var(--note); font:700 12px Manrope, sans-serif">${lignes[2]}</text>`;
+    s += `<text x="${x0 + w}" y="50" text-anchor="middle" style="fill:var(--plum); font:700 12px Geist, sans-serif">${colonnes[2]}</text>`;
+    s += `<text x="${x0 - 14}" y="${y0 - 10}" text-anchor="end" style="fill:var(--note); font:700 12px Geist, sans-serif">${lignes[2]}</text>`;
     [0, 1].forEach((j) => { s += `<text x="${x0 + w * j + w / 2}" y="${y0 - 10}" text-anchor="middle" ${S}>${colonnes[j]}</text>`; });
     [0, 1].forEach((i) => { s += `<text x="${x0 - 14}" y="${y0 + h * i + h / 2 + 4}" text-anchor="end" ${S}>${lignes[i]}</text>`; });
     [0, 1].forEach((i) => [0, 1].forEach((j) => {
       const x = x0 + w * j, y = y0 + h * i, on = eq.some((c) => c[0] === i && c[1] === j), g = gains[i][j];
       s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" style="fill:${on ? "var(--gold)" : "var(--card)"}; fill-opacity:${on ? 0.22 : 1}; stroke:${on ? "var(--gold)" : "var(--line)"}; stroke-width:${on ? 3 : 1.5}"/>`;
-      s += `<text x="${x + w / 2 - 34}" y="${y + h / 2 + 5}" text-anchor="middle" style="fill:var(--note); font:700 14px Manrope, sans-serif">${g[0]}</text>`;
+      s += `<text x="${x + w / 2 - 34}" y="${y + h / 2 + 5}" text-anchor="middle" style="fill:var(--note); font:700 14px Geist, sans-serif">${g[0]}</text>`;
       s += `<text x="${x + w / 2}" y="${y + h / 2 + 5}" text-anchor="middle" ${S}>|</text>`;
-      s += `<text x="${x + w / 2 + 34}" y="${y + h / 2 + 5}" text-anchor="middle" style="fill:var(--plum); font:700 14px Manrope, sans-serif">${g[1]}</text>`;
+      s += `<text x="${x + w / 2 + 34}" y="${y + h / 2 + 5}" text-anchor="middle" style="fill:var(--plum); font:700 14px Geist, sans-serif">${g[1]}</text>`;
     }));
     s += `<text x="320" y="270" text-anchor="middle" ${S}>${note}</text>`;
     return s;

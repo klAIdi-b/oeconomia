@@ -1,10 +1,10 @@
 /* Œconomia — notices longues, lot 5 (a) : division du travail, loi des débouchés */
 (function () {
-  const T = 'style="fill:var(--ink); font:600 13px Manrope, sans-serif"';
-  const S = 'style="fill:var(--ink-soft); font:500 11.5px Manrope, sans-serif"';
-  const M = 'style="fill:var(--ink-soft); font:500 11px \'JetBrains Mono\', monospace"';
+  const T = 'style="fill:var(--ink); font:600 13px Geist, sans-serif"';
+  const S = 'style="fill:var(--ink-soft); font:500 11.5px Geist, sans-serif"';
+  const M = 'style="fill:var(--ink-soft); font:500 11px \'Geist Mono\', monospace"';
   const fig = (h, body, caption, label) => `<figure class="schema"><svg viewBox="0 0 640 ${h}" role="img" aria-label="${label}">${body}</svg><figcaption>${caption}</figcaption></figure>`;
-  const box = (x, y, w, h, txt, col, sub) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" style="fill:var(--card); stroke:${col}; stroke-width:2"/><text x="${x + w / 2}" y="${y + (sub ? h / 2 - 2 : h / 2 + 5)}" text-anchor="middle" style="fill:var(--ink); font:600 12.5px Manrope, sans-serif">${txt}</text>${sub ? `<text x="${x + w / 2}" y="${y + h / 2 + 14}" text-anchor="middle" ${S}>${sub}</text>` : ""}`;
+  const box = (x, y, w, h, txt, col, sub) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" style="fill:var(--card); stroke:${col}; stroke-width:2"/><text x="${x + w / 2}" y="${y + (sub ? h / 2 - 2 : h / 2 + 5)}" text-anchor="middle" style="fill:var(--ink); font:600 12.5px Geist, sans-serif">${txt}</text>${sub ? `<text x="${x + w / 2}" y="${y + h / 2 + 14}" text-anchor="middle" ${S}>${sub}</text>` : ""}`;
   const arrow = (x1, y1, x2, y2, col = "var(--ink-soft)") => {
     const a = Math.atan2(y2 - y1, x2 - x1), h = 8;
     return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:${col}; stroke-width:1.8"/><polygon points="${x2},${y2} ${x2 - h * Math.cos(a - 0.4)},${y2 - h * Math.sin(a - 0.4)} ${x2 - h * Math.cos(a + 0.4)},${y2 - h * Math.sin(a + 0.4)}" style="fill:${col}"/>`;
@@ -22,7 +22,7 @@
       s += `<text x="${L - 12}" y="${y + 18}" text-anchor="end" ${T}>${n}</text>`;
       s += `<text x="${L - 12}" y="${y + 34}" text-anchor="end" ${S}>${sub}</text>`;
       s += `<rect x="${L}" y="${y}" width="${w}" height="36" rx="4" style="fill:${col}"/>`;
-      s += `<text x="${L + w + 8}" y="${y + 23}" style="fill:var(--ink); font:700 13px 'JetBrains Mono', monospace">${v.toLocaleString("fr-CH")}</text>`;
+      s += `<text x="${L + w + 8}" y="${y + 23}" style="fill:var(--ink); font:700 13px 'Geist Mono', monospace">${v.toLocaleString("fr-CH")}</text>`;
     });
     s += `<text x="20" y="232" ${S}>Rapport : environ 240 à 1. Dix-huit opérations distinctes, réparties entre dix ouvriers.</text>`;
     return s;
@@ -32,8 +32,8 @@
     let s = `<text x="20" y="24" ${T}>Le principe de Babbage : payer chaque tâche à son juste niveau (exemple chiffré)</text>`;
     s += box(30, 50, 270, 90, "Un artisan fait tout", "var(--serial)", "10 heures payées 40 francs = 400 francs");
     s += box(340, 50, 270, 90, "Le travail est divisé", "var(--note)", "2 h qualifiées à 40 + 8 h simples à 25");
-    s += `<text x="165" y="170" text-anchor="middle" style="fill:var(--serial); font:700 20px 'JetBrains Mono', monospace">400 francs</text>`;
-    s += `<text x="475" y="170" text-anchor="middle" style="fill:var(--note); font:700 20px 'JetBrains Mono', monospace">280 francs</text>`;
+    s += `<text x="165" y="170" text-anchor="middle" style="fill:var(--serial); font:700 20px 'Geist Mono', monospace">400 francs</text>`;
+    s += `<text x="475" y="170" text-anchor="middle" style="fill:var(--note); font:700 20px 'Geist Mono', monospace">280 francs</text>`;
     s += `<text x="20" y="210" ${S}>Sans aucun gain d’habileté ni machine nouvelle, le coût baisse de 30 % : seules les deux heures</text>`;
     s += `<text x="20" y="226" ${S}>qui exigent un savoir-faire rare sont payées au tarif qualifié. Babbage (1832) y voit le vrai moteur</text>`;
     s += `<text x="20" y="242" ${S}>de la manufacture ; Marx et Braverman y verront une déqualification délibérée du travail.</text>`;
@@ -194,18 +194,18 @@ ${epingles}
      ===================================================================== */
   const circuit = fig(290, (() => {
     let s = `<text x="20" y="24" ${T}>Deux manières de voir l’échange</text>`;
-    s += `<text x="160" y="58" text-anchor="middle" style="fill:var(--note); font:700 13px Manrope, sans-serif">Say : la monnaie n’est qu’un voile</text>`;
+    s += `<text x="160" y="58" text-anchor="middle" style="fill:var(--note); font:700 13px Geist, sans-serif">Say : la monnaie n’est qu’un voile</text>`;
     s += box(40, 80, 100, 44, "Produit A", "var(--note)") + box(180, 80, 100, 44, "Produit B", "var(--note)");
     s += arrow(142, 102, 178, 102, "var(--note)");
     s += `<text x="160" y="150" text-anchor="middle" ${S}>On vend A pour acheter B.</text><text x="160" y="166" text-anchor="middle" ${S}>Toute offre est une demande d’autre chose.</text>`;
-    s += `<text x="480" y="58" text-anchor="middle" style="fill:var(--serial); font:700 13px Manrope, sans-serif">Marx et Keynes : la monnaie peut s’arrêter</text>`;
+    s += `<text x="480" y="58" text-anchor="middle" style="fill:var(--serial); font:700 13px Geist, sans-serif">Marx et Keynes : la monnaie peut s’arrêter</text>`;
     s += box(340, 80, 80, 44, "Produit", "var(--serial)") + box(440, 80, 80, 44, "Monnaie", "var(--gold)") + box(540, 80, 80, 44, "Produit", "var(--line)");
     s += arrow(422, 102, 438, 102, "var(--serial)");
     s += `<line x1="522" y1="102" x2="538" y2="102" style="stroke:var(--line); stroke-width:1.8; stroke-dasharray:3 3"/>`;
     s += `<text x="480" y="150" text-anchor="middle" ${S}>Si l’on garde la monnaie (incertitude,</text><text x="480" y="166" text-anchor="middle" ${S}>préférence pour la liquidité), la vente</text><text x="480" y="182" text-anchor="middle" ${S}>n’est pas suivie d’un achat.</text>`;
     s += `<rect x="40" y="208" width="580" height="60" rx="8" style="fill:var(--paper-2); stroke:var(--line)"/>`;
     s += `<text x="330" y="232" text-anchor="middle" ${S}>Loi de Walras : un excès d’offre de biens dans l’ensemble de l’économie</text>`;
-    s += `<text x="330" y="250" text-anchor="middle" style="fill:var(--ink); font:600 12px Manrope, sans-serif">a pour contrepartie un excès de demande de monnaie.</text>`;
+    s += `<text x="330" y="250" text-anchor="middle" style="fill:var(--ink); font:600 12px Geist, sans-serif">a pour contrepartie un excès de demande de monnaie.</text>`;
     return s;
   })(), "La loi des débouchés suppose que la monnaie est dépensée aussitôt reçue. Si l’on peut désirer la monnaie pour elle-même, comme réserve, l’échange se coupe en deux, et une surproduction générale devient possible : c’est le cœur de la critique de Marx (1859-1867) et de Keynes (1936).", "Schéma comparant le troc de Say et la rupture monétaire");
 
@@ -215,13 +215,13 @@ ${epingles}
     steps.forEach(([a, b, col], i) => {
       const x = 20 + i * 155;
       s += `<rect x="${x}" y="56" width="135" height="70" rx="10" style="fill:var(--card); stroke:${col}; stroke-width:2"/>`;
-      s += `<text x="${x + 67}" y="86" text-anchor="middle" style="fill:var(--ink); font:600 12px Manrope, sans-serif">${a}</text><text x="${x + 67}" y="104" text-anchor="middle" style="fill:var(--ink); font:600 12px Manrope, sans-serif">${b}</text>`;
+      s += `<text x="${x + 67}" y="86" text-anchor="middle" style="fill:var(--ink); font:600 12px Geist, sans-serif">${a}</text><text x="${x + 67}" y="104" text-anchor="middle" style="fill:var(--ink); font:600 12px Geist, sans-serif">${b}</text>`;
       if (i < 3) s += arrow(x + 137, 91, x + 153, 91);
     });
     s += `<text x="20" y="160" ${S}>Il y avait pourtant assez de parents prêts à garder des enfants, et assez de parents désireux de sortir :</text>`;
     s += `<text x="20" y="176" ${S}>l’offre ne créait pas sa demande, parce que tous voulaient accumuler la « monnaie » de la coopérative.</text>`;
     s += `<rect x="20" y="198" width="600" height="46" rx="8" style="fill:color-mix(in srgb, var(--note) 12%, transparent); stroke:var(--note)"/>`;
-    s += `<text x="320" y="226" text-anchor="middle" style="fill:var(--ink); font:600 12.5px Manrope, sans-serif">Le remède : distribuer davantage de tickets. L’activité reprend.</text>`;
+    s += `<text x="320" y="226" text-anchor="middle" style="fill:var(--ink); font:600 12.5px Geist, sans-serif">Le remède : distribuer davantage de tickets. L’activité reprend.</text>`;
     return s;
   })(), "Racontée par Joan et Richard Sweeney en 1977 et rendue célèbre par Paul Krugman en 1998, l’histoire de cette coopérative de quelque 150 couples montre en miniature comment une demande excessive de monnaie peut provoquer une récession dans une économie où personne ne manque de rien.", "Quatre étapes de la récession de la coopérative de baby-sitting");
 

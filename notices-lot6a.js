@@ -1,8 +1,8 @@
 /* Œconomia — notices longues, lot 6 (a) : multiplicateur, stagflation */
 (function () {
-  const T = 'style="fill:var(--ink); font:600 13px Manrope, sans-serif"';
-  const S = 'style="fill:var(--ink-soft); font:500 11.5px Manrope, sans-serif"';
-  const M = 'style="fill:var(--ink-soft); font:500 11px \'JetBrains Mono\', monospace"';
+  const T = 'style="fill:var(--ink); font:600 13px Geist, sans-serif"';
+  const S = 'style="fill:var(--ink-soft); font:500 11.5px Geist, sans-serif"';
+  const M = 'style="fill:var(--ink-soft); font:500 11px \'Geist Mono\', monospace"';
   const fig = (h, body, caption, label) => `<figure class="schema"><svg viewBox="0 0 640 ${h}" role="img" aria-label="${label}">${body}</svg><figcaption>${caption}</figcaption></figure>`;
 
   /* =====================================================================
@@ -35,7 +35,7 @@
       s += `<text x="${L - 12}" y="${y + 16}" text-anchor="end" ${T}>${n}</text>`;
       s += `<text x="${L - 12}" y="${y + 32}" text-anchor="end" ${M}>${f}</text>`;
       s += `<rect x="${L}" y="${y}" width="${w}" height="34" rx="4" style="fill:${c}"/>`;
-      s += `<text x="${L + w + 8}" y="${y + 22}" style="fill:var(--ink); font:700 13px 'JetBrains Mono', monospace">${v.toLocaleString("fr-CH")}</text>`;
+      s += `<text x="${L + w + 8}" y="${y + 22}" style="fill:var(--ink); font:700 13px 'Geist Mono', monospace">${v.toLocaleString("fr-CH")}</text>`;
     });
     s += `<text x="20" y="252" ${S}>Une économie très ouverte, comme la Suisse, a donc un multiplicateur faible.</text>`;
     return s;
@@ -183,17 +183,17 @@ ${vagues}
     s += `<line x1="${L}" y1="${Top}" x2="${L}" y2="${B}" style="stroke:var(--ink-soft)"/><line x1="${L}" y1="${B}" x2="${R}" y2="${B}" style="stroke:var(--ink-soft)"/>`;
     s += `<text x="${L - 8}" y="${Top + 4}" text-anchor="end" ${M}>prix</text><text x="${R}" y="${B + 20}" text-anchor="end" ${M}>production</text>`;
     s += `<line x1="${X(1)}" y1="${Y(9)}" x2="${X(9.5)}" y2="${Y(1)}" style="stroke:var(--serial); stroke-width:2.4"/>`;
-    s += `<text x="${X(9.5)}" y="${Y(1) - 8}" text-anchor="end" style="fill:var(--serial); font:700 12px Manrope, sans-serif">demande</text>`;
+    s += `<text x="${X(9.5)}" y="${Y(1) - 8}" text-anchor="end" style="fill:var(--serial); font:700 12px Geist, sans-serif">demande</text>`;
     s += `<line x1="${X(1.5)}" y1="${Y(1.5)}" x2="${X(9.5)}" y2="${Y(8.5)}" style="stroke:var(--note); stroke-width:2.4; opacity:.4"/>`;
     s += `<line x1="${X(0.2)}" y1="${Y(2.8)}" x2="${X(7.2)}" y2="${Y(9.6)}" style="stroke:var(--note); stroke-width:2.6"/>`;
-    s += `<text x="${X(9.5)}" y="${Y(8.5) + 18}" text-anchor="end" style="fill:var(--note); font:600 11.5px Manrope, sans-serif; opacity:.7">offre avant</text>`;
-    s += `<text x="${X(7.2) + 6}" y="${Y(9.6) + 4}" style="fill:var(--note); font:700 12px Manrope, sans-serif">offre après le choc</text>`;
+    s += `<text x="${X(9.5)}" y="${Y(8.5) + 18}" text-anchor="end" style="fill:var(--note); font:600 11.5px Geist, sans-serif; opacity:.7">offre avant</text>`;
+    s += `<text x="${X(7.2) + 6}" y="${Y(9.6) + 4}" style="fill:var(--note); font:700 12px Geist, sans-serif">offre après le choc</text>`;
     const a = [5.37, 4.89], b = [3.84, 6.33];
     s += `<circle cx="${X(a[0])}" cy="${Y(a[1])}" r="5" style="fill:var(--ink-soft)"/><circle cx="${X(b[0])}" cy="${Y(b[1])}" r="6" style="fill:var(--gold)"/>`;
     s += `<line x1="${X(a[0])}" y1="${Y(a[1])}" x2="${X(a[0])}" y2="${B}" style="stroke:var(--ink-soft); stroke-dasharray:3 3"/><line x1="${X(b[0])}" y1="${Y(b[1])}" x2="${X(b[0])}" y2="${B}" style="stroke:var(--gold); stroke-dasharray:3 3"/>`;
     s += `<line x1="${L}" y1="${Y(a[1])}" x2="${X(a[0])}" y2="${Y(a[1])}" style="stroke:var(--ink-soft); stroke-dasharray:3 3"/><line x1="${L}" y1="${Y(b[1])}" x2="${X(b[0])}" y2="${Y(b[1])}" style="stroke:var(--gold); stroke-dasharray:3 3"/>`;
-    s += `<text x="${X(b[0]) - 8}" y="${B - 8}" text-anchor="end" style="fill:var(--gold); font:600 11px Manrope, sans-serif">moins de production</text>`;
-    s += `<text x="${L + 6}" y="${Y(b[1]) - 6}" style="fill:var(--gold); font:600 11px Manrope, sans-serif">prix plus élevés</text>`;
+    s += `<text x="${X(b[0]) - 8}" y="${B - 8}" text-anchor="end" style="fill:var(--gold); font:600 11px Geist, sans-serif">moins de production</text>`;
+    s += `<text x="${L + 6}" y="${Y(b[1]) - 6}" style="fill:var(--gold); font:600 11px Geist, sans-serif">prix plus élevés</text>`;
     s += `<text x="20" y="300" ${S}>Le pétrole renchérit : produire coûte plus cher à tous les niveaux de prix, l’offre recule.</text>`;
     return s;
   })(), "Schéma offre et demande globales. Une hausse de la demande fait monter à la fois la production et les prix ; un choc d’offre défavorable, comme le quadruplement du prix du pétrole en 1973-1974, les fait varier en sens contraire. C’est la stagflation : stagnation et inflation ensemble.", "Déplacement de la courbe d’offre globale vers la gauche");
@@ -206,7 +206,7 @@ ${vagues}
       const x = L + i * 100, h1 = inf * sc, h2 = ch * sc;
       s += `<rect x="${x}" y="${B - h2}" width="${w}" height="${h2}" style="fill:var(--note)"/>`;
       s += `<rect x="${x}" y="${B - h2 - h1}" width="${w}" height="${h1}" style="fill:var(--serial)"/>`;
-      s += `<text x="${x + w / 2}" y="${B - h1 - h2 - 6}" text-anchor="middle" style="fill:var(--ink); font:700 12px 'JetBrains Mono', monospace">${(inf + ch).toFixed(1).replace(".", ",")}</text>`;
+      s += `<text x="${x + w / 2}" y="${B - h1 - h2 - 6}" text-anchor="middle" style="fill:var(--ink); font:700 12px 'Geist Mono', monospace">${(inf + ch).toFixed(1).replace(".", ",")}</text>`;
       s += `<text x="${x + w / 2}" y="${B + 18}" text-anchor="middle" ${M}>${y}</text>`;
     });
     s += `<rect x="480" y="40" width="12" height="12" style="fill:var(--serial)"/><text x="498" y="50" ${S}>inflation</text>`;

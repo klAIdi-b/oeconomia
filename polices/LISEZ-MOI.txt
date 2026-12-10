@@ -1,12 +1,10 @@
-Polices utilisées par Œconomia, hébergées avec le site (sous-ensembles latin et latin étendu, format woff2, téléchargés depuis Google Fonts le 24.11.2026).
+Polices utilisées par Œconomia, hébergées avec le site (format woff2), téléchargées le 10.12.2026 depuis la version 1.10.0 de Geist, publiée par Vercel : https://github.com/vercel/geist-font/releases/tag/v1.10.0
 
-- Cinzel, de Natanael Gama
-- Instrument Serif, de Rodrigo Fuenzalida et Jordan Egstad (Instrument)
-- JetBrains Mono, de JetBrains
-- Manrope, de Mikhail Sharanda
+- geist.woff2 et geist-italique.woff2 : Geist, variable (graisses 100 à 900), romain et italique. Texte et interface.
+- geist-mono.woff2 : Geist Mono, variable (graisses 100 à 900). Chiffres alignés, numéros, code.
+- geist-serif.woff2 : Geist Serif Regular, une seule graisse, sans italique. Titres, chiffres clés et billet, à partir de 22 px environ.
 
-Les quatre familles sont distribuées sous la SIL Open Font License, version 1.1.
-Texte de la licence : https://openfontlicense.org
-Pages des polices : https://fonts.google.com/specimen/Cinzel, https://fonts.google.com/specimen/Instrument+Serif, https://fonts.google.com/specimen/JetBrains+Mono, https://fonts.google.com/specimen/Manrope
+Fichiers repris tels quels de l'archive geist-font-v1.10.0.zip (Geist/webfonts/Geist[wght].woff2, Geist/webfonts/Geist-Italic[wght].woff2, GeistMono/webfonts/GeistMono[wght].woff2, GeistSerif/webfonts/GeistSerif-Regular.woff2), seulement renommés.
 
-Version modifiée : instrument-serif-oec-romain.woff2 et instrument-serif-oec-italique.woff2 sont des copies d’Instrument Serif (latin) dont seul le trait d’union est resserré (35 unités de blanc de chaque côté au lieu d’environ 83), renommées « Instrument Serif OEC » comme le demande la licence pour une version modifiée. Ce sont elles que le site utilise ; les fichiers d’origine restent ici comme source.
+Copyright 2026 The Geist Project Authors (https://github.com/vercel/geist-font).
+Les trois familles sont distribuées sous la SIL Open Font License, version 1.1 : texte complet dans OFL-Geist.txt, et sur https://openfontlicense.org

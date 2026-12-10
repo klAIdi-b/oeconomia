@@ -1,8 +1,8 @@
 /* Œconomia — notices longues, lot 3 (b) : taux de chômage naturel, utilité marginale */
 (function () {
-  const T = 'style="fill:var(--ink); font:600 13px Manrope, sans-serif"';
-  const S = 'style="fill:var(--ink-soft); font:500 11.5px Manrope, sans-serif"';
-  const M = 'style="fill:var(--ink-soft); font:500 11px \'JetBrains Mono\', monospace"';
+  const T = 'style="fill:var(--ink); font:600 13px Geist, sans-serif"';
+  const S = 'style="fill:var(--ink-soft); font:500 11.5px Geist, sans-serif"';
+  const M = 'style="fill:var(--ink-soft); font:500 11px \'Geist Mono\', monospace"';
   const fig = (h, body, caption, label) => `<figure class="schema"><svg viewBox="0 0 640 ${h}" role="img" aria-label="${label}">${body}</svg><figcaption>${caption}</figcaption></figure>`;
 
   /* =====================================================================
@@ -13,8 +13,8 @@
     let s = `<line x1="${L}" y1="${B}" x2="${R}" y2="${B}" style="stroke:var(--line)"/><line x1="${L}" y1="${B}" x2="${L}" y2="${Tp - 10}" style="stroke:var(--line)"/>`;
     const curve = (k, col, dash) => { const p = []; for (let u = 1.5; u <= 11.5; u += 0.25) { const v = k / u; if (v <= 6) p.push(sx(u) + "," + sy(v)); } return `<polyline points="${p.join(" ")}" style="fill:none; stroke:var(--${col}); stroke-width:2.5${dash ? "; stroke-dasharray:6 4" : ""}"/>`; };
     s += curve(9, "note") + curve(18, "serial", true);
-    s += `<text x="${sx(2.2)}" y="${sy(4.1)}" style="fill:var(--note); font:600 12px Manrope, sans-serif">marché du travail efficace</text>`;
-    s += `<text x="${sx(6.8)}" y="${sy(3.3)}" style="fill:var(--serial); font:600 12px Manrope, sans-serif">appariement dégradé</text>`;
+    s += `<text x="${sx(2.2)}" y="${sy(4.1)}" style="fill:var(--note); font:600 12px Geist, sans-serif">marché du travail efficace</text>`;
+    s += `<text x="${sx(6.8)}" y="${sy(3.3)}" style="fill:var(--serial); font:600 12px Geist, sans-serif">appariement dégradé</text>`;
     s += `<line x1="${sx(9 / 3)}" y1="${sy(3)}" x2="${sx(18 / 3)}" y2="${sy(3)}" style="stroke:var(--ink-soft); stroke-width:1.5"/><path d="M${sx(6) - 8},${sy(3) - 5} L${sx(6)},${sy(3)} L${sx(6) - 8},${sy(3) + 5}" style="fill:none; stroke:var(--ink-soft); stroke-width:1.5"/>`;
     s += `<text x="${sx(5.8)}" y="${sy(5.4)}" ${S}>La flèche : même nombre d’emplois</text><text x="${sx(5.8)}" y="${sy(5.4) + 15}" ${S}>vacants, mais plus de chômeurs.</text>`;
     s += `<text x="${R}" y="${B + 20}" text-anchor="end" ${M}>taux de chômage →</text><text x="${L - 6}" y="${Tp - 18}" ${M}>emplois vacants</text>`;
@@ -27,11 +27,11 @@
     const naive = [4, 4, 4, 9, 9.5, 7, 5.5, 4.5, 4.2, 4, 4], hyst = [4, 4, 4, 9, 9.5, 9, 8.5, 8, 7.8, 7.6, 7.5];
     const sx = (i) => L + i * ((R - L) / 10);
     let s = `<line x1="${L}" y1="${B}" x2="${R}" y2="${B}" style="stroke:var(--line)"/>`;
-    s += `<rect x="${sx(2.5)}" y="${sy(12)}" width="${sx(4.5) - sx(2.5)}" height="${B - sy(12)}" style="fill:var(--serial); opacity:.08"/><text x="${sx(3.5)}" y="${sy(11.4)}" text-anchor="middle" style="fill:var(--serial); font:600 11.5px Manrope, sans-serif">récession</text>`;
+    s += `<rect x="${sx(2.5)}" y="${sy(12)}" width="${sx(4.5) - sx(2.5)}" height="${B - sy(12)}" style="fill:var(--serial); opacity:.08"/><text x="${sx(3.5)}" y="${sy(11.4)}" text-anchor="middle" style="fill:var(--serial); font:600 11.5px Geist, sans-serif">récession</text>`;
     s += `<polyline points="${naive.map((u, i) => sx(i) + "," + sy(u)).join(" ")}" style="fill:none; stroke:var(--note); stroke-width:2.5"/>`;
     s += `<polyline points="${hyst.map((u, i) => sx(i) + "," + sy(u)).join(" ")}" style="fill:none; stroke:var(--plum); stroke-width:2.5; stroke-dasharray:7 5"/>`;
-    s += `<text x="${sx(10) - 4}" y="${sy(4) + 18}" text-anchor="end" style="fill:var(--note); font:600 12px Manrope, sans-serif">sans hystérèse : retour au niveau initial</text>`;
-    s += `<text x="${sx(10) - 4}" y="${sy(7.5) - 8}" text-anchor="end" style="fill:var(--plum); font:600 12px Manrope, sans-serif">avec hystérèse : le chômage reste élevé</text>`;
+    s += `<text x="${sx(10) - 4}" y="${sy(4) + 18}" text-anchor="end" style="fill:var(--note); font:600 12px Geist, sans-serif">sans hystérèse : retour au niveau initial</text>`;
+    s += `<text x="${sx(10) - 4}" y="${sy(7.5) - 8}" text-anchor="end" style="fill:var(--plum); font:600 12px Geist, sans-serif">avec hystérèse : le chômage reste élevé</text>`;
     s += `<text x="${L}" y="24" ${T}>Deux trajectoires du chômage après une récession (schéma)</text>`;
     s += `<text x="${R}" y="${B + 20}" text-anchor="end" ${M}>années →</text>`;
     return s;

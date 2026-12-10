@@ -2,7 +2,7 @@
 (function () {
   const { T, S, M, fig, arrow, lifeline } = OEC.pfx;
   const LABELS = { cas: "Épisodes marquants", objections: "Critiques et adversaires", ecoles: "Héritiers et postérité" };
-  const card = (x, y, w, h, t, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/><text x="${x + w / 2}" y="${y + h / 2 + 5}" text-anchor="middle" style="fill:var(--ink); font:700 13px Manrope, sans-serif">${t}</text>`;
+  const card = (x, y, w, h, t, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/><text x="${x + w / 2}" y="${y + h / 2 + 5}" text-anchor="middle" style="fill:var(--ink); font:700 13px Geist, sans-serif">${t}</text>`;
 
   /* =====================================================================
      KARL MARX
@@ -14,16 +14,16 @@
 
   const circuits = fig(290, (() => {
     let s = `<text x="20" y="24" ${T}>Deux circuits de l’échange selon Marx</text>`;
-    s += `<text x="160" y="58" text-anchor="middle" style="fill:var(--note); font:700 13px Manrope, sans-serif">Vendre pour acheter : M – A – M</text>`;
+    s += `<text x="160" y="58" text-anchor="middle" style="fill:var(--note); font:700 13px Geist, sans-serif">Vendre pour acheter : M – A – M</text>`;
     s += card(20, 76, 80, 44, "M", "var(--note)") + card(120, 76, 80, 44, "A", "var(--gold)") + card(220, 76, 80, 44, "M′", "var(--note)");
     s += arrow(102, 98, 118, 98) + arrow(202, 98, 218, 98);
     s += `<text x="160" y="146" text-anchor="middle" ${S}>Le tisserand vend sa toile pour acheter</text><text x="160" y="162" text-anchor="middle" ${S}>du pain : le but est la valeur d’usage.</text>`;
-    s += `<text x="480" y="58" text-anchor="middle" style="fill:var(--serial); font:700 13px Manrope, sans-serif">Acheter pour vendre : A – M – A′</text>`;
+    s += `<text x="480" y="58" text-anchor="middle" style="fill:var(--serial); font:700 13px Geist, sans-serif">Acheter pour vendre : A – M – A′</text>`;
     s += card(340, 76, 80, 44, "A", "var(--gold)") + card(440, 76, 80, 44, "M", "var(--note)") + card(540, 76, 80, 44, "A′ > A", "var(--serial)");
     s += arrow(422, 98, 438, 98) + arrow(522, 98, 538, 98);
     s += `<text x="480" y="146" text-anchor="middle" ${S}>Le capitaliste avance de l’argent pour</text><text x="480" y="162" text-anchor="middle" ${S}>en récupérer davantage : c’est le capital.</text>`;
     s += `<rect x="20" y="190" width="600" height="72" rx="8" style="fill:var(--paper-2); stroke:var(--line)"/>`;
-    s += `<text x="320" y="216" text-anchor="middle" style="fill:var(--ink); font:700 12.5px Manrope, sans-serif">D’où vient le surplus A′ − A, si les échanges se font à leur valeur ?</text>`;
+    s += `<text x="320" y="216" text-anchor="middle" style="fill:var(--ink); font:700 12.5px Geist, sans-serif">D’où vient le surplus A′ − A, si les échanges se font à leur valeur ?</text>`;
     s += `<text x="320" y="238" text-anchor="middle" ${S}>Réponse de Marx : d’une marchandise particulière, la force de travail,</text>`;
     s += `<text x="320" y="254" text-anchor="middle" ${S}>qui produit plus de valeur qu’elle n’en coûte. C’est la plus-value.</text>`;
     return s;
@@ -201,7 +201,7 @@ ${vieMarx}
     s += card(440, 50, 180, 50, "Son prix monte", "var(--gold)");
     s += arrow(202, 75, 228, 75) + arrow(412, 75, 438, 75);
     const users = [[20, "Le fabricant de boîtes", "passe à l’aluminium"], [230, "Le soudeur", "économise l’étain"], [440, "Un prospecteur", "rouvre une vieille mine"]];
-    users.forEach(([x, a, b]) => (s += `<rect x="${x}" y="150" width="180" height="62" rx="10" style="fill:var(--card); stroke:var(--note); stroke-width:2"/><text x="${x + 90}" y="176" text-anchor="middle" style="fill:var(--ink); font:700 12px Manrope, sans-serif">${a}</text><text x="${x + 90}" y="196" text-anchor="middle" ${S}>${b}</text>`));
+    users.forEach(([x, a, b]) => (s += `<rect x="${x}" y="150" width="180" height="62" rx="10" style="fill:var(--card); stroke:var(--note); stroke-width:2"/><text x="${x + 90}" y="176" text-anchor="middle" style="fill:var(--ink); font:700 12px Geist, sans-serif">${a}</text><text x="${x + 90}" y="196" text-anchor="middle" ${S}>${b}</text>`));
     s += arrow(530, 102, 110, 148, "var(--gold)") + arrow(530, 102, 320, 148, "var(--gold)") + arrow(530, 102, 530, 148, "var(--gold)");
     s += `<text x="20" y="246" ${S}>Aucun d’eux ne sait pourquoi l’étain est devenu rare, et aucun n’a besoin de le savoir.</text>`;
     s += `<text x="20" y="264" ${S}>Le prix transmet l’information essentielle, et chacun agit dans le bon sens.</text>`;

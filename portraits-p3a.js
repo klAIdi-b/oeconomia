@@ -19,8 +19,8 @@
       const x = L + i * 76, hp = Math.min(p, 60) * sc, hs = sub[i] * sc;
       s += `<rect x="${x}" y="${B - hp}" width="${w}" height="${hp}" rx="3" style="fill:var(--serial)"/>`;
       s += `<rect x="${x + w + 4}" y="${B - hs}" width="${w}" height="${hs}" rx="3" style="fill:var(--note)"/>`;
-      s += `<text x="${x + w / 2}" y="${B - hp - 6}" text-anchor="middle" style="fill:var(--serial); font:700 11px 'JetBrains Mono', monospace">${p}</text>`;
-      s += `<text x="${x + w * 1.5 + 4}" y="${B - hs - 6}" text-anchor="middle" style="fill:var(--note); font:700 11px 'JetBrains Mono', monospace">${sub[i]}</text>`;
+      s += `<text x="${x + w / 2}" y="${B - hp - 6}" text-anchor="middle" style="fill:var(--serial); font:700 11px 'Geist Mono', monospace">${p}</text>`;
+      s += `<text x="${x + w * 1.5 + 4}" y="${B - hs - 6}" text-anchor="middle" style="fill:var(--note); font:700 11px 'Geist Mono', monospace">${sub[i]}</text>`;
       s += `<text x="${x + w + 2}" y="${B + 18}" text-anchor="middle" ${M}>${i * 25} ans</text>`;
     });
     s += `<rect x="${L}" y="40" width="12" height="12" style="fill:var(--serial)"/><text x="${L + 18}" y="50" ${S}>population sans frein : progression géométrique</text>`;
@@ -37,8 +37,8 @@
     let d1 = "", d2 = ""; for (let t = 0; t <= 10.001; t += 0.1) { d1 += `${t === 0 ? "M" : "L"} ${X(t)} ${Y(nat(t))} `; d2 += `${t === 0 ? "M" : "L"} ${X(t)} ${Y(mort(t))} `; }
     s += `<line x1="${L}" y1="${B}" x2="${R}" y2="${B}" style="stroke:var(--ink-soft)"/>`;
     s += `<path d="${d1}" style="fill:none; stroke:var(--note); stroke-width:2.6"/><path d="${d2}" style="fill:none; stroke:var(--serial); stroke-width:2.6; stroke-dasharray:6 4"/>`;
-    s += `<text x="${X(0.2)}" y="${Y(40) - 10}" style="fill:var(--note); font:700 12px Manrope, sans-serif">natalité</text>`;
-    s += `<text x="${X(0.2)}" y="${Y(38) + 22}" style="fill:var(--serial); font:700 12px Manrope, sans-serif">mortalité</text>`;
+    s += `<text x="${X(0.2)}" y="${Y(40) - 10}" style="fill:var(--note); font:700 12px Geist, sans-serif">natalité</text>`;
+    s += `<text x="${X(0.2)}" y="${Y(38) + 22}" style="fill:var(--serial); font:700 12px Geist, sans-serif">mortalité</text>`;
     [[1, "1. régime ancien"], [4, "2. la mortalité baisse"], [7, "3. la natalité suit"], [9.2, "4. régime moderne"]].forEach(([t, l]) => (s += `<text x="${X(t)}" y="${B + 20}" text-anchor="middle" ${S}>${l}</text>`));
     s += `<text x="20" y="270" ${S}>Entre les deux courbes, la population croît vite ; puis la croissance ralentit quand les familles ont moins d’enfants.</text>`;
     return s;
@@ -213,7 +213,7 @@ ${progressions}
 
   const facteurs = fig(300, (() => {
     let s = `<text x="20" y="24" ${T}>L’entrepreneur au centre de la production selon Say (schéma)</text>`;
-    const box = (x, y, w, t, sub, c) => `<rect x="${x}" y="${y}" width="${w}" height="54" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/><text x="${x + w / 2}" y="${y + 23}" text-anchor="middle" style="fill:var(--ink); font:700 12.5px Manrope, sans-serif">${t}</text><text x="${x + w / 2}" y="${y + 41}" text-anchor="middle" ${S}>${sub}</text>`;
+    const box = (x, y, w, t, sub, c) => `<rect x="${x}" y="${y}" width="${w}" height="54" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/><text x="${x + w / 2}" y="${y + 23}" text-anchor="middle" style="fill:var(--ink); font:700 12.5px Geist, sans-serif">${t}</text><text x="${x + w / 2}" y="${y + 41}" text-anchor="middle" ${S}>${sub}</text>`;
     s += box(20, 50, 170, "Travailleurs", "louent leur industrie", "var(--note)") + box(235, 50, 170, "Capitalistes", "prêtent leurs capitaux", "var(--gold)") + box(450, 50, 170, "Propriétaires", "louent leurs terres", "var(--plum)");
     s += box(220, 150, 200, "L’entrepreneur", "combine et dirige", "var(--serial)");
     s += arrow(105, 106, 260, 148) + arrow(320, 106, 320, 148) + arrow(535, 106, 380, 148);

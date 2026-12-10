@@ -2,7 +2,7 @@
 (function () {
   const { T, S, M, fig, arrow, lifeline } = OEC.pfx;
   const LABELS = { cas: "Épisodes marquants", objections: "Critiques et adversaires", ecoles: "Héritiers et postérité" };
-  const box = (x, y, w, h, t, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/><text x="${x + w / 2}" y="${y + 26}" text-anchor="middle" style="fill:${c}; font:700 13.5px Manrope, sans-serif">${t}</text>`;
+  const box = (x, y, w, h, t, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/><text x="${x + w / 2}" y="${y + 26}" text-anchor="middle" style="fill:${c}; font:700 13.5px Geist, sans-serif">${t}</text>`;
 
   /* =====================================================================
      JOHN STUART MILL
@@ -217,7 +217,7 @@ ${harm}
     s += `<line x1="${L}" y1="${Top}" x2="${L}" y2="${B}" style="stroke:var(--ink-soft)"/><line x1="${L}" y1="${B}" x2="${R}" y2="${B}" style="stroke:var(--ink-soft)"/>`;
     s += `<text x="${L - 8}" y="${Top + 4}" text-anchor="end" ${M}>Bob</text><text x="${R}" y="${B + 20}" text-anchor="end" ${M}>Alice</text>`;
     s += `<path d="M ${L} ${Top + 10} Q ${L + 330} ${Top + 30}, ${R - 20} ${B}" style="fill:none; stroke:var(--plum); stroke-width:2.6"/>`;
-    s += `<text x="${L + 300}" y="${Top + 12}" style="fill:var(--plum); font:700 12px Manrope, sans-serif">frontière : situations optimales</text>`;
+    s += `<text x="${L + 300}" y="${Top + 12}" style="fill:var(--plum); font:700 12px Geist, sans-serif">frontière : situations optimales</text>`;
     s += `<circle cx="${L + 140}" cy="${B - 80}" r="6" style="fill:var(--serial)"/><text x="${L + 128}" y="${B - 70}" text-anchor="end" ${S}>A : on peut faire mieux</text>`;
     s += arrow(L + 146, B - 86, L + 215, B - 140, "var(--serial)");
     s += `<circle cx="${L + 222}" cy="${B - 146}" r="6" style="fill:var(--note)"/><text x="${L + 232}" y="${B - 170}" ${S}>B : optimal</text>`;

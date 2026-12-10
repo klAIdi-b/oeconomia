@@ -297,18 +297,18 @@
       const css = window.OECAPP.cssVar;
       const L = 40, R = w - 12, T = 16, B = h - 30, sy = (p) => B - (p / 160) * (B - T);
       g.clearRect(0, 0, w, h);
-      g.font = '500 11px "JetBrains Mono", monospace'; g.fillStyle = css("--ink-soft"); g.strokeStyle = css("--line"); g.lineWidth = 1;
+      g.font = '500 11px "Geist Mono", monospace'; g.fillStyle = css("--ink-soft"); g.strokeStyle = css("--line"); g.lineWidth = 1;
       for (let p = 0; p <= 160; p += 40) { g.beginPath(); g.moveTo(L, sy(p)); g.lineTo(R, sy(p)); g.stroke(); g.textAlign = "right"; g.fillText(p, L - 6, sy(p) + 4); }
       g.fillStyle = css("--note-soft"); g.fillRect(L, sy(eq.p + 6), R - L, sy(eq.p - 6) - sy(eq.p + 6));
       g.strokeStyle = css("--note"); g.setLineDash([6, 4]); g.lineWidth = 1.5; g.beginPath(); g.moveTo(L, sy(eq.p)); g.lineTo(R, sy(eq.p)); g.stroke(); g.setLineDash([]);
-      g.fillStyle = css("--note"); g.textAlign = "right"; g.font = '600 12px Manrope, sans-serif'; g.fillText("équilibre théorique", R - 4, sy(eq.p) - 8);
+      g.fillStyle = css("--note"); g.textAlign = "right"; g.font = '600 12px Geist, sans-serif'; g.fillText("équilibre théorique", R - 4, sy(eq.p) - 8);
       const n = Math.max(60, trades.length), dx = (R - L) / n;
       trades.forEach((t, i) => {
         const x = L + i * dx;
         if (t.sep) { g.strokeStyle = css("--line"); g.beginPath(); g.moveTo(x, T); g.lineTo(x, B); g.stroke(); return; }
         g.beginPath(); g.arc(x, sy(t.p), 3.2, 0, Math.PI * 2); g.fillStyle = css("--plum"); g.fill();
       });
-      g.fillStyle = css("--ink-soft"); g.textAlign = "left"; g.font = '500 11px "JetBrains Mono", monospace';
+      g.fillStyle = css("--ink-soft"); g.textAlign = "left"; g.font = '500 11px "Geist Mono", monospace';
       g.fillText("transactions successives →  (un trait = nouvelle séance)", L, h - 10);
     }
     function loop() { if (!running) return; for (let i = 0; i < 6; i++) step(); paint(); kpi(); raf = requestAnimationFrame(loop); }
@@ -440,7 +440,7 @@
           g.beginPath(); g.moveTo(x, y); g.lineTo(x, y - 9); g.lineTo(x + 5, y - 3); g.closePath(); g.fill();
         }
       });
-      g.fillStyle = css("--ink"); g.font = '600 13px "JetBrains Mono", monospace'; g.textAlign = "left";
+      g.fillStyle = css("--ink"); g.font = '600 13px "Geist Mono", monospace'; g.textAlign = "left";
       g.fillText(`Saison ${Math.min(season + 1, SEASONS)}/${SEASONS} · ${fmt(S, 0)} poissons`, 12, 20);
       if (!window.OECAPP.reduced) raf = requestAnimationFrame(anim);
     }

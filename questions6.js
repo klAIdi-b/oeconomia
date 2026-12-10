@@ -5,7 +5,7 @@
   const essentiel = (pts) => `<div class="essentiel"><span>L’essentiel</span><ul>${pts.map((p) => `<li>${p}</li>`).join("")}</ul></div>`;
   const retenir = (pts, liens) => `<div class="essentiel retenir"><span>À retenir</span><ul>${pts.map((p) => `<li>${p}</li>`).join("")}</ul><p class="plusloin"><b>Pour aller plus loin :</b> ${liens}</p></div>`;
   const table = (head, rows) => `<div class="tablewrap"><table class="positions"><thead><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
-  const B = (c) => `style="fill:${c}; font:700 13px Manrope, sans-serif"`;
+  const B = (c) => `style="fill:${c}; font:700 13px Geist, sans-serif"`;
   const src = (url, txt) => `<a href="${url}" target="_blank" rel="noopener">${txt}</a>`;
 
   /* Glossaire de secours */
@@ -58,7 +58,7 @@
     donnees.forEach(([an, v, ratio], i) => {
       const x = 140 + i * 180;
       s += `<rect x="${x - 40}" y="${Y(v)}" width="80" height="${v * 3}" rx="4" style="fill:${i === 2 ? "var(--plum)" : "var(--note)"}; opacity:${i === 2 ? 0.75 : 1}"/>`;
-      s += `<text x="${x}" y="${Y(v) - 10}" text-anchor="middle" style="fill:var(--ink); font:700 14px 'JetBrains Mono', monospace">${v}</text>`;
+      s += `<text x="${x}" y="${Y(v) - 10}" text-anchor="middle" style="fill:var(--ink); font:700 14px 'Geist Mono', monospace">${v}</text>`;
       s += `<text x="${x}" y="260" text-anchor="middle" ${M}>${an}${i === 2 ? " (projection)" : ""}</text>`;
       s += `<text x="${x}" y="280" text-anchor="middle" ${S}>${ratio} personnes d’âge actif</text><text x="${x}" y="295" text-anchor="middle" ${S}>pour une de 65 ans et plus</text>`;
     });
@@ -72,7 +72,7 @@
     let s = `<text x="20" y="24" ${T}>L’équilibre d’un système par répartition</text>`;
     s += `<rect x="40" y="50" width="250" height="70" rx="10" style="fill:var(--card); stroke:var(--note); stroke-width:2"/>`;
     s += `<text x="165" y="78" text-anchor="middle" ${B("var(--note)")}>Recettes</text><text x="165" y="100" text-anchor="middle" ${S}>taux de cotisation × salaires × cotisants</text>`;
-    s += `<text x="320" y="92" text-anchor="middle" style="fill:var(--ink); font:700 24px Manrope, sans-serif">=</text>`;
+    s += `<text x="320" y="92" text-anchor="middle" style="fill:var(--ink); font:700 24px Geist, sans-serif">=</text>`;
     s += `<rect x="350" y="50" width="250" height="70" rx="10" style="fill:var(--card); stroke:var(--plum); stroke-width:2"/>`;
     s += `<text x="475" y="78" text-anchor="middle" ${B("var(--plum)")}>Dépenses</text><text x="475" y="100" text-anchor="middle" ${S}>pension moyenne × retraités</text>`;
     s += `<text x="320" y="152" text-anchor="middle" ${S}>Quand le nombre de retraités augmente plus vite que celui des cotisants, il faut…</text>`;
