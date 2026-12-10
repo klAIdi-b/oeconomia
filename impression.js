@@ -84,7 +84,7 @@ ${DOC_CSS.replace(/\.pr-/g, "#printArea .pr-").replace(/#printArea \.pr-doc \.pr
   body.oec-printing{background:#fff !important}
   body:not(.oec-printing) .top, body:not(.oec-printing) footer, body:not(.oec-printing) aside, body:not(.oec-printing) .aside,
   body:not(.oec-printing) .crumb, body:not(.oec-printing) .ncontrols, body:not(.oec-printing) button, body:not(.oec-printing) .tuto-banner,
-  body:not(.oec-printing) .ticker, body:not(.oec-printing) .pr-panel{display:none !important}
+  body:not(.oec-printing) .pr-panel{display:none !important}
   body:not(.oec-printing) .schema::before{display:none !important}
   body:not(.oec-printing) .schema{overflow:visible} body:not(.oec-printing) .schema svg{min-width:0 !important}
   #printArea .schema{overflow:visible !important; padding:0; border:0; background:none}

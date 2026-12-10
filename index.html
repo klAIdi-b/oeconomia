@@ -360,6 +360,7 @@ html.mnav-open{overflow:hidden}
 .stats div{display:flex; flex-direction:column}
 .stats b{font:400 34px/1 var(--f-display)}
 .stats small{font-size:12px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.08em; margin-top:4px}
+@media (max-width: 600px){ .stats{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:18px 28px} }
 
 .bill{position:relative; aspect-ratio:1.55; max-width:100%; border-radius:14px; background:
   radial-gradient(120% 90% at 30% 40%, var(--note-soft), transparent 60%), var(--card);
@@ -374,19 +375,18 @@ html.mnav-open{overflow:hidden}
 .bill .serial.s1{top:30px; right:28px} .bill .serial.s2{bottom:30px; left:28px}
 .bill .denom{position:absolute; left:28px; top:26px; font:700 clamp(22px,3vw,34px)/1 var(--f-engr); color:var(--note); letter-spacing:.06em}
 .bill .denom small{display:block; font:600 10px/1.4 var(--f-engr); letter-spacing:.2em; color:var(--ink-soft)}
-.bill .caption{position:absolute; right:22px; bottom:22px; background:color-mix(in srgb, var(--card) 88%, transparent); padding:10px 12px; border-radius:8px; text-align:right; font:400 italic clamp(15px,1.6vw,20px)/1.2 var(--f-display); color:var(--ink); max-width:60%}
-.bill .caption small{display:block; font:600 10px/1.6 var(--f-engr); letter-spacing:.18em; font-style:normal; color:var(--gold)}
-/* Petit écran : la citation ne tient pas à côté de l’effigie, qui passe à droite */
-@media (max-width: 520px){ .bill .caption{display:none} .bill .effigie{left:69%; top:57%; width:31%} }
-
-/* Bande défilante de citations */
-.ticker{border-block:1px solid var(--line); background:var(--paper-2); overflow:hidden; position:relative}
-.ticker-track{display:flex; gap:56px; width:max-content; padding-block:14px; animation:tick 320s linear infinite}
-.ticker.paused .ticker-track{animation-play-state:paused} @media (hover:hover) and (pointer:fine){ .ticker:hover .ticker-track{animation-play-state:paused} }
-.ticker-pause{position:absolute; right:max(8px, env(safe-area-inset-right,0px)); top:50%; transform:translateY(-50%); width:44px; height:44px; border-radius:99px; border:1px solid var(--line); background:var(--paper-2); color:var(--ink); font:600 13px/1 var(--f-body); cursor:pointer; box-shadow:-14px 0 14px var(--paper-2)}
-.ticker-item{white-space:nowrap; font:500 16px/1.4 var(--f-body); color:var(--ink); letter-spacing:.005em}
-.ticker-item b{font:600 11px/1 var(--f-engr); font-style:normal; letter-spacing:.16em; color:var(--gold); margin-left:12px}
-@keyframes tick{to{transform:translateX(-50%)}}
+.bill .caption{position:absolute; right:22px; bottom:22px; background:color-mix(in srgb, var(--card) 88%, transparent); padding:10px 12px; border-radius:8px; text-align:right; font:400 italic clamp(15px,1.6vw,20px)/1.2 var(--f-display); color:var(--ink); max-width:calc(55% - 34px)}
+.bill .caption small{display:block; font:600 10px/1.6 var(--f-engr); letter-spacing:.12em; font-style:normal; color:var(--gold)}
+/* L’effigie se décale à gauche pour que la citation, à droite, laisse le visage entièrement visible */
+.bill .effigie{left:27%; top:52%; width:28%}
+.bill-legende{display:none}
+/* Petit écran : la citation ne tient pas à côté de l’effigie, qui passe à droite ; elle s’affiche sous le billet, et le reflet suit l’effigie */
+@media (max-width: 520px){
+  .bill{background:radial-gradient(120% 90% at 69% 57%, var(--note-soft), transparent 60%), var(--card)}
+  .bill .caption{display:none} .bill .effigie{left:69%; top:57%; width:31%}
+  .bill-legende{display:block; margin:12px 4px 0; text-align:right; font:400 italic 17px/1.25 var(--f-display); color:var(--ink)}
+  .bill-legende small{display:block; font:600 10px/1.6 var(--f-engr); letter-spacing:.18em; font-style:normal; color:var(--gold)}
+}
 
 /* ---------- Sections ---------- */
 section.block{padding-block:56px 24px}
@@ -1253,7 +1253,6 @@ footer .brand{--lh:34px}
   .phase-btns{grid-template-columns:repeat(3, minmax(0,1fr))}
   .kpis{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .msg{max-width:92%}
-  .bill .caption{max-width:75%}
 }
 /* Examens blancs (examens.js) */
 .xm-intro{max-width:800px; margin:0 0 8px; padding-left:20px; display:grid; gap:6px; font-size:15.5px}
@@ -1589,13 +1588,27 @@ footer{padding-bottom:56px}
 .duel-home b{font:400 24px/1.15 var(--f-display)}
 .duel-home p{font-size:14px; line-height:1.5; color:var(--ink-soft); display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden}
 .duel-home .go{margin-top:auto; font-weight:700; color:var(--note)}
+/* Actualité : l’en-tête devient une carte entière, son lien « Lire et répondre » en bas ; défi : réponses en bas de la carte */
+.edito-actu{display:flex; flex-direction:column; padding:20px; border:1px solid var(--line); border-radius:var(--r); background:var(--card)}
+.edito-actu:empty{display:none}
+.edito-actu .qstrip-head{display:contents}
+.edito-actu .qstrip-head .eyebrow{order:-1; margin:0 0 10px}
+.edito-actu .qstrip-head .more{order:1; margin-top:auto; padding-top:12px; font-size:16px; color:var(--note)}
+.edito .actu-home{padding:0; border:0; background:none; flex:0 0 auto}
+.edito-defi, .edito-defi .defi-slot{display:flex; flex-direction:column}
+.edito-defi .defi{flex:1 1 auto; display:flex; flex-direction:column; margin:0}
+.edito-defi .defi-opts{margin-top:auto}
+body[data-view="accueil"] footer, body:not([data-view]) footer{margin-top:40px}
+/* Sans le bandeau de citations, les cartes éditoriales suivent les cinq portes au même écart que le héros */
+#portes{padding-top:20px}
 @media (hover:hover) and (pointer:fine){ .duel-home:hover{border-color:var(--note)} }
 @media (min-width:720px) and (max-width:1023px){ .portes5-g{grid-template-columns:repeat(2, minmax(0,1fr))} }
 @media (min-width:1024px){
   .hero .wrap{grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:var(--gut); padding-block:28px 24px}
   .hero h1{font-size:clamp(46px, 5.2vw, 76px)}
   .hero .lede{margin-top:16px}
-  .hero .cta-row, .hero .stats{display:none}
+  .hero .cta-row{margin-top:22px}
+  .hero .stats{display:none}
   .bill{box-shadow:0 34px 70px -28px rgba(0,0,0,.45), 0 2px 6px rgba(0,0,0,.08)}
   .bill .serial{color:var(--gold)}
   .portes5-g{grid-template-columns:repeat(5, minmax(0,1fr)); gap:12px}
@@ -1608,7 +1621,7 @@ footer{padding-bottom:56px}
   .porte-acces a{min-height:30px; padding:0; border:0; border-radius:0; background:none; font-weight:500; color:var(--ink-soft)}
   .edito{grid-template-columns:minmax(0,6fr) minmax(0,3fr) minmax(0,3fr); gap:var(--gut); align-items:stretch}
   .edito > *{min-width:0}
-  .edito .defi-slot{margin:0}
+  .edito .defi-slot{margin:0; flex:1 1 auto}
 }
 /* Exercices : le téléchargement Word mis en avant, l’impression en une ligne, les notions après la liste */
 .ex-wordbox{display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:14px 18px; align-items:center; margin:14px 0 6px; padding:16px 18px; border:1px solid color-mix(in srgb, var(--note) 45%, var(--line)); border-radius:var(--r); background:var(--note-soft); color:var(--ink)}
@@ -1807,6 +1820,7 @@ footer{padding-bottom:56px}
           <div><b data-total="krachs">5</b><small>krachs</small></div>
         </div>
       </div>
+      <div class="bill-col">
       <div class="bill" id="bill" role="img" aria-label="Billet de la Banque des idées à l’effigie d’Adam Smith, 1776">
         <div class="filigrane" aria-hidden="true">Œ</div>
         <img class="effigie" src="images/portraits/smith.jpg" alt="" width="170" height="170">
@@ -1818,13 +1832,13 @@ footer{padding-bottom:56px}
         <div class="serial s2">Nº A·1776·0001</div>
         <div class="caption"><small>Billet de la Banque des idées</small>« Le travail annuel d’une nation est le fonds qui fournit à sa consommation. »</div>
       </div>
+      <p class="bill-legende"><small>Billet de la Banque des idées</small>« Le travail annuel d’une nation est le fonds qui fournit à sa consommation. »</p>
+      </div>
     </div>
   </section>
 
   <!-- ACCUEIL : LES CINQ PORTES (construites d’après le méga-menu) -->
   <section class="portes5" data-view="accueil" aria-label="Les cinq entrées du site"><div class="wrap"><div class="portes5-g" id="portesG"></div></div></section>
-
-  <div class="ticker" data-view="accueil" aria-label="Citations d’économistes"><div class="ticker-track" id="ticker"></div></div>
 
   <!-- ACCUEIL : PORTES -->
   <section class="block" data-view="accueil" id="portes">
@@ -2558,7 +2572,6 @@ footer{padding-bottom:56px}
 <script src="synonymes.js"></script>
 <script src="outils-lecture.js"></script>
 <script src="confort.js"></script>
-<script src="bienvenue.js"></script>
 <script src="editeur.js"></script>
 <script src="app.js"></script>
 <script src="pages.js"></script>
