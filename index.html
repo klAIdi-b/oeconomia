@@ -1539,6 +1539,95 @@ footer{background:#EAE5DC}
 :root[data-theme="dark"] footer{background:var(--paper-2)}
 footer .wrap{color:var(--ink-2)}
 .pied-t{color:var(--note)}
+
+/* ===== Identité Geist : accueil (maquette validée le 10.12.2026) ===== */
+.hero .wrap{display:grid; grid-template-columns:minmax(0,1fr); gap:28px; padding-block:24px 8px}
+.hero .lede{color:var(--ink-2)}
+.hero .cta-row .btn{min-height:52px; padding:0 24px; font-size:16px}
+.hero .home-search{margin-top:16px}
+.profils{margin-top:22px}
+.profils-test{font-weight:600; text-decoration:none; border-bottom:1.5px solid currentColor; padding:9px 2px 2px}
+/* Chiffres clés : Geist Serif, deux sur deux sur téléphone, quatre sur ordinateur */
+.hero .stats{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:0; margin:0; border-top:2px solid var(--ink); order:2}
+.hero .stats div{padding:12px 0; border-bottom:1px solid var(--line)}
+.hero .stats div:nth-child(n+3){border-bottom:0}
+.hero .stats b{font:400 36px/1 var(--f-display); color:var(--ink)}
+.hero .stats small{font:600 12px/1.3 var(--f-body); letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft); margin-top:6px}
+.hero .bill-col{order:3}
+/* Billet de la Banque des idées : médaillon entier, légère inclinaison, ombre vert sapin décalée, citation dessous */
+.bill-col{margin:0; padding:0 12px 0 0; min-width:0}
+.bill{position:relative; aspect-ratio:auto; max-width:520px; padding:22px 24px; border:2px solid var(--ink); border-radius:18px; background:#FBFAF5; color:#111014; box-shadow:8px 8px 0 var(--sapin); transform:rotate(1.5deg)}
+:root[data-theme="dark"] .bill{background:var(--card); color:var(--ink)}
+.bill-haut{display:flex; justify-content:space-between; gap:12px; font:500 11px/1.2 var(--f-mono); letter-spacing:.12em; text-transform:uppercase; color:#5E5966}
+.bill-haut .serial{position:static; font:500 11px/1.2 var(--f-mono); letter-spacing:.12em; color:#9B2C2C}
+.bill-corps{display:flex; align-items:center; gap:20px; margin-top:16px}
+.medaillon{flex:none; width:132px; height:132px; padding:5px; border:3px solid var(--sapin); border-radius:50%; box-sizing:border-box}
+.bill .medaillon .effigie{position:static; display:block; width:100%; height:100%; aspect-ratio:1; transform:none; border-radius:50%; object-fit:cover; object-position:50% 30%; box-shadow:none; background:#E7E2D6}
+.bill-valeur{min-width:0}
+.bill-valeur small{display:block; font:600 11px/1.2 var(--f-body); letter-spacing:.1em; text-transform:uppercase; color:#5E5966}
+.bill .denom{position:static; display:block; margin-top:4px; font:400 38px/1 var(--f-display); letter-spacing:0; color:var(--sapin)}
+.bill-oeuvre{display:block; margin-top:8px; font:500 13px/1.35 var(--f-body); color:#3F3A47}
+.bill-bas{white-space:nowrap; overflow:hidden; margin-top:18px; padding-top:12px; border-top:1px dashed #B9B2A6; font:500 10px/1.3 var(--f-mono); letter-spacing:.14em; text-transform:uppercase; color:#6E6878}
+:root[data-theme="dark"] .bill-haut, :root[data-theme="dark"] .bill-valeur small{color:var(--ink-soft)}
+:root[data-theme="dark"] .bill-haut .serial{color:var(--serial)}
+:root[data-theme="dark"] .bill .denom{color:var(--note)}
+:root[data-theme="dark"] .bill-oeuvre{color:var(--ink-2)}
+:root[data-theme="dark"] .bill-bas{color:var(--ink-soft); border-top-color:var(--line-fort)}
+.bill-col .bill-legende{display:block; margin:26px 8px 0; text-align:left; font:400 22px/1.3 var(--f-display); color:var(--ink)}
+.bill-col .bill-legende small{display:block; margin-top:6px; font:500 13px/1.4 var(--f-body); letter-spacing:0; text-transform:none; color:var(--ink-soft)}
+@media (max-width:520px){
+  .bill{padding:18px; transform:rotate(1deg); box-shadow:6px 6px 0 var(--sapin)}
+  .bill-corps{gap:14px}
+  .medaillon{width:104px; height:104px; padding:4px}
+  .bill .denom{font-size:28px}
+  .bill-col .bill-legende{font-size:22px; margin:22px 4px 0}
+}
+@media (min-width:1024px){
+  .hero .wrap{grid-template-columns:minmax(0,7fr) minmax(0,5fr); column-gap:48px; row-gap:40px; align-items:center; padding-block:56px 0}
+  .hero .stats{display:grid; grid-column:1 / -1; grid-template-columns:repeat(4, minmax(0,1fr)); border-bottom:1px solid var(--line)}
+  .hero .stats div{padding:20px 0; border-bottom:0}
+  .hero .stats b{font-size:56px}
+  .hero .stats small{font-size:13px}
+  .hero .bill-col{order:0}
+  .hero h1{font-size:clamp(52px, 6.4vw, 88px); line-height:1; letter-spacing:-.02em}
+  .hero .lede{font-size:19px; line-height:1.55; max-width:600px; margin-top:22px}
+  .hero .cta-row{margin-top:28px}
+  .bill .serial{color:#9B2C2C}
+}
+/* Cinq portes : cartes blanches, titres en Geist Serif, sans pictogramme */
+.portes5{padding:48px 0 0}
+.porte{border:1.5px solid var(--line); padding:20px}
+.porte-lien .mm-ic{display:none}
+.porte-lien{grid-template-columns:minmax(0,1fr)}
+.porte-lien b{font-size:28px}
+@media (min-width:1024px){ .porte{padding:20px} .porte-lien b{font-size:26px} .porte-acces a{color:var(--ink); font-weight:500; font-size:15px} .porte-acces a + a, .porte-acces li + li{border-top:1px solid var(--line)} }
+/* Rangée actualité, controverse, petit défi : même hauteur, action en bas */
+#portes{padding-top:56px; padding-bottom:56px}
+.edito{gap:18px; margin-bottom:0}
+@media (min-width:1024px){ .edito{grid-template-columns:repeat(3, minmax(0,1fr)); gap:18px} }
+.edito-actu, .duel-home{padding:22px; border:1.5px solid var(--line); border-radius:18px; height:100%}
+.edito-actu .qstrip-head .eyebrow{align-self:flex-start; display:inline-block; padding:3px 9px; border:1.5px solid var(--ink); border-radius:6px; color:var(--ink); font-size:12px}
+.edito-actu .qstrip-head .more, .duel-home .go{font-weight:600; font-size:15px; color:var(--ink)}
+.edito .actu-home .k{font:600 12px/1.3 var(--f-body); letter-spacing:.06em; text-transform:uppercase; color:var(--ink-soft)}
+.edito .actu-home b, .duel-home b{font:400 28px/1.15 var(--f-display)}
+.duel-home .eyebrow{align-self:flex-start; display:inline-block; padding:4px 10px; border-radius:6px; background:var(--jaune); color:var(--sur-jaune); font-size:12px; transform:rotate(-2deg); transform-origin:left center}
+html .edito-defi .defi{padding:22px; border:2px solid var(--ink); border-radius:18px; background:var(--paper); box-shadow:none}
+html .edito-defi .defi .eyebrow{align-self:flex-start; display:inline-block; padding:4px 10px; border-radius:6px; background:var(--sapin); color:var(--sur-sapin); font-size:12px; transform:rotate(-2deg); transform-origin:left center}
+html .edito-defi .defi h3{font-size:24px; line-height:1.2; margin:10px 0 14px}
+html .edito-defi .defi-opts button{border:1.5px solid var(--ink); background:var(--card); min-height:44px}
+html .edito-defi .defi-opts button.ok{background:var(--note-soft); border-color:var(--note)}
+.tuto-banner{margin-top:56px}
+.qstrip-t{font-size:40px; line-height:1.05}
+@media (max-width:720px){ .qstrip-t{font-size:32px} }
+#portes > .wrap > .qstrip-head{align-items:flex-end; margin:52px 0 20px}
+#portes > .wrap > .qstrip-head .more{font-weight:600; color:var(--ink); border-bottom:1.5px solid var(--ink); text-decoration:none}
+.ens-banner{margin-top:44px}
+/* Plus de bande vide : la marge basse réservée aux boutons flottants passe dans le pied de page */
+body{padding-bottom:0}
+footer, body[data-view="accueil"] footer, body:not([data-view]) footer{margin-top:0}
+footer{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+html.oec-invite body{padding-bottom:0}
+html.oec-invite footer{padding-bottom:188px}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-actualite" viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h10A1.5 1.5 0 0 1 17 5.5V18a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"/><path d="M17 8.5h2.5V18a1.5 1.5 0 0 1-3 0"/><path style="stroke:var(--gic, #7D5C0F)" d="M7 8h7"/><path d="M7 11.5h7M7 14.5h4.5"/></symbol><symbol id="i-chiffres" viewBox="0 0 24 24"><path d="M3.5 20h17"/><rect x="5" y="12.5" width="3" height="7.5" rx=".6"/><rect x="10.5" y="8" width="3" height="12" rx=".6"/><rect style="stroke:var(--gic, #7D5C0F)" x="16" y="4.5" width="3" height="15.5" rx=".6"/></symbol><symbol id="i-controverses" viewBox="0 0 24 24"><path d="M3.5 6.2A1.7 1.7 0 0 1 5.2 4.5h7.6a1.7 1.7 0 0 1 1.7 1.7v4.6a1.7 1.7 0 0 1-1.7 1.7H8.5L5.5 15v-2.5h-.3a1.7 1.7 0 0 1-1.7-1.7z"/><path style="stroke:var(--gic, #7D5C0F)" d="M17.5 8.5h1.3a1.7 1.7 0 0 1 1.7 1.7v4.6a1.7 1.7 0 0 1-1.7 1.7h-.3v2.5l-3-2.5h-4.3a1.7 1.7 0 0 1-1.7-1.7v-.3"/></symbol><symbol id="i-crises" viewBox="0 0 24 24"><path d="M4 4v16h16"/><path d="M6.5 9.5 9.5 7l3 2.5"/><path style="stroke:var(--gic, #7D5C0F)" d="m12.5 9.5 4.5 7"/><path style="stroke:var(--gic, #7D5C0F)" d="M14.6 16.9 17 16.5l.3-2.4"/></symbol><symbol id="i-economistes" viewBox="0 0 24 24"><circle style="stroke:var(--gic, #7D5C0F)" cx="12" cy="12" r="9.2"/><circle cx="12" cy="10" r="3"/><path d="M6.6 18.1c1.2-2.4 3.1-3.5 5.4-3.5s4.2 1.1 5.4 3.5"/></symbol><symbol id="i-enseigner" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="m8.5 20 2-4M15.5 20l-2-4"/><path style="stroke:var(--gic, #7D5C0F)" d="m6.5 12.5 3-3 2.5 2 4.5-4"/></symbol><symbol id="i-examens" viewBox="0 0 24 24"><path d="M14 18.5H5.5A1.5 1.5 0 0 1 4 17V4.5A1.5 1.5 0 0 1 5.5 3h8A1.5 1.5 0 0 1 15 4.5V10"/><path d="M7 7h5M7 10h5M7 13h3"/><circle style="stroke:var(--gic, #7D5C0F)" cx="16.5" cy="16.5" r="4.2"/><path style="stroke:var(--gic, #7D5C0F)" d="M16.5 14.4v2.2l1.4.9"/></symbol><symbol id="i-exercices" viewBox="0 0 24 24"><path style="stroke:var(--gic, #7D5C0F)" d="m4 12.5 3 3 5-6"/><path d="m13.5 18.5 6.3-6.3a1.6 1.6 0 0 0-2.3-2.3l-6.3 6.3-.6 2.9z"/><path d="M4 20h6"/></symbol><symbol id="i-histoire" viewBox="0 0 24 24"><path d="M6.5 3h11M6.5 21h11"/><path d="M8 3v2.4c0 2.6 4 4 4 6.6s-4 4-4 6.6V21M16 3v2.4c0 2.6-4 4-4 6.6s4 4 4 6.6V21"/><path style="stroke:var(--gic, #7D5C0F)" d="M9.6 19.6h4.8M12 14.2v2.6"/></symbol><symbol id="i-jeux" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1.8"/><path d="M12 4v16M4 12h16"/><circle style="fill:var(--gic, #7D5C0F);stroke:none" cx="16" cy="16" r="2"/><path d="M7 7.6h2M7.6 15.5h1.4"/></symbol><symbol id="i-methode" viewBox="0 0 24 24"><path d="M4 20V4.5L19.5 20z"/><path d="M7.5 16.5v-5.2l5.2 5.2z"/><path style="stroke:var(--gic, #7D5C0F)" d="M8 20v-1.7M11.5 20v-1.7M15 20v-1.7"/></symbol><symbol id="i-notions" viewBox="0 0 24 24"><path d="M12 7c-2.1-1.5-5.1-2-8.5-1.5v12.6c3.4-.5 6.4 0 8.5 1.5 2.1-1.5 5.1-2 8.5-1.5V5.5C17.1 5 14.1 5.5 12 7z"/><path d="M12 7v12.6"/><path style="stroke:var(--gic, #7D5C0F)" d="M15.5 5.3v4.6l1.25-1 1.25 1V5.1"/></symbol><symbol id="i-oeconochat" viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V16A2.5 2.5 0 0 1 4 13.5z"/><circle style="fill:currentColor;stroke:none" cx="8.5" cy="10" r="1"/><circle style="fill:var(--gic, #7D5C0F);stroke:none" cx="12" cy="10" r="1"/><circle style="fill:currentColor;stroke:none" cx="15.5" cy="10" r="1"/></symbol><symbol id="i-parcours" viewBox="0 0 24 24"><circle cx="6" cy="19" r="1.8"/><path d="M7.8 19c4.2 0 10.7-.5 10.7-4s-12-2.5-12-6.5c0-2 2-3 4.5-3"/><path style="stroke:var(--gic, #7D5C0F)" d="M13 3v5.5M13 3.3h4.6l-1.3 1.5 1.3 1.5H13"/></symbol><symbol id="i-questions" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path d="M9.3 9.4a2.8 2.8 0 1 1 3.9 2.6c-.75.33-1.2 1-1.2 1.8v.7"/><circle style="fill:var(--gic, #7D5C0F);stroke:none" cx="12" cy="17.2" r="1.15"/></symbol><symbol id="i-simulateurs" viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h16"/><circle style="fill:currentColor;stroke:none" cx="9" cy="6.5" r="2.1"/><circle style="fill:var(--gic, #7D5C0F);stroke:none" cx="15.5" cy="12" r="2.3"/><circle style="fill:currentColor;stroke:none" cx="7" cy="17.5" r="2.1"/></symbol></svg>
@@ -1700,7 +1789,7 @@ footer .wrap{color:var(--ink-2)}
         <p class="lede">Pourquoi certains pays sont-ils riches, pourquoi les crises reviennent-elles, qui doit décider, du marché ou de l’État ? Depuis Aristote, les plus grands esprits s’affrontent sur ces questions : écoutez-les débattre, testez leurs idées et faites-vous votre propre avis.</p>
         <div id="retourSlot"></div>
         <div class="cta-row">
-          <a class="btn" href="#boussole">Quel économiste êtes-vous ?</a>
+          <a class="btn" href="#boussole">Quel économiste êtes-vous ? →</a>
           <a class="btn ghost" href="#controverses">Voir Keynes affronter Hayek</a>
         </div>
         <div class="profils" role="group" aria-label="Choisir son point de départ">
@@ -1711,27 +1800,24 @@ footer .wrap{color:var(--ink-2)}
           <a class="profils-test" href="#positionnement">Je ne sais pas : test de 3 minutes</a>
         </div>
         <div class="profil-box" id="profilBox" hidden></div>
+      </div>
+      <figure class="bill-col">
+        <div class="bill" id="bill" role="img" aria-label="Billet de la Banque des idées à l’effigie d’Adam Smith, valeur faciale MDCCLXXVI">
+          <div class="bill-haut" aria-hidden="true"><span>Banque des idées</span><span class="serial">Nº A·1776·0001</span></div>
+          <div class="bill-corps" aria-hidden="true">
+            <div class="medaillon"><img class="effigie" src="images/portraits/smith.jpg" alt="" width="170" height="170"></div>
+            <div class="bill-valeur"><small>Valeur faciale</small><span class="denom">MDCCLXXVI</span><span class="bill-oeuvre">Adam Smith, La Richesse des nations</span></div>
+          </div>
+          <div class="bill-bas" aria-hidden="true">Smith · Ricardo · Marx · Walras · Keynes · Hayek · Ostrom</div>
+        </div>
+        <figcaption class="bill-legende">« Le travail annuel d’une nation est le fonds qui fournit à sa consommation. »<small>Billet de la Banque des idées, émission 1776</small></figcaption>
+      </figure>
         <div class="stats">
           <div><b id="stEco" data-total="economistes">39</b><small>économistes</small></div>
           <div><b id="stDeb" data-total="debats">10</b><small>débats</small></div>
           <div><b data-total="simulateurs">8</b><small>simulateurs</small></div>
           <div><b data-total="krachs">5</b><small>krachs</small></div>
         </div>
-      </div>
-      <div class="bill-col">
-      <div class="bill" id="bill" role="img" aria-label="Billet de la Banque des idées à l’effigie d’Adam Smith, 1776">
-        <div class="filigrane" aria-hidden="true">Œ</div>
-        <img class="effigie" src="images/portraits/smith.jpg" alt="" width="170" height="170">
-        <div class="microtext"></div>
-        <div class="mt t" id="mtTop"></div>
-        <div class="mt b" id="mtBot"></div>
-        <div class="denom"><small>Valeur faciale</small>MDCCLXXVI</div>
-        <div class="serial s1">Nº A·1776·0001</div>
-        <div class="serial s2">Nº A·1776·0001</div>
-        <div class="caption"><small>Billet de la Banque des idées</small>« Le travail annuel d’une nation est le fonds qui fournit à sa consommation. »</div>
-      </div>
-      <p class="bill-legende"><small>Billet de la Banque des idées</small>« Le travail annuel d’une nation est le fonds qui fournit à sa consommation. »</p>
-      </div>
     </div>
   </section>
 
@@ -1748,7 +1834,7 @@ footer .wrap{color:var(--ink-2)}
       </div>
       <p class="readstats" id="readStats" hidden></p>
       <a class="tuto-banner" href="#tutorat"><span class="faces" id="tutoFaces"></span><span><b>Interroger un économiste</b><p>Posez vos questions d’actualité à Keynes, Smith, Hayek ou Ostrom, ou confrontez deux avis opposés. Nécessite un compte Claude connecté.</p></span><span class="go">ŒconoChat →</span></a>
-      <div class="qstrip-head"><p class="eyebrow">Dix notions pour commencer</p><a href="#concepts" class="more">Tout le dictionnaire →</a></div>
+      <div class="qstrip-head"><h2 class="qstrip-t">Dix notions pour commencer</h2><a href="#concepts" class="more">Tout le dictionnaire →</a></div>
       <div class="cchips big" id="homeConcepts"></div>
       <a class="ens-banner" href="#enseigner" aria-labelledby="ensBanT ensBanGo"><span class="ens-ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M3 9l9-5 9 5-9 5-9-5z M7 11.5v4.5c0 1.5 2.5 3 5 3s5-1.5 5-3v-4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><div><b id="ensBanT">Vous enseignez l’économie ?</b><p>Des séquences prêtes à l’emploi, des jeux à mener en classe avec un tableau à projeter, des fiches élèves Word à modifier, et <span data-total="exercices">360</span> exercices corrigés.</p></div><span class="go" id="ensBanGo">Enseigner avec Œconomia →</span></a>
     </div>

@@ -130,13 +130,6 @@
   }
   window.OECAPP.portrait = portrait;
 
-  /* ---------- Héros : billet de la Banque des idées (effigie et filigrane dans index.html ; la rosace animée est abandonnée, charte graphique) ---------- */
-  function hero() {
-    const words = "ŒCONOMIA · BANQUE DES IDÉES · SMITH · RICARDO · MARX · WALRAS · KEYNES · HAYEK · FRIEDMAN · OSTROM · SEN · ";
-    $("#mtTop").textContent = words.repeat(6);
-    $("#mtBot").textContent = words.split("").reverse().join("").repeat(6);
-  }
-
   /* ---------- Frise ---------- */
   let tlIndex = 7;
   function timeline() {
@@ -734,7 +727,6 @@
     A_CONSTRUIRE[v].forEach((f) => { try { f(); } catch (e) { console.error(e); } });
   };
   function start() {
-    hero();
     if (window.OECPAGES) window.OECPAGES.init();
   }
   testBlob().then(() => {

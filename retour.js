@@ -64,7 +64,7 @@
     const lu = get("oec-lu", []), ex = get("oec-ex", {});
     const revient = lu.length || Object.keys(ex).length || get("oec-derniere", null) || get("oec-boussole", null) || (get("oec-parcours", {}).vus || []).length;
     const cta = document.querySelector('.hero .cta-row a[href="#boussole"]');
-    if (cta) cta.textContent = get("oec-boussole", null) ? "Refaire le test" : "Quel économiste êtes-vous ?";
+    if (cta) cta.textContent = get("oec-boussole", null) ? "Refaire le test →" : "Quel économiste êtes-vous ? →";
     const lede = document.querySelector(".hero .lede"); if (lede) lede.hidden = !!revient;   /* pour qui revient, la reprise remplace le chapeau */
     if (!revient) { slot.innerHTML = ""; return; }
     let box = document.getElementById("retour");
