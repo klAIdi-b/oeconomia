@@ -1,19 +1,11 @@
 <title>Œconomia</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<!-- Thème clair par défaut ; le sombre seulement si le visiteur l’a choisi (bouton de thème), posé ici avant le premier affichage -->
+<script>try{if(localStorage.getItem("oec-theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
 <!-- Police des grands titres demandée tout de suite : sans cela, elle arrive après les scripts, et le titre de l’accueil se recompose (saut de mise en page) -->
 <link rel="preload" href="polices/instrument-serif-oec-romain.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="polices/instrument-serif-oec-italique.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="description" content="L’histoire des idées économiques à vivre : frise, débats entre économistes, simulateurs, généalogie des idées et grandes crises.">
-<!-- Application installable (manifest, icônes, couleur de la barre d’état) : voir application.js et sw.js -->
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="images/icone-180.png">
-<meta name="theme-color" content="#E7ECE6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0B1511" media="(prefers-color-scheme: dark)">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Œconomia">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
 /* Polices hébergées avec le site (Cinzel, Instrument Serif, JetBrains Mono, Manrope ; licence SIL Open Font License). Aucune requête vers Google : rien n’est transmis à un tiers. */
 /* Cinzel, latin-ext */
@@ -209,12 +201,6 @@
   --f-mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
   --r:10px; --r-btn:10px; --maxw:1200px;
 }
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --paper:#0B1511; --paper-2:#111E18; --card:#14231C; --ink:#E3EBE4; --ink-soft:#9AB0A5; --line:rgba(227,235,228,.13);
-  --note:#6BC49C; --note-soft:rgba(107,196,156,.14); --plum:#C9A0DD; --plum-soft:rgba(201,160,221,.14); --gold:#E0B656; --serial:#EF8A78;
-  --c-antique:#D3AE6A; --c-merc:#E89A60; --c-classique:#6BC49C; --c-marx:#EF8A78; --c-neoclass:#82AEE8;
-  --c-keynes:#C9A0DD; --c-postk:#C5D46A; --c-autrich:#6CC6D2; --c-chicago:#E0B656; --c-hetero:#C4A58E; --c-contemp:#EE93B7;
-  color-scheme:dark; }}
 :root[data-theme="dark"]{
   --paper:#0B1511; --paper-2:#111E18; --card:#14231C; --ink:#E3EBE4; --ink-soft:#9AB0A5; --line:rgba(227,235,228,.13);
   --note:#6BC49C; --note-soft:rgba(107,196,156,.14); --plum:#C9A0DD; --plum-soft:rgba(201,160,221,.14); --gold:#E0B656; --serial:#EF8A78;
@@ -1094,7 +1080,6 @@ input[type=range]{width:100%; accent-color:var(--note)}
 .pd-c{background:var(--note)} .pd-t{background:var(--serial)}
 .pd-b:focus-visible{outline:3px solid var(--gold); outline-offset:2px}
 /* En sombre, les fonds vert et rouge sont clairs : texte foncé pour garder le contraste */
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .pd-b, :root:not([data-theme="light"]) .pd-x{color:var(--paper)} }
 :root[data-theme="dark"] .pd-b, :root[data-theme="dark"] .pd-x{color:var(--paper)}
 .pd-fin{margin-top:14px; padding:14px 16px; border-radius:14px; background:var(--paper-2); border:1px solid var(--line); font-size:16px; line-height:1.55}
 .pd-fin p{margin:0 0 8px} .pd-fin:focus{outline:none} .pd-fin:focus-visible{outline:3px solid var(--gold); outline-offset:2px}
@@ -1124,7 +1109,6 @@ input[type=range]{width:100%; accent-color:var(--note)}
 .sg-hist p{margin:0}
 .sg-dots{display:block; width:100%; height:auto; margin-top:8px}
 .sg-dots text{fill:var(--ink-soft); font-family:var(--f-mono)}
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .sg-go{color:var(--paper)} }
 :root[data-theme="dark"] .sg-go{color:var(--paper)}
 .sg-seg button{overflow-wrap:anywhere; hyphens:auto}
 .sg-go:disabled{opacity:.45; cursor:not-allowed}
@@ -2580,5 +2564,4 @@ footer{padding-bottom:56px}
 <script src="pages.js"></script>
 <script src="retour.js"></script>
 <script src="defis.js"></script>
-<script src="application.js"></script>
 

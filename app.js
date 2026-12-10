@@ -27,12 +27,9 @@
   window.OECAPP = { $, $$, el, cssVar, reduced, ECO, schoolColor };
 
   /* ---------- Thème ---------- */
-  const isDark = () => {
-    const t = document.documentElement.getAttribute("data-theme");
-    if (t) return t === "dark";
-    return window.matchMedia("(prefers-color-scheme: dark)").matches;
-  };
-  try { const saved = localStorage.getItem("oec-theme"); if (saved) document.documentElement.setAttribute("data-theme", saved); } catch (e) {}
+  /* Clair par défaut, quel que soit le réglage du système ; sombre seulement sur choix du visiteur (mémorisé) */
+  const isDark = () => document.documentElement.getAttribute("data-theme") === "dark";
+  try { const saved = localStorage.getItem("oec-theme"); if (saved === "dark" || saved === "light") document.documentElement.setAttribute("data-theme", saved); } catch (e) {}
   const fireTheme = () => { document.dispatchEvent(new Event("oec-theme")); };
   $("#themeBtn").addEventListener("click", () => {
     const next = isDark() ? "light" : "dark";
@@ -40,7 +37,6 @@
     try { localStorage.setItem("oec-theme", next); } catch (e) {}
     fireTheme();
   });
-  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", fireTheme);
 
   /* ---------- Rosaces guillochées (portraits) ---------- */
   let portraitCache = {};
