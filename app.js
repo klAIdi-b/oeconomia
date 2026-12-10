@@ -137,21 +137,6 @@
     $("#mtBot").textContent = words.split("").reverse().join("").repeat(6);
   }
 
-  /* ---------- Bande de citations ---------- */
-  function ticker() {
-    const items = OEC.economists.filter((e) => e.citation && e.type !== "formule" && e.citation.length < 140);
-    const html = items.map((e) => `<span class="ticker-item">« ${e.citation} »<b>${e.nom}</b></span>`).join("");
-    $("#ticker").innerHTML = html + html;
-    /* Bouton pause : le bandeau défile sans fin, et le survol qui l’arrête n’existe pas au doigt (WCAG 2.2.2) */
-    const box = $("#ticker").parentNode;
-    if (!box.querySelector(".ticker-pause")) {
-      const b = document.createElement("button"); b.type = "button"; b.className = "ticker-pause";
-      const maj = () => { const p = box.classList.contains("paused"); b.setAttribute("aria-pressed", String(p)); b.setAttribute("aria-label", p ? "Reprendre le défilement des citations" : "Mettre en pause le défilement des citations"); b.title = b.getAttribute("aria-label"); b.textContent = p ? "▶" : "❚❚"; };
-      b.addEventListener("click", () => { box.classList.toggle("paused"); maj(); });
-      maj(); box.appendChild(b);
-    }
-  }
-
   /* ---------- Frise ---------- */
   let tlIndex = 7;
   function timeline() {
@@ -749,7 +734,7 @@
     A_CONSTRUIRE[v].forEach((f) => { try { f(); } catch (e) { console.error(e); } });
   };
   function start() {
-    hero(); ticker();
+    hero();
     if (window.OECPAGES) window.OECPAGES.init();
   }
   testBlob().then(() => {

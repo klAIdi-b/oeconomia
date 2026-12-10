@@ -6,7 +6,7 @@
    Le texte d’origine reste dans les fichiers ; les modifications peuvent y être intégrées plus tard. */
 (function () {
   const SEL = "h1, h2, h3, h4, h5, p, li, figcaption, td, th, blockquote, dt, dd, a.qcard > b, a.next-card b";
-  const SKIP = "svg, script, style, button, input, textarea, select, #oecEdit, .oec-edit-ui, .ticker, [contenteditable='false']";
+  const SKIP = "svg, script, style, button, input, textarea, select, #oecEdit, .oec-edit-ui, [contenteditable='false']";
   const edits = new Map();          /* clé → html modifié */
   let db = null, canWrite = false, editing = false, scanQueued = false, fullNext = true;
 
@@ -133,7 +133,7 @@
     if (!db) { document.documentElement.classList.add("oec-invite"); return; }  /* visiteur non connecté : textes d’origine ; la classe laisse la place à la carte de connexion de claude.ai */
     /* La surveillance de la page ne sert qu’à la propriétaire, ou s’il existe des modifications à appliquer.
        Les zones qui changent sans cesse (simulateurs, ŒconoChat, exercices, débats) sont ignorées. */
-    const DYN = "#labo, #tutorat, #exRoot, #chat, #quiz, .ticker";
+    const DYN = "#labo, #tutorat, #exRoot, #chat, #quiz";
     let surveille = false;
     const surveiller = () => {
       if (surveille || !(canWrite || edits.size)) return;
