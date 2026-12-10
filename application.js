@@ -17,6 +17,22 @@
   const installee = () => window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
   const memo = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
 
+  /* ---------- 0. Balises d’en-tête de l’application ----------
+     Ajoutées ici si la page ne les porte pas déjà, pour que chaque page de la version hébergée
+     (générée à partir de index.html) reste installable sans retoucher le générateur. */
+  const tete = (sel, tag, attrs) => {
+    if (document.head.querySelector(sel)) return;
+    const n = document.createElement(tag);
+    Object.keys(attrs).forEach((k) => n.setAttribute(k, attrs[k]));
+    document.head.appendChild(n);
+  };
+  tete('link[rel="manifest"]', "link", { rel: "manifest", href: "manifest.webmanifest" });
+  tete('link[rel="apple-touch-icon"]', "link", { rel: "apple-touch-icon", href: "images/icone-180.png" });
+  tete('meta[name="theme-color"]', "meta", { name: "theme-color", content: "#E7ECE6" });
+  tete('meta[name="apple-mobile-web-app-capable"]', "meta", { name: "apple-mobile-web-app-capable", content: "yes" });
+  tete('meta[name="mobile-web-app-capable"]', "meta", { name: "mobile-web-app-capable", content: "yes" });
+  tete('meta[name="apple-mobile-web-app-title"]', "meta", { name: "apple-mobile-web-app-title", content: "Œconomia" });
+
   /* ---------- Styles ---------- */
   const css = document.createElement("style");
   css.textContent = `
@@ -67,7 +83,7 @@ html.oec-installee .oec-retour[hidden]{display:none}
   if (tools) { const x = bloc("mnav"); x.style.borderTop = "0"; x.style.marginTop = "0"; x.style.paddingTop = "0"; x.style.width = "100%"; tools.appendChild(x); }
 
   function maj() {
-    const proposer = !installee() && (invite || IOS || MAC_SAFARI);
+    const proposer = !installee();
     const etat = etatHorsLigne();
     lignes.forEach(({ d, b, p }) => {
       b.hidden = !proposer;
@@ -96,11 +112,26 @@ html.oec-installee .oec-retour[hidden]{display:none}
       dlg.setAttribute("aria-labelledby", "oecAppDlgT");
       document.body.appendChild(dlg);
     }
-    const etapes = IOS
-      ? ["Ouvrez Œconomia dans <b>Safari</b>.", "Touchez le bouton <b>Partager</b> (le carré avec une flèche vers le haut).", "Choisissez <b>Sur l’écran d’accueil</b>, puis <b>Ajouter</b>."]
-      : ["Dans la barre des menus de Safari, ouvrez le menu <b>Fichier</b>.", "Choisissez <b>Ajouter au Dock</b>.", "Confirmez avec <b>Ajouter</b>."];
+    const EDGE = /Edg\//.test(ua), FIREFOX = /Firefox|FxiOS/.test(ua), ANDROID = /Android/.test(ua);
+    let etapes, lieu = "parmi vos applications";
+    if (IOS) {
+      etapes = ["Ouvrez Œconomia dans <b>Safari</b>.", "Touchez le bouton <b>Partager</b> (le carré avec une flèche vers le haut).", "Choisissez <b>Sur l’écran d’accueil</b>, puis <b>Ajouter</b>."];
+      lieu = "sur votre écran d’accueil";
+    } else if (MAC_SAFARI) {
+      etapes = ["Dans la barre des menus de Safari, ouvrez le menu <b>Fichier</b>.", "Choisissez <b>Ajouter au Dock</b>.", "Confirmez avec <b>Ajouter</b>."];
+      lieu = "dans le Dock";
+    } else if (FIREFOX) {
+      etapes = ["Firefox ne permet pas encore d’installer un site comme application.", "Ouvrez cette page dans <b>Chrome</b> ou <b>Edge</b>" + (ANDROID ? "" : " (ou Safari sur Mac)") + ".", "Utilisez ensuite le bouton <b>Installer l’application</b> du menu Affichage."];
+    } else if (ANDROID) {
+      etapes = ["Ouvrez le menu du navigateur (les trois points en haut à droite).", "Choisissez <b>Installer l’application</b> ou <b>Ajouter à l’écran d’accueil</b>.", "Confirmez avec <b>Installer</b>."];
+      lieu = "sur votre écran d’accueil";
+    } else if (EDGE) {
+      etapes = ["Cliquez sur l’icône <b>Installer</b> à droite de la barre d’adresse, si elle apparaît.", "Sinon, ouvrez le menu <b>…</b>, puis <b>Applications</b> et <b>Installer ce site en tant qu’application</b>.", "Confirmez avec <b>Installer</b>."];
+    } else {
+      etapes = ["Cliquez sur l’icône <b>Installer</b> à droite de la barre d’adresse, si elle apparaît.", "Sinon, ouvrez le menu <b>⋮</b>, puis <b>Caster, enregistrer et partager</b> et <b>Installer la page en tant qu’application</b>.", "Confirmez avec <b>Installer</b>."];
+    }
     dlg.innerHTML = `<h2 id="oecAppDlgT">Installer Œconomia</h2><ol>${etapes.map((t) => `<li>${t}</li>`).join("")}</ol>
-<p>L’icône Œconomia apparaît ensuite ${IOS ? "sur votre écran d’accueil" : "dans le Dock"}. L’application s’ouvre en plein écran et reste consultable sans connexion.</p>
+<p>${FIREFOX ? "Le site reste utilisable normalement dans Firefox." : `L’icône Œconomia apparaît ensuite ${lieu}. L’application s’ouvre dans sa propre fenêtre et reste consultable sans connexion.`}</p>
 <div class="oec-app-fin"><button type="button" class="btn small">Compris</button></div>`;
     dlg.querySelector(".oec-app-fin button").addEventListener("click", () => dlg.close());
     dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });

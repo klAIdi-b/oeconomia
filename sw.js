@@ -56,7 +56,7 @@ const FICHIERS = [
 ];
 /* FICHIERS:fin */
 
-const IMMUABLE = /\.(woff2|png|jpe?g|svg)$/i;
+const IMMUABLE = /\.(woff2|png|jpe?g|svg|webp)$/i;
 
 self.addEventListener("install", (e) => {
   e.waitUntil(
@@ -115,13 +115,14 @@ self.addEventListener("fetch", (e) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  /* Ouverture d’une page : le réseau d’abord, sinon la copie enregistrée de index.html. */
+  /* Ouverture d’une page : le réseau d’abord ; hors ligne, la copie enregistrée de cette page, sinon l’accueil. */
   if (req.mode === "navigate") {
     e.respondWith(
       fetch(req).then((r) => {
-        if (r.ok) { const copie = r.clone(); caches.open(CACHE).then((c) => c.put("index.html", copie)); }
+        if (r.ok) { const copie = r.clone(); caches.open(CACHE).then((c) => c.put(req, copie)); }
         return r;
-      }).catch(() => caches.open(CACHE).then((c) => c.match("index.html").then((r) => r || c.match("./"))))
+      }).catch(() => caches.open(CACHE).then((c) =>
+        c.match(req, { ignoreSearch: true }).then((r) => r || c.match("index.html")).then((r) => r || c.match("./"))))
     );
     return;
   }
