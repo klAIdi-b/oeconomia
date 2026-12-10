@@ -1,8 +1,8 @@
 /* Œconomia — notices longues, lot 8 (a) : PIB, cycles économiques */
 (function () {
-  const T = 'style="fill:var(--ink); font:600 13px Manrope, sans-serif"';
-  const S = 'style="fill:var(--ink-soft); font:500 11.5px Manrope, sans-serif"';
-  const M = 'style="fill:var(--ink-soft); font:500 11px \'JetBrains Mono\', monospace"';
+  const T = 'style="fill:var(--ink); font:600 13px Geist, sans-serif"';
+  const S = 'style="fill:var(--ink-soft); font:500 11.5px Geist, sans-serif"';
+  const M = 'style="fill:var(--ink-soft); font:500 11px \'Geist Mono\', monospace"';
   const fig = (h, body, caption, label) => `<figure class="schema"><svg viewBox="0 0 640 ${h}" role="img" aria-label="${label}">${body}</svg><figcaption>${caption}</figcaption></figure>`;
 
   /* =====================================================================
@@ -14,7 +14,7 @@
     const B = 250, sc = 1.9;
     cols.forEach(([t, items, sub], i) => {
       const x = 40 + i * 200; let y = B;
-      items.forEach(([n, v, c]) => { const h = v * sc; y -= h; s += `<rect x="${x}" y="${y}" width="170" height="${h}" style="fill:${c}; stroke:var(--card)"/>`; if (h >= 15) s += `<text x="${x + 85}" y="${y + h / 2 + 4}" text-anchor="middle" style="fill:var(--paper); font:600 11px Manrope, sans-serif">${n} ${v}</text>`; });
+      items.forEach(([n, v, c]) => { const h = v * sc; y -= h; s += `<rect x="${x}" y="${y}" width="170" height="${h}" style="fill:${c}; stroke:var(--card)"/>`; if (h >= 15) s += `<text x="${x + 85}" y="${y + h / 2 + 4}" text-anchor="middle" style="fill:var(--paper); font:600 11px Geist, sans-serif">${n} ${v}</text>`; });
       s += `<text x="${x + 85}" y="${B + 18}" text-anchor="middle" ${T}>${t}</text><text x="${x + 85}" y="${B + 34}" text-anchor="middle" ${M}>${sub}</text>`;
     });
     return s;
@@ -22,7 +22,7 @@
 
   const compte = fig(270, (() => {
     let s = `<text x="20" y="24" ${T}>Ce que le PIB compte, et ce qu’il ignore</text>`;
-    const col = (x, title, c, items) => `<rect x="${x}" y="40" width="290" height="210" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/><text x="${x + 145}" y="66" text-anchor="middle" style="fill:${c}; font:700 14px Manrope, sans-serif">${title}</text>` + items.map((t, i) => `<text x="${x + 18}" y="${94 + i * 24}" ${S}>• ${t}</text>`).join("");
+    const col = (x, title, c, items) => `<rect x="${x}" y="40" width="290" height="210" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/><text x="${x + 145}" y="66" text-anchor="middle" style="fill:${c}; font:700 14px Geist, sans-serif">${title}</text>` + items.map((t, i) => `<text x="${x + 18}" y="${94 + i * 24}" ${S}>• ${t}</text>`).join("");
     s += col(20, "Compté", "var(--note)", ["un repas au restaurant", "les soins d’un accident de la route", "la réparation après une inondation", "les heures de travail supplémentaires", "les dépenses de défense", "certaines activités illégales (estimées)"]);
     s += col(330, "Ignoré", "var(--serial)", ["le même repas cuisiné à la maison", "le bénévolat et l’aide aux proches", "l’épuisement des ressources naturelles", "le temps libre et la santé", "la répartition des revenus", "les services numériques gratuits"]);
     return s;
@@ -173,8 +173,8 @@ ${trois}
     s += `<text x="${L + 6}" y="46" ${M}>PIB réel</text><text x="${R}" y="${B + 20}" text-anchor="end" ${M}>temps</text>`;
     s += `<path d="${d1}" style="fill:none; stroke:var(--ink-soft); stroke-dasharray:5 4"/><path d="${d2}" style="fill:none; stroke:var(--note); stroke-width:2.8"/>`;
     const pk = 3.1, tr = 7.3;
-    s += `<circle cx="${X(pk)}" cy="${Y(act(pk))}" r="5" style="fill:var(--gold)"/><text x="${X(pk)}" y="${Y(act(pk)) - 12}" text-anchor="middle" style="fill:var(--gold); font:700 12px Manrope, sans-serif">pic</text>`;
-    s += `<circle cx="${X(tr)}" cy="${Y(act(tr))}" r="5" style="fill:var(--serial)"/><text x="${X(tr)}" y="${Y(act(tr)) + 22}" text-anchor="middle" style="fill:var(--serial); font:700 12px Manrope, sans-serif">creux</text>`;
+    s += `<circle cx="${X(pk)}" cy="${Y(act(pk))}" r="5" style="fill:var(--gold)"/><text x="${X(pk)}" y="${Y(act(pk)) - 12}" text-anchor="middle" style="fill:var(--gold); font:700 12px Geist, sans-serif">pic</text>`;
+    s += `<circle cx="${X(tr)}" cy="${Y(act(tr))}" r="5" style="fill:var(--serial)"/><text x="${X(tr)}" y="${Y(act(tr)) + 22}" text-anchor="middle" style="fill:var(--serial); font:700 12px Geist, sans-serif">creux</text>`;
     s += `<text x="${X(1.2)}" y="${Y(3) + 34}" text-anchor="middle" ${S}>expansion</text><text x="${X(5.3)}" y="${Y(4.5) + 46}" text-anchor="middle" ${S}>récession</text><text x="${X(9.6)}" y="${Y(6)}" text-anchor="middle" ${S}>reprise</text>`;
     s += `<text x="${X(11.6)}" y="${Y(trend(11.6)) + 18}" text-anchor="end" ${S}>tendance de long terme</text>`;
     s += `<text x="20" y="284" ${S}>Les cycles sont récurrents mais pas réguliers : leur durée et leur ampleur varient beaucoup.</text>`;
@@ -189,7 +189,7 @@ ${trois}
       const y = 46 + i * 44, w = Math.max(v * sc, 3);
       s += `<text x="${L - 12}" y="${y + 20}" text-anchor="end" ${T}>${n}</text>`;
       s += `<rect x="${L}" y="${y}" width="${w}" height="28" rx="4" style="fill:${c}; opacity:${i > 1 ? 0.75 : 1}"/>`;
-      s += `<text x="${L + w + 8}" y="${y + 19}" style="fill:var(--ink); font:700 12.5px 'JetBrains Mono', monospace">${v}</text>`;
+      s += `<text x="${L + w + 8}" y="${y + 19}" style="fill:var(--ink); font:700 12.5px 'Geist Mono', monospace">${v}</text>`;
     });
     s += `<text x="20" y="232" ${S}>Les expansions sont beaucoup plus longues que les récessions, et se sont allongées depuis l’après-guerre.</text>`;
     return s;

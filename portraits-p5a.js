@@ -2,10 +2,10 @@
 (function () {
   const { T, S, M, fig, arrow, lifeline } = OEC.pfx;
   const LABELS = { cas: "Épisodes marquants", objections: "Critiques et adversaires", ecoles: "Héritiers et postérité" };
-  const node = (x, y, w, h, t, sub, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/><text x="${x + w / 2}" y="${y + h / 2 - 3}" text-anchor="middle" style="fill:var(--ink); font:700 12px Manrope, sans-serif">${t}</text><text x="${x + w / 2}" y="${y + h / 2 + 15}" text-anchor="middle" ${S}>${sub}</text>`;
+  const node = (x, y, w, h, t, sub, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/><text x="${x + w / 2}" y="${y + h / 2 - 3}" text-anchor="middle" style="fill:var(--ink); font:700 12px Geist, sans-serif">${t}</text><text x="${x + w / 2}" y="${y + h / 2 + 15}" text-anchor="middle" ${S}>${sub}</text>`;
   const cols = (left, right, lt, rt, lc, rc, foot) => {
-    let s = `<rect x="20" y="46" width="290" height="160" rx="10" style="fill:var(--card); stroke:${lc}; stroke-width:2"/><text x="165" y="72" text-anchor="middle" style="fill:${lc}; font:700 13.5px Manrope, sans-serif">${lt}</text>`;
-    s += `<rect x="330" y="46" width="290" height="160" rx="10" style="fill:var(--card); stroke:${rc}; stroke-width:2"/><text x="475" y="72" text-anchor="middle" style="fill:${rc}; font:700 13.5px Manrope, sans-serif">${rt}</text>`;
+    let s = `<rect x="20" y="46" width="290" height="160" rx="10" style="fill:var(--card); stroke:${lc}; stroke-width:2"/><text x="165" y="72" text-anchor="middle" style="fill:${lc}; font:700 13.5px Geist, sans-serif">${lt}</text>`;
+    s += `<rect x="330" y="46" width="290" height="160" rx="10" style="fill:var(--card); stroke:${rc}; stroke-width:2"/><text x="475" y="72" text-anchor="middle" style="fill:${rc}; font:700 13.5px Geist, sans-serif">${rt}</text>`;
     left.forEach((t, i) => (s += `<text x="40" y="${100 + i * 22}" ${S}>${t}</text>`));
     right.forEach((t, i) => (s += `<text x="350" y="${100 + i * 22}" ${S}>${t}</text>`));
     return s + (foot ? `<text x="20" y="232" ${S}>${foot}</text>` : "");

@@ -5,7 +5,7 @@
   const essentiel = (pts) => `<div class="essentiel"><span>L’essentiel</span><ul>${pts.map((p) => `<li>${p}</li>`).join("")}</ul></div>`;
   const retenir = (pts, liens) => `<div class="essentiel retenir"><span>À retenir</span><ul>${pts.map((p) => `<li>${p}</li>`).join("")}</ul><p class="plusloin"><b>Pour aller plus loin :</b> ${liens}</p></div>`;
   const table = (head, rows) => `<div class="tablewrap"><table class="positions"><thead><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
-  const B = (c) => `style="fill:${c}; font:700 13px Manrope, sans-serif"`;
+  const B = (c) => `style="fill:${c}; font:700 13px Geist, sans-serif"`;
 
   /* Glossaire de secours, si la notice correspondante n’est pas encore chargée */
   const G = OEC.glossaire = OEC.glossaire || {};
@@ -37,8 +37,8 @@
     s += `<text x="60" y="${Y0 + H}" text-anchor="middle" ${B("var(--plum)")}>Joueur A</text>`;
     s += `<text x="190" y="${Y0 + H / 2 + 4}" text-anchor="end" ${S}>coopère</text><text x="190" y="${Y0 + H * 1.5 + 4}" text-anchor="end" ${S}>trahit</text>`;
     s += cell(0, 0, 3, 3, "opt") + cell(0, 1, 0, 5) + cell(1, 0, 5, 0) + cell(1, 1, 1, 1, "nash");
-    s += `<text x="${X0 + W * 1.5}" y="${Y0 + 2 * H + 22}" text-anchor="middle" style="fill:var(--gold); font:700 12px Manrope, sans-serif">Équilibre de Nash (1 et 1)</text>`;
-    s += `<text x="${X0 + W / 2}" y="${Y0 + 2 * H + 22}" text-anchor="middle" style="fill:var(--note); font:700 12px Manrope, sans-serif">Mieux pour les deux (3 et 3)</text>`;
+    s += `<text x="${X0 + W * 1.5}" y="${Y0 + 2 * H + 22}" text-anchor="middle" style="fill:var(--gold); font:700 12px Geist, sans-serif">Équilibre de Nash (1 et 1)</text>`;
+    s += `<text x="${X0 + W / 2}" y="${Y0 + 2 * H + 22}" text-anchor="middle" style="fill:var(--note); font:700 12px Geist, sans-serif">Mieux pour les deux (3 et 3)</text>`;
     return s;
   })(), "Le premier chiffre de chaque case est le gain du joueur A, le second celui du joueur B. Si B coopère, A gagne 5 en trahissant au lieu de 3. Si B trahit, A gagne 1 en trahissant au lieu de 0. Trahir est donc toujours plus avantageux pour A, et il en va de même pour B. Les deux trahissent et gagnent 1 chacun, alors qu’ils auraient gagné 3 chacun en coopérant.", "Tableau à quatre cases donnant les gains des deux joueurs selon qu’ils coopèrent ou trahissent");
 
@@ -59,8 +59,8 @@
     s += br(380, 150, 500, 240, "partage le marché", 500, 196);
     s += fin(300, 250, -2, 1);
     s += fin(500, 250, 4, 5, "var(--gold)");
-    s += `<text x="560" y="74" text-anchor="end" style="fill:var(--gold); font:700 12px Manrope, sans-serif">En raisonnant depuis la fin,</text>`;
-    s += `<text x="560" y="92" text-anchor="end" style="fill:var(--gold); font:700 12px Manrope, sans-serif">la menace ne tient pas</text>`;
+    s += `<text x="560" y="74" text-anchor="end" style="fill:var(--gold); font:700 12px Geist, sans-serif">En raisonnant depuis la fin,</text>`;
+    s += `<text x="560" y="92" text-anchor="end" style="fill:var(--gold); font:700 12px Geist, sans-serif">la menace ne tient pas</text>`;
     return s;
   })(), "Gains en points, exemple fictif. L’entreprise en place menace de déclencher une guerre des prix si un concurrent s’installe. Mais si le concurrent entre vraiment, elle gagne 5 en partageant le marché et seulement 1 en faisant la guerre. Elle n’a donc pas intérêt à exécuter sa menace. Le nouveau venu, qui le sait, entre et gagne 4 au lieu de 0.", "Arbre de décision à deux étapes, avec les gains de chaque issue");
 
@@ -77,8 +77,8 @@
     s += `<text x="606" y="276" text-anchor="end" ${M}>manche →</text>`;
     s += `<polyline points="${sans.map((v, i) => `${X(i + 1)},${Y(v)}`).join(" ")}" style="fill:none; stroke:var(--serial); stroke-width:2.5"/>`;
     s += `<polyline points="${avec.map((v, i) => `${X(i + 1)},${Y(v)}`).join(" ")}" style="fill:none; stroke:var(--gold); stroke-width:2.5"/>`;
-    s += `<text x="${X(10)}" y="${Y(12) - 10}" text-anchor="end" style="fill:var(--serial); font:700 12px Manrope, sans-serif">sans sanction possible</text>`;
-    s += `<text x="${X(10)}" y="${Y(85) - 12}" text-anchor="end" style="fill:var(--gold); font:700 12px Manrope, sans-serif">avec sanction possible</text>`;
+    s += `<text x="${X(10)}" y="${Y(12) - 10}" text-anchor="end" style="fill:var(--serial); font:700 12px Geist, sans-serif">sans sanction possible</text>`;
+    s += `<text x="${X(10)}" y="${Y(85) - 12}" text-anchor="end" style="fill:var(--gold); font:700 12px Geist, sans-serif">avec sanction possible</text>`;
     return s;
   })(), "Schéma stylisé, d’après l’allure des résultats d’Ernst Fehr et Simon Gächter (2000). Les chiffres sont arrondis et servent à montrer la tendance. Sans possibilité de sanctionner, les contributions démarrent autour de la moitié de la dotation puis s’effritent. Quand chacun peut punir à ses frais ceux qui versent peu, elles se maintiennent à un niveau élevé.", "Deux courbes sur dix manches, l’une qui baisse, l’autre qui monte");
 

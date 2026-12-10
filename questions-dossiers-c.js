@@ -3,10 +3,10 @@
 (function () {
   const { T, S, M, fig, arrow } = OEC.pfx;
   const set = (id, html) => { const q = OEC.questions.find((x) => x.id === id); if (q) q.html = html; };
-  const node = (x, y, w, h, t, sub, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/><text x="${x + w / 2}" y="${y + h / 2 - 3}" text-anchor="middle" style="fill:var(--ink); font:700 12px Manrope, sans-serif">${t}</text><text x="${x + w / 2}" y="${y + h / 2 + 15}" text-anchor="middle" ${S}>${sub}</text>`;
+  const node = (x, y, w, h, t, sub, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/><text x="${x + w / 2}" y="${y + h / 2 - 3}" text-anchor="middle" style="fill:var(--ink); font:700 12px Geist, sans-serif">${t}</text><text x="${x + w / 2}" y="${y + h / 2 + 15}" text-anchor="middle" ${S}>${sub}</text>`;
   const cards = (items, w, h, y0) => items.map(([n, d, c], i) => {
     const x = 20 + i * (w + 10);
-    let s = `<rect x="${x}" y="${y0}" width="${w}" height="${h}" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/><text x="${x + w / 2}" y="${y0 + 28}" text-anchor="middle" style="fill:${c}; font:700 13px Manrope, sans-serif">${n}</text>`;
+    let s = `<rect x="${x}" y="${y0}" width="${w}" height="${h}" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/><text x="${x + w / 2}" y="${y0 + 28}" text-anchor="middle" style="fill:${c}; font:700 13px Geist, sans-serif">${n}</text>`;
     const words = d.split(" "); let line = "", ly = y0 + 56; const max = Math.floor(w / 6.6);
     words.forEach((wd) => { if ((line + wd).length > max) { s += `<text x="${x + w / 2}" y="${ly}" text-anchor="middle" ${S}>${line.trim()}</text>`; ly += 17; line = ""; } line += wd + " "; });
     return s + `<text x="${x + w / 2}" y="${ly}" text-anchor="middle" ${S}>${line.trim()}</text>`;
@@ -27,9 +27,9 @@
     [2000, 4000, 6000].forEach((v) => { s += `<line x1="70" y1="${Y(v)}" x2="600" y2="${Y(v)}" style="stroke:var(--line); stroke-width:0.6; stroke-dasharray:3 4"/><text x="62" y="${Y(v) + 4}" text-anchor="end" ${M}>${v}</text>`; });
     [1000, 1200, 1400, 1600, 1800, 2000].forEach((a) => { s += `<text x="${X(a)}" y="258" text-anchor="middle" ${M}>${a}</text>`; });
     s += `<polyline points="${d.map(([a, v]) => `${X(a)},${Y(v).toFixed(1)}`).join(" ")}" style="fill:none; stroke:var(--gold); stroke-width:2.5"/>`;
-    s += `<text x="120" y="166" style="fill:var(--ink-soft); font:700 12px Manrope, sans-serif">Huit siècles de quasi-stagnation : le piège malthusien</text>`;
-    s += `<text x="${X(2003) - 10}" y="${Y(6516) + 4}" text-anchor="end" style="fill:var(--gold); font:700 12px Manrope, sans-serif">6 500 $ en 2003</text>`;
-    s += `<text x="${X(1820) - 8}" y="${Y(667) - 24}" text-anchor="end" style="fill:var(--gold); font:700 12px Manrope, sans-serif">670 $ en 1820</text>`;
+    s += `<text x="120" y="166" style="fill:var(--ink-soft); font:700 12px Geist, sans-serif">Huit siècles de quasi-stagnation : le piège malthusien</text>`;
+    s += `<text x="${X(2003) - 10}" y="${Y(6516) + 4}" text-anchor="end" style="fill:var(--gold); font:700 12px Geist, sans-serif">6 500 $ en 2003</text>`;
+    s += `<text x="${X(1820) - 8}" y="${Y(667) - 24}" text-anchor="end" style="fill:var(--gold); font:700 12px Geist, sans-serif">670 $ en 1820</text>`;
     return s;
   })(), "D’après Angus Maddison, en dollars internationaux de 1990, valeurs arrondies. Le revenu moyen progresse à peine pendant des siècles, puis décolle avec la révolution industrielle. Les historiens parlent de « crosse de hockey ». La forme de la courbe compte davantage que la précision des chiffres anciens, qui restent des estimations.", "Graphique du revenu par habitant mondial, de l’an 1000 à 2003");
 
@@ -41,8 +41,8 @@
     s += `<text x="88" y="48" ${M}>production par travailleur</text><text x="596" y="258" text-anchor="end" ${M}>capital par travailleur →</text>`;
     s += `<polyline points="${p(140)}" style="fill:none; stroke:var(--note); stroke-width:2.5"/><polyline points="${p(190)}" style="fill:none; stroke:var(--gold); stroke-width:2.5"/>`;
     s += arrow(480, 108, 480, 74, "var(--serial)");
-    s += `<text x="380" y="68" text-anchor="end" style="fill:var(--gold); font:700 12px Manrope, sans-serif">Après un progrès technique</text>`;
-    s += `<text x="400" y="176" style="fill:var(--note); font:700 12px Manrope, sans-serif">Technologie initiale</text>`;
+    s += `<text x="380" y="68" text-anchor="end" style="fill:var(--gold); font:700 12px Geist, sans-serif">Après un progrès technique</text>`;
+    s += `<text x="400" y="176" style="fill:var(--note); font:700 12px Geist, sans-serif">Technologie initiale</text>`;
     s += `<text x="400" y="194" ${S}>chaque machine en plus</text><text x="400" y="210" ${S}>rapporte un peu moins</text>`;
     return s;
   })(), "Accumuler du capital fait monter la production, mais de moins en moins : la courbe s’aplatit. À long terme, seul le progrès technique, qui déplace toute la courbe vers le haut, permet au revenu par habitant de continuer à croître. Les théories de la croissance endogène cherchent à expliquer d’où vient ce progrès.", "Deux courbes de production concaves, l’une au-dessus de l’autre");

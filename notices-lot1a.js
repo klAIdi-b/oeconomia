@@ -1,8 +1,8 @@
 /* Œconomia — notices longues, lot 1 (a) : demande effective, avantage comparatif */
 (function () {
-  const T = 'style="fill:var(--ink); font:600 13px Manrope, sans-serif"';
-  const S = 'style="fill:var(--ink-soft); font:500 11.5px Manrope, sans-serif"';
-  const M = 'style="fill:var(--ink-soft); font:500 11px \'JetBrains Mono\', monospace"';
+  const T = 'style="fill:var(--ink); font:600 13px Geist, sans-serif"';
+  const S = 'style="fill:var(--ink-soft); font:500 11.5px Geist, sans-serif"';
+  const M = 'style="fill:var(--ink-soft); font:500 11px \'Geist Mono\', monospace"';
   const arrow = (id) => `<defs><marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ink-soft)"/></marker></defs>`;
   const fig = (h, body, caption, label) => `<figure class="schema"><svg viewBox="0 0 640 ${h}" role="img" aria-label="${label}">${body}</svg><figcaption>${caption}</figcaption></figure>`;
   const box = (x, y, w, h, l1, l2, tone) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" style="fill:var(--${tone}-soft, var(--card)); stroke:var(--${tone})"/><text x="${x + w / 2}" y="${y + h / 2 - (l2 ? 4 : -4)}" text-anchor="middle" ${T}>${l1}</text>${l2 ? `<text x="${x + w / 2}" y="${y + h / 2 + 14}" text-anchor="middle" ${S}>${l2}</text>` : ""}`;
@@ -180,9 +180,9 @@ ${rounds}
     <text x="20" y="30" ${T}>Heures de travail nécessaires pour produire une unité (chiffres de Ricardo, 1817)</text>
     <rect x="20" y="46" width="600" height="34" rx="6" style="fill:var(--paper-2)"/>
     <text x="40" y="68" ${T}>Pays</text><text x="250" y="68" text-anchor="middle" ${T}>Drap</text><text x="390" y="68" text-anchor="middle" ${T}>Vin</text><text x="540" y="68" text-anchor="middle" ${T}>1 drap coûte…</text>
-    <text x="40" y="112" ${T}>Angleterre</text><text x="250" y="112" text-anchor="middle" ${M}>100 h</text><text x="390" y="112" text-anchor="middle" ${M}>120 h</text><text x="540" y="112" text-anchor="middle" style="fill:var(--note); font:700 12.5px 'JetBrains Mono', monospace">0,83 vin</text>
+    <text x="40" y="112" ${T}>Angleterre</text><text x="250" y="112" text-anchor="middle" ${M}>100 h</text><text x="390" y="112" text-anchor="middle" ${M}>120 h</text><text x="540" y="112" text-anchor="middle" style="fill:var(--note); font:700 12.5px 'Geist Mono', monospace">0,83 vin</text>
     <line x1="20" y1="128" x2="620" y2="128" style="stroke:var(--line)"/>
-    <text x="40" y="156" ${T}>Portugal</text><text x="250" y="156" text-anchor="middle" ${M}>90 h</text><text x="390" y="156" text-anchor="middle" ${M}>80 h</text><text x="540" y="156" text-anchor="middle" style="fill:var(--plum); font:700 12.5px 'JetBrains Mono', monospace">1,125 vin</text>
+    <text x="40" y="156" ${T}>Portugal</text><text x="250" y="156" text-anchor="middle" ${M}>90 h</text><text x="390" y="156" text-anchor="middle" ${M}>80 h</text><text x="540" y="156" text-anchor="middle" style="fill:var(--plum); font:700 12.5px 'Geist Mono', monospace">1,125 vin</text>
     <text x="20" y="196" ${S}>Le Portugal est plus productif dans les deux biens (avantage absolu),</text><text x="20" y="212" ${S}>mais un drap lui coûte plus de vin qu’à l’Angleterre.</text>
     <text x="20" y="232" ${S}>L’Angleterre a donc un avantage comparatif dans le drap, le Portugal dans le vin.</text>`,
     "Le tableau de Ricardo. La dernière colonne donne le coût d’opportunité d’un drap, mesuré en vin auquel il faut renoncer.",

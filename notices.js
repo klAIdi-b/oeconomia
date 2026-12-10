@@ -31,7 +31,7 @@ OEC.notices["institutions-inclusives"] = {
 <figure class="schema">
 <svg viewBox="0 0 640 300" role="img" aria-label="Schéma : institutions politiques, institutions économiques, incitations, prospérité, et la boucle de rétroaction du pouvoir">
   <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ink-soft)"/></marker></defs>
-  <g style="font:600 13px Manrope, sans-serif">
+  <g style="font:600 13px Geist, sans-serif">
     <rect x="10" y="40" width="140" height="74" rx="10" style="fill:var(--plum-soft); stroke:var(--plum)"/>
     <text x="80" y="70" text-anchor="middle" style="fill:var(--ink)">Institutions</text><text x="80" y="88" text-anchor="middle" style="fill:var(--ink)">politiques</text>
     <text x="80" y="104" text-anchor="middle" style="fill:var(--ink-soft); font-weight:500; font-size:11px">qui fixe les règles</text>
@@ -190,8 +190,8 @@ OEC.notices["institutions-inclusives"] = {
   };
 
   const fig = (svg, caption, label) => `<figure class="schema"><svg viewBox="0 0 640 ${svg.h}" role="img" aria-label="${label}">${svg.body}</svg><figcaption>${caption}</figcaption></figure>`;
-  const T = 'style="fill:var(--ink); font:600 13px Manrope, sans-serif"';
-  const S = 'style="fill:var(--ink-soft); font:500 11.5px Manrope, sans-serif"';
+  const T = 'style="fill:var(--ink); font:600 13px Geist, sans-serif"';
+  const S = 'style="fill:var(--ink-soft); font:500 11.5px Geist, sans-serif"';
   const arrow = (id) => `<defs><marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ink-soft)"/></marker></defs>`;
 
   /* 1. Peste noire : un même choc, deux trajectoires */
@@ -205,12 +205,12 @@ OEC.notices["institutions-inclusives"] = {
     <text x="150" y="152" text-anchor="middle" ${T}>Europe de l’Ouest</text>
     <text x="150" y="174" text-anchor="middle" ${S}>Les paysans, devenus rares,</text>
     <text x="150" y="190" text-anchor="middle" ${S}>négocient salaires et libertés</text>
-    <text x="150" y="214" text-anchor="middle" style="fill:var(--note); font:700 12.5px Manrope, sans-serif">Déclin du servage</text>
+    <text x="150" y="214" text-anchor="middle" style="fill:var(--note); font:700 12.5px Geist, sans-serif">Déclin du servage</text>
     <rect x="360" y="128" width="260" height="104" rx="10" style="fill:var(--plum-soft); stroke:var(--plum)"/>
     <text x="490" y="152" text-anchor="middle" ${T}>Europe de l’Est</text>
     <text x="490" y="174" text-anchor="middle" ${S}>Les seigneurs, plus puissants,</text>
     <text x="490" y="190" text-anchor="middle" ${S}>attachent les paysans à la terre</text>
-    <text x="490" y="214" text-anchor="middle" style="fill:var(--plum); font:700 12.5px Manrope, sans-serif">« Second servage »</text>` },
+    <text x="490" y="214" text-anchor="middle" style="fill:var(--plum); font:700 12.5px Geist, sans-serif">« Second servage »</text>` },
     "Un même moment critique, deux issues opposées, selon le rapport de forces initial entre seigneurs et paysans. Les deux trajectoires divergent pendant des siècles.",
     "Schéma : la Peste noire conduit au déclin du servage à l’Ouest et au second servage à l’Est");
 
@@ -224,13 +224,13 @@ OEC.notices["institutions-inclusives"] = {
     <line x1="472" y1="62" x2="482" y2="62" style="stroke:var(--ink-soft); stroke-width:1.5" marker-end="url(#a3)"/>
     <path d="M83,94 C83,170 557,170 557,98" style="fill:none; stroke:var(--serial); stroke-width:1.5; stroke-dasharray:5 4"/>
     <line x1="300" y1="140" x2="340" y2="160" style="stroke:var(--serial); stroke-width:2.5"/><line x1="340" y1="140" x2="300" y2="160" style="stroke:var(--serial); stroke-width:2.5"/>
-    <text x="320" y="196" text-anchor="middle" style="fill:var(--serial); font:600 12.5px Manrope, sans-serif">Hypothèse clé : pas d’effet direct de la mortalité des colons sur le revenu actuel</text>
+    <text x="320" y="196" text-anchor="middle" style="fill:var(--serial); font:600 12.5px Geist, sans-serif">Hypothèse clé : pas d’effet direct de la mortalité des colons sur le revenu actuel</text>
     <text x="320" y="216" text-anchor="middle" ${S}>C’est ce lien supposé absent que contestent Sachs (géographie) et Albouy (qualité des données).</text>` },
     "La logique de l’article de 2001. Si la seule voie qui relie la mortalité des colons au revenu actuel passe par les institutions, on peut mesurer l’effet des institutions sans être trompé par la causalité inverse.",
     "Schéma : la mortalité des colons influence l’installation, puis les institutions, puis le revenu ; l’effet direct est supposé absent");
 
   /* 3. Botswana et Sierra Leone : deux chronologies */
-  const ev = (x, y, year, txt, col) => `<circle cx="${x}" cy="${y}" r="6" style="fill:${col}; stroke:var(--card); stroke-width:2"/><text x="${x}" y="${y - 14}" text-anchor="middle" style="fill:var(--ink); font:700 12px 'JetBrains Mono', monospace">${year}</text>${txt.map((t, k) => `<text x="${x}" y="${y + 22 + k * 15}" text-anchor="middle" ${S}>${t}</text>`).join("")}`;
+  const ev = (x, y, year, txt, col) => `<circle cx="${x}" cy="${y}" r="6" style="fill:${col}; stroke:var(--card); stroke-width:2"/><text x="${x}" y="${y - 14}" text-anchor="middle" style="fill:var(--ink); font:700 12px 'Geist Mono', monospace">${year}</text>${txt.map((t, k) => `<text x="${x}" y="${y + 22 + k * 15}" text-anchor="middle" ${S}>${t}</text>`).join("")}`;
   const chrono = fig({ h: 270, body: `
     <text x="20" y="34" ${T}>Botswana</text>
     <line x1="60" y1="70" x2="600" y2="70" style="stroke:var(--note); stroke-width:3"/>

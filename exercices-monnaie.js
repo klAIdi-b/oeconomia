@@ -12,10 +12,10 @@
     let s = `<line x1="70" y1="30" x2="70" y2="230" style="stroke:var(--line); stroke-width:1.5"/><line x1="70" y1="230" x2="580" y2="230" style="stroke:var(--line); stroke-width:1.5"/>`;
     s += `<text x="78" y="40" style="fill:var(--ink-soft); font:600 16px var(--f-mono, monospace)">Inflation</text><text x="576" y="251" text-anchor="end" style="fill:var(--ink-soft); font:600 16px var(--f-mono, monospace)">Chômage</text>`;
     s += `<path d="M110,45 C170,170 260,200 560,215" style="fill:none; stroke:var(--note); stroke-width:2.5"/>`;
-    s += `<circle cx="150" cy="113" r="5" style="fill:var(--serial)"/><text x="162" y="104" style="fill:var(--serial); font:700 17px Manrope, sans-serif">A</text>`;
-    s += `<circle cx="420" cy="210" r="5" style="fill:var(--gold)"/><text x="420" y="196" text-anchor="middle" style="fill:var(--gold); font:700 17px Manrope, sans-serif">B</text>`;
-    if (longTerme) s += `<path d="M300,40 L300,228" style="fill:none; stroke:var(--plum); stroke-width:2; stroke-dasharray:6 5"/><text x="310" y="58" style="fill:var(--plum); font:700 16px Manrope, sans-serif">long terme</text>`;
-    s += `<text x="560" y="198" text-anchor="end" style="fill:var(--note); font:700 16px Manrope, sans-serif">court terme</text>`;
+    s += `<circle cx="150" cy="113" r="5" style="fill:var(--serial)"/><text x="162" y="104" style="fill:var(--serial); font:700 17px Geist, sans-serif">A</text>`;
+    s += `<circle cx="420" cy="210" r="5" style="fill:var(--gold)"/><text x="420" y="196" text-anchor="middle" style="fill:var(--gold); font:700 17px Geist, sans-serif">B</text>`;
+    if (longTerme) s += `<path d="M300,40 L300,228" style="fill:none; stroke:var(--plum); stroke-width:2; stroke-dasharray:6 5"/><text x="310" y="58" style="fill:var(--plum); font:700 16px Geist, sans-serif">long terme</text>`;
+    s += `<text x="560" y="198" text-anchor="end" style="fill:var(--note); font:700 16px Geist, sans-serif">court terme</text>`;
     return `<figure class="schema ex-fig"><svg viewBox="0 0 600 260" role="img" aria-label="Courbe de Phillips"><g>${s}</g></svg><figcaption>Courbe de Phillips (schéma) : chaque point associe un taux de chômage et un taux d’inflation.</figcaption></figure>`;
   };
 

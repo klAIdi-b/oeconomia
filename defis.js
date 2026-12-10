@@ -115,7 +115,7 @@
 .defi-opts button.ko{opacity:1; border-color:var(--serial); text-decoration:line-through}
 .defi-res{margin-top:12px; font-size:15px; line-height:1.55}
 .defi-res .btn-row{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
-@media (max-width:720px){ .defi h3{font-size:19px} .defi-opts button{width:100%} }`;
+@media (max-width:720px){ .defi h3{font-size:22px} .defi-opts button{width:100%} }`;
   document.head.appendChild(css);
 
   const ALL = Object.entries(DEFIS).flatMap(([p, list]) => list.map((d, i) => [p, i]));

@@ -82,7 +82,7 @@
   function marche(o = {}) {
     const k = 190 / 340;
     const line = (x1, y1, x2, y2, col, dash) => `<path d="M${x1},${y1} L${x2},${y2}" style="fill:none; stroke:${col}; stroke-width:2.5${dash ? "; stroke-dasharray:7 5" : ""}"/>`;
-    const lab = (x, y, t, col, anchor = "start") => `<text x="${x}" y="${y}" text-anchor="${anchor}" style="fill:${col}; font:700 17px Manrope, sans-serif">${t}</text>`;
+    const lab = (x, y, t, col, anchor = "start") => `<text x="${x}" y="${y}" text-anchor="${anchor}" style="fill:${col}; font:700 17px Geist, sans-serif">${t}</text>`;
     let s = `<line x1="70" y1="30" x2="70" y2="250" style="stroke:var(--line); stroke-width:1.5"/><line x1="70" y1="250" x2="580" y2="250" style="stroke:var(--line); stroke-width:1.5"/>`;
     s += `<text x="78" y="40" style="fill:var(--ink-soft); font:600 16px var(--f-mono, monospace)">Prix</text><text x="576" y="270" text-anchor="end" style="fill:var(--ink-soft); font:600 16px var(--f-mono, monospace)">Quantité</text>`;
     s += line(130, 50, 470, 240, "var(--note)") + lab(478, 244, "D", "var(--note)");
@@ -113,7 +113,7 @@
      Tous les textes sont en 16 px : une fois le schéma placé dans un document, aucun n’est sous 11 points. */
   const COUL = { d: "var(--note)", o: "var(--gold)", r: "var(--serial)", p: "var(--plum)", n: "var(--ink)", g: "var(--ink-soft)" };
   const coul = (c) => COUL[c] || c || COUL.n;
-  const gtxt = (x, y, t, c, anc = "start", mono) => `<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}" text-anchor="${anc}" style="fill:${coul(c)}; font:${mono ? "600 16px var(--f-mono, monospace)" : "700 16px Manrope, sans-serif"}">${t}</text>`;
+  const gtxt = (x, y, t, c, anc = "start", mono) => `<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}" text-anchor="${anc}" style="fill:${coul(c)}; font:${mono ? "600 16px var(--f-mono, monospace)" : "700 16px Geist, sans-serif"}">${t}</text>`;
   function graphe(o) {
     const W = 600, H = o.h || (o.gx && o.xlab ? 312 : 300), L = o.left || 66, R = o.right || 30, T = 34, B = o.bottom || (o.gx && o.xlab ? 60 : 48);   /* une ligne de plus sous l’axe quand il porte des graduations et un titre */
     const x0 = o.xmin || 0, x1 = o.xmax, y0 = o.ymin || 0, y1 = o.ymax;

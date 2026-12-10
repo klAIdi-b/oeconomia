@@ -1,8 +1,8 @@
 /* Œconomia, notices longues, lot 11 (a) : dilemme du prisonnier, jeux répétés et coopération, coordination et point focal */
 (function () {
-  const T = 'style="fill:var(--ink); font:600 13px Manrope, sans-serif"';
-  const S = 'style="fill:var(--ink-soft); font:500 11.5px Manrope, sans-serif"';
-  const B = (c) => `style="fill:${c}; font:700 12px Manrope, sans-serif"`;
+  const T = 'style="fill:var(--ink); font:600 13px Geist, sans-serif"';
+  const S = 'style="fill:var(--ink-soft); font:500 11.5px Geist, sans-serif"';
+  const B = (c) => `style="fill:${c}; font:700 12px Geist, sans-serif"`;
   const fig = (h, body, caption, label) => `<figure class="schema"><svg viewBox="0 0 640 ${h}" role="img" aria-label="${label}">${body}</svg><figcaption>${caption}</figcaption></figure>`;
 
   /* matrice de gains 2 × 2 ; eq = cases [ligne, colonne] à encadrer */
@@ -16,9 +16,9 @@
     [0, 1].forEach((i) => [0, 1].forEach((j) => {
       const x = x0 + w * j, y = y0 + h * i, on = eq.some((c) => c[0] === i && c[1] === j), g = gains[i][j];
       s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" style="fill:${on ? "var(--gold)" : "var(--card)"}; fill-opacity:${on ? 0.22 : 1}; stroke:${on ? "var(--gold)" : "var(--line)"}; stroke-width:${on ? 3 : 1.5}"/>`;
-      s += `<text x="${x + w / 2 - 34}" y="${y + h / 2 + 5}" text-anchor="middle" style="fill:var(--note); font:700 14px Manrope, sans-serif">${g[0]}</text>`;
+      s += `<text x="${x + w / 2 - 34}" y="${y + h / 2 + 5}" text-anchor="middle" style="fill:var(--note); font:700 14px Geist, sans-serif">${g[0]}</text>`;
       s += `<text x="${x + w / 2}" y="${y + h / 2 + 5}" text-anchor="middle" ${S}>|</text>`;
-      s += `<text x="${x + w / 2 + 34}" y="${y + h / 2 + 5}" text-anchor="middle" style="fill:var(--plum); font:700 14px Manrope, sans-serif">${g[1]}</text>`;
+      s += `<text x="${x + w / 2 + 34}" y="${y + h / 2 + 5}" text-anchor="middle" style="fill:var(--plum); font:700 14px Geist, sans-serif">${g[1]}</text>`;
     }));
     s += `<text x="320" y="270" text-anchor="middle" ${S}>${note}</text>`;
     return s;

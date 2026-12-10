@@ -3,9 +3,9 @@
 (function () {
   const { T, S, M, fig, arrow } = OEC.pfx;
   const set = (id, html) => { const q = OEC.questions.find((x) => x.id === id); if (q) q.html = html; };
-  const node = (x, y, w, h, t, sub, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/><text x="${x + w / 2}" y="${y + h / 2 - 3}" text-anchor="middle" style="fill:var(--ink); font:700 12px Manrope, sans-serif">${t}</text><text x="${x + w / 2}" y="${y + h / 2 + 15}" text-anchor="middle" ${S}>${sub}</text>`;
+  const node = (x, y, w, h, t, sub, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/><text x="${x + w / 2}" y="${y + h / 2 - 3}" text-anchor="middle" style="fill:var(--ink); font:700 12px Geist, sans-serif">${t}</text><text x="${x + w / 2}" y="${y + h / 2 + 15}" text-anchor="middle" ${S}>${sub}</text>`;
   /* Boîte à trois lignes : titre en gras, puis deux lignes plus petites */
-  const box3 = (x, y, w, h, [a, b, c], col) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" style="fill:var(--card); stroke:${col}; stroke-width:2"/><text x="${x + w / 2}" y="${y + 24}" text-anchor="middle" style="fill:${col}; font:700 12px Manrope, sans-serif">${a}</text><text x="${x + w / 2}" y="${y + 44}" text-anchor="middle" style="fill:var(--ink-soft); font:11px Manrope, sans-serif">${b}</text><text x="${x + w / 2}" y="${y + 60}" text-anchor="middle" style="fill:var(--ink-soft); font:11px Manrope, sans-serif">${c}</text>`;
+  const box3 = (x, y, w, h, [a, b, c], col) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" style="fill:var(--card); stroke:${col}; stroke-width:2"/><text x="${x + w / 2}" y="${y + 24}" text-anchor="middle" style="fill:${col}; font:700 12px Geist, sans-serif">${a}</text><text x="${x + w / 2}" y="${y + 44}" text-anchor="middle" style="fill:var(--ink-soft); font:11px Geist, sans-serif">${b}</text><text x="${x + w / 2}" y="${y + 60}" text-anchor="middle" style="fill:var(--ink-soft); font:11px Geist, sans-serif">${c}</text>`;
   const table = (rows) => `<div class="tablewrap"><table class="positions"><thead><tr><th>Courant</th><th>Réponse</th><th>Auteurs</th></tr></thead><tbody>${rows.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</tbody></table></div>`;
   const suisse = (titre, html) => `<div class="suisse"><span>Le cas suisse</span><h4>${titre}</h4>${html}</div>`;
   const essentiel = (pts) => `<div class="essentiel"><span>L’essentiel</span><ul>${pts.map((p) => `<li>${p}</li>`).join("")}</ul></div>`;
@@ -22,8 +22,8 @@
     s += `<text x="78" y="48" ${M}>utilité de la dernière unité</text><text x="608" y="252" text-anchor="end" ${M}>quantité disponible →</text>`;
     s += `<polyline points="${pts.join(" ")}" style="fill:none; stroke:var(--note); stroke-width:2.5"/>`;
     s += `<circle cx="110" cy="${u(110).toFixed(1)}" r="6" style="fill:var(--gold)"/><circle cx="520" cy="${u(520).toFixed(1)}" r="6" style="fill:var(--plum)"/>`;
-    s += `<text x="124" y="98" style="fill:var(--gold); font:700 12px Manrope, sans-serif">Diamant : rare, la dernière pierre reste très désirée</text>`;
-    s += `<text x="515" y="172" text-anchor="end" style="fill:var(--plum); font:700 12px Manrope, sans-serif">Eau : abondante, le dernier litre compte peu</text>`;
+    s += `<text x="124" y="98" style="fill:var(--gold); font:700 12px Geist, sans-serif">Diamant : rare, la dernière pierre reste très désirée</text>`;
+    s += `<text x="515" y="172" text-anchor="end" style="fill:var(--plum); font:700 12px Geist, sans-serif">Eau : abondante, le dernier litre compte peu</text>`;
     return s;
   })(), "Chaque unité supplémentaire d’un bien satisfait un besoin un peu moins pressant que la précédente. L’eau est si abondante que son dernier litre a une utilité presque nulle, même si l’eau dans son ensemble est vitale. Le prix dépend de l’utilité de la dernière unité, donc de la rareté.", "Courbe d’utilité marginale décroissante avec les points eau et diamant");
 
@@ -32,9 +32,9 @@
     s += `<line x1="100" y1="44" x2="100" y2="232" style="stroke:var(--line); stroke-width:1.5"/><line x1="100" y1="232" x2="580" y2="232" style="stroke:var(--line); stroke-width:1.5"/>`;
     s += `<text x="108" y="48" ${M}>prix</text><text x="500" y="250" text-anchor="end" ${M}>quantité →</text>`;
     s += `<path d="M120,60 L520,220" style="fill:none; stroke:var(--note); stroke-width:2.5"/><path d="M120,220 L520,60" style="fill:none; stroke:var(--gold); stroke-width:2.5"/>`;
-    s += `<text x="528" y="224" style="fill:var(--note); font:700 12px Manrope, sans-serif">Demande</text><text x="528" y="64" style="fill:var(--gold); font:700 12px Manrope, sans-serif">Offre</text>`;
+    s += `<text x="528" y="224" style="fill:var(--note); font:700 12px Geist, sans-serif">Demande</text><text x="528" y="64" style="fill:var(--gold); font:700 12px Geist, sans-serif">Offre</text>`;
     s += `<text x="528" y="80" ${S}>(coût)</text><text x="528" y="240" ${S}>(utilité)</text>`;
-    s += `<circle cx="320" cy="140" r="6" style="fill:var(--serial)"/><text x="320" y="182" text-anchor="middle" style="fill:var(--serial); font:700 12px Manrope, sans-serif">Prix d’équilibre</text>`;
+    s += `<circle cx="320" cy="140" r="6" style="fill:var(--serial)"/><text x="320" y="182" text-anchor="middle" style="fill:var(--serial); font:700 12px Geist, sans-serif">Prix d’équilibre</text>`;
     return s;
   })(), "Demander si c’est l’utilité ou le coût qui fixe la valeur revient, selon Marshall (1890), à demander laquelle des deux lames d’une paire de ciseaux coupe le papier. À court terme, la demande pèse davantage ; à long terme, quand la production a le temps de s’adapter, le coût de production l’emporte.", "Courbes d’offre et de demande qui se croisent");
 
@@ -181,7 +181,7 @@ ${retenir([
     s += node(340, 164, 280, 62, "La déflation", "le poids réel des dettes augmente", "var(--plum)");
     s += node(20, 164, 280, 62, "Faillites en chaîne", "les banques prêtent moins", "var(--note)");
     s += arrow(302, 81, 338, 81) + arrow(480, 114, 480, 162) + arrow(338, 195, 302, 195) + arrow(160, 162, 160, 114);
-    s += `<text x="320" y="142" text-anchor="middle" style="fill:var(--ink-soft); font:italic 600 12px Manrope, sans-serif">cercle vicieux</text>`;
+    s += `<text x="320" y="142" text-anchor="middle" style="fill:var(--ink-soft); font:italic 600 12px Geist, sans-serif">cercle vicieux</text>`;
     s += `<text x="20" y="256" ${S}>« Plus les débiteurs remboursent, plus ils doivent » : en essayant chacun de se désendetter,</text>`;
     s += `<text x="20" y="274" ${S}>ils font baisser les prix et rendent la dette de tous plus lourde.</text>`;
     return s;

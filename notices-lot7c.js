@@ -1,14 +1,14 @@
 /* Œconomia — notices longues, lot 7 (c) : équilibre général, valeur d'usage */
 (function () {
-  const T = 'style="fill:var(--ink); font:600 13px Manrope, sans-serif"';
-  const S = 'style="fill:var(--ink-soft); font:500 11.5px Manrope, sans-serif"';
-  const M = 'style="fill:var(--ink-soft); font:500 11px \'JetBrains Mono\', monospace"';
+  const T = 'style="fill:var(--ink); font:600 13px Geist, sans-serif"';
+  const S = 'style="fill:var(--ink-soft); font:500 11.5px Geist, sans-serif"';
+  const M = 'style="fill:var(--ink-soft); font:500 11px \'Geist Mono\', monospace"';
   const fig = (h, body, caption, label) => `<figure class="schema"><svg viewBox="0 0 640 ${h}" role="img" aria-label="${label}">${body}</svg><figcaption>${caption}</figcaption></figure>`;
   const arrow = (x1, y1, x2, y2, col = "var(--ink-soft)") => {
     const a = Math.atan2(y2 - y1, x2 - x1), h = 8;
     return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:${col}; stroke-width:1.8"/><polygon points="${x2},${y2} ${x2 - h * Math.cos(a - 0.4)},${y2 - h * Math.sin(a - 0.4)} ${x2 - h * Math.cos(a + 0.4)},${y2 - h * Math.sin(a + 0.4)}" style="fill:${col}"/>`;
   };
-  const node = (x, y, w, t, c) => `<rect x="${x - w / 2}" y="${y - 18}" width="${w}" height="36" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/><text x="${x}" y="${y + 4}" text-anchor="middle" style="fill:var(--ink); font:600 12px Manrope, sans-serif">${t}</text>`;
+  const node = (x, y, w, t, c) => `<rect x="${x - w / 2}" y="${y - 18}" width="${w}" height="36" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/><text x="${x}" y="${y + 4}" text-anchor="middle" style="fill:var(--ink); font:600 12px Geist, sans-serif">${t}</text>`;
 
   /* =====================================================================
      39. ÉQUILIBRE GÉNÉRAL
@@ -29,7 +29,7 @@
     const pts = [2, 7.4, 3.9, 6.1, 4.4, 5.6, 4.7, 5.2, 5];
     let s = `<text x="20" y="24" ${T}>Le tâtonnement de Walras : le prix s’ajuste à l’excès de demande</text>`;
     [0, 2, 4, 6].forEach((v) => (s += `<line x1="${L}" y1="${Y(v)}" x2="${R}" y2="${Y(v)}" style="stroke:var(--line)"/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end" ${M}>${v}</text>`));
-    s += `<line x1="${L}" y1="${Y(5)}" x2="${R}" y2="${Y(5)}" style="stroke:var(--gold); stroke-dasharray:5 4"/><text x="${R}" y="${Y(5) - 6}" text-anchor="end" style="fill:var(--gold); font:600 11.5px Manrope, sans-serif">prix d’équilibre</text>`;
+    s += `<line x1="${L}" y1="${Y(5)}" x2="${R}" y2="${Y(5)}" style="stroke:var(--gold); stroke-dasharray:5 4"/><text x="${R}" y="${Y(5) - 6}" text-anchor="end" style="fill:var(--gold); font:600 11.5px Geist, sans-serif">prix d’équilibre</text>`;
     s += `<polyline points="${pts.map((p, t) => `${X(t)},${Y(p)}`).join(" ")}" style="fill:none; stroke:var(--note); stroke-width:2.4"/>`;
     pts.forEach((p, t) => (s += `<circle cx="${X(t)}" cy="${Y(p)}" r="4" style="fill:var(--note)"/>`));
     for (let t = 0; t <= 8; t++) s += `<text x="${X(t)}" y="${B + 18}" text-anchor="middle" ${M}>${t}</text>`;
@@ -182,13 +182,13 @@ ${reseau}
     s += `<text x="${L - 8}" y="${Top - 4}" text-anchor="end" ${M}>utilité</text><text x="${L - 8}" y="${Top + 8}" text-anchor="end" ${M}>marginale</text>`;
     s += `<text x="${R}" y="${B + 20}" text-anchor="end" ${M}>quantité disponible</text>`;
     s += `<path d="M ${L + 10} ${Top + 4} C ${L + 80} ${B - 40}, ${L + 200} ${B - 18}, ${R - 20} ${B - 12}" style="fill:none; stroke:var(--note); stroke-width:2.6"/>`;
-    s += `<text x="${L + 150}" y="${Top + 30}" style="fill:var(--note); font:700 12px Manrope, sans-serif">eau</text>`;
+    s += `<text x="${L + 150}" y="${Top + 30}" style="fill:var(--note); font:700 12px Geist, sans-serif">eau</text>`;
     s += `<path d="M ${L + 10} ${Top + 30} C ${L + 30} ${Top + 60}, ${L + 50} ${Top + 85}, ${L + 90} ${Top + 110}" style="fill:none; stroke:var(--gold); stroke-width:2.6"/>`;
-    s += `<text x="${L + 40}" y="${Top + 120}" style="fill:var(--gold); font:700 12px Manrope, sans-serif">diamants</text>`;
+    s += `<text x="${L + 40}" y="${Top + 120}" style="fill:var(--gold); font:700 12px Geist, sans-serif">diamants</text>`;
     s += `<line x1="${L + 60}" y1="${Top + 70}" x2="${L + 60}" y2="${B}" style="stroke:var(--gold); stroke-dasharray:3 3"/><circle cx="${L + 60}" cy="${Top + 72}" r="5" style="fill:var(--gold)"/>`;
     s += `<line x1="${R - 60}" y1="${B - 13}" x2="${R - 60}" y2="${B}" style="stroke:var(--note); stroke-dasharray:3 3"/><circle cx="${R - 60}" cy="${B - 13}" r="5" style="fill:var(--note)"/>`;
-    s += `<text x="${L + 70}" y="${Top + 60}" style="fill:var(--ink); font:600 11.5px Manrope, sans-serif">peu de diamants : la dernière unité vaut beaucoup</text>`;
-    s += `<text x="${R - 20}" y="${B - 50}" text-anchor="end" style="fill:var(--ink); font:600 11.5px Manrope, sans-serif">beaucoup d’eau : le dernier litre vaut presque rien</text>`;
+    s += `<text x="${L + 70}" y="${Top + 60}" style="fill:var(--ink); font:600 11.5px Geist, sans-serif">peu de diamants : la dernière unité vaut beaucoup</text>`;
+    s += `<text x="${R - 20}" y="${B - 50}" text-anchor="end" style="fill:var(--ink); font:600 11.5px Geist, sans-serif">beaucoup d’eau : le dernier litre vaut presque rien</text>`;
     s += `<text x="20" y="292" ${S}>L’utilité totale de l’eau est immense (l’aire sous la courbe) ; son prix reflète la valeur du dernier litre.</text>`;
     s += `<text x="20" y="308" ${S}>Le diamant, rare, est payé selon l’utilité élevée de chaque unité supplémentaire.</text>`;
     return s;
@@ -202,7 +202,7 @@ ${reseau}
     ev.forEach(([n, d, t, up], i) => {
       const x = L + 30 + i * ((R - L - 60) / 5), yy = up ? y + 40 : y - 40;
       s += `<circle cx="${x}" cy="${y}" r="6" style="fill:var(--plum)"/><line x1="${x}" y1="${y}" x2="${x}" y2="${up ? yy - 14 : yy + 4}" style="stroke:var(--line)"/>`;
-      s += `<text x="${x}" y="${up ? yy : yy - 32}" text-anchor="middle" style="fill:var(--ink); font:700 11.5px Manrope, sans-serif">${n}</text>`;
+      s += `<text x="${x}" y="${up ? yy : yy - 32}" text-anchor="middle" style="fill:var(--ink); font:700 11.5px Geist, sans-serif">${n}</text>`;
       s += `<text x="${x}" y="${up ? yy + 15 : yy - 17}" text-anchor="middle" ${M}>${d}</text>`;
       s += `<text x="${x}" y="${up ? yy + 30 : yy - 2}" text-anchor="middle" ${S}>${t}</text>`;
     });

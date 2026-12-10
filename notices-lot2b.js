@@ -1,8 +1,8 @@
 /* Œconomia — notices longues, lot 2 (b) : externalités, courbe de Phillips */
 (function () {
-  const T = 'style="fill:var(--ink); font:600 13px Manrope, sans-serif"';
-  const S = 'style="fill:var(--ink-soft); font:500 11.5px Manrope, sans-serif"';
-  const M = 'style="fill:var(--ink-soft); font:500 11px \'JetBrains Mono\', monospace"';
+  const T = 'style="fill:var(--ink); font:600 13px Geist, sans-serif"';
+  const S = 'style="fill:var(--ink-soft); font:500 11.5px Geist, sans-serif"';
+  const M = 'style="fill:var(--ink-soft); font:500 11px \'Geist Mono\', monospace"';
   const fig = (h, body, caption, label) => `<figure class="schema"><svg viewBox="0 0 640 ${h}" role="img" aria-label="${label}">${body}</svg><figcaption>${caption}</figcaption></figure>`;
 
   /* =====================================================================
@@ -17,9 +17,9 @@
     s += `<line x1="${sx(0)}" y1="${sy(dem(0))}" x2="${sx(100)}" y2="${sy(dem(100))}" style="stroke:var(--note); stroke-width:2.5"/>`;
     s += `<line x1="${sx(0)}" y1="${sy(priv(0))}" x2="${sx(100)}" y2="${sy(priv(100))}" style="stroke:var(--plum); stroke-width:2.5"/>`;
     s += `<line x1="${sx(0)}" y1="${sy(soc(0))}" x2="${sx(100)}" y2="${sy(soc(100))}" style="stroke:var(--serial); stroke-width:2.5; stroke-dasharray:7 5"/>`;
-    s += `<text x="${sx(98)}" y="${sy(dem(98)) - 8}" text-anchor="end" style="fill:var(--note); font:600 12px Manrope, sans-serif">Demande</text>`;
-    s += `<text x="${sx(100)}" y="${sy(priv(100)) + 18}" text-anchor="end" style="fill:var(--plum); font:600 12px Manrope, sans-serif">Coût privé</text>`;
-    s += `<text x="${sx(88)}" y="${sy(soc(88)) - 10}" text-anchor="end" style="fill:var(--serial); font:600 12px Manrope, sans-serif">Coût social = privé + pollution</text>`;
+    s += `<text x="${sx(98)}" y="${sy(dem(98)) - 8}" text-anchor="end" style="fill:var(--note); font:600 12px Geist, sans-serif">Demande</text>`;
+    s += `<text x="${sx(100)}" y="${sy(priv(100)) + 18}" text-anchor="end" style="fill:var(--plum); font:600 12px Geist, sans-serif">Coût privé</text>`;
+    s += `<text x="${sx(88)}" y="${sy(soc(88)) - 10}" text-anchor="end" style="fill:var(--serial); font:600 12px Geist, sans-serif">Coût social = privé + pollution</text>`;
     [[qp, dem(qp), "Q marché"], [qs, dem(qs), "Q optimal"]].forEach(([q, p, l]) => { s += `<line x1="${sx(q)}" y1="${sy(p)}" x2="${sx(q)}" y2="${Y0}" style="stroke:var(--ink-soft); stroke-dasharray:3 3"/><circle cx="${sx(q)}" cy="${sy(p)}" r="5" style="fill:var(--ink)"/><text x="${sx(q)}" y="${Y0 + 18}" text-anchor="middle" ${M}>${l}</text>`; });
     s += `<text x="${X0}" y="20" ${T}>Une externalité négative : le marché produit trop</text>`;
     s += `<text x="${X1}" y="${Y0 + 40}" text-anchor="end" ${S}>Le triangle rouge est la perte pour la société ; une taxe égale au dommage ramène la quantité à l’optimum.</text>`;

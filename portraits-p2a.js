@@ -4,7 +4,7 @@
   const LABELS = { cas: "Épisodes marquants", objections: "Critiques et adversaires", ecoles: "Héritiers et postérité" };
   const cards = (items, w, h, y0) => items.map(([n, d, c], i) => {
     const x = 20 + i * (w + 10);
-    let s = `<rect x="${x}" y="${y0}" width="${w}" height="${h}" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/><text x="${x + w / 2}" y="${y0 + 28}" text-anchor="middle" style="fill:${c}; font:700 13px Manrope, sans-serif">${n}</text>`;
+    let s = `<rect x="${x}" y="${y0}" width="${w}" height="${h}" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/><text x="${x + w / 2}" y="${y0 + 28}" text-anchor="middle" style="fill:${c}; font:700 13px Geist, sans-serif">${n}</text>`;
     const words = d.split(" "); let line = "", ly = y0 + 56; const max = Math.floor(w / 6.6);
     words.forEach((wd) => { if ((line + wd).length > max) { s += `<text x="${x + w / 2}" y="${ly}" text-anchor="middle" ${S}>${line.trim()}</text>`; ly += 17; line = ""; } line += wd + " "; });
     return s + `<text x="${x + w / 2}" y="${ly}" text-anchor="middle" ${S}>${line.trim()}</text>`;
@@ -26,9 +26,9 @@
     const curve = (shift, c, op) => { let d = ""; for (let u = 3; u <= 9.001; u += 0.1) d += `${u === 3 ? "M" : "L"} ${X(u)} ${Y(shift + 6 / (u - 1.5) - 1)} `; return `<path d="${d}" style="fill:none; stroke:${c}; stroke-width:2.4; opacity:${op}"/>`; };
     s += curve(0, "var(--note)", 1) + curve(3, "var(--serial)", 1);
     s += `<line x1="${X(6)}" y1="${Top}" x2="${X(6)}" y2="${B}" style="stroke:var(--gold); stroke-width:3"/>`;
-    s += `<text x="${X(6) + 8}" y="${Top + 12}" style="fill:var(--gold); font:700 12px Manrope, sans-serif">long terme : verticale</text><text x="${X(6) + 8}" y="${Top + 28}" ${S}>au taux de chômage naturel</text>`;
-    s += `<text x="${X(8.6)}" y="${Y(1.3) + 18}" text-anchor="end" style="fill:var(--note); font:600 11.5px Manrope, sans-serif">inflation anticipée : 2 %</text>`;
-    s += `<text x="${X(8.6)}" y="${Y(4.3) - 8}" text-anchor="end" style="fill:var(--serial); font:600 11.5px Manrope, sans-serif">inflation anticipée : 5 %</text>`;
+    s += `<text x="${X(6) + 8}" y="${Top + 12}" style="fill:var(--gold); font:700 12px Geist, sans-serif">long terme : verticale</text><text x="${X(6) + 8}" y="${Top + 28}" ${S}>au taux de chômage naturel</text>`;
+    s += `<text x="${X(8.6)}" y="${Y(1.3) + 18}" text-anchor="end" style="fill:var(--note); font:600 11.5px Geist, sans-serif">inflation anticipée : 2 %</text>`;
+    s += `<text x="${X(8.6)}" y="${Y(4.3) - 8}" text-anchor="end" style="fill:var(--serial); font:600 11.5px Geist, sans-serif">inflation anticipée : 5 %</text>`;
     s += `<text x="20" y="286" ${S}>Sous le taux naturel, le gain ne dure pas : les anticipations s’ajustent.</text>`;
     return s;
   })(), "Le cœur du discours présidentiel de 1967 à l’American Economic Association. Chaque courbe de court terme correspond à une inflation anticipée donnée. À long terme, quand les anticipations rattrapent la réalité, il n’y a plus d’arbitrage entre inflation et chômage. La stagflation des années 1970 lui a donné raison.", "Deux courbes de Phillips décalées et une verticale de long terme");
@@ -40,7 +40,7 @@
     data.forEach(([y, v], i) => {
       const x = L + i * 100, h = v * sc;
       s += `<rect x="${x}" y="${B - h}" width="${w}" height="${h}" rx="4" style="fill:${i > 2 ? "var(--serial)" : "var(--note)"}"/>`;
-      s += `<text x="${x + w / 2}" y="${B - h - 6}" text-anchor="middle" style="fill:var(--ink); font:700 12px 'JetBrains Mono', monospace">${v}</text>`;
+      s += `<text x="${x + w / 2}" y="${B - h - 6}" text-anchor="middle" style="fill:var(--ink); font:700 12px 'Geist Mono', monospace">${v}</text>`;
       s += `<text x="${x + w / 2}" y="${B + 18}" text-anchor="middle" ${M}>${y}</text>`;
     });
     s += `<text x="20" y="244" ${S}>Baisse d’environ un tiers en quatre ans, pendant que des milliers de banques font faillite.</text>`;
@@ -227,7 +227,7 @@ ${vieFriedman}
     data.forEach(([y, v], i) => {
       const x = L + i * 88, h = v * sc;
       s += `<rect x="${x}" y="${B - h}" width="${w}" height="${h}" rx="4" style="fill:${i === 3 ? "var(--serial)" : i === 5 ? "var(--gold)" : "var(--note)"}"/>`;
-      s += `<text x="${x + w / 2}" y="${B - h - 6}" text-anchor="middle" style="fill:var(--ink); font:700 12px 'JetBrains Mono', monospace">${v}</text>`;
+      s += `<text x="${x + w / 2}" y="${B - h - 6}" text-anchor="middle" style="fill:var(--ink); font:700 12px 'Geist Mono', monospace">${v}</text>`;
       s += `<text x="${x + w / 2}" y="${B + 18}" text-anchor="middle" ${M}>${y}</text>`;
     });
     s += `<text x="20" y="244" ${S}>La montre à quartz détruit les deux tiers des emplois ; la Swatch (1983) et le luxe reconstruisent l’industrie.</text>`;

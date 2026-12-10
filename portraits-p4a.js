@@ -2,10 +2,10 @@
 (function () {
   const { T, S, M, fig, arrow, lifeline } = OEC.pfx;
   const LABELS = { cas: "Épisodes marquants", objections: "Critiques et adversaires", ecoles: "Héritiers et postérité" };
-  const card = (x, y, w, h, t, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/><text x="${x + w / 2}" y="${y + h / 2 + 5}" text-anchor="middle" style="fill:var(--ink); font:700 12.5px Manrope, sans-serif">${t}</text>`;
+  const card = (x, y, w, h, t, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/><text x="${x + w / 2}" y="${y + h / 2 + 5}" text-anchor="middle" style="fill:var(--ink); font:700 12.5px Geist, sans-serif">${t}</text>`;
   const cards = (items, w, h, y0) => items.map(([n, d, c], i) => {
     const x = 20 + i * (w + 10);
-    let s = `<rect x="${x}" y="${y0}" width="${w}" height="${h}" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/><text x="${x + w / 2}" y="${y0 + 28}" text-anchor="middle" style="fill:${c}; font:700 13px Manrope, sans-serif">${n}</text>`;
+    let s = `<rect x="${x}" y="${y0}" width="${w}" height="${h}" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/><text x="${x + w / 2}" y="${y0 + 28}" text-anchor="middle" style="fill:${c}; font:700 13px Geist, sans-serif">${n}</text>`;
     const words = d.split(" "); let line = "", ly = y0 + 56; const max = Math.floor(w / 6.6);
     words.forEach((wd) => { if ((line + wd).length > max) { s += `<text x="${x + w / 2}" y="${ly}" text-anchor="middle" ${S}>${line.trim()}</text>`; ly += 17; line = ""; } line += wd + " "; });
     return s + `<text x="${x + w / 2}" y="${ly}" text-anchor="middle" ${S}>${line.trim()}</text>`;
@@ -21,16 +21,16 @@
 
   const deuxArts = fig(290, (() => {
     let s = `<text x="20" y="24" ${T}>Deux manières d’acquérir selon Aristote (Politique, livre I)</text>`;
-    s += `<text x="165" y="58" text-anchor="middle" style="fill:var(--note); font:700 13px Manrope, sans-serif">L’économie (oikonomia)</text>`;
+    s += `<text x="165" y="58" text-anchor="middle" style="fill:var(--note); font:700 13px Geist, sans-serif">L’économie (oikonomia)</text>`;
     s += card(20, 76, 80, 44, "Bien", "var(--note)") + card(125, 76, 80, 44, "Monnaie", "var(--gold)") + card(230, 76, 80, 44, "Bien", "var(--note)");
     s += arrow(102, 98, 123, 98) + arrow(207, 98, 228, 98);
     s += `<text x="165" y="146" text-anchor="middle" ${S}>Gérer la maisonnée : acquérir ce dont</text><text x="165" y="162" text-anchor="middle" ${S}>on a besoin pour bien vivre. Limitée.</text>`;
-    s += `<text x="480" y="58" text-anchor="middle" style="fill:var(--serial); font:700 13px Manrope, sans-serif">La chrématistique</text>`;
+    s += `<text x="480" y="58" text-anchor="middle" style="fill:var(--serial); font:700 13px Geist, sans-serif">La chrématistique</text>`;
     s += card(335, 76, 80, 44, "Monnaie", "var(--gold)") + card(440, 76, 80, 44, "Bien", "var(--note)") + card(545, 76, 80, 44, "Plus", "var(--serial)");
     s += arrow(417, 98, 438, 98) + arrow(522, 98, 543, 98);
     s += `<text x="480" y="146" text-anchor="middle" ${S}>Accumuler la monnaie pour elle-même :</text><text x="480" y="162" text-anchor="middle" ${S}>un désir sans limite, jugé contre nature.</text>`;
     s += `<rect x="20" y="192" width="600" height="72" rx="8" style="fill:var(--paper-2); stroke:var(--line)"/>`;
-    s += `<text x="320" y="218" text-anchor="middle" style="fill:var(--ink); font:700 12.5px Manrope, sans-serif">Le cas extrême : le prêt à intérêt</text>`;
+    s += `<text x="320" y="218" text-anchor="middle" style="fill:var(--ink); font:700 12.5px Geist, sans-serif">Le cas extrême : le prêt à intérêt</text>`;
     s += `<text x="320" y="238" text-anchor="middle" ${S}>La monnaie y « engendre » de la monnaie, alors qu’elle n’a été inventée que pour l’échange.</text>`;
     s += `<text x="320" y="254" text-anchor="middle" ${S}>Le mot grec tokos désigne à la fois l’intérêt et la progéniture.</text>`;
     return s;
@@ -217,7 +217,7 @@ ${deuxArts}
     s += `<line x1="${L}" y1="${B}" x2="${R}" y2="${B}" style="stroke:var(--ink-soft)"/><line x1="${L}" y1="50" x2="${L}" y2="${B}" style="stroke:var(--ink-soft)"/>`;
     s += `<text x="${L + 6}" y="58" ${M}>puissance et cohésion</text>`;
     s += `<path d="${d}" style="fill:none; stroke:var(--plum); stroke-width:2.8"/>`;
-    [[1.2, "conquête", "‘asabiyya forte"], [4, "apogée", "luxe et villes"], [8, "déclin", "impôts, mercenaires"]].forEach(([t, a, b]) => (s += `<text x="${X(t)}" y="${B + 20}" text-anchor="middle" style="fill:var(--ink); font:700 11.5px Manrope, sans-serif">${a}</text><text x="${X(t)}" y="${B + 36}" text-anchor="middle" ${S}>${b}</text>`));
+    [[1.2, "conquête", "‘asabiyya forte"], [4, "apogée", "luxe et villes"], [8, "déclin", "impôts, mercenaires"]].forEach(([t, a, b]) => (s += `<text x="${X(t)}" y="${B + 20}" text-anchor="middle" style="fill:var(--ink); font:700 11.5px Geist, sans-serif">${a}</text><text x="${X(t)}" y="${B + 36}" text-anchor="middle" ${S}>${b}</text>`));
     s += `<text x="${X(9.9)}" y="${Y(2) - 14}" text-anchor="end" ${S}>un nouveau groupe soudé</text><text x="${X(9.9)}" y="${Y(2) + 2}" text-anchor="end" ${S}>prend le pouvoir</text>`;
     s += `<text x="20" y="290" ${S}>Trois générations, environ cent vingt ans, de la conquête à l’effondrement.</text>`;
     return s;
@@ -230,8 +230,8 @@ ${deuxArts}
     s += `<text x="${L - 8}" y="${Top + 4}" text-anchor="end" ${M}>recettes</text><text x="${R}" y="${B + 20}" text-anchor="end" ${M}>taux d’imposition</text>`;
     let d = ""; for (let t = 0; t <= 100.001; t += 1) d += `${t === 0 ? "M" : "L"} ${X(t)} ${Y(4 * t * (100 - t) / 100)} `;
     s += `<path d="${d}" style="fill:none; stroke:var(--gold); stroke-width:2.8"/>`;
-    s += `<circle cx="${X(25)}" cy="${Y(75)}" r="6" style="fill:var(--note)"/><text x="${X(25) - 10}" y="${Y(75) - 12}" text-anchor="end" style="fill:var(--note); font:700 11.5px Manrope, sans-serif">début de dynastie</text>`;
-    s += `<circle cx="${X(85)}" cy="${Y(51)}" r="6" style="fill:var(--serial)"/><text x="${X(85) + 10}" y="${Y(51) - 12}" style="fill:var(--serial); font:700 11.5px Manrope, sans-serif">fin de dynastie</text>`;
+    s += `<circle cx="${X(25)}" cy="${Y(75)}" r="6" style="fill:var(--note)"/><text x="${X(25) - 10}" y="${Y(75) - 12}" text-anchor="end" style="fill:var(--note); font:700 11.5px Geist, sans-serif">début de dynastie</text>`;
+    s += `<circle cx="${X(85)}" cy="${Y(51)}" r="6" style="fill:var(--serial)"/><text x="${X(85) + 10}" y="${Y(51) - 12}" style="fill:var(--serial); font:700 11.5px Geist, sans-serif">fin de dynastie</text>`;
     s += `<text x="${X(25)}" y="${B + 36}" text-anchor="middle" ${S}>taux faibles, activité forte</text><text x="${X(85)}" y="${B + 36}" text-anchor="middle" ${S}>taux élevés, activité découragée</text>`;
     return s;
   })(), "Ibn Khaldoun observe qu’au début d’une dynastie, des impôts légers rapportent beaucoup parce que l’activité prospère, et qu’à la fin, des impôts lourds rapportent peu parce qu’ils découragent l’effort. Arthur Laffer et Ronald Reagan l’ont cité dans les années 1980. La forme exacte de la courbe reste très discutée.", "Courbe en cloche des recettes fiscales selon le taux");

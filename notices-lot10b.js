@@ -1,7 +1,7 @@
 /* Œconomia — notices longues, lot 10 (b) : croissance et modèle de Solow */
 (function () {
-  const T = 'style="fill:var(--ink); font:600 13px Manrope, sans-serif"';
-  const S = 'style="fill:var(--ink-soft); font:500 11.5px Manrope, sans-serif"';
+  const T = 'style="fill:var(--ink); font:600 13px Geist, sans-serif"';
+  const S = 'style="fill:var(--ink-soft); font:500 11.5px Geist, sans-serif"';
   const fig = (h, body, caption, label) => `<figure class="schema"><svg viewBox="0 0 640 ${h}" role="img" aria-label="${label}">${body}</svg><figcaption>${caption}</figcaption></figure>`;
   const arrow = (x1, y1, x2, y2, col = "var(--ink-soft)") => {
     const a = Math.atan2(y2 - y1, x2 - x1), h = 8;
@@ -26,7 +26,7 @@
     s += `<text x="${X(10)}" y="${Y(6) - 10}" text-anchor="end" ${S}>usure et dilution du capital</text>`;
     s += `<text x="${X(10)}" y="${Y(3.79) + 26}" text-anchor="end" ${S}>investissement (épargne)</text>`;
     s += dash(X(4), 280, X(4), Y(6)) + `<circle cx="${X(4)}" cy="${Y(2.4)}" r="5" style="fill:var(--ink)"/>`;
-    s += `<text x="${X(4)}" y="296" text-anchor="middle" style="fill:var(--ink); font:700 12px Manrope, sans-serif">k*</text>`;
+    s += `<text x="${X(4)}" y="296" text-anchor="middle" style="fill:var(--ink); font:700 12px Geist, sans-serif">k*</text>`;
     s += arrow(X(1), 314, X(3.4), 314, "var(--ink)") + arrow(X(8), 314, X(4.6), 314, "var(--ink)");
     s += `<text x="${X(1.2)}" y="306" ${S}>le capital s’accumule</text><text x="${X(7.8)}" y="306" text-anchor="end" ${S}>le capital s’use plus vite</text>`;
     return s;
@@ -36,8 +36,8 @@
   const residu = fig(170, (() => {
     let s = `<text x="20" y="22" ${T}>Aux États-Unis, 1909-1949 : d’où vient la hausse de la production par heure ?</text>`;
     s += `<rect x="40" y="50" width="70" height="46" rx="6" style="fill:var(--gold)"/><rect x="110" y="50" width="490" height="46" rx="6" style="fill:var(--note)"/>`;
-    s += `<text x="75" y="78" text-anchor="middle" style="fill:var(--paper); font:700 12px Manrope, sans-serif">1/8</text>`;
-    s += `<text x="355" y="78" text-anchor="middle" style="fill:var(--paper); font:700 13px Manrope, sans-serif">7/8 : le « progrès technique »</text>`;
+    s += `<text x="75" y="78" text-anchor="middle" style="fill:var(--paper); font:700 12px Geist, sans-serif">1/8</text>`;
+    s += `<text x="355" y="78" text-anchor="middle" style="fill:var(--paper); font:700 13px Geist, sans-serif">7/8 : le « progrès technique »</text>`;
     s += `<text x="40" y="120" ${S}>plus de capital par heure travaillée</text>`;
     s += `<text x="600" y="120" text-anchor="end" ${S}>tout le reste : techniques, organisation, savoir-faire</text>`;
     s += `<text x="320" y="150" text-anchor="middle" ${S}>La production par heure a environ doublé sur la période.</text>`;

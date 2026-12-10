@@ -65,7 +65,7 @@
     } catch (e) { ok(); }
   });
   /* Polices : on n’attend plus qu’elles soient chargées pour afficher le site. Les initiales des rosaces dessinées avant
-     l’arrivée de Cinzel sont redessinées ensuite, et les images déjà affichées sont mises à jour. */
+     l’arrivée de Geist Serif sont redessinées ensuite, et les images déjà affichées sont mises à jour. */
   function rafraichirPortraits() {
     const anciens = Object.entries(portraitCache);
     portraitCache = {};
@@ -97,7 +97,7 @@
   }
   function esquisse(id) {
     const e = ECO[id], col = schoolColor(id), card = cssVar("--card"), ink = cssVar("--ink"), gold = cssVar("--gold");
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240"><!--${id}--><circle cx="120" cy="120" r="113" fill="${card}" stroke="${col}" stroke-width="9"/><text x="120" y="140" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="80" fill="${ink}">${e.ini}</text><rect x="94" y="158" width="52" height="3.5" fill="${gold}"/></svg>`;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240"><!--${id}--><circle cx="120" cy="120" r="113" fill="${card}" stroke="${col}" stroke-width="9"/><text x="120" y="140" text-anchor="middle" font-family="'Geist Serif', Georgia, serif" font-size="80" fill="${ink}">${e.ini}</text><rect x="94" y="158" width="52" height="3.5" fill="${gold}"/></svg>`;
     return "data:image/svg+xml," + encodeURIComponent(svg);
   }
   /* Portraits libres de droits (images/portraits, crédits sur la page Sources) : photo en bichromie, anneau à la couleur
@@ -119,11 +119,11 @@
     const e = ECO[id], S = 240, c = document.createElement("canvas");
     c.width = c.height = S;
     const g = c.getContext("2d"), col = schoolColor(id), cx = S / 2;
-    if (document.fonts && !document.fonts.check("italic 400 92px \"Instrument Serif\"")) avantPolices = true;
+    if (document.fonts && !document.fonts.check("400 92px \"Geist Serif\"")) avantPolices = true;
     g.beginPath(); g.arc(cx, cx, 114, 0, Math.PI * 2); g.fillStyle = cssVar("--card"); g.fill();
     g.lineWidth = 9; g.strokeStyle = col; g.beginPath(); g.arc(cx, cx, 113, 0, Math.PI * 2); g.stroke();
     g.fillStyle = cssVar("--ink"); g.textAlign = "center"; g.textBaseline = "alphabetic";
-    g.font = "italic 400 92px \"Instrument Serif\", Georgia, serif";
+    g.font = "400 92px \"Geist Serif\", Georgia, serif";
     g.fillText(e.ini, cx, 140);
     g.fillStyle = cssVar("--gold"); g.fillRect(cx - 26, 158, 52, 3.5);
     return c;
@@ -437,7 +437,7 @@
       g.clearRect(0, 0, W, H);
       const ink = cssVar("--ink"), soft = cssVar("--ink-soft"), line = cssVar("--line"), gold = cssVar("--gold");
       // repères de temps
-      g.font = '500 11px "JetBrains Mono", monospace'; g.textAlign = "center";
+      g.font = '500 11px "Geist Mono", monospace'; g.textAlign = "center";
       [-350, 1400, 1600, 1700, 1750, 1800, 1850, 1900, 1950, 2000].forEach((y) => {
         const x = 40 + yearToX(y) * (W - 190);
         g.strokeStyle = line; g.lineWidth = 1; g.setLineDash([2, 4]); g.beginPath(); g.moveTo(x, 34); g.lineTo(x, H - 10); g.stroke(); g.setLineDash([]);
@@ -462,7 +462,7 @@
         const col = schoolColor(n.id);
         g.beginPath(); g.arc(n.x, n.y, act && act.id === n.id ? 10 : 7, 0, Math.PI * 2); g.fillStyle = col; g.fill();
         g.lineWidth = 2; g.strokeStyle = cssVar("--card"); g.stroke();
-        g.fillStyle = ink; g.textAlign = "left"; g.font = (act && act.id === n.id ? "700 " : "600 ") + '13px Manrope, sans-serif';
+        g.fillStyle = ink; g.textAlign = "left"; g.font = (act && act.id === n.id ? "700 " : "600 ") + '13px Geist, sans-serif';
         g.fillText(shortName(n.e), n.x + 12, n.y + 4);
         g.globalAlpha = 1;
       });
@@ -585,7 +585,7 @@
       <path id="bPath" fill="none" stroke="var(--serial)" stroke-width="3" stroke-linecap="round" d="M30,262 C120,258 170,240 230,200 S330,60 380,48 C410,42 430,90 450,150 S520,270 575,262"/>
       <g id="bTicks"></g>
       <circle id="bDot" r="9" fill="var(--serial)" stroke="var(--card)" stroke-width="3"/>
-      <g id="bLabel"><rect rx="6" height="26" fill="var(--ink)"/><text fill="var(--paper)" font-size="12" font-weight="700" font-family="Manrope, sans-serif" text-anchor="middle"></text></g>`;
+      <g id="bLabel"><rect rx="6" height="26" fill="var(--ink)"/><text fill="var(--paper)" font-size="12" font-weight="700" font-family="Geist, sans-serif" text-anchor="middle"></text></g>`;
     const path = $("#bPath"), total = path.getTotalLength();
     const ticks = $("#bTicks");
     PHASE_AT.forEach((f, i) => {
@@ -703,7 +703,7 @@
         <p class="eyebrow">Votre résultat</p>
         <div class="result" style="margin-top:16px"><img loading="lazy" src="${portrait(e.id)}" alt="" width="110" height="110"><div><p class="muted" style="font-size:14px">Vous pensez comme</p><h3 style="font-size:40px; margin:4px 0 0">${e.nom}</h3><p class="pct mono" style="font-size:20px; margin-top:6px">${prox}</p></div></div>
         <p style="margin-top:16px">${e.devise}</p>
-        ${e.citation ? `<p style="margin-top:12px; font:italic 20px/1.35 var(--f-display)">${e.type === "formule" ? e.citation : `« ${e.citation} »`}</p><p class="muted" style="font-size:13px; margin-top:4px">${e.type === "formule" ? `Formule qui résume sa pensée, d’après ${e.source}. Ce ne sont pas ses mots exacts.` : e.source}</p>` : ""}
+        ${e.citation ? `<p style="margin-top:12px; font:italic 500 19px/1.4 var(--f-body)">${e.type === "formule" ? e.citation : `« ${e.citation} »`}</p><p class="muted" style="font-size:13px; margin-top:4px">${e.type === "formule" ? `Formule qui résume sa pensée, d’après ${e.source}. Ce ne sont pas ses mots exacts.` : e.source}</p>` : ""}
         ${second ? `<p class="muted" style="margin-top:12px; font-size:14px">Vous n’êtes pas loin non plus de <a href="#eco-${second.id}" style="font-weight:700">${second.nom}</a>.</p>` : ""}
         ${loin ? `<p class="q-loin"><b>Pour sortir de votre bulle :</b> l’auteur le plus éloigné de vos réponses est <a href="#eco-${loin.id}">${loin.nom}</a>. ${loin.devise} <a href="#eco-${loin.id}">Découvrir ${loin.nom.split(" ").slice(-1)[0]} →</a></p>` : ""}
         <div class="btn-row" style="margin-top:20px"><button class="btn small" id="qOpen">Lire sa fiche</button><button class="btn small" id="qShare">Partager mon résultat</button><button class="btn small ghost" id="qAgain">Recommencer</button></div>

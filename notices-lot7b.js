@@ -1,8 +1,8 @@
 /* Œconomia — notices longues, lot 7 (b) : coût d'opportunité, concurrence imparfaite */
 (function () {
-  const T = 'style="fill:var(--ink); font:600 13px Manrope, sans-serif"';
-  const S = 'style="fill:var(--ink-soft); font:500 11.5px Manrope, sans-serif"';
-  const M = 'style="fill:var(--ink-soft); font:500 11px \'JetBrains Mono\', monospace"';
+  const T = 'style="fill:var(--ink); font:600 13px Geist, sans-serif"';
+  const S = 'style="fill:var(--ink-soft); font:500 11.5px Geist, sans-serif"';
+  const M = 'style="fill:var(--ink-soft); font:500 11px \'Geist Mono\', monospace"';
   const fig = (h, body, caption, label) => `<figure class="schema"><svg viewBox="0 0 640 ${h}" role="img" aria-label="${label}">${body}</svg><figcaption>${caption}</figcaption></figure>`;
   const axes = (L, R, Top, B, yl, xl) => `<line x1="${L}" y1="${Top}" x2="${L}" y2="${B}" style="stroke:var(--ink-soft)"/><line x1="${L}" y1="${B}" x2="${R}" y2="${B}" style="stroke:var(--ink-soft)"/><text x="${L - 8}" y="${Top + 4}" text-anchor="end" ${M}>${yl}</text><text x="${R}" y="${B + 20}" text-anchor="end" ${M}>${xl}</text>`;
 
@@ -18,10 +18,10 @@
     s += `<path d="${d}" style="fill:none; stroke:var(--plum); stroke-width:2.6"/>`;
     const P = [[3, f(3)], [6, f(6)]];
     s += `<circle cx="${X(P[0][0])}" cy="${Y(P[0][1])}" r="5" style="fill:var(--note)"/><circle cx="${X(P[1][0])}" cy="${Y(P[1][1])}" r="5" style="fill:var(--note)"/>`;
-    s += `<text x="${X(3) + 8}" y="${Y(P[0][1]) - 8}" style="fill:var(--ink); font:600 11.5px Manrope, sans-serif">A</text><text x="${X(6) + 8}" y="${Y(P[1][1]) - 8}" style="fill:var(--ink); font:600 11.5px Manrope, sans-serif">B</text>`;
+    s += `<text x="${X(3) + 8}" y="${Y(P[0][1]) - 8}" style="fill:var(--ink); font:600 11.5px Geist, sans-serif">A</text><text x="${X(6) + 8}" y="${Y(P[1][1]) - 8}" style="fill:var(--ink); font:600 11.5px Geist, sans-serif">B</text>`;
     s += `<line x1="${X(3)}" y1="${Y(P[0][1])}" x2="${X(3)}" y2="${Y(P[1][1])}" style="stroke:var(--serial); stroke-dasharray:3 3"/><line x1="${X(3)}" y1="${Y(P[1][1])}" x2="${X(6)}" y2="${Y(P[1][1])}" style="stroke:var(--note); stroke-dasharray:3 3"/>`;
-    s += `<text x="${X(3) - 6}" y="${(Y(P[0][1]) + Y(P[1][1])) / 2 + 4}" text-anchor="end" style="fill:var(--serial); font:600 11px Manrope, sans-serif">machines sacrifiées</text>`;
-    s += `<text x="${(X(3) + X(6)) / 2}" y="${Y(P[1][1]) + 16}" text-anchor="middle" style="fill:var(--note); font:600 11px Manrope, sans-serif">nourriture gagnée</text>`;
+    s += `<text x="${X(3) - 6}" y="${(Y(P[0][1]) + Y(P[1][1])) / 2 + 4}" text-anchor="end" style="fill:var(--serial); font:600 11px Geist, sans-serif">machines sacrifiées</text>`;
+    s += `<text x="${(X(3) + X(6)) / 2}" y="${Y(P[1][1]) + 16}" text-anchor="middle" style="fill:var(--note); font:600 11px Geist, sans-serif">nourriture gagnée</text>`;
     s += `<circle cx="${X(3)}" cy="${Y(4)}" r="5" style="fill:var(--ink-soft)"/><text x="${X(3) + 8}" y="${Y(4) + 16}" ${S}>C : ressources inemployées</text>`;
     s += `<circle cx="${X(7.5)}" cy="${Y(8)}" r="5" style="fill:none; stroke:var(--ink-soft); stroke-width:1.5"/><text x="${X(7.5) + 8}" y="${Y(8) + 4}" ${S}>D : hors d’atteinte</text>`;
     s += `<text x="20" y="306" ${S}>Passer de A à B : produire 3 de nourriture en plus coûte des machines. C’est le coût d’opportunité.</text>`;
@@ -33,13 +33,13 @@
     let s = `<text x="20" y="24" ${T}>Bénéfice comptable et bénéfice économique (en milliers de francs)</text>`;
     const bar = (x, items, title) => {
       let y = 230, out = `<text x="${x + 80}" y="252" text-anchor="middle" ${T}>${title}</text>`;
-      items.forEach(([v, lab, c]) => { const h = v * sc; y -= h; out += `<rect x="${x}" y="${y}" width="160" height="${h}" style="fill:${c}; stroke:var(--card)"/><text x="${x + 80}" y="${y + h / 2 + 4}" text-anchor="middle" style="fill:var(--paper); font:600 11.5px Manrope, sans-serif">${lab} ${v}</text>`; });
+      items.forEach(([v, lab, c]) => { const h = v * sc; y -= h; out += `<rect x="${x}" y="${y}" width="160" height="${h}" style="fill:${c}; stroke:var(--card)"/><text x="${x + 80}" y="${y + h / 2 + 4}" text-anchor="middle" style="fill:var(--paper); font:600 11.5px Geist, sans-serif">${lab} ${v}</text>`; });
       return out;
     };
     s += bar(L + 20, [[80, "dépenses payées", "var(--ink-soft)"]], "Ce qu’elle dépense");
     s += bar(L + 220, [[80, "recettes", "var(--note)"]], "Ce qu’elle encaisse : 80 + 40");
-    s += `<rect x="${L + 220}" y="${230 - 120 * sc}" width="160" height="${40 * sc}" style="fill:var(--gold); stroke:var(--card)"/><text x="${L + 300}" y="${230 - 100 * sc + 4}" text-anchor="middle" style="fill:var(--paper); font:600 11.5px Manrope, sans-serif">bénéfice comptable 40</text>`;
-    s += `<rect x="${L + 420}" y="${230 - 55 * sc}" width="160" height="${55 * sc}" style="fill:var(--serial)"/><text x="${L + 500}" y="${230 - 27 * sc + 4}" text-anchor="middle" style="fill:var(--paper); font:600 11.5px Manrope, sans-serif">salaire auquel</text><text x="${L + 500}" y="${230 - 27 * sc + 20}" text-anchor="middle" style="fill:var(--paper); font:600 11.5px Manrope, sans-serif">elle renonce 55</text>`;
+    s += `<rect x="${L + 220}" y="${230 - 120 * sc}" width="160" height="${40 * sc}" style="fill:var(--gold); stroke:var(--card)"/><text x="${L + 300}" y="${230 - 100 * sc + 4}" text-anchor="middle" style="fill:var(--paper); font:600 11.5px Geist, sans-serif">bénéfice comptable 40</text>`;
+    s += `<rect x="${L + 420}" y="${230 - 55 * sc}" width="160" height="${55 * sc}" style="fill:var(--serial)"/><text x="${L + 500}" y="${230 - 27 * sc + 4}" text-anchor="middle" style="fill:var(--paper); font:600 11.5px Geist, sans-serif">salaire auquel</text><text x="${L + 500}" y="${230 - 27 * sc + 20}" text-anchor="middle" style="fill:var(--paper); font:600 11.5px Geist, sans-serif">elle renonce 55</text>`;
     s += `<text x="${L + 500}" y="252" text-anchor="middle" ${T}>Son meilleur autre choix</text>`;
     s += `<text x="20" y="272" ${S}>Bénéfice comptable : 40. Bénéfice économique : 40 − 55 = −15.</text>`;
     return s;
@@ -190,8 +190,8 @@ ${fpp}
       const y = 62 + i * 62, w = q / 90 * W;
       s += `<text x="${L - 12}" y="${y + 22}" text-anchor="end" ${T}>${n}</text>`;
       s += `<rect x="${L}" y="${y}" width="${w}" height="34" rx="4" style="fill:${c}"/>`;
-      s += `<text x="${L + w - 8}" y="${y + 22}" text-anchor="end" style="fill:var(--paper); font:700 12.5px 'JetBrains Mono', monospace">${q}</text>`;
-      s += `<text x="${L + W + 30}" y="${y + 22}" style="fill:var(--ink); font:700 14px 'JetBrains Mono', monospace">${p}</text>`;
+      s += `<text x="${L + w - 8}" y="${y + 22}" text-anchor="end" style="fill:var(--paper); font:700 12.5px 'Geist Mono', monospace">${q}</text>`;
+      s += `<text x="${L + W + 30}" y="${y + 22}" style="fill:var(--ink); font:700 14px 'Geist Mono', monospace">${p}</text>`;
     });
     s += `<text x="20" y="262" ${S}>Demande : prix = 100 − quantité. Coût de production : 10 par unité.</text>`;
     s += `<text x="20" y="278" ${S}>Le monopole vend moins et plus cher ; deux concurrents font déjà baisser le prix ; la concurrence le ramène au coût.</text>`;
@@ -204,10 +204,10 @@ ${fpp}
     s += `<line x1="${L}" y1="${y}" x2="${R}" y2="${y}" style="stroke:var(--gold); stroke-width:8; stroke-linecap:round; opacity:.5"/>`;
     for (let i = 0; i <= 20; i++) s += `<circle cx="${L + i * (R - L) / 20}" cy="${y + 26}" r="4" style="fill:var(--ink-soft); opacity:.5"/>`;
     s += `<text x="${L}" y="${y + 52}" ${M}>baigneurs répartis sur toute la plage</text>`;
-    const st = (x, c, t) => `<rect x="${x - 14}" y="${y - 34}" width="28" height="24" rx="4" style="fill:${c}"/><text x="${x}" y="${y - 42}" text-anchor="middle" style="fill:${c}; font:700 11.5px Manrope, sans-serif">${t}</text>`;
+    const st = (x, c, t) => `<rect x="${x - 14}" y="${y - 34}" width="28" height="24" rx="4" style="fill:${c}"/><text x="${x}" y="${y - 42}" text-anchor="middle" style="fill:${c}; font:700 11.5px Geist, sans-serif">${t}</text>`;
     s += st(L + (R - L) * 0.25, "var(--ink-soft)", "A, au départ") + st(L + (R - L) * 0.75, "var(--ink-soft)", "B, au départ");
     s += st(L + (R - L) * 0.5 - 18, "var(--serial)", "") + st(L + (R - L) * 0.5 + 18, "var(--note)", "");
-    s += `<text x="${(L + R) / 2}" y="${y - 50}" text-anchor="middle" style="fill:var(--ink); font:700 12px Manrope, sans-serif">à la fin : A et B au centre</text>`;
+    s += `<text x="${(L + R) / 2}" y="${y - 50}" text-anchor="middle" style="fill:var(--ink); font:700 12px Geist, sans-serif">à la fin : A et B au centre</text>`;
     s += `<text x="20" y="200" ${S}>Chacun se rapproche pour gagner les clients du milieu ; ceux des extrémités marchent plus loin.</text>`;
     s += `<text x="20" y="218" ${S}>Le même mécanisme explique la ressemblance des produits concurrents et le recentrage des partis politiques.</text>`;
     return s;

@@ -1,8 +1,8 @@
 /* Œconomia — notices longues, lot 5 (b) : trappe à liquidité, anticipations rationnelles */
 (function () {
-  const T = 'style="fill:var(--ink); font:600 13px Manrope, sans-serif"';
-  const S = 'style="fill:var(--ink-soft); font:500 11.5px Manrope, sans-serif"';
-  const M = 'style="fill:var(--ink-soft); font:500 11px \'JetBrains Mono\', monospace"';
+  const T = 'style="fill:var(--ink); font:600 13px Geist, sans-serif"';
+  const S = 'style="fill:var(--ink-soft); font:500 11.5px Geist, sans-serif"';
+  const M = 'style="fill:var(--ink-soft); font:500 11px \'Geist Mono\', monospace"';
   const fig = (h, body, caption, label) => `<figure class="schema"><svg viewBox="0 0 640 ${h}" role="img" aria-label="${label}">${body}</svg><figcaption>${caption}</figcaption></figure>`;
 
   /* =====================================================================
@@ -15,7 +15,7 @@
     s += `<text x="${L - 8}" y="${Top + 4}" text-anchor="end" ${M}>taux</text>`;
     s += `<text x="${R}" y="${B + 20}" text-anchor="end" ${M}>quantité de monnaie détenue</text>`;
     s += `<path d="M ${L + 30} ${Top + 10} C ${L + 120} ${B - 60}, ${L + 200} ${B - 32}, ${L + 290} ${B - 30} L ${R - 20} ${B - 30}" style="fill:none; stroke:var(--plum); stroke-width:2.6"/>`;
-    s += `<text x="${L + 300}" y="${B - 40}" style="fill:var(--plum); font:700 12px Manrope, sans-serif">trappe : la courbe devient horizontale</text>`;
+    s += `<text x="${L + 300}" y="${B - 40}" style="fill:var(--plum); font:700 12px Geist, sans-serif">trappe : la courbe devient horizontale</text>`;
     [[L + 130, "var(--ink-soft)"], [L + 230, "var(--note)"], [L + 400, "var(--gold)"]].forEach(([x, c], i) => {
       s += `<line x1="${x}" y1="${Top + 20}" x2="${x}" y2="${B}" style="stroke:${c}; stroke-dasharray:4 4"/>`;
       s += `<text x="${x}" y="${Top + 14}" text-anchor="middle" ${M}>offre ${i + 1}</text>`;
@@ -201,8 +201,8 @@ ${periodes}
     s += `<text x="${L - 8}" y="${Top + 4}" text-anchor="end" ${M}>prix</text><text x="${R}" y="${B + 20}" text-anchor="end" ${M}>quantité</text>`;
     s += `<line x1="${X(0.5)}" y1="${Y(dem(0.5))}" x2="${X(10)}" y2="${Y(dem(10))}" style="stroke:var(--serial); stroke-width:2.4"/>`;
     s += `<line x1="${X(0.5)}" y1="${Y(off(0.5))}" x2="${X(10)}" y2="${Y(off(10))}" style="stroke:var(--note); stroke-width:2.4"/>`;
-    s += `<text x="${X(9.4)}" y="${Y(dem(9.4)) - 8}" style="fill:var(--serial); font:700 12px Manrope, sans-serif">demande</text>`;
-    s += `<text x="${X(9.2)}" y="${Y(off(9.2)) - 8}" style="fill:var(--note); font:700 12px Manrope, sans-serif">offre</text>`;
+    s += `<text x="${X(9.4)}" y="${Y(dem(9.4)) - 8}" style="fill:var(--serial); font:700 12px Geist, sans-serif">demande</text>`;
+    s += `<text x="${X(9.2)}" y="${Y(off(9.2)) - 8}" style="fill:var(--note); font:700 12px Geist, sans-serif">offre</text>`;
     let q = 2.5, pts = [];
     for (let i = 0; i < 6; i++) { const p = dem(q); pts.push([q, p]); const q2 = (p - 0.5) / 0.8; pts.push([q2, p]); q = q2; }
     let path = `M ${X(2.5)} ${Y(off(2.5))}`;

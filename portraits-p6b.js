@@ -2,10 +2,10 @@
 (function () {
   const { T, S, M, fig, arrow, lifeline } = OEC.pfx;
   const LABELS = { cas: "Épisodes marquants", objections: "Critiques et adversaires", ecoles: "Héritiers et postérité" };
-  const node = (x, y, w, h, t, sub, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/><text x="${x + w / 2}" y="${y + h / 2 - 3}" text-anchor="middle" style="fill:var(--ink); font:700 12px Manrope, sans-serif">${t}</text><text x="${x + w / 2}" y="${y + h / 2 + 15}" text-anchor="middle" ${S}>${sub}</text>`;
+  const node = (x, y, w, h, t, sub, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/><text x="${x + w / 2}" y="${y + h / 2 - 3}" text-anchor="middle" style="fill:var(--ink); font:700 12px Geist, sans-serif">${t}</text><text x="${x + w / 2}" y="${y + h / 2 + 15}" text-anchor="middle" ${S}>${sub}</text>`;
   const cards = (items, w, h, y0) => items.map(([n, d, c], i) => {
     const x = 20 + i * (w + 10);
-    let s = `<rect x="${x}" y="${y0}" width="${w}" height="${h}" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/><text x="${x + w / 2}" y="${y0 + 28}" text-anchor="middle" style="fill:${c}; font:700 13px Manrope, sans-serif">${n}</text>`;
+    let s = `<rect x="${x}" y="${y0}" width="${w}" height="${h}" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/><text x="${x + w / 2}" y="${y0 + 28}" text-anchor="middle" style="fill:${c}; font:700 13px Geist, sans-serif">${n}</text>`;
     const words = d.split(" "); let line = "", ly = y0 + 56; const max = Math.floor(w / 6.6);
     words.forEach((wd) => { if ((line + wd).length > max) { s += `<text x="${x + w / 2}" y="${ly}" text-anchor="middle" ${S}>${line.trim()}</text>`; ly += 17; line = ""; } line += wd + " "; });
     return s + `<text x="${x + w / 2}" y="${ly}" text-anchor="middle" ${S}>${line.trim()}</text>`;
@@ -35,7 +35,7 @@
     s += node(20, 60, 230, 70, "Pays riche", "beaucoup de capital : rendement faible", "var(--note)");
     s += node(390, 60, 230, 70, "Pays pauvre", "peu de capital : rendement élevé ?", "var(--gold)");
     s += `<line x1="252" y1="82" x2="388" y2="82" style="stroke:var(--line); stroke-width:2; stroke-dasharray:5 4"/><text x="320" y="74" text-anchor="middle" ${S}>ce que prévoit la théorie</text>`;
-    s += arrow(388, 112, 252, 112, "var(--serial)") + `<text x="320" y="132" text-anchor="middle" style="fill:var(--serial); font:600 11.5px Manrope, sans-serif">ce que l’on observe souvent</text>`;
+    s += arrow(388, 112, 252, 112, "var(--serial)") + `<text x="320" y="132" text-anchor="middle" style="fill:var(--serial); font:600 11.5px Geist, sans-serif">ce que l’on observe souvent</text>`;
     s += `<text x="20" y="180" ${S}>Explications : capital humain plus élevé dans les pays riches, institutions et risque d’expropriation</text>`;
     s += `<text x="20" y="198" ${S}>dans les pays pauvres, imperfections des marchés financiers internationaux.</text>`;
     s += `<text x="20" y="222" ${S}>Lucas en tire l’importance du capital humain et des externalités de connaissance pour la croissance.</text>`;
@@ -227,7 +227,7 @@ ${iles}
       const y = 76 + i * 70, w = v / 100 * W;
       s += `<text x="${L - 12}" y="${y + 18}" text-anchor="end" ${T}>${n}</text>`;
       s += `<rect x="${L}" y="${y}" width="${w}" height="30" rx="4" style="fill:${c}"/>`;
-      s += `<text x="${L + w + 8}" y="${y + 20}" style="fill:var(--ink); font:700 13px 'JetBrains Mono', monospace">${v} %</text>`;
+      s += `<text x="${L + w + 8}" y="${y + 20}" style="fill:var(--ink); font:700 13px 'Geist Mono', monospace">${v} %</text>`;
       s += `<text x="${L - 12}" y="${y + 36}" text-anchor="end" ${M}>part choisissant le programme sûr</text>`;
     });
     s += `<text x="20" y="236" ${S}>Présentée en vies sauvées, l’option sûre séduit ; présentée en morts, les gens préfèrent prendre le risque.</text>`;

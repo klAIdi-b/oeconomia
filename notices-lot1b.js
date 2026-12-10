@@ -1,8 +1,8 @@
 /* Œconomia — notices longues, lot 1 (b) : théorie quantitative, destruction créatrice */
 (function () {
-  const T = 'style="fill:var(--ink); font:600 13px Manrope, sans-serif"';
-  const S = 'style="fill:var(--ink-soft); font:500 11.5px Manrope, sans-serif"';
-  const M = 'style="fill:var(--ink-soft); font:500 11px \'JetBrains Mono\', monospace"';
+  const T = 'style="fill:var(--ink); font:600 13px Geist, sans-serif"';
+  const S = 'style="fill:var(--ink-soft); font:500 11.5px Geist, sans-serif"';
+  const M = 'style="fill:var(--ink-soft); font:500 11px \'Geist Mono\', monospace"';
   const arrow = (id) => `<defs><marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ink-soft)"/></marker></defs>`;
   const fig = (h, body, caption, label) => `<figure class="schema"><svg viewBox="0 0 640 ${h}" role="img" aria-label="${label}">${body}</svg><figcaption>${caption}</figcaption></figure>`;
 
@@ -12,9 +12,9 @@
   const equation = fig(230, `
     ${[["M", "masse monétaire", "note", 30], ["V", "vitesse de circulation", "gold", 180], ["P", "niveau des prix", "serial", 360], ["Q", "production réelle", "plum", 510]].map(([l, d, c, x]) => `
       <rect x="${x}" y="40" width="100" height="70" rx="10" style="fill:var(--card); stroke:var(--${c}); stroke-width:1.5"/>
-      <text x="${x + 50}" y="84" text-anchor="middle" style="fill:var(--${c}); font:400 34px 'Instrument Serif', Georgia, serif">${l}</text>
+      <text x="${x + 50}" y="84" text-anchor="middle" style="fill:var(--${c}); font:400 34px 'Geist Serif', Georgia, serif">${l}</text>
       <text x="${x + 50}" y="128" text-anchor="middle" ${S}>${d}</text>`).join("")}
-    <text x="155" y="84" text-anchor="middle" ${T}>×</text><text x="320" y="84" text-anchor="middle" style="fill:var(--ink); font:600 22px Manrope, sans-serif">=</text><text x="485" y="84" text-anchor="middle" ${T}>×</text>
+    <text x="155" y="84" text-anchor="middle" ${T}>×</text><text x="320" y="84" text-anchor="middle" style="fill:var(--ink); font:600 22px Geist, sans-serif">=</text><text x="485" y="84" text-anchor="middle" ${T}>×</text>
     <text x="320" y="170" text-anchor="middle" ${T}>Une identité comptable devient une théorie avec deux hypothèses :</text>
     <text x="320" y="192" text-anchor="middle" ${S}>V est stable (habitudes de paiement) et Q dépend des capacités réelles, pas de la monnaie.</text>
     <text x="320" y="212" text-anchor="middle" ${S}>Alors, si M double, P double : toute création monétaire excédentaire finit en inflation.</text>`,

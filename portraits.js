@@ -1,9 +1,9 @@
 /* Œconomia — portraits longs des économistes (format leçon, deux niveaux de lecture) */
 OEC.portraits = OEC.portraits || {};
 (function () {
-  const T = 'style="fill:var(--ink); font:600 13px Manrope, sans-serif"';
-  const S = 'style="fill:var(--ink-soft); font:500 11.5px Manrope, sans-serif"';
-  const M = 'style="fill:var(--ink-soft); font:500 11px \'JetBrains Mono\', monospace"';
+  const T = 'style="fill:var(--ink); font:600 13px Geist, sans-serif"';
+  const S = 'style="fill:var(--ink-soft); font:500 11.5px Geist, sans-serif"';
+  const M = 'style="fill:var(--ink-soft); font:500 11px \'Geist Mono\', monospace"';
   const fig = (h, body, caption, label) => `<figure class="schema"><svg viewBox="0 0 640 ${h}" role="img" aria-label="${label}">${body}</svg><figcaption>${caption}</figcaption></figure>`;
   const arrow = (x1, y1, x2, y2, col = "var(--ink-soft)") => {
     const a = Math.atan2(y2 - y1, x2 - x1), h = 8;
@@ -25,7 +25,7 @@ OEC.portraits = OEC.portraits || {};
       const yy = up ? y - 30 - lv * 34 : y + 36 + lv * 34;
       const tx = anchor === "start" ? x - 4 : anchor === "end" ? x + 4 : x;
       s += `<circle cx="${x}" cy="${y}" r="5" style="fill:var(--plum)"/><line x1="${x}" y1="${y}" x2="${x}" y2="${up ? yy + 4 : yy - 14}" style="stroke:var(--line)"/>`;
-      s += `<text x="${tx}" y="${up ? yy - 14 : yy}" text-anchor="${anchor}" style="fill:var(--ink); font:700 11px 'JetBrains Mono', monospace">${fmt(t)}</text>`;
+      s += `<text x="${tx}" y="${up ? yy - 14 : yy}" text-anchor="${anchor}" style="fill:var(--ink); font:700 11px 'Geist Mono', monospace">${fmt(t)}</text>`;
       s += `<text x="${tx}" y="${up ? yy : yy + 14}" text-anchor="${anchor}" ${S}>${lab}</text>`;
     });
     return s;
@@ -42,7 +42,7 @@ OEC.portraits = OEC.portraits || {};
   ], "John Maynard Keynes, 1883-1946", "Une vie partagée entre Cambridge, le Trésor britannique, les milieux artistiques de Bloomsbury et les grandes négociations internationales. Keynes meurt d’une crise cardiaque en avril 1946, épuisé par les négociations du prêt américain au Royaume-Uni.");
 
   const chaine = fig(300, (() => {
-    const box = (x, y, w, t, sub, c) => `<rect x="${x}" y="${y}" width="${w}" height="54" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/><text x="${x + w / 2}" y="${y + 23}" text-anchor="middle" style="fill:var(--ink); font:700 12.5px Manrope, sans-serif">${t}</text><text x="${x + w / 2}" y="${y + 41}" text-anchor="middle" ${S}>${sub}</text>`;
+    const box = (x, y, w, t, sub, c) => `<rect x="${x}" y="${y}" width="${w}" height="54" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/><text x="${x + w / 2}" y="${y + 23}" text-anchor="middle" style="fill:var(--ink); font:700 12.5px Geist, sans-serif">${t}</text><text x="${x + w / 2}" y="${y + 41}" text-anchor="middle" ${S}>${sub}</text>`;
     let s = `<text x="20" y="24" ${T}>La chaîne de la Théorie générale (schéma)</text>`;
     s += box(20, 44, 180, "Incertitude", "l’avenir est inconnaissable", "var(--plum)");
     s += box(230, 44, 180, "Préférence pour la liquidité", "on garde de la monnaie", "var(--plum)");
@@ -65,7 +65,7 @@ OEC.portraits = OEC.portraits || {};
     data.forEach(([y, v], i) => {
       const x = L + i * 88, h = v * sc;
       s += `<rect x="${x}" y="${B - h}" width="${w}" height="${h}" rx="4" style="fill:${v >= 15 ? "var(--serial)" : "var(--note)"}"/>`;
-      s += `<text x="${x + w / 2}" y="${B - h - 6}" text-anchor="middle" style="fill:var(--ink); font:700 12px 'JetBrains Mono', monospace">${v}</text>`;
+      s += `<text x="${x + w / 2}" y="${B - h - 6}" text-anchor="middle" style="fill:var(--ink); font:700 12px 'Geist Mono', monospace">${v}</text>`;
       s += `<text x="${x + w / 2}" y="${B + 18}" text-anchor="middle" ${M}>${y}</text>`;
     });
     s += `<text x="20" y="246" ${S}>Le chômage ne redescend jamais sous 10 % entre les deux guerres : c’est le problème que Keynes veut expliquer.</text>`;

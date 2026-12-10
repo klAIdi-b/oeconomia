@@ -2,7 +2,7 @@
 (function () {
   const { T, S, M, fig, arrow, lifeline } = OEC.pfx;
   const LABELS = { cas: "Épisodes marquants", objections: "Critiques et adversaires", ecoles: "Héritiers et postérité" };
-  const node = (x, y, w, h, t, sub, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/><text x="${x + w / 2}" y="${y + h / 2 - 3}" text-anchor="middle" style="fill:var(--ink); font:700 12px Manrope, sans-serif">${t}</text><text x="${x + w / 2}" y="${y + h / 2 + 15}" text-anchor="middle" ${S}>${sub}</text>`;
+  const node = (x, y, w, h, t, sub, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/><text x="${x + w / 2}" y="${y + h / 2 - 3}" text-anchor="middle" style="fill:var(--ink); font:700 12px Geist, sans-serif">${t}</text><text x="${x + w / 2}" y="${y + h / 2 + 15}" text-anchor="middle" ${S}>${sub}</text>`;
 
   /* =====================================================================
      THOMAS PIKETTY
@@ -23,8 +23,8 @@
     [30, 40, 50].forEach((v) => { s += `<line x1="70" y1="${Y(v)}" x2="612" y2="${Y(v)}" style="stroke:var(--line); stroke-width:0.6; stroke-dasharray:3 4"/><text x="62" y="${Y(v) + 4}" text-anchor="end" ${M}>${v} %</text>`; });
     [1910, 1930, 1950, 1970, 1990, 2010].forEach((a) => { s += `<text x="${X(a)}" y="258" text-anchor="middle" ${M}>${a}</text>`; });
     s += pl(us, "var(--serial)") + pl(eu, "var(--note)");
-    s += `<text x="560" y="44" text-anchor="end" style="fill:var(--serial); font:700 12px Manrope, sans-serif">États-Unis</text>`;
-    s += `<text x="604" y="198" text-anchor="end" style="fill:var(--note); font:700 12px Manrope, sans-serif">Europe</text>`;
+    s += `<text x="560" y="44" text-anchor="end" style="fill:var(--serial); font:700 12px Geist, sans-serif">États-Unis</text>`;
+    s += `<text x="604" y="198" text-anchor="end" style="fill:var(--note); font:700 12px Geist, sans-serif">Europe</text>`;
     return s;
   })(), "Valeurs arrondies d’après Le Capital au XXIe siècle (graphique 9.8) ; Europe : moyenne du Royaume-Uni, de la France, de l’Allemagne et de la Suède. Les inégalités, très fortes avant 1914, s’effondrent avec les guerres, la crise de 1929 et la fiscalité progressive, puis remontent depuis 1980, surtout aux États-Unis.", "Graphique de la part du décile supérieur, 1910-2010");
 
@@ -211,7 +211,7 @@ ${courbeU}
     s += node(40, 140, 240, 58, "Groupe traité", "reçoit le programme", "var(--note)");
     s += node(360, 140, 240, 58, "Groupe témoin", "ne le reçoit pas (encore)", "var(--line)");
     s += arrow(280, 100, 170, 138) + arrow(360, 100, 470, 138);
-    s += `<text x="320" y="128" text-anchor="middle" style="fill:var(--gold); font:700 12px Manrope, sans-serif">tirage au sort</text>`;
+    s += `<text x="320" y="128" text-anchor="middle" style="fill:var(--gold); font:700 12px Geist, sans-serif">tirage au sort</text>`;
     s += node(170, 236, 300, 58, "Comparer les résultats", "la différence mesure l’effet du programme", "var(--gold)");
     s += arrow(160, 200, 250, 234) + arrow(480, 200, 390, 234);
     return s;
@@ -223,7 +223,7 @@ ${courbeU}
     [["Villages témoins", 6, "var(--line)"], ["Camps de vaccination", 18, "var(--note)"], ["Camps + un sac de lentilles", 39, "var(--gold)"]].forEach(([n, v, c], i) => {
       const x = 90 + i * 170, h = v * 4;
       s += `<rect x="${x}" y="${base - h}" width="120" height="${h}" rx="4" style="fill:${c}; opacity:.85"/>`;
-      s += `<text x="${x + 60}" y="${base - h - 8}" text-anchor="middle" style="fill:var(--ink); font:700 13px Manrope, sans-serif">${v} %</text>`;
+      s += `<text x="${x + 60}" y="${base - h - 8}" text-anchor="middle" style="fill:var(--ink); font:700 13px Geist, sans-serif">${v} %</text>`;
       s += `<text x="${x + 60}" y="${base + 20}" text-anchor="middle" ${S}>${n}</text>`;
     });
     s += `<line x1="70" y1="${base}" x2="590" y2="${base}" style="stroke:var(--line); stroke-width:1.5"/>`;

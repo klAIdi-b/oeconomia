@@ -7,14 +7,13 @@
    La liste FICHIERS est générée par outils/maj-application.py : relancer ce script après avoir ajouté un fichier au site. */
 "use strict";
 
-const CACHE = "oeconomia-v2";
+const CACHE = "oeconomia-v3";
 
 /* Fichiers nécessaires à l’ouverture de l’application, enregistrés dès l’installation. */
 const COEUR = [
   "./", "index.html", "manifest.webmanifest",
   "images/favicon.svg", "images/icone-180.png", "images/icone-192.png", "images/icone-512.png", "images/icone-masquable-512.png",
-  "polices/instrument-serif-oec-romain.woff2", "polices/instrument-serif-oec-italique.woff2",
-  "polices/manrope-latin-2.woff2", "polices/cinzel-latin-2.woff2",
+  "polices/geist-serif.woff2", "polices/geist.woff2", "polices/geist-mono.woff2",
   "data.js", "chargement.js", "economists.js", "chronique.js", "debates.js", "questions.js", "questions2.js", "concepts.js",
   "epoques.js", "portraits.js", "questions-dossiers-a.js", "questions-dossiers-b.js", "questions-dossiers-c.js",
   "questions3.js", "questions4.js", "questions5.js", "questions6.js", "questions7.js", "questions8.js", "questions-quiz.js",
@@ -43,16 +42,15 @@ const FICHIERS = [
   "notices-lot3b.js", "notices-lot3c.js", "notices-lot4a.js", "notices-lot4b.js", "notices-lot4c.js", "notices-lot5a.js",
   "notices-lot5b.js", "notices-lot5c.js", "notices-lot6a.js", "notices-lot6b.js", "notices-lot6c.js", "notices-lot7a.js",
   "notices-lot7b.js", "notices-lot7c.js", "notices-lot8a.js", "notices-lot8b.js", "notices-lot8c.js", "notices-lot9a.js",
-  "notices-lot9b.js", "notices.js", "outils-lecture.js", "pages.js", "parcours.js", "polices/cinzel-latin-2.woff2",
-  "polices/cinzel-latin-ext-1.woff2", "polices/instrument-serif-latin-2.woff2", "polices/instrument-serif-latin-4.woff2", "polices/instrument-serif-latin-ext-1.woff2", "polices/instrument-serif-latin-ext-2.woff2", "polices/instrument-serif-oec-italique.woff2",
-  "polices/instrument-serif-oec-romain.woff2", "polices/jetbrains-mono-latin-2.woff2", "polices/jetbrains-mono-latin-ext-1.woff2", "polices/manrope-latin-2.woff2", "polices/manrope-latin-ext-1.woff2", "portraits-p10a.js",
-  "portraits-p10b.js", "portraits-p1a.js", "portraits-p1b.js", "portraits-p2a.js", "portraits-p2b.js", "portraits-p3a.js",
-  "portraits-p3b.js", "portraits-p4a.js", "portraits-p4b.js", "portraits-p5a.js", "portraits-p5b.js", "portraits-p6a.js",
-  "portraits-p6b.js", "portraits-p7a.js", "portraits-p7b.js", "portraits-p8a.js", "portraits-p8b.js", "portraits-p9a.js",
-  "portraits.js", "positionnement.js", "progression.js", "questions-dossiers-a.js", "questions-dossiers-b.js", "questions-dossiers-c.js",
-  "questions-quiz.js", "questions.js", "questions2.js", "questions3.js", "questions4.js", "questions5.js",
-  "questions6.js", "questions7.js", "questions8.js", "retour.js", "series.js", "simulateurs-guide.js",
-  "synonymes.js", "tutorat.js", "word.js"
+  "notices-lot9b.js", "notices.js", "outils-lecture.js", "pages.js", "parcours.js", "polices/geist-italique.woff2",
+  "polices/geist-mono.woff2", "polices/geist-serif.woff2", "polices/geist.woff2", "portraits-p10a.js", "portraits-p10b.js", "portraits-p1a.js",
+  "portraits-p1b.js", "portraits-p2a.js", "portraits-p2b.js", "portraits-p3a.js", "portraits-p3b.js", "portraits-p4a.js",
+  "portraits-p4b.js", "portraits-p5a.js", "portraits-p5b.js", "portraits-p6a.js", "portraits-p6b.js", "portraits-p7a.js",
+  "portraits-p7b.js", "portraits-p8a.js", "portraits-p8b.js", "portraits-p9a.js", "portraits.js", "positionnement.js",
+  "progression.js", "questions-dossiers-a.js", "questions-dossiers-b.js", "questions-dossiers-c.js", "questions-quiz.js", "questions.js",
+  "questions2.js", "questions3.js", "questions4.js", "questions5.js", "questions6.js", "questions7.js",
+  "questions8.js", "retour.js", "series.js", "simulateurs-guide.js", "synonymes.js", "tutorat.js",
+  "word.js"
 ];
 /* FICHIERS:fin */
 

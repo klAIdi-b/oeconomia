@@ -1,8 +1,8 @@
 /* Œconomia — notices longues, lot 4 (b) : rente différentielle, paradoxe de l'épargne */
 (function () {
-  const T = 'style="fill:var(--ink); font:600 13px Manrope, sans-serif"';
-  const S = 'style="fill:var(--ink-soft); font:500 11.5px Manrope, sans-serif"';
-  const M = 'style="fill:var(--ink-soft); font:500 11px \'JetBrains Mono\', monospace"';
+  const T = 'style="fill:var(--ink); font:600 13px Geist, sans-serif"';
+  const S = 'style="fill:var(--ink-soft); font:500 11.5px Geist, sans-serif"';
+  const M = 'style="fill:var(--ink-soft); font:500 11px \'Geist Mono\', monospace"';
   const fig = (h, body, caption, label) => `<figure class="schema"><svg viewBox="0 0 640 ${h}" role="img" aria-label="${label}">${body}</svg><figcaption>${caption}</figcaption></figure>`;
 
   /* =====================================================================
@@ -15,10 +15,10 @@
       const x = L + i * 170, hc = 80 * sc, hr = (q - 80) * sc;
       s += `<rect x="${x}" y="${B - hc}" width="${w}" height="${hc}" rx="4" style="fill:var(--note-soft); stroke:var(--note)"/>`;
       if (hr > 0) s += `<rect x="${x}" y="${B - hc - hr}" width="${w}" height="${hr}" rx="4" style="fill:var(--gold)"/>`;
-      s += `<text x="${x + w / 2}" y="${B - hc - hr - 8}" text-anchor="middle" style="fill:var(--ink); font:600 12.5px 'JetBrains Mono', monospace">${q} quarters</text>`;
+      s += `<text x="${x + w / 2}" y="${B - hc - hr - 8}" text-anchor="middle" style="fill:var(--ink); font:600 12.5px 'Geist Mono', monospace">${q} quarters</text>`;
       s += `<text x="${x + w / 2}" y="${B + 18}" text-anchor="middle" ${T}>${n}</text>`;
       s += `<text x="${x + w / 2}" y="${B - hc / 2 + 4}" text-anchor="middle" ${S}>coût couvert</text>`;
-      if (hr > 0) s += `<text x="${x + w / 2}" y="${B - hc - hr / 2 + 4}" text-anchor="middle" style="fill:var(--paper); font:700 12px Manrope, sans-serif">rente ${q - 80}</text>`;
+      if (hr > 0) s += `<text x="${x + w / 2}" y="${B - hc - hr / 2 + 4}" text-anchor="middle" style="fill:var(--paper); font:700 12px Geist, sans-serif">rente ${q - 80}</text>`;
     });
     s += `<line x1="${L - 10}" y1="${B}" x2="${L + 2 * 170 + w + 10}" y2="${B}" style="stroke:var(--line)"/>`;
     s += `<text x="20" y="284" ${S}>Le prix du blé couvre le coût sur la terre C, la moins fertile cultivée. Les terres A et B dégagent un surplus : la rente.</text>`;
@@ -29,7 +29,7 @@
     const cx = 190, cy = 150;
     let s = `<text x="20" y="24" ${T}>La rente urbaine décroît avec la distance au centre (schéma d’après von Thünen et Alonso)</text>`;
     [[120, "var(--paper-2)", ""], [85, "var(--note-soft)", ""], [50, "color-mix(in srgb, var(--gold) 35%, transparent)", ""], [20, "var(--gold)", ""]].forEach(([r, f]) => (s += `<circle cx="${cx}" cy="${cy}" r="${r}" style="fill:${f}; stroke:var(--line)"/>`));
-    s += `<text x="${cx}" y="${cy + 4}" text-anchor="middle" style="fill:var(--paper); font:700 11px Manrope, sans-serif">centre</text>`;
+    s += `<text x="${cx}" y="${cy + 4}" text-anchor="middle" style="fill:var(--paper); font:700 11px Geist, sans-serif">centre</text>`;
     s += `<text x="${cx + 135}" y="${cy - 60}" ${S}>Près du centre : accès à l’emploi et aux services,</text><text x="${cx + 135}" y="${cy - 44}" ${S}>forte demande, foncier rare, rente très élevée.</text>`;
     s += `<text x="${cx + 135}" y="${cy + 40}" ${S}>En périphérie : temps de transport plus long,</text><text x="${cx + 135}" y="${cy + 56}" ${S}>la rente baisse jusqu’au prix du terrain agricole.</text>`;
     return s;
@@ -178,7 +178,7 @@ ${terres}
     bars.forEach(([n, v, col], i) => {
       const x = L + i * 135, h = Math.abs(v) * sc, y = v >= 0 ? 120 - h : 120;
       s += `<rect x="${x}" y="${y}" width="90" height="${Math.max(h, 2)}" rx="4" style="fill:${col}; opacity:${v === 0 ? 0.8 : 1}"/>`;
-      s += `<text x="${x + 45}" y="${v >= 0 ? y - 8 : y + h + 16}" text-anchor="middle" style="fill:var(--ink); font:700 12.5px 'JetBrains Mono', monospace">${v > 0 ? "+" : ""}${v}</text>`;
+      s += `<text x="${x + 45}" y="${v >= 0 ? y - 8 : y + h + 16}" text-anchor="middle" style="fill:var(--ink); font:700 12.5px 'Geist Mono', monospace">${v > 0 ? "+" : ""}${v}</text>`;
       s += `<text x="${x + 45}" y="${B + 30}" text-anchor="middle" ${S}>${n.split(" ").slice(0, 2).join(" ")}</text><text x="${x + 45}" y="${B + 44}" text-anchor="middle" ${S}>${n.split(" ").slice(2).join(" ")}</text>`;
     });
     s += `<line x1="${L - 10}" y1="120" x2="${L + 3 * 135 + 100}" y2="120" style="stroke:var(--ink-soft)"/>`;

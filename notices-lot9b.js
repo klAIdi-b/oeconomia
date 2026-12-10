@@ -1,13 +1,13 @@
 /* Œconomia — notices longues, lot 9 (b) : travail non rémunéré, mode de régulation */
 (function () {
-  const T = 'style="fill:var(--ink); font:600 13px Manrope, sans-serif"';
-  const S = 'style="fill:var(--ink-soft); font:500 11.5px Manrope, sans-serif"';
+  const T = 'style="fill:var(--ink); font:600 13px Geist, sans-serif"';
+  const S = 'style="fill:var(--ink-soft); font:500 11.5px Geist, sans-serif"';
   const fig = (h, body, caption, label) => `<figure class="schema"><svg viewBox="0 0 640 ${h}" role="img" aria-label="${label}">${body}</svg><figcaption>${caption}</figcaption></figure>`;
   const arrow = (x1, y1, x2, y2, col = "var(--ink-soft)") => {
     const a = Math.atan2(y2 - y1, x2 - x1), h = 8;
     return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:${col}; stroke-width:1.8"/><polygon points="${x2},${y2} ${x2 - h * Math.cos(a - 0.4)},${y2 - h * Math.sin(a - 0.4)} ${x2 - h * Math.cos(a + 0.4)},${y2 - h * Math.sin(a + 0.4)}" style="fill:${col}"/>`;
   };
-  const box = (x, y, w, h, t, sub, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/><text x="${x + w / 2}" y="${y + h / 2 - 3}" text-anchor="middle" style="fill:var(--ink); font:700 12px Manrope, sans-serif">${t}</text><text x="${x + w / 2}" y="${y + h / 2 + 15}" text-anchor="middle" ${S}>${sub}</text>`;
+  const box = (x, y, w, h, t, sub, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/><text x="${x + w / 2}" y="${y + h / 2 - 3}" text-anchor="middle" style="fill:var(--ink); font:700 12px Geist, sans-serif">${t}</text><text x="${x + w / 2}" y="${y + h / 2 + 15}" text-anchor="middle" ${S}>${sub}</text>`;
 
   /* =====================================================================
      TRAVAIL NON RÉMUNÉRÉ
@@ -17,9 +17,9 @@
     const max = 10, L = 190, W = 400;
     [["Travail non rémunéré", 9.8, "var(--gold)"], ["Travail rémunéré", 7.6, "var(--note)"]].forEach(([n, v, c], i) => {
       const y = 60 + i * 70, w = (v / max) * W;
-      s += `<text x="20" y="${y + 24}" style="fill:var(--ink); font:600 12.5px Manrope, sans-serif">${n}</text>`;
+      s += `<text x="20" y="${y + 24}" style="fill:var(--ink); font:600 12.5px Geist, sans-serif">${n}</text>`;
       s += `<rect x="${L}" y="${y}" width="${w}" height="38" rx="5" style="fill:${c}; opacity:.85"/>`;
-      s += `<text x="${L + w + 8}" y="${y + 24}" style="fill:var(--ink); font:700 13px Manrope, sans-serif">${String(v).replace(".", ",")} milliards</text>`;
+      s += `<text x="${L + w + 8}" y="${y + 24}" style="fill:var(--ink); font:700 13px Geist, sans-serif">${String(v).replace(".", ",")} milliards</text>`;
     });
     s += `<text x="20" y="220" ${S}>Valeur estimée du travail non rémunéré : 434 milliards de francs, dont environ 60 % assurés par des femmes.</text>`;
     return s;
@@ -160,7 +160,7 @@ ${heures}
   const formes = fig(320, (() => {
     let s = `<text x="20" y="24" ${T}>Les cinq formes institutionnelles</text>`;
     s += `<rect x="220" y="130" width="200" height="66" rx="12" style="fill:var(--note-soft); stroke:var(--note); stroke-width:2"/>`;
-    s += `<text x="320" y="158" text-anchor="middle" style="fill:var(--ink); font:700 13px Manrope, sans-serif">Régime d’accumulation</text><text x="320" y="176" text-anchor="middle" ${S}>croissance stable ou crise</text>`;
+    s += `<text x="320" y="158" text-anchor="middle" style="fill:var(--ink); font:700 13px Geist, sans-serif">Régime d’accumulation</text><text x="320" y="176" text-anchor="middle" ${S}>croissance stable ou crise</text>`;
     const f = [[20, 46, "Rapport salarial", "fixation des salaires"], [440, 46, "Concurrence", "forme des marchés"], [20, 236, "Régime monétaire", "monnaie et crédit"], [440, 236, "État", "impôts, dépenses, droit"], [230, 236, "Insertion internationale", "échanges et capitaux"]];
     f.forEach(([x, y, t, sub]) => { s += box(x, y, 180, 56, t, sub, "var(--gold)"); });
     s += arrow(200, 80, 252, 128) + arrow(460, 80, 388, 128) + arrow(200, 262, 252, 198) + arrow(460, 262, 388, 198) + arrow(320, 234, 320, 200);

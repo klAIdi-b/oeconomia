@@ -1,8 +1,8 @@
 /* Œconomia — notices longues, lot 3 (c) : optimum de Pareto, capabilités */
 (function () {
-  const T = 'style="fill:var(--ink); font:600 13px Manrope, sans-serif"';
-  const S = 'style="fill:var(--ink-soft); font:500 11.5px Manrope, sans-serif"';
-  const M = 'style="fill:var(--ink-soft); font:500 11px \'JetBrains Mono\', monospace"';
+  const T = 'style="fill:var(--ink); font:600 13px Geist, sans-serif"';
+  const S = 'style="fill:var(--ink-soft); font:500 11.5px Geist, sans-serif"';
+  const M = 'style="fill:var(--ink-soft); font:500 11px \'Geist Mono\', monospace"';
   const fig = (h, body, caption, label) => `<figure class="schema"><svg viewBox="0 0 640 ${h}" role="img" aria-label="${label}">${body}</svg><figcaption>${caption}</figcaption></figure>`;
 
   /* =====================================================================
@@ -15,9 +15,9 @@
     s += `<polyline points="${p.join(" ")}" style="fill:none; stroke:var(--note); stroke-width:3"/>`;
     const A = [O[0] + 90, O[1] - 80];
     s += `<polygon points="${A[0]},${A[1]} ${A[0]},${py(Math.asin(80 / Rr))} ${px(Math.acos(90 / Rr))},${A[1]}" style="fill:var(--gold); opacity:.25"/>`;
-    s += `<circle cx="${A[0]}" cy="${A[1]}" r="6" style="fill:var(--serial)"/><text x="${A[0] - 10}" y="${A[1] + 18}" text-anchor="end" style="fill:var(--serial); font:700 13px Manrope, sans-serif">A</text>`;
+    s += `<circle cx="${A[0]}" cy="${A[1]}" r="6" style="fill:var(--serial)"/><text x="${A[0] - 10}" y="${A[1] + 18}" text-anchor="end" style="fill:var(--serial); font:700 13px Geist, sans-serif">A</text>`;
     const B = [px(1.05), py(1.05)], C = [px(0.25), py(0.25)], Dp = [px(1.45), py(1.45)];
-    [[B, "B"], [C, "C"], [Dp, "D"]].forEach(([pt, l]) => { s += `<circle cx="${pt[0]}" cy="${pt[1]}" r="6" style="fill:var(--ink)"/><text x="${pt[0] + 10}" y="${pt[1] - 8}" style="fill:var(--ink); font:700 13px Manrope, sans-serif">${l}</text>`; });
+    [[B, "B"], [C, "C"], [Dp, "D"]].forEach(([pt, l]) => { s += `<circle cx="${pt[0]}" cy="${pt[1]}" r="6" style="fill:var(--ink)"/><text x="${pt[0] + 10}" y="${pt[1] - 8}" style="fill:var(--ink); font:700 13px Geist, sans-serif">${l}</text>`; });
     s += `<text x="${O[0] + Rr + 36}" y="${O[1] + 18}" text-anchor="end" ${M}>bien-être d’Anna →</text><text x="${O[0] - 8}" y="${O[1] - Rr - 36}" ${M}>bien-être de Bruno</text>`;
     s += `<text x="360" y="60" ${T}>Frontière des possibilités de bien-être</text>`;
     s += `<text x="360" y="84" ${S}>A est inefficace : depuis A, on peut améliorer</text><text x="360" y="100" ${S}>le sort de l’un sans nuire à l’autre (zone dorée).</text>`;
@@ -162,7 +162,7 @@ ${frontiere}
   const chaine = fig(270, `
     ${[["Ressources", "revenu, biens,", "services publics", "gold", 10], ["Facteurs de conversion", "santé, handicap, climat,", "normes sociales, discriminations", "serial", 170], ["Capabilités", "ce que la personne", "peut être et faire", "note", 330], ["Fonctionnements", "ce qu’elle choisit", "d’être et de faire", "plum", 490]].map(([a, b, c, col, x]) => `
       <rect x="${x}" y="40" width="140" height="104" rx="10" style="fill:var(--card); stroke:var(--${col}); stroke-width:1.5"/>
-      <text x="${x + 70}" y="70" text-anchor="middle" style="fill:var(--${col}); font:700 13px Manrope, sans-serif">${a}</text>
+      <text x="${x + 70}" y="70" text-anchor="middle" style="fill:var(--${col}); font:700 13px Geist, sans-serif">${a}</text>
       <text x="${x + 70}" y="98" text-anchor="middle" ${S}>${b}</text><text x="${x + 70}" y="116" text-anchor="middle" ${S}>${c}</text>`).join("")}
     ${[150, 310, 470].map((x) => `<line x1="${x}" y1="92" x2="${x + 18}" y2="92" style="stroke:var(--ink-soft); stroke-width:1.5"/><path d="M${x + 12},86 L${x + 18},92 L${x + 12},98" style="fill:none; stroke:var(--ink-soft); stroke-width:1.5"/>`).join("")}
     <text x="320" y="184" text-anchor="middle" ${T}>Pourquoi le revenu ne suffit pas à mesurer le bien-être</text>

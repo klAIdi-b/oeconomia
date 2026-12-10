@@ -1,8 +1,8 @@
 /* Œconomia — notices longues, lot 6 (c) : courbe de Kuznets, consommation ostentatoire */
 (function () {
-  const T = 'style="fill:var(--ink); font:600 13px Manrope, sans-serif"';
-  const S = 'style="fill:var(--ink-soft); font:500 11.5px Manrope, sans-serif"';
-  const M = 'style="fill:var(--ink-soft); font:500 11px \'JetBrains Mono\', monospace"';
+  const T = 'style="fill:var(--ink); font:600 13px Geist, sans-serif"';
+  const S = 'style="fill:var(--ink-soft); font:500 11.5px Geist, sans-serif"';
+  const M = 'style="fill:var(--ink-soft); font:500 11px \'Geist Mono\', monospace"';
   const fig = (h, body, caption, label) => `<figure class="schema"><svg viewBox="0 0 640 ${h}" role="img" aria-label="${label}">${body}</svg><figcaption>${caption}</figcaption></figure>`;
 
   /* =====================================================================
@@ -15,7 +15,7 @@
     s += `<text x="${L - 8}" y="${Top + 4}" text-anchor="end" ${M}>inégalités</text><text x="${R}" y="${B + 20}" text-anchor="end" ${M}>revenu par habitant</text>`;
     s += `<path d="M ${L + 20} ${B - 50} C ${L + 160} ${Top - 30}, ${L + 300} ${Top - 30}, ${R - 20} ${B - 60}" style="fill:none; stroke:var(--plum); stroke-width:3"/>`;
     const zones = [[L + 70, "Société agricole", "revenus bas et proches"], [L + 245, "Industrialisation", "écart ville-campagne"], [L + 420, "Société industrielle mûre", "éducation, syndicats, État social"]];
-    zones.forEach(([x, a, b]) => (s += `<text x="${x}" y="${B + 40}" text-anchor="middle" style="fill:var(--ink); font:600 11.5px Manrope, sans-serif">${a}</text><text x="${x}" y="${B + 54}" text-anchor="middle" ${S}>${b}</text>`));
+    zones.forEach(([x, a, b]) => (s += `<text x="${x}" y="${B + 40}" text-anchor="middle" style="fill:var(--ink); font:600 11.5px Geist, sans-serif">${a}</text><text x="${x}" y="${B + 54}" text-anchor="middle" ${S}>${b}</text>`));
     s += `<line x1="${L + 160}" y1="${Top}" x2="${L + 160}" y2="${B}" style="stroke:var(--line); stroke-dasharray:4 4"/><line x1="${L + 330}" y1="${Top}" x2="${L + 330}" y2="${B}" style="stroke:var(--line); stroke-dasharray:4 4"/>`;
     return s;
   })(), "Le mécanisme de Kuznets : la population passe d’un secteur agricole pauvre et assez égalitaire à un secteur industriel plus riche et plus inégal. Pendant la transition, l’écart entre les deux secteurs augmente les inégalités totales ; quand presque tout le monde a rejoint le secteur moderne, elles diminuent.", "Courbe en cloche des inégalités selon le revenu");
@@ -28,7 +28,7 @@
     [1920, 1940, 1960, 1980, 2000, 2020].forEach((y) => (s += `<text x="${X(y)}" y="${B + 20}" text-anchor="middle" ${M}>${y}</text>`));
     s += `<polyline points="${pts.map(([y, v]) => `${X(y)},${Y(v)}`).join(" ")}" style="fill:none; stroke:var(--serial); stroke-width:2.6"/>`;
     s += `<rect x="${X(1953)}" y="${Y(50) - 6}" width="${X(1954) - X(1953) + 2}" height="${Y(30) - Y(50) + 6}" style="fill:var(--gold); opacity:.6"/>`;
-    s += `<text x="${X(1955) + 4}" y="${Y(48)}" style="fill:var(--gold); font:600 11.5px Manrope, sans-serif">Kuznets écrit ici</text>`;
+    s += `<text x="${X(1955) + 4}" y="${Y(48)}" style="fill:var(--gold); font:600 11.5px Geist, sans-serif">Kuznets écrit ici</text>`;
     s += `<text x="20" y="262" ${S}>Tracé schématique et arrondi d’après les séries de Thomas Piketty et Emmanuel Saez (revenus avant impôts).</text>`;
     return s;
   })(), "Kuznets observait la baisse des inégalités entre 1913 et 1950 et l’interprétait comme la phase descendante d’une loi du développement. Avec le recul, on voit plutôt une courbe en U, dont la remontée depuis 1980 contredit l’idée d’une baisse automatique.", "Courbe en U de la part du décile supérieur aux États-Unis");
@@ -175,9 +175,9 @@ ${cloche}
     s += `<line x1="${L}" y1="${Top}" x2="${L}" y2="${B}" style="stroke:var(--ink-soft)"/><line x1="${L}" y1="${B}" x2="${R}" y2="${B}" style="stroke:var(--ink-soft)"/>`;
     s += `<text x="${L - 8}" y="${Top + 4}" text-anchor="end" ${M}>prix</text><text x="${R}" y="${B + 20}" text-anchor="end" ${M}>quantité demandée</text>`;
     s += `<line x1="${L + 30}" y1="${Top + 20}" x2="${R - 40}" y2="${B - 20}" style="stroke:var(--note); stroke-width:2.4"/>`;
-    s += `<text x="${R - 40}" y="${B - 28}" text-anchor="end" style="fill:var(--note); font:700 12px Manrope, sans-serif">bien ordinaire</text>`;
+    s += `<text x="${R - 40}" y="${B - 28}" text-anchor="end" style="fill:var(--note); font:700 12px Geist, sans-serif">bien ordinaire</text>`;
     s += `<path d="M ${L + 60} ${B - 30} C ${L + 140} ${B - 80}, ${L + 230} ${Top + 40}, ${L + 210} ${Top + 10}" style="fill:none; stroke:var(--gold); stroke-width:2.8"/>`;
-    s += `<text x="${L + 220}" y="${Top + 14}" style="fill:var(--gold); font:700 12px Manrope, sans-serif">bien de Veblen</text>`;
+    s += `<text x="${L + 220}" y="${Top + 14}" style="fill:var(--gold); font:700 12px Geist, sans-serif">bien de Veblen</text>`;
     s += `<text x="${L + 160}" y="${B - 70}" ${S}>plus il est cher,</text><text x="${L + 160}" y="${B - 54}" ${S}>plus il est désiré</text>`;
     return s;
   })(), "Harvey Leibenstein (1950) distingue l’effet d’imitation, l’effet de snobisme et l’« effet Veblen », par lequel la demande d’un bien augmente avec son prix, parce que ce prix lui-même signale la richesse de l’acheteur. La courbe de demande peut alors être croissante sur une partie de son tracé.", "Deux courbes de demande, l’une décroissante, l’autre croissante");
@@ -191,7 +191,7 @@ ${cloche}
     cells.forEach(([c, r, t, sub, col]) => {
       const x = x0 + c * cw, y = y0 + r * ch;
       s += `<rect x="${x + 4}" y="${y + 4}" width="${cw - 8}" height="${ch - 8}" rx="10" style="fill:var(--card); stroke:${col}; stroke-width:2"/>`;
-      s += `<text x="${x + cw / 2}" y="${y + 42}" text-anchor="middle" style="fill:var(--ink); font:700 14px 'JetBrains Mono', monospace">${t}</text>`;
+      s += `<text x="${x + cw / 2}" y="${y + 42}" text-anchor="middle" style="fill:var(--ink); font:700 14px 'Geist Mono', monospace">${t}</text>`;
       s += `<text x="${x + cw / 2}" y="${y + 62}" text-anchor="middle" ${S}>${sub}</text>`;
     });
     s += `<text x="20" y="276" ${S}>Satisfaction sur 4. Chacun a intérêt à s’agrandir, mais tous deux finissent moins bien lotis.</text>`;

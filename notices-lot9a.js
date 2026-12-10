@@ -1,13 +1,13 @@
 /* Œconomia — notices longues, lot 9 (a) : encastrement, monnaie endogène */
 (function () {
-  const T = 'style="fill:var(--ink); font:600 13px Manrope, sans-serif"';
-  const S = 'style="fill:var(--ink-soft); font:500 11.5px Manrope, sans-serif"';
+  const T = 'style="fill:var(--ink); font:600 13px Geist, sans-serif"';
+  const S = 'style="fill:var(--ink-soft); font:500 11.5px Geist, sans-serif"';
   const fig = (h, body, caption, label) => `<figure class="schema"><svg viewBox="0 0 640 ${h}" role="img" aria-label="${label}">${body}</svg><figcaption>${caption}</figcaption></figure>`;
   const arrow = (x1, y1, x2, y2, col = "var(--ink-soft)") => {
     const a = Math.atan2(y2 - y1, x2 - x1), h = 8;
     return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:${col}; stroke-width:1.8"/><polygon points="${x2},${y2} ${x2 - h * Math.cos(a - 0.4)},${y2 - h * Math.sin(a - 0.4)} ${x2 - h * Math.cos(a + 0.4)},${y2 - h * Math.sin(a + 0.4)}" style="fill:${col}"/>`;
   };
-  const box = (x, y, w, h, t, sub, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/><text x="${x + w / 2}" y="${y + h / 2 - 3}" text-anchor="middle" style="fill:var(--ink); font:700 12px Manrope, sans-serif">${t}</text><text x="${x + w / 2}" y="${y + h / 2 + 15}" text-anchor="middle" ${S}>${sub}</text>`;
+  const box = (x, y, w, h, t, sub, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/><text x="${x + w / 2}" y="${y + h / 2 - 3}" text-anchor="middle" style="fill:var(--ink); font:700 12px Geist, sans-serif">${t}</text><text x="${x + w / 2}" y="${y + h / 2 + 15}" text-anchor="middle" ${S}>${sub}</text>`;
 
   /* =====================================================================
      ENCASTREMENT
@@ -21,7 +21,7 @@
     s += `<text x="320" y="146" text-anchor="middle" ${S}>palais, temple, État,</text><text x="320" y="162" text-anchor="middle" ${S}>sécurité sociale</text>`;
     s += `<text x="525" y="146" text-anchor="middle" ${S}>marchés, Bourse,</text><text x="525" y="162" text-anchor="middle" ${S}>commerce en ligne</text>`;
     s += `<rect x="20" y="190" width="600" height="60" rx="10" style="fill:none; stroke:var(--line); stroke-dasharray:5 4"/>`;
-    s += `<text x="320" y="216" text-anchor="middle" style="fill:var(--ink); font:700 12.5px Manrope, sans-serif">Toutes les sociétés combinent les trois ;</text>`;
+    s += `<text x="320" y="216" text-anchor="middle" style="fill:var(--ink); font:700 12.5px Geist, sans-serif">Toutes les sociétés combinent les trois ;</text>`;
     s += `<text x="320" y="234" text-anchor="middle" ${S}>le XIXe siècle tente, pour la première fois, de tout confier au marché.</text>`;
     return s;
   })(), "D’après Karl Polanyi, La Grande Transformation (1944) et Commerce et marché dans les premiers empires (1957), schéma. Le marché existe presque partout, mais il est longtemps resté une forme parmi d’autres, encadrée par la société.", "Schéma des trois formes d’intégration économique");
@@ -161,8 +161,8 @@ ${formes}
      ===================================================================== */
   const deuxVues = fig(300, (() => {
     let s = `<text x="20" y="24" ${T}>D’où vient la monnaie ? Deux récits</text>`;
-    s += `<text x="160" y="52" text-anchor="middle" style="fill:var(--ink); font:700 12.5px Manrope, sans-serif">Le récit des manuels</text>`;
-    s += `<text x="480" y="52" text-anchor="middle" style="fill:var(--ink); font:700 12.5px Manrope, sans-serif">La monnaie endogène</text>`;
+    s += `<text x="160" y="52" text-anchor="middle" style="fill:var(--ink); font:700 12.5px Geist, sans-serif">Le récit des manuels</text>`;
+    s += `<text x="480" y="52" text-anchor="middle" style="fill:var(--ink); font:700 12.5px Geist, sans-serif">La monnaie endogène</text>`;
     s += box(60, 66, 200, 52, "Banque centrale", "fixe les réserves", "var(--ink-soft)");
     s += box(60, 146, 200, 52, "Épargnants", "déposent leur argent", "var(--ink-soft)");
     s += box(60, 226, 200, 52, "La banque prête", "une partie des dépôts", "var(--ink-soft)");

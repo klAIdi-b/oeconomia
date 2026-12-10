@@ -2,7 +2,7 @@
 (function () {
   const { T, S, M, fig, arrow, lifeline } = OEC.pfx;
   const LABELS = { cas: "Épisodes marquants", objections: "Critiques et adversaires", ecoles: "Héritiers et postérité" };
-  const node = (x, y, w, h, t, sub, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/><text x="${x + w / 2}" y="${y + h / 2 - 3}" text-anchor="middle" style="fill:var(--ink); font:700 12px Manrope, sans-serif">${t}</text><text x="${x + w / 2}" y="${y + h / 2 + 15}" text-anchor="middle" ${S}>${sub}</text>`;
+  const node = (x, y, w, h, t, sub, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" style="fill:var(--card); stroke:${c}; stroke-width:2"/><text x="${x + w / 2}" y="${y + h / 2 - 3}" text-anchor="middle" style="fill:var(--ink); font:700 12px Geist, sans-serif">${t}</text><text x="${x + w / 2}" y="${y + h / 2 + 15}" text-anchor="middle" ${S}>${sub}</text>`;
 
   const vieKrugman = lifeline(1953, 2025, [
     [1953, "naissance à Albany", true], [1977, "doctorat au MIT", false], [1979, "la nouvelle théorie du commerce", true], [1982, "conseiller sous Reagan", false],
@@ -28,7 +28,7 @@
     s += node(340, 164, 280, 62, "Les travailleurs arrivent", "ils quittent la région B", "var(--plum)");
     s += node(20, 164, 280, 62, "Un marché plus grand", "qui attire de nouvelles entreprises", "var(--serial)");
     s += arrow(302, 81, 338, 81) + arrow(480, 114, 480, 162) + arrow(338, 195, 302, 195) + arrow(160, 162, 160, 114);
-    s += `<text x="320" y="142" text-anchor="middle" style="fill:var(--ink-soft); font:italic 600 12px Manrope, sans-serif">causalité cumulative</text>`;
+    s += `<text x="320" y="142" text-anchor="middle" style="fill:var(--ink-soft); font:italic 600 12px Geist, sans-serif">causalité cumulative</text>`;
     s += `<text x="20" y="256" ${S}>Une petite avance initiale suffit : l’industrie se concentre en A, et B devient une périphérie.</text>`;
     s += `<text x="20" y="274" ${S}>Tout dépend des coûts de transport : ni trop élevés, ni nuls.</text>`;
     return s;
