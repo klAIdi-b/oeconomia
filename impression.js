@@ -6,7 +6,7 @@
    de télécharger une version imprimable (fichier HTML à ouvrir, puis à imprimer ou enregistrer en PDF). */
 (function () {
   "use strict";
-  const VARS = "--paper:#fff;--paper-2:#f2f4f1;--card:#fff;--ink:#12231C;--ink-soft:#4B5F56;--line:rgba(18,35,28,.22);--note:#1D5944;--note-soft:rgba(29,89,68,.10);--plum:#5B2C6C;--plum-soft:rgba(91,44,108,.10);--gold:#9C7516;--serial:#A3322A;--r:8px;--f-display:Aptos,Calibri,Carlito,'Segoe UI',Arial,sans-serif;--f-body:Aptos,Calibri,Carlito,'Segoe UI',Arial,sans-serif;--f-mono:Consolas,'Courier New',monospace;--f-engr:Aptos,Calibri,Carlito,'Segoe UI',Arial,sans-serif";
+  const VARS = "--paper:#fff;--paper-2:#F5F2EC;--card:#fff;--ink:#111014;--ink-soft:#5E5966;--line:#DDD7CC;--note:#1E5A43;--note-soft:rgba(30,90,67,.09);--plum:#5B2C6C;--plum-soft:rgba(91,44,108,.10);--gold:#9C7516;--serial:#A3322A;--r:8px;--f-display:Aptos,Calibri,Carlito,'Segoe UI',Arial,sans-serif;--f-body:Aptos,Calibri,Carlito,'Segoe UI',Arial,sans-serif;--f-mono:Consolas,'Courier New',monospace;--f-engr:Aptos,Calibri,Carlito,'Segoe UI',Arial,sans-serif";
   /* Document imprimé : Aptos (Calibri ou Carlito à défaut), 11 points au minimum pour le contenu, 9 à 10 points pour les éléments secondaires.
      Un titre ne reste jamais seul en bas de page ; listes de réponses, tableaux courts et figures ne sont pas coupés. */
   const DOC_CSS = `
