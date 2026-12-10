@@ -38,7 +38,7 @@
 .pr-doc [class*="layout"]{display:block}
 .pr-doc .bchev, .pr-doc .ncontrols, .pr-doc .crumb, .pr-doc .readpill{display:none}
 .pr-head{display:flex; justify-content:space-between; align-items:baseline; border-bottom:1px solid var(--line); padding-bottom:4pt; margin-bottom:12pt; font-size:9pt; color:var(--ink-soft)}
-.pr-head b{font:700 11pt var(--f-engr); letter-spacing:.14em; color:var(--ink)}
+.pr-head b{font:700 11pt var(--f-engr); letter-spacing:.08em; color:var(--ink)}
 .pr-foot{margin-top:16pt; padding-top:4pt; border-top:1px solid var(--line); font-size:9pt; color:var(--ink-soft); break-inside:avoid; break-before:avoid; page-break-before:avoid}
 .pr-sous{color:var(--ink-soft); margin-bottom:8pt}
 .pr-nom{margin:6pt 0 12pt}

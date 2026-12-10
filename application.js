@@ -28,7 +28,7 @@
   };
   tete('link[rel="manifest"]', "link", { rel: "manifest", href: "manifest.webmanifest" });
   tete('link[rel="apple-touch-icon"]', "link", { rel: "apple-touch-icon", href: "images/icone-180.png" });
-  tete('meta[name="theme-color"]', "meta", { name: "theme-color", content: "#E7ECE6" });
+  tete('meta[name="theme-color"]', "meta", { name: "theme-color", content: "#F5F2EC" });
   tete('meta[name="apple-mobile-web-app-capable"]', "meta", { name: "apple-mobile-web-app-capable", content: "yes" });
   tete('meta[name="mobile-web-app-capable"]', "meta", { name: "mobile-web-app-capable", content: "yes" });
   tete('meta[name="apple-mobile-web-app-title"]', "meta", { name: "apple-mobile-web-app-title", content: "Œconomia" });

@@ -104,8 +104,8 @@
 
   const css = document.createElement("style");
   css.textContent = `
-.defi{margin:0 0 26px; padding:16px 20px; border:1px solid var(--line); border-left:4px solid var(--plum); border-radius:0 var(--r) var(--r) 0; background:var(--card)}
-.defi .eyebrow{margin:0; color:var(--plum)}
+.defi{margin:0 0 26px; padding:18px 20px; border:1px solid var(--line); border-radius:var(--r); background:var(--card); box-shadow:inset 4px 0 0 var(--note)}
+.defi .eyebrow{margin:0; color:var(--note)}
 .defi h3{font-size:22px; line-height:1.25; margin:6px 0 12px}
 .defi-opts{display:flex; flex-wrap:wrap; gap:8px}
 .defi-opts button{border:1px solid var(--line); background:var(--paper); color:var(--ink); border-radius:99px; padding:8px 14px; font:600 14px var(--f-body); cursor:pointer; text-align:left}
