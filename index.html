@@ -1563,9 +1563,9 @@ footer .wrap{color:var(--ink-2)}
 .bill-corps{display:flex; align-items:center; gap:20px; margin-top:16px}
 .medaillon{flex:none; width:132px; height:132px; padding:5px; border:3px solid var(--sapin); border-radius:50%; box-sizing:border-box}
 .bill .medaillon .effigie{position:static; display:block; width:100%; height:100%; aspect-ratio:1; transform:none; border-radius:50%; object-fit:cover; object-position:50% 30%; box-shadow:none; background:#E7E2D6}
-.bill-valeur{min-width:0}
+.bill-valeur{flex:1 1 auto; min-width:0; container-type:inline-size}
 .bill-valeur small{display:block; font:600 11px/1.2 var(--f-body); letter-spacing:.1em; text-transform:uppercase; color:#5E5966}
-.bill .denom{position:static; display:block; margin-top:4px; font:400 38px/1 var(--f-display); letter-spacing:0; color:var(--sapin)}
+.bill .denom{position:static; display:block; margin-top:4px; font:400 min(38px, 16cqi)/1 var(--f-display); letter-spacing:0; color:var(--sapin); white-space:nowrap}
 .bill-oeuvre{display:block; margin-top:8px; font:500 13px/1.35 var(--f-body); color:#3F3A47}
 .bill-bas{white-space:nowrap; overflow:hidden; margin-top:18px; padding-top:12px; border-top:1px dashed #B9B2A6; font:500 10px/1.3 var(--f-mono); letter-spacing:.14em; text-transform:uppercase; color:#6E6878}
 :root[data-theme="dark"] .bill-haut, :root[data-theme="dark"] .bill-valeur small{color:var(--ink-soft)}
@@ -1579,7 +1579,8 @@ footer .wrap{color:var(--ink-2)}
   .bill{padding:18px; transform:rotate(1deg); box-shadow:6px 6px 0 var(--sapin)}
   .bill-corps{gap:14px}
   .medaillon{width:104px; height:104px; padding:4px}
-  .bill .denom{font-size:28px}
+  @media (max-width:359px){ .medaillon{width:84px; height:84px} }
+  .bill .denom{font-size:min(28px, 16cqi)}
   .bill-col .bill-legende{font-size:22px; margin:22px 4px 0}
 }
 @media (min-width:1024px){
