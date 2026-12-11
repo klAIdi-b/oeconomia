@@ -685,6 +685,22 @@ main, footer{zoom:var(--oec-zoom, 1)}
 .qcard .k{font:600 11px/1 var(--f-engr); letter-spacing:.08em; text-transform:uppercase; color:var(--note)}
 .qcard b{font:400 24px/1.12 var(--f-display)}
 .qcard p{font-size:14px; color:var(--ink-soft); line-height:1.5}
+/* Grands tournants : chronologie verticale par époque */
+.tchrono{max-width:860px}
+.tc-era{margin:34px 0 10px}
+.tc-era:first-child{margin-top:8px}
+.tc-era h2{font:400 clamp(24px,3vw,30px)/1.1 var(--f-display); margin:0}
+.tc-era p{margin:6px 0 0; font-size:14px; color:var(--ink-soft); max-width:62ch}
+.tc-list{position:relative; list-style:none; margin:0 0 0 58px; padding:0; border-left:2px solid var(--line)}
+.tc-item a{position:relative; display:block; padding:14px 0 14px 26px; text-decoration:none; color:var(--ink)}
+.tc-item a::before{content:""; position:absolute; left:-8px; top:22px; width:14px; height:14px; border-radius:50%; background:var(--card); border:2px solid var(--tc, var(--note))}
+@media (hover:hover) and (pointer:fine){ .tc-item a:hover b{text-decoration:underline; text-underline-offset:3px} }
+.tc-item a:focus-visible{outline:2px solid var(--ink); outline-offset:2px; border-radius:6px}
+.tc-year{position:absolute; left:-68px; top:20px; width:52px; text-align:right; font:600 13px/1 var(--f-engr); color:var(--note)}
+.tc-item b{display:block; font:400 22px/1.15 var(--f-display)}
+.tc-item .k{display:block; margin-top:8px; font:600 11px/1 var(--f-engr); letter-spacing:.08em; text-transform:uppercase; color:var(--note)}
+.tc-item p{margin:6px 0 0; font-size:14px; color:var(--ink-soft); line-height:1.5; max-width:70ch}
+@media (max-width:560px){ .tc-list{margin-left:44px} .tc-year{left:-54px; width:40px; font-size:12px} .tc-item b{font-size:19px} }
 .qcard .faces{display:flex; margin-top:auto; padding-top:6px}
 .qcard .faces img{width:30px; height:30px; margin-right:-6px; border-radius:50%; background:var(--card)}
 /* Pages article */
@@ -1869,7 +1885,7 @@ html.oec-invite footer{padding-bottom:188px}
         <div><p class="eyebrow">Grands tournants</p><h1>Les moments qui ont changé l’économie mondiale</h1></div>
         <p>Une conférence, un plan, une crise, une décision. Chaque sujet raconte un tournant de l’histoire économique depuis la fin du XIXe siècle. Le contexte, les acteurs, les mécanismes pas à pas, les conséquences et ce qu’en pensent les économistes aujourd’hui, puis un quiz et des exercices corrigés.</p>
       </div>
-      <div class="qgrid big" id="tIndex"></div>
+      <div class="tchrono" id="tIndex"></div>
     </div>
   </section>
   <section class="block" data-view="tournant" id="tpage"><div class="wrap" id="tpageInner"></div></section>

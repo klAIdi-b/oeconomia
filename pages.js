@@ -576,10 +576,20 @@
   }
 
   /* ---------- Les grands tournants : liste et page d’un sujet (même mise en page que les dossiers) ---------- */
-  const tCard = (t) => `<a class="qcard" href="#t-${t.id}"><span class="k">${t.periode} · ${t.min} min ${readPill("t-" + t.id)}</span><b>${t.titre}</b><p>${t.chapo}</p></a>`;
+  /* Chronologie verticale de la page de liste, groupée par époque */
+  const T_ERAS = [
+    { nom: "De l’étalon-or à la guerre", per: "1871-1944", txt: "La première mondialisation, la Grande Guerre, l’hyperinflation et la Grande Dépression.", col: "var(--gold)", fin: 1944 },
+    { nom: "L’ordre d’après-guerre", per: "1944-1973", txt: "Reconstruire, ouvrir les échanges, décoloniser, et vingt-cinq ans de croissance rapide.", col: "var(--plum)", fin: 1973 },
+    { nom: "Crises et tournant libéral", per: "1973-1989", txt: "Chocs pétroliers, stagflation, révolution conservatrice, réformes chinoises et crise de la dette.", col: "var(--serial)", fin: 1989 },
+    { nom: "La mondialisation et ses crises", per: "Depuis 1989", txt: "Fin du communisme, réformes libérales, euro et crises financières dans les pays émergents.", col: "var(--note)", fin: Infinity }
+  ];
+  const premPhrase = (s) => { const i = s.indexOf(". "); return i > 0 ? s.slice(0, i + 1) : s; };
+  const tItem = (t, col) => `<li class="tc-item"><a href="#t-${t.id}" style="--tc:${col}"><span class="tc-year">${t.debut}</span><b>${t.court}</b><span class="k">${t.periode} · ${t.min} min ${readPill("t-" + t.id)}</span><p>${premPhrase(t.chapo)}</p></a></li>`;
   function renderTournants() {
     const z = $("#tIndex"); if (!z) return;
-    z.innerHTML = TOURNANTS().slice().sort((a, b) => a.debut - b.debut).map(tCard).join("");
+    const L = TOURNANTS().slice().sort((a, b) => a.debut - b.debut);
+    let debut = -Infinity;
+    z.innerHTML = T_ERAS.map((e) => { const items = L.filter((t) => t.debut >= debut && t.debut < e.fin); debut = e.fin; return items.length ? `<section class="tc-era-bloc"><div class="tc-era"><h2>${e.nom}</h2><p>${e.per}. ${e.txt}</p></div><ol class="tc-list">${items.map((t) => tItem(t, e.col)).join("")}</ol></section>` : ""; }).join("");
   }
   function renderTournant(id) {
     const list = TOURNANTS().slice().sort((a, b) => a.debut - b.debut), i = list.findIndex((t) => t.id === id), t = list[i];
