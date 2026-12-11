@@ -89,7 +89,7 @@
   OEC.tournants["chine"] = {
     auteurs: ["acemoglu", "stiglitz", "krugman", "schumpeter"],
     notions: ["modele-solow", "institutions-inclusives", "avantage-comparatif", "destruction-creatrice", "rendements-croissants"],
-    liens: { questions: ["commerce", "inegalites", "etat"], crises: [], lab: 3, tournants: ["fin-communisme", "gatt-omc", "decolonisation", "consensus-washington"] },
+    liens: { questions: ["commerce", "inegalites", "etat"], crises: [], lab: 3, tournants: ["fin-communisme", "gatt-omc", "decolonisation", "consensus-washington", "crise-asiatique"] },
     quiz: { theme: "commerce", quiz: [
       { q: "Par quelle réforme la Chine commence-t-elle sa transformation à la fin des années 1970 ?", o: ["La privatisation de toutes les grandes entreprises d’État", "La vente aux paysans de la pleine propriété de leurs terres", "La libération en une seule fois de tous les prix industriels", "Le droit pour les paysans de vendre une partie de leur récolte"], c: 3,
         e: "Avec le système de responsabilité des ménages, chaque famille reçoit une parcelle, livre une quantité fixée à l’État et vend le reste. Les paysans ont enfin intérêt à produire davantage. La production de céréales augmente d’environ un tiers entre 1978 et 1984. Les grandes entreprises d’État ne seront réformées que bien plus tard, et le Parti garde le pouvoir. Les terres restent propriété collective, et les prix ne sont libérés que peu à peu." },

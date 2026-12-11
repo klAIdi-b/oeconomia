@@ -50,9 +50,9 @@ const FICHIERS = [
   "progression.js", "questions-dossiers-a.js", "questions-dossiers-b.js", "questions-dossiers-c.js", "questions-quiz.js", "questions.js",
   "questions2.js", "questions3.js", "questions4.js", "questions5.js", "questions6.js", "questions7.js",
   "questions8.js", "retour.js", "series.js", "simulateurs-guide.js", "synonymes.js", "tournants-bretton-woods.js",
-  "tournants-chine.js", "tournants-consensus-washington.js", "tournants-decolonisation.js", "tournants-dette-1982.js", "tournants-etalon-or.js", "tournants-fin-communisme.js",
-  "tournants-gatt-omc.js", "tournants-hyperinflation-1923.js", "tournants-new-deal.js", "tournants-plan-marshall.js", "tournants-thatcher-reagan.js", "tournants-trente-glorieuses.js",
-  "tutorat.js", "word.js"
+  "tournants-chine.js", "tournants-consensus-washington.js", "tournants-crise-asiatique.js", "tournants-decolonisation.js", "tournants-dette-1982.js", "tournants-etalon-or.js",
+  "tournants-euro.js", "tournants-fin-communisme.js", "tournants-gatt-omc.js", "tournants-hyperinflation-1923.js", "tournants-new-deal.js", "tournants-plan-marshall.js",
+  "tournants-thatcher-reagan.js", "tournants-trente-glorieuses.js", "tutorat.js", "word.js"
 ];
 /* FICHIERS:fin */
 

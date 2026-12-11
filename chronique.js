@@ -125,6 +125,15 @@ OEC.crises = [
       "En 1979-1981, la Réserve fédérale relève fortement ses taux pour casser l’inflation. Le taux des prêts à taux variable passe d’environ 6 % à près de 17 %, le dollar monte et le prix des matières premières s’effondre. Les pays empruntent pour payer leurs intérêts.",
       "Le 12 août 1982, le Mexique annonce qu’il ne peut plus payer. Les banques cessent de prêter à toute la région, et les plus grandes d’entre elles sont menacées. Rééchelonnements et austérité se succèdent jusqu’au plan Brady de 1989, qui réduit enfin une partie de la dette."
     ], theorie: "krugman", lecon: "Une dette en monnaie étrangère et à taux variable rend un pays vulnérable à des décisions prises ailleurs, ici la hausse des taux américains. Traiter un problème de solvabilité comme un simple manque de liquidité a coûté à l’Amérique latine une « décennie perdue ». Krugman et Sachs ont montré qu’une dette trop lourde décourage l’investissement, et que la réduire peut profiter aussi aux créanciers." },
+  { id: "asie97", nom: "La crise asiatique", lieu: "Thaïlande puis l’Asie de l’Est", annee: "1993–1998", tournant: "crise-asiatique",
+    chiffre: "−13 %", chiffreLabel: "PIB réel de l’Indonésie en 1998, après des années de croissance de 7 à 8 %",
+    phases: [
+      "Au début des années 1990, la Thaïlande, la Corée du Sud, l’Indonésie et la Malaisie libéralisent leur finance et ouvrent leurs frontières aux capitaux étrangers. Leurs monnaies sont liées au dollar, et leur croissance de 6 à 10 % par an fait parler de miracle asiatique.",
+      "Les capitaux étrangers affluent, souvent prêtés en dollars et à court terme. Les banques locales empruntent à l’étranger pour prêter chez elles, sans se couvrir contre une dévaluation que personne n’attend.",
+      "À Bangkok, les tours de bureaux poussent alors que beaucoup restent vides. En Corée, les grands conglomérats s’endettent pour s’étendre partout. La dette extérieure à court terme dépasse les réserves de change de plusieurs pays.",
+      "En 1996, les exportations ralentissent, et le dollar monte depuis 1995. Au début de 1997, des fonds spéculatifs parient contre le baht. La banque centrale thaïlandaise épuise ses réserves à le défendre.",
+      "Le 2 juillet 1997, la Thaïlande laisse flotter le baht. La panique gagne l’Indonésie, la Malaisie, les Philippines puis la Corée. Les monnaies s’effondrent, les dettes en dollars deviennent écrasantes, et la région plonge en récession malgré des plans du FMI d’une ampleur record."
+    ], theorie: "stiglitz", lecon: "Des capitaux à court terme en monnaie étrangère peuvent repartir aussi vite qu’ils sont venus. Quand les prêteurs paniquent, même des pays aux finances publiques saines s’effondrent. Stiglitz reproche au FMI d’avoir aggravé la crise par des hausses de taux et l’austérité, d’autres y voient la sanction de banques mal surveillées. Depuis, les pays d’Asie accumulent d’énormes réserves de change pour ne plus dépendre de personne." },
   { id: "dotcom", nom: "La bulle Internet", lieu: "Monde", annee: "1995–2002",
     chiffre: "−78 %", chiffreLabel: "Nasdaq, du 10 mars 2000 (5048 pts) à octobre 2002",
     phases: [
