@@ -9,6 +9,8 @@
   const EXERCICES = [{"id":"marche","nom":"Marché et prix","file":"exercices-marche.js","n":38,"niv":[12,12,14]},{"id":"monnaie","nom":"Monnaie et inflation","file":"exercices-monnaie.js","n":37,"niv":[12,12,13]},{"id":"croissance","nom":"Croissance et PIB","file":"exercices-croissance.js","n":36,"niv":[12,12,12]},{"id":"emploi","nom":"Emploi et chômage","file":"exercices-emploi.js","n":38,"niv":[12,12,14]},{"id":"commerce","nom":"Commerce international","file":"exercices-commerce.js","n":36,"niv":[12,12,12]},{"id":"inegalites","nom":"Inégalités et répartition","file":"exercices-inegalites.js","n":36,"niv":[12,12,12]},{"id":"etat","nom":"État et biens publics","file":"exercices-etat.js","n":37,"niv":[12,12,13]},{"id":"finance","nom":"Finance","file":"exercices-finance.js","n":36,"niv":[12,12,12]},{"id":"visions","nom":"Autres visions de l’économie","file":"exercices-visions.js","n":36,"niv":[12,12,12]},{"id":"jeux","nom":"Stratégie et jeux","file":"exercices-jeux.js","n":36,"niv":[12,12,12]}];
   /* Examens blancs : épreuves annoncées ; « file » est le fichier de contenu, absent tant que l’épreuve est en préparation */
   const EXAMENS = [{"id":"d1","niveau":1,"num":1,"titre":"Marchés, État et stratégie","themes":"Marché et prix, État et biens publics, stratégie et jeux","duree":60,"total":40,"file":"examens-1.js"},{"id":"d2","niveau":1,"num":2,"titre":"Croissance, emploi et monnaie","themes":"Croissance et PIB, emploi et chômage, monnaie et inflation, finance","duree":60,"total":40,"file":"examens-1.js"},{"id":"d3","niveau":1,"num":3,"titre":"Échanges, inégalités et débats","themes":"Commerce international, inégalités et répartition, autres visions de l’économie","duree":60,"total":40,"file":"examens-1.js"},{"id":"i1","niveau":2,"num":1,"titre":"Marchés, État et stratégie","themes":"Marché et prix, État et biens publics, stratégie et jeux","duree":90,"total":60,"file":"examens-2.js"},{"id":"i2","niveau":2,"num":2,"titre":"Croissance, emploi et monnaie","themes":"Croissance et PIB, emploi et chômage, monnaie et inflation, finance","duree":90,"total":60,"file":"examens-2.js"},{"id":"i3","niveau":2,"num":3,"titre":"Échanges, inégalités et débats","themes":"Commerce international, inégalités et répartition, autres visions de l’économie","duree":90,"total":60,"file":"examens-2.js"},{"id":"a1","niveau":3,"num":1,"titre":"Marchés, État et stratégie","themes":"Marché et prix, État et biens publics, stratégie et jeux","duree":120,"total":80,"file":"examens-3.js"},{"id":"a2","niveau":3,"num":2,"titre":"Croissance, emploi et monnaie","themes":"Croissance et PIB, emploi et chômage, monnaie et inflation, finance","duree":120,"total":80,"file":"examens-3.js"},{"id":"a3","niveau":3,"num":3,"titre":"Échanges, inégalités et débats","themes":"Commerce international, inégalités et répartition, autres visions de l’économie","duree":120,"total":80,"file":"examens-3.js"},{"id":"r1","niveau":1,"num":"R","titre":"Prix, emploi et échanges","themes":"Marché et prix, emploi et chômage, commerce international","duree":60,"total":40,"file":"examens-reserves.js","reserve":true},{"id":"r2","niveau":2,"num":"R","titre":"Marchés, cycles et mondialisation","themes":"Marché et prix, stratégie, croissance et crises, commerce international","duree":90,"total":60,"file":"examens-reserves.js","reserve":true},{"id":"r3","niveau":3,"num":"R","titre":"Concurrence, politique économique et répartition","themes":"Marché et prix, monnaie et inflation, emploi, environnement et autres visions","duree":120,"total":80,"file":"examens-reserves.js","reserve":true}];
+  /* Les grands tournants : sujets d’histoire économique, dans l’ordre chronologique ; le texte complet est dans « file », chargé à l’ouverture */
+  const TOURNANTS = [{"id":"bretton-woods","titre":"Bretton Woods : l’ordre monétaire d’après-guerre (1944-1973)","court":"Bretton Woods","periode":"1944-1973","debut":1944,"min":21,"chapo":"En juillet 1944, quarante-quatre pays réunis dans un hôtel du New Hampshire fixent les règles monétaires du monde d’après-guerre. Le dollar devient la monnaie centrale, convertible en or, et deux institutions naissent, le FMI et la Banque mondiale. Le système accompagne les années de forte croissance, puis se défait entre 1971 et 1973. Pourquoi a-t-il marché, et pourquoi a-t-il cédé ?","file":"tournants-bretton-woods.js"}];
   const done = {};          /* fichier → promesse */
   const charges = new Set();  /* fichiers déjà chargés */
   function script(src) {
@@ -27,9 +29,9 @@
   const VUES = { histoire: "histoire", questions: "grandes-questions", concepts: "notions", pantheon: "economistes", crises: "crises", controverses: "controverses", actualite: "actualite",
     tutorat: "tutorat", boussole: "boussole", labo: "simulateurs", entrainement: "exercices", methode: "methode", sources: "sources", parcours: "parcours", enseigner: "enseigner", apropos: "a-propos",
     familles: "familles-de-pensee", genealogie: "genealogie", frise: "histoire", chiffres: "chiffres", examens: "examens", accueil: "index",
-    decouvrir: "decouvrir", comprendre: "comprendre", debattre: "debattre", "s-entrainer": "s-entrainer", economistes: "economistes" };
+    decouvrir: "decouvrir", comprendre: "comprendre", debattre: "debattre", "s-entrainer": "s-entrainer", economistes: "economistes", tournants: "grands-tournants" };
   const pageDe = (h) => {
-    const m = h.match(/^(eco|c|q|parcours|methode|controverse|crise|simulateur)-(.+)$/), P = { eco: "economiste", c: "notion", q: "question", parcours: "parcours", methode: "methode", controverse: "controverse", crise: "crise", simulateur: "simulateur" };
+    const m = h.match(/^(eco|c|q|t|parcours|methode|controverse|crise|simulateur)-(.+)$/), P = { eco: "economiste", c: "notion", q: "question", t: "tournant", parcours: "parcours", methode: "methode", controverse: "controverse", crise: "crise", simulateur: "simulateur" };
     if (m) return `${P[m[1]]}-${m[2]}.html`;
     if (h.startsWith("ex-")) return "exercices.html#" + h;
     if (h.startsWith("chiffres-")) return "chiffres.html#" + h;
@@ -63,7 +65,7 @@
   OEC.totaux = () => ({
     economistes: taille(OEC.economists), notions: taille(OEC.concepts), questions: taille(OEC.questions), exercices: EXERCICES.reduce((a, t) => a + t.n, 0),
     fiches: taille(OEC.methode), simulateurs: taille(OEC.labNames), krachs: taille(OEC.crises), debats: taille(OEC.debates), epoques: taille(OEC.recits),
-    parcours: taille(OEC.parcours && OEC.parcours.list)
+    parcours: taille(OEC.parcours && OEC.parcours.list), tournants: TOURNANTS.length
   });
   const ecrire = (cle, T) => { const [k, m] = cle.split(":"), v = T[k]; return v ? (m === "L" ? OEC.lettres(v, true) : m === "l" ? OEC.lettres(v) : String(v)) : null; };
   OEC.remplirTotaux = (root) => {
@@ -96,6 +98,8 @@
     hasNotice: (id) => !!NOTICES[id],
     exercises: EXERCICES,
     examens: EXAMENS,
+    tournants: TOURNANTS,
+    tournant(id) { const t = TOURNANTS.find((x) => x.id === id); if (!t || (OEC.tournants && OEC.tournants[id])) return Promise.resolve(); return busy(script(t.file)); },
     totalExercises: EXERCICES.reduce((a, t) => a + t.n, 0),
     /* Les notices dépendent du conteneur défini dans notices.js */
     notice(id) { const f = NOTICES[id]; if (!f || (OEC.notices && OEC.notices[id])) return Promise.resolve(); return busy(script("notices.js").then(() => script(f))); },
@@ -104,6 +108,7 @@
     labo() { return busy(Promise.all(A_LA_DEMANDE.labo.map(script))).then(() => window.OECLABS.init()); },
     ready(r) {             /* ce qu’il faut charger avant d’afficher une page */
       if (r.v === "concept" && NOTICES[r.id] && !(OEC.notices && OEC.notices[r.id])) return this.notice(r.id);
+      if (r.v === "tournant" && !(OEC.tournants && OEC.tournants[r.id])) return this.tournant(r.id);
       if (r.v === "eco") {
         const p = [];
         if (PORTRAITS[r.id] && !(OEC.portraits && OEC.portraits[r.id])) p.push(this.portrait(r.id));

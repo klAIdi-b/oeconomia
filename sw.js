@@ -49,8 +49,8 @@ const FICHIERS = [
   "portraits-p7b.js", "portraits-p8a.js", "portraits-p8b.js", "portraits-p9a.js", "portraits.js", "positionnement.js",
   "progression.js", "questions-dossiers-a.js", "questions-dossiers-b.js", "questions-dossiers-c.js", "questions-quiz.js", "questions.js",
   "questions2.js", "questions3.js", "questions4.js", "questions5.js", "questions6.js", "questions7.js",
-  "questions8.js", "retour.js", "series.js", "simulateurs-guide.js", "synonymes.js", "tutorat.js",
-  "word.js"
+  "questions8.js", "retour.js", "series.js", "simulateurs-guide.js", "synonymes.js", "tournants-bretton-woods.js",
+  "tutorat.js", "word.js"
 ];
 /* FICHIERS:fin */
 
