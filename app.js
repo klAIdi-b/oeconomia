@@ -206,6 +206,7 @@
       acts.appendChild(el("a", { class: "btn small", href: "#eco-" + ev.who }, `<img loading="lazy" src="${portrait(ev.who)}" alt="" width="22" height="22"> ${e.nom}`));
     }
     if (ev.crisis) acts.appendChild(el("a", { class: "btn small", href: "#crises", "data-crisis": ev.crisis }, "Anatomie de la crise →"));
+    if (ev.tournant) { const tt = ((OEC.lazy && OEC.lazy.tournants) || []).find((x) => x.id === ev.tournant); acts.appendChild(el("a", { class: "btn small", href: "#t-" + ev.tournant }, `Grand tournant : ${tt ? tt.court : "lire le sujet"} →`)); }
     d.appendChild(acts);
     const ep = $("#tlEra");
     if (ep && OEC.eras) { const slug = "ep-" + ev.era.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z]+/g, "-").replace(/-$/, ""); ep.innerHTML = `<div><p class="eyebrow">L’époque</p><h3 style="margin-top:8px">${ev.era}</h3></div><p>${OEC.eras[ev.era] || ""} <a href="#histoire" data-scroll="${slug}" style="font-weight:700">Lire le chapitre →</a></p>`; }
