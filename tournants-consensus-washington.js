@@ -103,7 +103,7 @@
   OEC.tournants["consensus-washington"] = {
     auteurs: ["stiglitz", "acemoglu", "friedman", "krugman"],
     notions: ["avantage-comparatif", "institutions-inclusives", "taux-de-change", "choix-public", "rente"],
-    liens: { questions: ["commerce", "etat", "inegalites"], crises: ["dette82"], lab: 2, tournants: ["dette-1982", "thatcher-reagan", "bretton-woods"] },
+    liens: { questions: ["commerce", "etat", "inegalites"], crises: ["dette82"], lab: 2, tournants: ["dette-1982", "thatcher-reagan", "bretton-woods", "gatt-omc", "decolonisation"] },
     quiz: { theme: "commerce", quiz: [
       { q: "Qui a forgé l’expression « consensus de Washington », et dans quel but ?", o: ["L’économiste John Williamson, pour résumer ce que Washington recommandait", "Le FMI, pour nommer ses programmes de prêts aux pays de l’Est", "Ronald Reagan, pour résumer son programme électoral", "Joseph Stiglitz, pour critiquer la politique du Trésor américain"], c: 0,
         e: "En 1989, John Williamson, économiste britannique, résume en dix points les réformes que les institutions de Washington, le FMI, la Banque mondiale et le Trésor américain, jugeaient alors utiles pour l’Amérique latine. Il ne voulait pas créer un programme, mais décrire un accord de fait. L’expression a ensuite été reprise, souvent par ses critiques." },

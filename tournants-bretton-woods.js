@@ -119,7 +119,7 @@
   OEC.tournants["bretton-woods"] = {
     auteurs: ["keynes", "friedman", "krugman", "aglietta"],
     notions: ["taux-de-change", "politique-monetaire", "fonctions-monnaie", "theorie-quantitative", "stagflation"],
-    liens: { questions: ["monnaie", "commerce", "cooperation"], crises: ["krach29"], lab: 5, tournants: ["etalon-or", "new-deal", "plan-marshall", "trente-glorieuses", "consensus-washington"] },
+    liens: { questions: ["monnaie", "commerce", "cooperation"], crises: ["krach29"], lab: 5, tournants: ["etalon-or", "new-deal", "plan-marshall", "trente-glorieuses", "consensus-washington", "gatt-omc"] },
     quiz: { theme: "commerce", quiz: [
       { q: "En 1955, le dollar touche 4,158 marks, son plancher. Que doit faire la Bundesbank ?", o: ["Vendre des dollars puisés dans ses réserves", "Demander de l’or aux États-Unis en échange de marks", "Laisser le mark monter jusqu’à ce que le marché se calme", "Acheter des dollars en payant avec des marks créés"], c: 3,
         e: "Au plancher du dollar, le mark est trop demandé. Pour défendre la parité, la Bundesbank achète les dollars qu’on lui propose et crée des marks pour les payer. Sa masse monétaire gonfle. Elle vendrait des dollars dans le cas inverse, au plafond de 4,242." },

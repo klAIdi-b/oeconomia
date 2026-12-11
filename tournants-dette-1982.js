@@ -92,7 +92,7 @@
   OEC.tournants["dette-1982"] = {
     auteurs: ["krugman", "stiglitz", "minsky", "friedman"],
     notions: ["taux-de-change", "alea-moral", "preteur-dernier-ressort", "instabilite-financiere", "asymetrie-information"],
-    liens: { questions: ["crises", "monnaie"], crises: ["dette82"], lab: 3, tournants: ["trente-glorieuses", "thatcher-reagan", "consensus-washington", "bretton-woods"] },
+    liens: { questions: ["crises", "monnaie"], crises: ["dette82"], lab: 3, tournants: ["trente-glorieuses", "thatcher-reagan", "consensus-washington", "bretton-woods", "decolonisation"] },
     quiz: { theme: "crises", quiz: [
       { q: "D’où venait une grande partie de l’argent prêté à l’Amérique latine dans les années 1970 ?", o: ["Des réserves d’or du Fonds monétaire international", "De l’aide publique du plan Marshall", "De l’épargne des ménages latino-américains", "Des pétrodollars déposés dans les banques occidentales"], c: 3,
         e: "Après 1973, les pays exportateurs de pétrole gagnent beaucoup plus qu’ils ne peuvent dépenser. Ils placent ces dollars dans les grandes banques, qui les prêtent à leur tour, notamment au Mexique, au Brésil et à l’Argentine. Le plan Marshall avait pris fin en 1952." },

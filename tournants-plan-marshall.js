@@ -95,7 +95,7 @@
   OEC.tournants["plan-marshall"] = {
     auteurs: ["keynes", "hayek", "acemoglu"],
     notions: ["avantage-comparatif", "taux-de-change", "institutions-inclusives", "modele-solow", "coordination"],
-    liens: { questions: ["commerce", "etat"], crises: [], lab: 2, tournants: ["hyperinflation-1923", "bretton-woods", "new-deal", "trente-glorieuses"] },
+    liens: { questions: ["commerce", "etat"], crises: [], lab: 2, tournants: ["hyperinflation-1923", "bretton-woods", "new-deal", "trente-glorieuses", "gatt-omc"] },
     quiz: { theme: "commerce", quiz: [
       { q: "Pourquoi l’Europe de l’Ouest manque-t-elle de dollars en 1947 ?", o: ["Les États-Unis refusent de vendre leurs dollars contre de l’or", "Elle doit beaucoup acheter en Amérique et n’a presque rien à y vendre", "Le FMI interdit les prêts aux pays qui ont fait la guerre", "Les États-Unis exigent le remboursement de leurs prêts de guerre"], c: 1,
         e: "Ses usines, ses mines et ses transports sont abîmés, ses placements à l’étranger ont été vendus pour payer la guerre. Elle doit importer nourriture, charbon et machines d’Amérique sans pouvoir payer avec ses exportations. C’est la pénurie de dollars. Le FMI existe mais prête peu, et l’essentiel de l’aide américaine du temps de guerre, le prêt-bail, a été effacé ou réglé à bas prix." },
