@@ -89,7 +89,7 @@
   OEC.tournants["new-deal"] = {
     auteurs: ["keynes", "friedman", "galbraith", "hayek"],
     notions: ["multiplicateur", "demande-effective", "paradoxe-epargne", "preteur-dernier-ressort", "trappe-liquidite"],
-    liens: { questions: ["etat", "crises"], crises: ["krach29"], lab: 1, tournants: ["etalon-or", "bretton-woods"] },
+    liens: { questions: ["etat", "crises"], crises: ["krach29"], lab: 1, tournants: ["etalon-or", "bretton-woods", "thatcher-reagan"] },
     quiz: { theme: "etat", quiz: [
       { q: "Pourquoi les faillites bancaires deviennent-elles rares aux États-Unis après 1934 ?", o: ["Les dépôts garantis ôtent la raison de courir au guichet", "La séparation des banques de dépôt et d’affaires", "L’État rachète toutes les banques en difficulté", "Les déposants doivent attendre un an pour retirer"], c: 0,
         e: "Avec l’assurance des dépôts de la FDIC, un déposant sait qu’il sera remboursé même si sa banque ferme. Il n’a plus de raison de se précipiter, et les paniques cessent. La séparation des banques n’empêche pas une ruée sur une banque de dépôt, l’État ne rachète pas toutes les banques et les retraits restent libres." },
