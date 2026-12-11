@@ -104,7 +104,7 @@
   OEC.tournants["hyperinflation-1923"] = {
     auteurs: ["keynes", "friedman", "kelton", "mises"],
     notions: ["theorie-quantitative", "fonctions-monnaie", "politique-monetaire", "anticipations-rationnelles", "taux-de-change"],
-    liens: { questions: ["monnaie"], crises: ["weimar", "law"], lab: 5, tournants: ["etalon-or", "bretton-woods"] },
+    liens: { questions: ["monnaie"], crises: ["weimar", "law"], lab: 5, tournants: ["etalon-or", "bretton-woods", "plan-marshall"] },
     quiz: { theme: "monnaie", quiz: [
       { q: "Selon la définition de Phillip Cagan, à partir de quand parle-t-on d’hyperinflation ?", o: ["Quand les prix augmentent de plus de 100 % en une année", "Quand les prix montent de plus de 50 % en un mois", "Quand la banque centrale imprime plus de billets que l’année d’avant", "Quand la monnaie perd la moitié de sa valeur face au dollar"], c: 1,
         e: "Cagan fixe le seuil à 50 % par mois, soit environ 13 000 % par an. Une inflation de 100 % par an est très forte, mais ce n’est pas encore une hyperinflation. Le nombre de billets et le cours du dollar en sont des signes, pas la définition." },

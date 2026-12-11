@@ -109,7 +109,7 @@
   OEC.tournants["etalon-or"] = {
     auteurs: ["keynes", "friedman", "polanyi", "mises"],
     notions: ["fonctions-monnaie", "theorie-quantitative", "taux-de-change", "politique-monetaire", "preteur-dernier-ressort"],
-    liens: { questions: ["monnaie", "commerce"], crises: ["krach29"], lab: 5, tournants: ["bretton-woods"] },
+    liens: { questions: ["monnaie", "commerce"], crises: ["krach29"], lab: 5, tournants: ["new-deal", "bretton-woods"] },
     quiz: { theme: "monnaie", quiz: [
       { q: "Sous l’étalon-or, un pays importe nettement plus qu’il n’exporte. Selon le mécanisme de Hume, que se passe-t-il ensuite ?", o: ["L’or sort, la monnaie se raréfie et les prix baissent", "La banque centrale dévalue pour relancer ses exportations", "Le pays emprunte au FMI pour garder ses réserves d’or", "L’or entre, la monnaie abonde et les prix montent"], c: 0,
         e: "Le pays paie son déficit en or. Moins d’or, c’est moins de billets et de crédit, donc des prix plus bas, ce qui relance les exportations. Dévaluer, c’est justement ce que l’étalon-or exclut, et le FMI n’existe qu’à partir de 1944." },
