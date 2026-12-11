@@ -92,7 +92,7 @@
   OEC.tournants["decolonisation"] = {
     auteurs: ["acemoglu", "sen", "duflo", "stiglitz"],
     notions: ["institutions-inclusives", "modele-solow", "avantage-comparatif", "rente", "capabilites"],
-    liens: { questions: ["commerce", "inegalites"], crises: ["dette82"], lab: 3, tournants: ["gatt-omc", "dette-1982", "consensus-washington", "plan-marshall"] },
+    liens: { questions: ["commerce", "inegalites"], crises: ["dette82"], lab: 3, tournants: ["gatt-omc", "dette-1982", "consensus-washington", "plan-marshall", "chine"] },
     quiz: { theme: "commerce", quiz: [
       { q: "Pourquoi l’économie de nombreuses colonies était-elle fragile au moment de l’indépendance ?", o: ["Elle reposait sur quelques matières premières exportées", "Elle était entièrement fermée au commerce avec le reste du monde", "Elle disposait déjà d’industries trop nombreuses et trop coûteuses", "Elle produisait surtout pour le marché intérieur du pays"], c: 0,
         e: "Les colonies avaient été organisées pour fournir des matières premières, cacao, arachide, cuivre ou caoutchouc, et acheter des produits manufacturés. Les routes et les chemins de fer allaient des mines et des plantations vers les ports. À l’indépendance, ces pays dépendaient d’une poignée de produits dont les prix variaient beaucoup." },

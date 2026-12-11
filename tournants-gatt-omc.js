@@ -99,7 +99,7 @@
   OEC.tournants["gatt-omc"] = {
     auteurs: ["ricardo", "krugman", "stiglitz", "smith"],
     notions: ["avantage-comparatif", "rendements-croissants", "dilemme-prisonnier", "surplus", "jeux-repetes"],
-    liens: { questions: ["commerce"], crises: ["krach29"], lab: 2, tournants: ["bretton-woods", "plan-marshall", "consensus-washington", "decolonisation"] },
+    liens: { questions: ["commerce"], crises: ["krach29"], lab: 2, tournants: ["bretton-woods", "plan-marshall", "consensus-washington", "decolonisation", "chine"] },
     quiz: { theme: "commerce", quiz: [
       { q: "Pourquoi les pays créent-ils le GATT en 1947 ?", o: ["Pour fixer le cours des monnaies par rapport à l’or", "Pour éviter de revivre la guerre commerciale des années 1930", "Pour remplacer l’Organisation des Nations unies", "Pour financer la reconstruction de l’Europe"], c: 1,
         e: "Après le tarif Smoot-Hawley de 1930 et les représailles qui ont suivi, le commerce mondial s’était effondré pendant la Grande Dépression. Les vainqueurs de 1945 veulent des règles pour faire baisser les droits de douane et empêcher qu’un pays ne les relève à sa guise. Les monnaies relèvent du FMI, la reconstruction du plan Marshall." },
