@@ -50,7 +50,7 @@ const FICHIERS = [
   "progression.js", "questions-dossiers-a.js", "questions-dossiers-b.js", "questions-dossiers-c.js", "questions-quiz.js", "questions.js",
   "questions2.js", "questions3.js", "questions4.js", "questions5.js", "questions6.js", "questions7.js",
   "questions8.js", "retour.js", "series.js", "simulateurs-guide.js", "synonymes.js", "tournants-bretton-woods.js",
-  "tutorat.js", "word.js"
+  "tournants-etalon-or.js", "tournants-hyperinflation-1923.js", "tutorat.js", "word.js"
 ];
 /* FICHIERS:fin */
 

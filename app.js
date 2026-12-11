@@ -599,7 +599,7 @@
     $("#crisisNum").textContent = crisis.chiffre;
     $("#crisisNumLbl").textContent = crisis.chiffreLabel;
     const th = ECO[crisis.theorie];
-    $("#crisisLesson").innerHTML = `<b>La leçon.</b> ${crisis.lecon} <br><br><button class="btn small ghost" id="crisisEco"><img loading="lazy" src="${portrait(th.id)}" alt="" width="22" height="22"> Lire ${th.nom}</button>`;
+    $("#crisisLesson").innerHTML = `<b>La leçon.</b> ${crisis.lecon} <br><br><button class="btn small ghost" id="crisisEco"><img loading="lazy" src="${portrait(th.id)}" alt="" width="22" height="22"> Lire ${th.nom}</button>${crisis.tournant ? ` <a class="btn small" href="#t-${crisis.tournant}">Lire le sujet complet</a>` : ""}`;
     $("#crisisEco").onclick = () => openEco(th.id);
     setPhase(0, true);
   }
@@ -611,7 +611,7 @@
     const others = OEC.crises.filter((c) => c.id !== crisis.id);
     txt.innerHTML = `<span class="pill bad">Phase ${i + 1} sur ${OEC.phaseNames.length} · ${OEC.phaseNames[i]}</span><br><br>${crisis.phases[i]}` +
       `<span class="phase-nav">${last
-        ? `<span class="muted" style="font-size:13px">Fin de la bulle. Comparez avec :</span>${others.map((c) => `<button class="chip" data-cmp="${c.id}">${c.nom}</button>`).join("")}`
+        ? `<span class="muted" style="font-size:13px">${crisis.tournant ? "Fin de la crise" : "Fin de la bulle"}. Comparez avec :</span>${others.map((c) => `<button class="chip" data-cmp="${c.id}">${c.nom}</button>`).join("")}`
         : `<button class="btn small" data-next>Phase suivante : ${OEC.phaseNames[i + 1]} →</button>${i === 0 ? "" : `<button class="chip" data-same>Même phase dans une autre crise</button>`}`}</span>`;
     const nx = txt.querySelector("[data-next]"); if (nx) nx.onclick = () => setPhase(i + 1);
     const sm = txt.querySelector("[data-same]"); if (sm) sm.onclick = () => { const k = OEC.crises.indexOf(crisis), c = OEC.crises[(k + 1) % OEC.crises.length]; showCrisis(c.id); setPhase(i, true); };

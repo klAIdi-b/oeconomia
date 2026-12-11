@@ -98,6 +98,15 @@ OEC.crises = [
       "Des initiés, parmi lesquels le prince de Conti, convertissent massivement leurs billets en or. Law tente d’interdire la détention d’espèces et de fixer le cours de l’action ; ces mesures détruisent ce qui restait de confiance.",
       "L’action et le billet s’effondrent au cours de l’année 1720. Law quitte la France en décembre. La dette publique a été allégée par la dépréciation, mais la défiance envers la banque et le papier-monnaie retardera durablement le développement financier français."
     ], theorie: "friedman", lecon: "Le Système de Law est la première expérience de monnaie fiduciaire à grande échelle. Il montre qu’une monnaie émise pour soutenir le prix d’un actif financier finit par lier son sort à celui de cet actif." },
+  { id: "weimar", nom: "L’hyperinflation allemande", lieu: "Allemagne", annee: "1914–1923", tournant: "hyperinflation-1923",
+    chiffre: "× 1 000 milliards", chiffreLabel: "cours du dollar en marks, de 4,2 en juillet 1914 à 4 200 milliards le 20 novembre 1923",
+    phases: [
+      "Pour payer la guerre de 1914-1918, l’Allemagne suspend la convertibilité du mark en or et emprunte massivement auprès de sa banque centrale, qui crée des billets. Elle compte faire payer les vaincus après la victoire.",
+      "La défaite et le traité de Versailles laissent un État ruiné, chargé de pensions de guerre et de réparations fixées en 1921 à 132 milliards de marks-or. Le déficit reste financé par la planche à billets. Le mark faible dope les exportations et l’emploi.",
+      "Après l’assassinat du ministre Walther Rathenau, en juin 1922, la confiance se brise. Chacun échange ses marks contre des dollars, des francs suisses ou des biens durables. Des industriels comme Hugo Stinnes s’endettent pour racheter usines et mines.",
+      "Le 11 janvier 1923, la France et la Belgique occupent la Ruhr pour se payer en nature. Berlin finance la résistance passive des ouvriers et des fonctionnaires en imprimant des billets. La production s’effondre, les recettes fiscales aussi.",
+      "En octobre 1923, les prix doublent en moins de quatre jours. Le 15 novembre, le rentenmark, émis en quantité limitée, entre en circulation. Le 20, il est fixé à 1 rentenmark pour 1 000 milliards de marks, et la banque centrale cesse de financer l’État. Les prix se stabilisent en quelques semaines, mais les épargnants sont ruinés."
+    ], theorie: "friedman", lecon: "Une hyperinflation naît quand un État fait financer ses dépenses par sa banque centrale et que la population cesse de faire confiance à la monnaie. Elle s’arrête aussi vite qu’elle a commencé quand ce financement cesse et qu’une monnaie nouvelle, émise en quantité limitée, rétablit la confiance. Friedman y voit la preuve que l’inflation est un phénomène monétaire, d’autres soulignent le rôle de l’effondrement de la production dans la Ruhr." },
   { id: "krach29", nom: "Le krach de 1929", lieu: "États-Unis puis le monde", annee: "1924–1933",
     chiffre: "−89 %", chiffreLabel: "Dow Jones, du 3 sept. 1929 (381 pts) au 8 juill. 1932 (41 pts)",
     phases: [
