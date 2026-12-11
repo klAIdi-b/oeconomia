@@ -107,7 +107,7 @@
   OEC.tournants["trente-glorieuses"] = {
     auteurs: ["keynes", "friedman", "aglietta", "lucas"],
     notions: ["courbe-phillips", "stagflation", "anticipations-rationnelles", "modele-solow", "mode-regulation"],
-    liens: { questions: ["monnaie", "etat"], crises: [], lab: 5, tournants: ["bretton-woods", "plan-marshall", "thatcher-reagan"] },
+    liens: { questions: ["monnaie", "etat"], crises: [], lab: 5, tournants: ["bretton-woods", "plan-marshall", "thatcher-reagan", "dette-1982"] },
     quiz: { theme: "monnaie", quiz: [
       { q: "Pourquoi l’Europe et le Japon ont-ils crû bien plus vite que les États-Unis de 1950 à 1973 ?", o: ["Ils ont inventé plus de techniques nouvelles que les Américains", "L’aide du plan Marshall a financé l’essentiel de leurs investissements", "Ils rattrapaient leur retard en adoptant des techniques déjà connues", "Ils ont fermé leurs frontières aux produits américains"], c: 2,
         e: "Partis de plus bas, ils pouvaient copier les machines et l’organisation américaines et faire passer des millions de paysans vers l’industrie. C’est le rattrapage. L’aide du plan Marshall a compté, mais elle n’a financé qu’une part limitée des investissements européens, et le Japon n’en a pas reçu. Les frontières s’ouvraient au contraire, avec le GATT et le Marché commun." },

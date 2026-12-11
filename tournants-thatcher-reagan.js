@@ -92,7 +92,7 @@
   OEC.tournants["thatcher-reagan"] = {
     auteurs: ["friedman", "hayek", "keynes", "piketty"],
     notions: ["politique-monetaire", "taux-naturel", "choix-public", "equivalence-ricardienne", "hysterese"],
-    liens: { questions: ["etat", "inegalites"], crises: [], lab: 1, tournants: ["trente-glorieuses", "new-deal", "bretton-woods"] },
+    liens: { questions: ["etat", "inegalites"], crises: [], lab: 1, tournants: ["trente-glorieuses", "new-deal", "bretton-woods", "dette-1982", "consensus-washington"] },
     quiz: { theme: "etat", quiz: [
       { q: "Que fait Paul Volcker, président de la Réserve fédérale, à partir d’octobre 1979 ?", o: ["Il baisse les taux pour relancer l’emploi", "Il rattache de nouveau le dollar à l’or", "Il laisse les taux monter pour casser l’inflation", "Il finance directement le déficit de l’État"], c: 2,
         e: "Volcker freine fortement la croissance de la monnaie et laisse les taux d’intérêt monter jusqu’à près de 20 %. Le crédit devient très cher, la récession de 1981-1982 est dure, mais l’inflation tombe d’environ 13 % à environ 3 %. Il ne revient pas à l’or et ne finance pas l’État." },

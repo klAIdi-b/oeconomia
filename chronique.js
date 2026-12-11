@@ -116,6 +116,15 @@ OEC.crises = [
       "Le jeudi 24 octobre puis le mardi 29 octobre, les ventes forcées des acheteurs à crédit provoquent une avalanche d’ordres de vente.",
       "Le krach se transforme en dépression : environ 9000 banques font faillite entre 1930 et 1933, la masse monétaire recule d’un tiers, les prix chutent, le chômage atteint 25 %. Le tarif Smoot-Hawley (1930) et les représailles font reculer le commerce mondial."
     ], theorie: "keynes", lecon: "Keynes y voit l’effondrement de la demande effective, Irving Fisher une spirale de dette et de déflation, Friedman et Schwartz une contraction monétaire que la Réserve fédérale aurait pu empêcher. En 2008, Ben Bernanke, spécialiste de la Grande Dépression, a appliqué les trois leçons à la fois." },
+  { id: "dette82", nom: "La crise de la dette latino-américaine", lieu: "Mexique puis l’Amérique latine", annee: "1974–1989", tournant: "dette-1982",
+    chiffre: "× 11", chiffreLabel: "dette extérieure de l’Amérique latine, d’environ 29 milliards de dollars en 1970 à 327 milliards en 1982",
+    phases: [
+      "Après le choc pétrolier de 1973, les pays exportateurs de pétrole déposent leurs excédents dans les grandes banques occidentales. Celles-ci cherchent à prêter cet argent, alors que la demande de crédit est faible dans les pays riches.",
+      "Les banques prêtent massivement au Mexique, au Brésil, à l’Argentine et au Venezuela, en dollars et à taux variable. L’inflation mondiale rend les taux réels proches de zéro, et les matières premières que la région exporte se vendent cher.",
+      "On répète qu’un pays ne fait jamais faillite. La dette de la région est multipliée par plus de cinq entre 1970 et 1978. Une partie des sommes empruntées ressort aussitôt vers Miami ou la Suisse.",
+      "En 1979-1981, la Réserve fédérale relève fortement ses taux pour casser l’inflation. Le taux des prêts à taux variable passe d’environ 6 % à près de 17 %, le dollar monte et le prix des matières premières s’effondre. Les pays empruntent pour payer leurs intérêts.",
+      "Le 12 août 1982, le Mexique annonce qu’il ne peut plus payer. Les banques cessent de prêter à toute la région, et les plus grandes d’entre elles sont menacées. Rééchelonnements et austérité se succèdent jusqu’au plan Brady de 1989, qui réduit enfin une partie de la dette."
+    ], theorie: "krugman", lecon: "Une dette en monnaie étrangère et à taux variable rend un pays vulnérable à des décisions prises ailleurs, ici la hausse des taux américains. Traiter un problème de solvabilité comme un simple manque de liquidité a coûté à l’Amérique latine une « décennie perdue ». Krugman et Sachs ont montré qu’une dette trop lourde décourage l’investissement, et que la réduire peut profiter aussi aux créanciers." },
   { id: "dotcom", nom: "La bulle Internet", lieu: "Monde", annee: "1995–2002",
     chiffre: "−78 %", chiffreLabel: "Nasdaq, du 10 mars 2000 (5048 pts) à octobre 2002",
     phases: [
