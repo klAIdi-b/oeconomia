@@ -1,0 +1,10 @@
+Polices utilisées par Œconomia, hébergées avec le site (format woff2), téléchargées le 10.12.2026 depuis la version 1.10.0 de Geist, publiée par Vercel : https://github.com/vercel/geist-font/releases/tag/v1.10.0
+
+- geist.woff2 et geist-italique.woff2 : Geist, variable (graisses 100 à 900), romain et italique. Texte et interface.
+- geist-mono.woff2 : Geist Mono, variable (graisses 100 à 900). Chiffres alignés, numéros, code.
+- geist-serif.woff2 : Geist Serif Regular, une seule graisse, sans italique. Titres, chiffres clés et billet, à partir de 22 px environ.
+
+Fichiers repris tels quels de l'archive geist-font-v1.10.0.zip (Geist/webfonts/Geist[wght].woff2, Geist/webfonts/Geist-Italic[wght].woff2, GeistMono/webfonts/GeistMono[wght].woff2, GeistSerif/webfonts/GeistSerif-Regular.woff2), seulement renommés.
+
+Copyright 2026 The Geist Project Authors (https://github.com/vercel/geist-font).
+Les trois familles sont distribuées sous la SIL Open Font License, version 1.1 : texte complet dans OFL-Geist.txt, et sur https://openfontlicense.org
