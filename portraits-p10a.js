@@ -424,6 +424,7 @@ ${fordisme}
 <p><b>Les études des « variétés de capitalisme »</b> reprennent l’idée qu’il existe plusieurs capitalismes.</p>
 <p><b>Karl <a href="#eco-polanyi">Polanyi</a></b> partage avec lui l’idée que les marchés reposent sur des institutions sociales.</p>`,
     source: {
+      type: "formule",
       titre: "Michel Aglietta, Régulation et crises du capitalisme, 1976 (formule résumant la thèse du livre)",
       texte: "Le capitalisme ne trouve pas en lui-même les conditions de sa stabilité ; il les reçoit d’institutions qui finissent par s’user.",
       notes: `

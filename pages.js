@@ -859,7 +859,7 @@
     if (N.cas) parts.push(["cas", LB.cas, N.cas.map((k) => `<div class="case"><h4>${k.titre}</h4>${k.html}</div>`).join("")]);
     if (N.objections) parts.push(["objections", LB.objections, N.objections]);
     if (N.ecoles) parts.push(["ecoles", LB.ecoles, N.ecoles]);
-    if (N.source) parts.push(["source", "Texte source commenté", `<blockquote class="quote-block">« ${N.source.texte} »<cite>${N.source.titre}</cite></blockquote>${N.source.notes}`]);
+    if (N.source) parts.push(["source", "Texte source commenté", `<blockquote class="quote-block">${N.source.type === "formule" ? N.source.texte : `« ${N.source.texte} »`}<cite>${N.source.titre}</cite></blockquote>${N.source.notes}`]);
     if (N.quiz) parts.push(["quiz", "Vérifier sa compréhension", quizHtml(N.transfert ? N.quiz.concat(N.transfert) : N.quiz) + (N.ouverte ? `<div class="openq"><span>Question de réflexion</span><p>${N.ouverte.q}</p><button class="btn small ghost qreveal">Voir des éléments de réponse</button><p class="qexpl" hidden>${N.ouverte.r}</p></div>` : "")]);
     if (N.lectures) parts.push(["lectures", "Pour aller plus loin", `<ul class="lect lvl">${N.lectures.map(([lv, t]) => `<li><span class="lvltag">${lv}</span> ${t}</li>`).join("")}</ul>`]);
 
