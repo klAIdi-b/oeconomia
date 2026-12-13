@@ -109,7 +109,7 @@
 ${essentiel([
   "De 1945 à 1975, plus de quatre-vingts pays d’Asie, d’Afrique et des Caraïbes deviennent indépendants. Pour la seule année 1960, l’« année de l’Afrique », dix-sept pays africains accèdent à l’indépendance.",
   "Ces nouveaux pays héritent d’économies tournées vers l’exportation de quelques matières premières, avec peu d’industrie, peu d’écoles et des frontières tracées par les colonisateurs.",
-  "Leur volonté de se développer vite donne naissance à une nouvelle branche de la science économique, l’économie du développement, avec Arthur Lewis, Raúl Prebisch, Ragnar Nurkse ou Walt Rostow.",
+  "Leur volonté de se développer vite porte l’essor d’une nouvelle branche de la science économique, l’économie du développement, née dans les années 1940 et 1950 avec Paul Rosenstein-Rodan, Arthur Lewis, Raúl Prebisch, Ragnar Nurkse ou Walt Rostow.",
   "La plupart des nouveaux États choisissent un État très présent, la planification, la protection de l’industrie et la nationalisation des ressources. Ils s’organisent aussi pour peser ensemble, à Bandung en 1955, à la CNUCED en 1964 ou avec le « nouvel ordre économique international » de 1974.",
   "Les chemins se séparent nettement. Une partie de l’Asie rattrape les pays riches, tandis que beaucoup de pays africains stagnent après 1975. Les économistes débattent encore du poids de l’héritage colonial, des institutions, des politiques choisies et de l’aide."
 ])}
