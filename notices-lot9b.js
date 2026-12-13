@@ -33,47 +33,47 @@
     ],
     sections: [
       { id: "depart", titre: "La question de départ : que mesure le PIB ?", html: `
-<p>En 1920, dans L’Économie du bien-être, l’économiste britannique Arthur Pigou relève un paradoxe. Si un homme épouse sa gouvernante, le revenu national baisse, car le même travail, autrefois payé, devient gratuit. La production n’a pas changé ; seule la manière de la compter a changé.</p>
-<p>Le <a href="#c-pib">PIB</a> mesure la production qui s’échange contre de l’argent, plus les services publics. Il laisse de côté la cuisine, le ménage, l’éducation des enfants, les soins aux parents âgés, l’aide aux voisins. En 1988, l’ancienne députée néo-zélandaise Marilyn <a href="#eco-waring">Waring</a> montre que cette convention n’est pas neutre : elle rend invisible la moitié du travail humain, surtout celui des femmes, et donc absente des politiques. La question devient : faut-il, et comment, compter ce travail ?</p>` },
+<p>En 1920, dans L’Économie du bien-être, l’économiste britannique Arthur Pigou relève un paradoxe. Si un homme épouse sa gouvernante, le revenu national baisse, car le même travail, autrefois payé, devient gratuit. La maison est toujours tenue et la production n’a pas bougé ; seule la manière de la compter a changé.</p>
+<p>Le <a href="#c-pib">PIB</a> mesure la production qui s’échange contre de l’argent, plus les services publics. Il laisse de côté la cuisine, le ménage, l’éducation des enfants, les soins aux parents âgés, l’aide aux voisins. En 1988, l’ancienne députée néo-zélandaise Marilyn <a href="#eco-waring">Waring</a> montre que cette convention n’est pas neutre. À ses yeux, elle rend invisible la moitié du travail humain, surtout celui des femmes, et l’efface du même coup des politiques publiques. Reste à savoir s’il faut compter ce travail, et comment.</p>` },
       { id: "raisonnement", titre: "Le raisonnement pas à pas", html: `
 <h4>1. Ce qu’on appelle travail non rémunéré</h4>
-<p>On parle d’activités qui pourraient être confiées à quelqu’un d’autre contre paiement : cuisiner, nettoyer, s’occuper des enfants, soigner un proche, faire du bénévolat. Dormir ou se divertir n’en font pas partie : personne ne peut le faire à votre place.</p>
+<p>On parle d’activités qui pourraient être confiées à quelqu’un d’autre contre paiement : cuisiner, nettoyer, s’occuper des enfants, soigner un proche, faire du bénévolat. Dormir ou se divertir, en revanche, n’en font pas partie, puisque personne ne peut le faire à votre place.</p>
 <h4>2. Le mesurer en temps</h4>
-<p>La première étape consiste à mesurer le temps passé, par des enquêtes où des milliers de personnes décrivent leur emploi du temps. En Suisse, l’OFS le fait à partir de l’enquête sur la population active.</p>
+<p>La première étape est de mesurer le temps passé. Des enquêtes demandent pour cela à des milliers de personnes de décrire leur emploi du temps. En Suisse, l’OFS le fait à partir de l’enquête sur la population active.</p>
 ${heures}
 <h4>3. Lui donner une valeur</h4>
-<p>On peut ensuite estimer sa valeur. Deux méthodes s’opposent. Le coût de remplacement : combien coûterait une personne payée pour faire le même travail, par exemple une aide ménagère ? Le coût d’opportunité : combien la personne aurait-elle gagné en travaillant contre salaire pendant ce temps ? Les résultats peuvent varier fortement. Deux heures de cuisine par jour valent environ 60 francs si l’on paie un cuisinier 30 francs de l’heure ; elles en valent 160 si la personne qui cuisine aurait pu gagner 80 francs de l’heure dans son emploi.</p>
+<p>Reste à traduire ces heures en francs, et deux méthodes s’opposent. La première, le coût de remplacement, demande combien coûterait une personne payée pour faire le même travail, par exemple une aide ménagère. La seconde, le coût d’opportunité, demande combien la personne aurait gagné en travaillant contre salaire pendant ce temps. Les résultats peuvent varier fortement. Deux heures de cuisine par jour valent environ 60 francs si l’on paie un cuisinier 30 francs de l’heure, mais 160 francs, près de trois fois plus, si la personne qui cuisine aurait pu gagner 80 francs de l’heure dans son emploi.</p>
 <h4>4. Pourquoi c’est important</h4>
-<p>Ignorer ce travail fausse les décisions. Une coupe dans les crèches ou les soins à domicile semble faire des économies, alors qu’elle reporte du travail sur les familles. Une hausse du PIB peut simplement traduire le passage d’un travail gratuit à un travail payé, sans plus de production réelle.</p>
+<p>Ignorer ce travail fausse les décisions. Une coupe dans les crèches ou les soins à domicile semble faire des économies, alors qu’elle reporte du travail sur les familles. À l’inverse, une hausse du PIB peut simplement traduire le passage d’un travail gratuit à un travail payé, sans que l’on produise réellement davantage.</p>
 <h4>5. Une question d’égalité</h4>
-<p>Le travail non payé est réparti de façon inégale. Les femmes en assurent la plus grande part, ce qui limite leur temps de travail rémunéré, leurs salaires, leur carrière et ensuite leur retraite (<a href="#c-capabilites">voir capabilités</a>).</p>
+<p>Le travail non payé est en outre réparti de façon inégale. Les femmes en assurent la plus grande part, ce qui limite leur temps de travail rémunéré, leurs salaires et leur carrière, puis, en bout de course, leur retraite (<a href="#c-capabilites">voir capabilités</a>).</p>
 <h4>6. Une question d’avenir</h4>
-<p>Avec le vieillissement de la population, les besoins de soins augmentent. Qui les assurera : les familles, des services publics, des entreprises privées ? Le travail non rémunéré se trouve au cœur des débats sur les soins, les retraites et l’immigration.</p>` },
+<p>Avec le vieillissement de la population, les besoins de soins augmentent. Qui les assurera ? Les familles, des services publics, des entreprises privées ? Le travail non rémunéré se trouve au cœur des débats sur les soins, les retraites et l’immigration.</p>` },
       { id: "preuves", titre: "Ce que disent les faits", html: `
 <h4>Plus d’heures que le travail payé</h4>
-<p>Selon l’OFS, on a consacré en Suisse 9,8 milliards d’heures au travail non rémunéré en 2020, contre environ 7,6 milliards au travail rémunéré. Sa valeur est estimée à 434 milliards de francs. Environ 60 % de cette valeur correspond au travail des femmes.</p>
+<p>Selon l’OFS, on a consacré en Suisse 9,8 milliards d’heures au travail non rémunéré en 2020, contre environ 7,6 milliards au travail rémunéré, soit près de 30 % de plus. L’OFS estime sa valeur à 434 milliards de francs, dont environ 60 % correspondent au travail des femmes.</p>
 <h4>Dans le monde</h4>
-<p>Selon l’Organisation internationale du travail (2018), les femmes assurent environ les trois quarts du travail de soin non rémunéré dans le monde. L’écart est le plus grand dans les pays à revenu faible, où s’ajoutent la collecte de l’eau et du bois de chauffe.</p>
+<p>Selon l’Organisation internationale du travail (2018), les femmes assurent environ les trois quarts du travail de soin non rémunéré dans le monde. L’écart est le plus grand dans les pays à revenu faible, où il faut en plus aller chercher l’eau et le bois de chauffe.</p>
 <h4>La pandémie</h4>
-<p>Pendant la fermeture des écoles et des crèches en 2020, de nombreuses enquêtes ont montré une forte hausse du travail domestique et éducatif, assurée en majorité par les mères. L’épisode a rendu visible ce que les comptes nationaux ignorent.</p>` }
+<p>Pendant la fermeture des écoles et des crèches en 2020, de nombreuses enquêtes ont montré une forte hausse du travail domestique et éducatif, assurée en majorité par les mères. L’épisode a mis en pleine lumière ce que les comptes nationaux ignorent.</p>` }
     ],
     cas: [
       { titre: "Islande, 24 octobre 1975", html: `
-<p>Ce jour-là, la grande majorité des Islandaises cessent tout travail, payé et non payé, pour montrer leur poids dans la vie du pays. Les écoles, les usines et les commerces tournent au ralenti ; des pères emmènent leurs enfants au bureau. L’événement, appelé « jour de congé des femmes », est resté un symbole mondial.</p>` },
+<p>Ce jour-là, la grande majorité des Islandaises cessent tout travail, payé et non payé, pour montrer leur poids dans la vie du pays. Les écoles, les usines et les commerces tournent au ralenti ; des pères emmènent leurs enfants au bureau. Baptisé « jour de congé des femmes », l’événement est resté un symbole dans le monde entier.</p>` },
       { titre: "Les grèves des femmes en Suisse", html: `
-<p>Le 14 juin 1991, des centaines de milliers de femmes participent en Suisse à une grève nationale, dix ans après l’inscription de l’égalité dans la Constitution. Une nouvelle grève féministe a lieu le 14 juin 2019. Le partage du travail domestique et de soin y figure parmi les revendications centrales, aux côtés de l’égalité salariale.</p>` },
+<p>Le 14 juin 1991, des centaines de milliers de femmes participent en Suisse à une grève nationale, dix ans après l’inscription de l’égalité dans la Constitution. Vingt-huit ans plus tard jour pour jour, le 14 juin 2019, une nouvelle grève féministe a lieu. Le partage du travail domestique et de soin y figure parmi les revendications centrales, aux côtés de l’égalité salariale.</p>` },
       { titre: "Les comptes satellites", html: `
-<p>Le système de comptabilité nationale des Nations unies, révisé en 1993, prévoit des « comptes satellites » pour mesurer le travail domestique à côté du PIB. La commission Stiglitz-Sen-Fitoussi recommande en 2009 de les développer. L’OFS publie un compte satellite de production des ménages ; il montre que ce travail est l’un des plus grands « secteurs » de l’économie suisse.</p>` }
+<p>Le système de comptabilité nationale des Nations unies, révisé en 1993, prévoit des « comptes satellites » pour mesurer le travail domestique à côté du PIB. La commission Stiglitz-Sen-Fitoussi recommande en 2009 de les développer. En Suisse, l’OFS publie un compte satellite de production des ménages, qui fait apparaître ce travail comme l’un des plus grands « secteurs » de l’économie du pays.</p>` }
     ],
     objections: `
 <h4>1. Des chiffres fragiles</h4>
 <p>La valeur dépend beaucoup de la méthode choisie et des salaires de référence. Pour ses critiques, ces estimations donnent une fausse précision à une réalité difficile à mesurer.</p>
 <h4>2. Le PIB n’a pas à tout mesurer</h4>
-<p>Les comptables nationaux rappellent que le PIB sert à suivre la production marchande, la conjoncture et les recettes fiscales. L’élargir brouillerait ces usages ; mieux vaut des indicateurs à côté, comme le font les comptes satellites.</p>
+<p>Les comptables nationaux rappellent que le PIB sert à suivre la production marchande, la conjoncture et les recettes fiscales. À leurs yeux, l’élargir brouillerait ces usages, et mieux vaut tenir des indicateurs à côté, comme le font les comptes satellites.</p>
 <h4>3. Des choix personnels</h4>
 <p>Une partie de la répartition du travail domestique relève de préférences et d’arrangements au sein des couples. Ses critiques jugent que les politiques publiques n’ont pas à les orienter ; ses défenseurs répondent que ces choix sont contraints par les salaires, les horaires et le coût de la garde des enfants.</p>
 <h4>4. Compter, ou partager ?</h4>
-<p>Certaines féministes craignent que valoriser le travail domestique renforce l’idée qu’il revient aux femmes. Elles préfèrent des politiques qui encouragent son partage, comme le congé parental pour les deux parents.</p>`,
+<p>Certaines féministes craignent que valoriser le travail domestique renforce l’idée qu’il revient aux femmes. Plutôt que de le valoriser, elles préfèrent des politiques qui encouragent son partage, comme un congé parental ouvert aux deux parents.</p>`,
     ecoles: `
 <p><b>Marilyn <a href="#eco-waring">Waring</a></b> pose la question dans Counting for Nothing (1988).</p>
 <p><b>Margaret Reid</b> mesure dès 1934, aux États-Unis, la production des ménages.</p>
@@ -86,7 +86,7 @@ ${heures}
       notes: `
 <p><b>Une commission officielle.</b> Réunie à la demande du président français, présidée par Joseph <a href="#eco-stiglitz">Stiglitz</a>, avec Amartya <a href="#eco-sen">Sen</a> pour conseiller, elle examine les limites du PIB comme mesure du progrès.</p>
 <p><b>Ce que dit la recommandation.</b> Elle demande de mesurer la production domestique et le temps de loisir, pour comparer correctement les niveaux de vie entre pays et entre époques, notamment quand des services passent de la famille au marché.</p>
-<p><b>Sa portée.</b> La recommandation reprend, vingt ans plus tard, la critique de Marilyn Waring, et a encouragé de nombreux offices statistiques à publier des comptes du travail non rémunéré.</p>`
+<p><b>Sa portée.</b> Vingt ans après Marilyn Waring, la recommandation reprend sa critique, et elle a encouragé de nombreux offices statistiques à publier des comptes du travail non rémunéré.</p>`
     },
     quiz: [
       { q: "Pourquoi le travail domestique n’entre-t-il pas dans le PIB ?",
@@ -131,12 +131,12 @@ ${heures}
       duree: 5,
       html: `
 <h3>Un travail que personne ne compte</h3>
-<p>Faire la cuisine, laver le linge, s’occuper des enfants, aider un parent âgé : ces tâches demandent du temps et de l’effort. Pourtant, quand on les fait pour sa famille sans être payé, le PIB ne les compte pas. Faites le même travail chez des voisins contre un salaire, et il entre dans les statistiques.</p>
+<p>Faire la cuisine, laver le linge, s’occuper des enfants, aider un parent âgé, toutes ces tâches demandent du temps et de l’effort. Pourtant, quand on les fait pour sa famille sans être payé, le PIB ne les compte pas. Faites le même travail chez des voisins contre un salaire, et il entre dans les statistiques.</p>
 ${heures}
 <h3>Plus que le travail payé</h3>
-<p>Dans de nombreux pays, on consacre presque autant d’heures, voire davantage, au travail non rémunéré qu’au travail payé. En Suisse, par exemple, il dépasse en heures le travail rémunéré, et l’Office fédéral de la statistique l’estime à 434 milliards de francs en 2020. Partout dans le monde, les femmes en assurent la plus grande part : environ les trois quarts du travail de soin non rémunéré, selon l’Organisation internationale du travail.</p>
+<p>Dans de nombreux pays, on consacre presque autant d’heures, voire davantage, au travail non rémunéré qu’au travail payé. En Suisse, par exemple, il dépasse en heures le travail rémunéré, et l’Office fédéral de la statistique l’estime à 434 milliards de francs en 2020. Partout dans le monde, les femmes en assurent la plus grande part. Selon l’Organisation internationale du travail, elles fournissent environ les trois quarts du travail de soin non rémunéré.</p>
 <h3>Pourquoi c’est important</h3>
-<p>Ce qui n’est pas compté pèse moins dans les décisions. Une économie budgétaire qui reporte du travail sur les familles peut sembler gratuite, alors qu’elle ne l’est pas. Les retraites des personnes qui ont réduit leur travail payé pour s’occuper des autres en dépendent aussi.</p>
+<p>Ce qui n’est pas compté pèse moins dans les décisions. Une économie budgétaire qui reporte du travail sur les familles peut sembler gratuite, alors que les familles en paient le prix, en temps et parfois en revenus. Les retraites des personnes qui ont réduit leur travail payé pour s’occuper des autres en dépendent aussi.</p>
 <h3>À retenir</h3>
 <p>Le travail non rémunéré est l’un des plus grands secteurs de l’économie, et l’un des moins visibles. La notice complète présente les méthodes de mesure, les débats et les politiques.</p>`,
       quiz: [0, 1]
@@ -175,43 +175,43 @@ ${heures}
     ],
     sections: [
       { id: "depart", titre: "La question de départ : pourquoi la croissance a-t-elle été si stable ?", html: `
-<p>Au milieu des années 1970, la croissance rapide des pays riches s’interrompt, et le chômage monte en même temps que l’inflation (<a href="#c-stagflation">voir stagflation</a>). Les économistes cherchent la cause de la crise. Michel <a href="#eco-aglietta">Aglietta</a> pose la question à l’envers : comment expliquer que, pendant vingt-cinq ans, une économie capitaliste ait pu croître aussi vite et aussi régulièrement, sans grande crise, alors que le XIXe siècle et l’entre-deux-guerres en avaient connu tant ?</p>
-<p>Dans Régulation et crises du capitalisme, en 1976, il répond par une étude de l’économie américaine de 1870 à 1970. La stabilité ne vient pas d’une loi naturelle, mais d’institutions construites dans l’histoire, qui encadrent les conflits et orientent les comportements. Avec Robert Boyer et d’autres, il fonde ainsi l’école de la régulation.</p>` },
+<p>Au milieu des années 1970, la croissance rapide des pays riches s’interrompt, et le chômage monte en même temps que l’inflation (<a href="#c-stagflation">voir stagflation</a>). Alors que les économistes cherchent la cause de la crise, Michel <a href="#eco-aglietta">Aglietta</a> pose la question à l’envers. Comment expliquer que, pendant vingt-cinq ans, une économie capitaliste ait pu croître aussi vite et aussi régulièrement, sans grande crise, alors que le XIXe siècle et l’entre-deux-guerres en avaient connu tant ?</p>
+<p>Sa réponse tient dans un livre publié en 1976, Régulation et crises du capitalisme, qui retrace un siècle d’économie américaine, de 1870 à 1970. La stabilité ne vient pas d’une loi naturelle, mais d’institutions construites dans l’histoire, qui encadrent les conflits et orientent les comportements. Avec Robert Boyer et d’autres, il fonde ainsi l’école de la régulation.</p>` },
       { id: "raisonnement", titre: "Le raisonnement pas à pas", html: `
 <h4>1. Le capitalisme n’a pas d’équilibre naturel</h4>
-<p>Pour les régulationnistes, l’économie est traversée de conflits : entre salariés et employeurs, entre entreprises, entre créanciers et débiteurs. Rien ne garantit qu’ils se règlent d’eux-mêmes. La stabilité est donc une exception à expliquer.</p>
+<p>Pour les régulationnistes, l’économie est traversée de conflits : entre salariés et employeurs, entre entreprises, entre créanciers et débiteurs. Rien ne garantit qu’ils se règlent d’eux-mêmes, si bien que la stabilité devient l’exception, celle qu’il faut expliquer.</p>
 <h4>2. Cinq formes institutionnelles</h4>
-<p>Elle s’explique par cinq ensembles d’institutions : le rapport salarial, c’est-à-dire la manière de fixer les salaires et d’organiser le travail ; la forme de la concurrence ; le régime monétaire ; le rôle de l’État ; et l’insertion dans l’économie mondiale.</p>
+<p>Cette exception s’explique, selon eux, par cinq ensembles d’institutions. Le premier, le rapport salarial, désigne la manière de fixer les salaires et d’organiser le travail ; s’y ajoutent la forme de la concurrence, le régime monétaire, le rôle de l’État et l’insertion dans l’économie mondiale.</p>
 ${formes}
 <h4>3. Le régime d’accumulation</h4>
-<p>Quand ces institutions sont cohérentes entre elles, elles permettent un « régime d’accumulation » durable : une manière régulière d’investir, de produire et de répartir les revenus.</p>
+<p>Quand ces institutions sont cohérentes entre elles, elles permettent un « régime d’accumulation » durable, autrement dit une manière régulière d’investir, de produire et de répartir les revenus.</p>
 <h4>4. Le fordisme</h4>
-<p>Après 1945, la production de masse dégage de forts gains de productivité. Les conventions collectives les partagent avec les salariés, qui achètent ce qu’ils produisent. L’État social, une monnaie gérée et des échanges internationaux encadrés complètent le système. Le terme « fordisme » vient d’Henry Ford, à qui l’on prête l’idée que ses ouvriers devaient pouvoir acheter ses voitures. Son motif principal était pourtant de retenir son personnel.</p>
+<p>Après 1945, la production de masse dégage de forts gains de productivité. Les conventions collectives en reversent une part aux salariés, qui peuvent ainsi acheter ce qu’ils produisent. L’État social, une monnaie gérée et des échanges internationaux encadrés complètent le système. Le terme « fordisme » vient d’Henry Ford, qui défendra lui-même en 1922 l’idée de verser de hauts salaires pour créer du pouvoir d’achat. Son motif principal était pourtant plus terre à terre, puisqu’il s’agissait de retenir son personnel.</p>
 <h4>5. Petites crises et grandes crises</h4>
-<p>Les récessions ordinaires se règlent à l’intérieur d’un mode de régulation. Une grande crise survient quand le mode de régulation lui-même ne fonctionne plus : à la fin des années 1960, la productivité ralentit, la concurrence internationale s’intensifie, le partage des gains devient conflictuel. Il faut alors inventer de nouvelles institutions (<a href="#c-cycles">voir cycles</a>).</p>
+<p>Les récessions ordinaires se règlent à l’intérieur d’un mode de régulation. Une grande crise survient quand c’est le mode de régulation lui-même qui cesse de fonctionner. C’est le cas à la fin des années 1960, lorsque la productivité ralentit, que la concurrence internationale s’intensifie et que le partage des gains devient conflictuel. Il faut alors inventer de nouvelles institutions (<a href="#c-cycles">voir cycles</a>).</p>
 <h4>6. Après le fordisme</h4>
-<p>Depuis les années 1980, un régime dominé par la finance se met en place : la valeur pour l’actionnaire, la mondialisation des capitaux, la modération salariale. Pour Aglietta et Boyer, il est plus instable, comme l’a montré la crise de 2008, et la transition écologique pourrait appeler un nouveau mode de régulation.</p>` },
+<p>Depuis les années 1980, un régime dominé par la finance se met en place, fait de valeur pour l’actionnaire, de mondialisation des capitaux et de modération salariale. Pour Aglietta et Boyer, ce régime est plus instable, la crise de 2008 en étant à leurs yeux l’illustration, et la transition écologique pourrait appeler un nouveau mode de régulation.</p>` },
       { id: "preuves", titre: "Ce que disent les faits", html: `
 <h4>Productivité et salaires</h4>
-<p>Aux États-Unis, la productivité du travail et la rémunération des salariés progressent à peu près ensemble de la fin de la guerre au début des années 1970. Ensuite, la productivité continue de croître plus vite que le salaire du salarié typique. Les régulationnistes y voient la fin du compromis fordiste.</p>
+<p>Aux États-Unis, la productivité du travail et la rémunération des salariés progressent à peu près ensemble de la fin de la guerre au début des années 1970. Puis les deux courbes se séparent, la productivité continuant de croître plus vite que le salaire du salarié typique. Les régulationnistes y voient la fin du compromis fordiste.</p>
 <h4>La part des salaires</h4>
-<p>Le Fonds monétaire international constate en 2017 que la part du revenu national qui revient au travail a baissé dans de nombreux pays avancés depuis les années 1980, sous l’effet de la technologie et de la mondialisation. C’est l’un des traits du régime qui a succédé au fordisme.</p>
+<p>Le Fonds monétaire international constate en 2017 que la part du revenu national qui revient au travail a baissé dans de nombreux pays avancés depuis les années 1980, sous l’effet de la technologie et de la mondialisation. Pour les régulationnistes, c’est l’un des traits du régime qui a succédé au fordisme.</p>
 <h4>Des capitalismes différents</h4>
-<p>Les travaux sur les « variétés de capitalisme », comme ceux de Peter Hall et David Soskice (2001), montrent que des pays également riches organisent très différemment leurs marchés du travail, leurs banques et leur formation professionnelle. C’est une confirmation de l’idée régulationniste : il n’existe pas un seul capitalisme.</p>` }
+<p>Les travaux sur les « variétés de capitalisme », comme ceux de Peter Hall et David Soskice (2001), montrent que des pays également riches organisent très différemment leurs marchés du travail, leurs banques et leur formation professionnelle. Les régulationnistes y trouvent une confirmation de leur idée qu’il n’existe pas un seul capitalisme.</p>` }
     ],
     cas: [
       { titre: "Ford et le salaire de cinq dollars, 1914", html: `
-<p>En janvier 1914, Henry Ford double le salaire journalier de ses ouvriers, à cinq dollars, et réduit la journée à huit heures. Il veut surtout réduire l’énorme rotation du personnel sur ses chaînes de montage. En 1913, il avait dû embaucher environ 52 000 ouvriers pour garder un effectif d’environ 14 000, tant les départs étaient nombreux. La mesure devient le symbole d’un capitalisme où les salariés deviennent aussi des consommateurs, l’idée au cœur du fordisme.</p>` },
+<p>En janvier 1914, Henry Ford double le salaire journalier de ses ouvriers, à cinq dollars, et réduit la journée à huit heures. Il veut surtout réduire l’énorme rotation du personnel sur ses chaînes de montage. Les départs étaient si nombreux qu’en 1913, il avait dû embaucher environ 52 000 ouvriers pour garder un effectif d’environ 14 000, soit près de quatre embauches par poste en une année. La mesure devient pourtant le symbole d’un capitalisme où les salariés sont aussi des consommateurs, l’idée au cœur du fordisme.</p>` },
       { titre: "La paix du travail, 1937", html: `
-<p>En juillet 1937, syndicats et patrons de l’industrie suisse des machines et des métaux signent une convention : ils renoncent à la grève et au lock-out (la fermeture de l’entreprise décidée par l’employeur pour faire pression sur les salariés) et règlent leurs différends par la négociation et l’arbitrage. Ce compromis, étendu ensuite à d’autres branches par les conventions collectives, est l’une des pièces du mode de régulation suisse.</p>` },
+<p>En juillet 1937, syndicats et patrons de l’industrie suisse des machines et des métaux signent une convention par laquelle ils renoncent à la grève et au lock-out (la fermeture de l’entreprise décidée par l’employeur pour faire pression sur les salariés) et règlent leurs différends par la négociation et l’arbitrage. Ce compromis, étendu ensuite à d’autres branches par les conventions collectives, est l’une des pièces du mode de régulation suisse.</p>` },
       { titre: "La financiarisation", html: `
-<p>Dans les années 1980 et 1990, les entreprises sont de plus en plus jugées sur leur rentabilité pour les actionnaires. Les rachats d’actions (l’entreprise rachète ses propres titres, ce qui en fait monter le cours), la rémunération des dirigeants en actions et la mondialisation des capitaux transforment le rapport salarial. Aglietta parle d’un régime d’accumulation « à dominante financière », dont la crise de 2008 a montré la fragilité.</p>` }
+<p>Dans les années 1980 et 1990, les entreprises sont de plus en plus jugées sur leur rentabilité pour les actionnaires. Les rachats d’actions (l’entreprise rachète ses propres titres, ce qui en fait monter le cours), la rémunération des dirigeants en actions et la mondialisation des capitaux transforment le rapport salarial. Aglietta parle d’un régime d’accumulation « à dominante financière », dont la crise de 2008 a, selon lui, montré la fragilité.</p>` }
     ],
     objections: `
 <h4>1. Une explication après coup</h4>
-<p>On reproche à l’école de la régulation de décrire très bien les périodes passées, mais de mal annoncer les suivantes. Le régime « post-fordiste » a reçu plusieurs noms successifs, signe d’une difficulté à le caractériser.</p>
+<p>On reproche à l’école de la régulation de décrire très bien les périodes passées, mais de mal annoncer les suivantes. Pour ces critiques, le fait que le régime « post-fordiste » ait reçu plusieurs noms successifs témoigne d’une difficulté à le caractériser.</p>
 <h4>2. Un compromis idéalisé</h4>
-<p>Le fordisme ne concernait qu’une partie des salariés, surtout des hommes de la grande industrie. Les femmes, les immigrés et les pays du Sud en étaient largement exclus.</p>
+<p>Des critiques, notamment féministes, rappellent que le fordisme ne concernait qu’une partie des salariés, surtout des hommes de la grande industrie. Les femmes, les immigrés et les pays du Sud en étaient largement exclus.</p>
 <h4>3. Difficile à tester</h4>
 <p>Les économistes du courant dominant jugent les notions de mode de régulation et de régime d’accumulation trop larges pour être vérifiées par des données. Les régulationnistes répondent qu’ils combinent statistiques, histoire et comparaison internationale.</p>
 <h4>4. La lecture libérale</h4>
@@ -226,9 +226,9 @@ ${formes}
       titre: "Henry Ford, Ma vie et mon œuvre, 1922",
       texte: "Le paiement de cinq dollars pour une journée de huit heures fut l’une des meilleures mesures d’économie que nous ayons jamais prises.",
       notes: `
-<p><b>Un paradoxe apparent.</b> Doubler les salaires pour faire des économies : Ford explique que la hausse a réduit la rotation du personnel, les absences et le coût de formation, tout en augmentant la productivité.</p>
+<p><b>Un paradoxe apparent.</b> Doubler les salaires pour faire des économies ? Ford explique que la hausse a réduit la rotation du personnel, les absences et le coût de formation, tout en augmentant la productivité.</p>
 <p><b>Ce qu’en retiennent les régulationnistes.</b> Pour eux, l’intérêt de Ford annonce le compromis d’après-guerre : des salaires élevés qui stabilisent le travail et soutiennent la demande.</p>
-<p><b>Les limites.</b> Le salaire de Ford était soumis à des conditions de conduite contrôlées par un « département sociologique » de l’entreprise. Le compromis fordiste allait aussi avec une discipline du travail très stricte.</p>`
+<p><b>Les limites.</b> Le salaire de Ford était soumis à des conditions de conduite contrôlées par un « département sociologique » de l’entreprise. Le compromis fordiste avait aussi son revers, une discipline du travail très stricte.</p>`
     },
     quiz: [
       { q: "Qu’est-ce qu’un mode de régulation ?",
@@ -273,12 +273,12 @@ ${formes}
       duree: 5,
       html: `
 <h3>Pourquoi l’économie tient, puis craque</h3>
-<p>Après 1945, les pays riches connaissent vingt-cinq ans de croissance rapide et presque sans crise. Puis, dans les années 1970, tout se dérègle. L’économiste français Michel Aglietta propose une explication : la croissance stable reposait sur un ensemble de règles qui s’accordaient bien entre elles. Il l’appelle un « mode de régulation ».</p>
+<p>Après 1945, les pays riches connaissent vingt-cinq ans de croissance rapide et presque sans crise. Puis, dans les années 1970, tout se dérègle. L’économiste français Michel Aglietta en propose une explication. Selon lui, la croissance stable reposait sur un ensemble de règles qui s’accordaient bien entre elles. Il l’appelle un « mode de régulation ».</p>
 ${formes}
 <h3>Le fordisme</h3>
-<p>Après la guerre, les ouvriers gagnent davantage à mesure qu’ils produisent plus, grâce aux conventions collectives. Ils achètent ce qu’ils fabriquent, ce qui soutient les ventes et l’investissement. Ce cercle vertueux porte le nom d’Henry Ford, qui voulait que ses ouvriers puissent acheter ses voitures.</p>
+<p>Après la guerre, les ouvriers gagnent davantage à mesure qu’ils produisent plus, grâce aux conventions collectives. Ils achètent ce qu’ils fabriquent, ce qui soutient les ventes et l’investissement. Ce cercle vertueux porte le nom d’Henry Ford, qui voulait des salaires assez élevés pour que ses ouvriers puissent acheter ses voitures.</p>
 <h3>Quand les règles s’usent</h3>
-<p>À la fin des années 1960, la productivité ralentit et la concurrence internationale augmente. Le cercle se rompt : c’est une « grande crise », qui oblige à inventer de nouvelles règles. Depuis les années 1980, la finance occupe une place centrale.</p>
+<p>À la fin des années 1960, la productivité ralentit et la concurrence internationale augmente. Le cercle se rompt, et c’est une « grande crise », qui oblige à inventer de nouvelles règles. Depuis les années 1980, la finance occupe une place centrale.</p>
 <h3>À retenir</h3>
 <p>Le capitalisme change de forme au fil de l’histoire, et chaque période a ses propres règles. La notice complète présente le raisonnement, les faits et les critiques.</p>`,
       quiz: [0, 2]
