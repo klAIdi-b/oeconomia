@@ -231,8 +231,8 @@
       let t = `Pour l’Angleterre, 1 drap coûte <b>${fmt(ocE, 2)}</b> vin, soit le vin qu’on aurait pu produire avec les mêmes heures. Pour le Portugal, <b>${fmt(ocP, 2)}</b>. `;
       if (same) t += "Les coûts relatifs sont identiques, et l’échange ne rapporte donc rien. C’est le seul cas où Ricardo n’a rien à dire.";
       else t += tradeOn
-        ? `Spécialisation : ${winner} fait le drap, ${other} surtout le vin. Avec les mêmes heures et autant de drap, le monde obtient <b>${fmt(wine - 2, 2)} unité de vin en plus</b>. Le gain naît de la différence des coûts relatifs, pas de la productivité absolue.`
-        : `Cliquez sur « Chacun se spécialise ». Ici, ${winner} a un avantage <i>relatif</i> dans le drap${h.Pc <= h.Ec && h.Pw <= h.Ew ? ", même si le Portugal est meilleur dans les deux productions" : h.Ec <= h.Pc && h.Ew <= h.Pw ? ", même si l’Angleterre est meilleure dans les deux productions" : ""}.`;
+        ? `Spécialisation : ${winner} fait le drap, ${other} surtout le vin. Avec les mêmes heures et autant de drap, le monde obtient <b>${fmt(wine - 2, 2)} unité${wine - 2 >= 2 ? "s" : ""} de vin en plus</b>. Le gain naît de la différence des coûts relatifs, pas de la productivité absolue.`
+        : `Cliquez sur « Chacun se spécialise ». Ici, ${winner} a un avantage <i>relatif</i> dans le drap${!clothE && h.Ec <= h.Pc && h.Ew <= h.Pw ? ", même si l’Angleterre est meilleure dans les deux productions" : clothE && h.Pc <= h.Ec && h.Pw <= h.Ew ? ", même si le Portugal est meilleur dans les deux productions" : ""}.`;
       stage.querySelector("#riTxt").innerHTML = t;
     }
     draw(); wireCredits(stage);
@@ -496,10 +496,10 @@
       if (slack && q < QCAP) t = `Tant qu’il reste des capacités inutilisées, la monnaie supplémentaire fait surtout monter la production. Les prix bougent peu, et c’est l’argument keynésien. Ce modèle suppose que 1 % de monnaie en plus donne environ 0,8 % de production en plus, jusqu’à ${QCAP}.`;
       else if (slack) t = `Les usines tournent à plein (Q = ${QCAP}). Au-delà, chaque billet imprimé ne fait plus monter que les prix.`;
       else if (ratio > 20) t = `Les prix ont été multipliés par ${fmt(ratio, 0)}. Quand la création monétaire s’emballe à ce point, on parle d’hyperinflation. En Allemagne, un pain coûtait environ 250 marks en janvier 1923 et 200 milliards de marks en novembre. Le Zimbabwe a émis en 2009 un billet de 100 000 milliards de dollars.`;
-      else if (ratio > 1.3) t = !pareil(fM) && pareil(fV) && pareil(fQ)
+      else if (ratio > 1.05) t = !pareil(fM) && pareil(fV) && pareil(fQ)
         ? `La production n’a pas bougé, mais la monnaie a augmenté, et les prix montent dans la même proportion. C’est le cœur de la théorie quantitative.`
         : `Les prix montent. En cause, ${liste(hausse.length ? hausse : ["une dépense totale plus forte"])}. La dépense totale (M × V) progresse plus vite que la production (Q).`;
-      else if (ratio < 0.85) t = !pareil(fM) && pareil(fV) && pareil(fQ)
+      else if (ratio < 0.95) t = !pareil(fM) && pareil(fV) && pareil(fQ)
         ? `Avec moins de monnaie pour la même production, les prix baissent. C’est la déflation, que Friedman reprochait à la Fed d’avoir laissée s’installer après 1929.`
         : `Les prix baissent. En cause, ${liste(baisse.length ? baisse : ["une dépense totale plus faible"])}. La dépense totale (M × V) progresse moins vite que la production (Q).`;
       else if (pareil(fM) && pareil(fV) && pareil(fQ)) t = `Les prix restent stables, puisque la monnaie croît au rythme de la production. Friedman proposait d’augmenter la masse monétaire de 3 à 5 % par an, quoi qu’il arrive.`;
