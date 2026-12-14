@@ -90,9 +90,9 @@
       stage.querySelector("#kQ").textContent = fmt(Qt);
       stage.querySelector("#kS").textContent = fmt((CS + PS + TR) / 10, 0);
       stage.querySelector("#kD").textContent = fmt(DWL / 10, 0);
-      let t = `Le prix d’équilibre est de <b>${fmt(Pd)}</b> pour <b>${fmt(Qt)}</b> unités. En vert, le gain des acheteurs qui auraient accepté de payer plus ; en violet, celui des vendeurs.`;
+      let t = `Le prix d’équilibre est de <b>${fmt(Pd)}</b> pour <b>${fmt(Qt)}</b> unités. La zone verte montre le gain des acheteurs qui auraient accepté de payer plus, la zone violette celui des vendeurs.`;
       if (bouge || T > 0) t += ` Au départ (rond blanc${bouge ? ", droites en pointillé" : ""}), le prix était de ${fmt(P00)} pour ${fmt(Q00)} unités.`;
-      if (T > 0) t += ` La taxe crée un écart : les acheteurs paient ${fmt(Pd)}, les vendeurs ne touchent que ${fmt(Ps)}. L’État encaisse le rectangle doré. Le triangle rouge est la <b>perte sèche</b> : des échanges utiles qui n’ont plus lieu.`;
+      if (T > 0) t += ` La taxe ouvre un écart entre deux prix. Les acheteurs paient ${fmt(Pd)}, les vendeurs ne touchent que ${fmt(Ps)}, et l’État encaisse la différence, le rectangle doré. Le triangle rouge mesure la <b>perte sèche</b>, ces échanges utiles qui n’ont plus lieu.`;
       stage.querySelector("#sdTxt").innerHTML = t;
     }
     stage.querySelectorAll("[data-sc]").forEach((btn) => btn.addEventListener("click", () => {
@@ -156,7 +156,7 @@
       svg.innerHTML = s;
       stage.querySelector("#muK").textContent = "× " + fmt(k, 2);
       stage.querySelector("#muT").textContent = fmt(total, 0) + " Md";
-      stage.querySelector("#muTxt").innerHTML = `Chaque vague vaut <b>${fmt(ce * 100, 0)} %</b> de la précédente. ${fmt(I, 0)} milliards dépensés produisent au total <b>${fmt(total, 0)} milliards</b> de revenus. Plus les ménages épargnent ou importent, plus l’effet s’essouffle vite. Les critiques rappellent que l’État doit emprunter cet argent, ce qui peut freiner l’investissement privé.`;
+      stage.querySelector("#muTxt").innerHTML = `Chaque vague vaut <b>${fmt(ce * 100, 0)} %</b> de la précédente. ${fmt(I, 0)} milliards dépensés produisent au total <b>${fmt(total, 0)} milliards</b> de revenus. Plus les ménages épargnent ou importent, plus l’effet s’essouffle vite. Les critiques rappellent toutefois que l’État doit emprunter cet argent, ce qui peut freiner l’investissement privé.`;
     }
     stage.querySelector("#muGo").onclick = () => {
       clearInterval(timer); shown = 0; draw();
@@ -228,11 +228,11 @@
       svg.setAttribute("viewBox", `0 0 560 ${Math.max(300, y + 10)}`);
       svg.innerHTML = s;
       const winner = clothE ? "l’Angleterre" : "le Portugal", other = clothE ? "le Portugal" : "l’Angleterre";
-      let t = `Pour l’Angleterre, 1 drap coûte <b>${fmt(ocE, 2)}</b> vin (les heures qu’on aurait pu consacrer au vin). Pour le Portugal, <b>${fmt(ocP, 2)}</b>. `;
-      if (same) t += "Les coûts relatifs sont identiques : aucun gain à l’échange. C’est le seul cas où Ricardo n’a rien à dire.";
+      let t = `Pour l’Angleterre, 1 drap coûte <b>${fmt(ocE, 2)}</b> vin, soit le vin qu’on aurait pu produire avec les mêmes heures. Pour le Portugal, <b>${fmt(ocP, 2)}</b>. `;
+      if (same) t += "Les coûts relatifs sont identiques, et l’échange ne rapporte donc rien. C’est le seul cas où Ricardo n’a rien à dire.";
       else t += tradeOn
         ? `Spécialisation : ${winner} fait le drap, ${other} surtout le vin. Avec les mêmes heures et autant de drap, le monde obtient <b>${fmt(wine - 2, 2)} unité de vin en plus</b>. Le gain naît de la différence des coûts relatifs, pas de la productivité absolue.`
-        : `Cliquez sur « Chacun se spécialise » : ${winner} a un avantage <i>relatif</i> dans le drap${h.Pc <= h.Ec && h.Pw <= h.Ew ? ", même si le Portugal est meilleur dans les deux productions" : h.Ec <= h.Pc && h.Ew <= h.Pw ? ", même si l’Angleterre est meilleure dans les deux productions" : ""}.`;
+        : `Cliquez sur « Chacun se spécialise ». Ici, ${winner} a un avantage <i>relatif</i> dans le drap${h.Pc <= h.Ec && h.Pw <= h.Ew ? ", même si le Portugal est meilleur dans les deux productions" : h.Ec <= h.Pc && h.Ew <= h.Pw ? ", même si l’Angleterre est meilleure dans les deux productions" : ""}.`;
       stage.querySelector("#riTxt").innerHTML = t;
     }
     draw(); wireCredits(stage);
@@ -391,12 +391,12 @@
       tb.innerHTML = `<tr style="color:var(--ink-soft); text-align:right"><th style="text-align:left; font-weight:600; padding:4px 0">Flotte</th><th>Bateaux</th><th>Prise</th><th>Gain cumulé</th></tr>` +
         fleets.map((f) => `<tr style="text-align:right; border-top:1px solid var(--line)"><td style="text-align:left; padding:6px 0"><i style="display:inline-block; width:9px; height:9px; border-radius:50%; background:var(${f.c}); margin-right:6px"></i>${f.n}</td><td>${f.planned ?? "–"}</td><td>${season ? fmt(f.catch, 0) : "–"}</td><td style="color:${f.profit < 0 ? "var(--serial)" : "var(--ink)"}; font-weight:600">${fmt(f.profit, 0)}${f.fine ? ` <span class="pill bad">amende ${f.fine}</span>` : ""}</td></tr>`).join("");
       let t;
-      if (!season) t = `Saison 1 sur ${SEASONS}. Stock : <b>${fmt(S, 0)}</b> poissons. ${ostrom ? "Les quatre flottes ont adopté un quota de 5 bateaux. Brutus est tenté d’en sortir 8 ; Prudence en sort 4 ; le Copieur imite la moyenne des autres, dans la limite du quota." : "Brutus commence avec 8 bateaux et en ajoute tant que la pêche lui rapporte ; Prudence en sort 4 ; le Copieur imite la moyenne des autres."}`;
-      else if (!over) t = `Saison ${season} terminée. Il reste <b>${fmt(S, 0)}</b> poissons. ${S < 300 ? "Le stock s’effondre : chaque bateau rapporte de moins en moins." : S > 600 ? "Le lac se porte bien." : "Le stock s’érode."}`;
+      if (!season) t = `Saison 1 sur ${SEASONS}. Stock : <b>${fmt(S, 0)}</b> poissons. ${ostrom ? "Les quatre flottes ont adopté un quota de 5 bateaux. Brutus est tenté d’en sortir 8, Prudence en sort 4, et le Copieur imite la moyenne des autres, dans la limite du quota." : "Brutus commence avec 8 bateaux et en ajoute tant que la pêche lui rapporte. Prudence en sort 4, et le Copieur imite la moyenne des autres."}`;
+      else if (!over) t = `Saison ${season} terminée. Il reste <b>${fmt(S, 0)}</b> poissons. ${S < 300 ? "Le stock s’effondre, et chaque bateau rapporte de moins en moins." : S > 600 ? "Le lac se porte bien." : "Le stock s’érode."}`;
       else {
         const rank = [...fleets].sort((a, b) => b.profit - a.profit).findIndex((f) => f.n === "Vous") + 1;
-        t = S < 15 ? `<b>Le lac est vide</b> après ${season} saisons. C’est la tragédie de Hardin : chacun avait intérêt à pêcher plus, tous y ont perdu. Activez les règles d’Ostrom et rejouez.`
-          : `<b>Partie terminée.</b> Stock final : ${fmt(S, 0)} poissons. Les quatre flottes ont gagné ensemble <b>${fmt(fleets.reduce((a, f) => a + f.profit, 0), 0)}</b>. Vous finissez ${rank === 1 ? "1<sup>er</sup>" : rank + "<sup>e</sup>"} sur 4. ${ostrom ? "Avec des règles décidées ensemble et des amendes graduées, même Brutus finit par respecter le quota : c’est la leçon d’Ostrom." : S < 350 ? "Le lac n’est pas vide, mais il est surexploité : à la fin, un bateau rapporte à peine ce qu’il coûte. C’est la tragédie des communs de Hardin, que les économistes décrivent aussi comme une rente dissipée (Gordon, 1954). Rejouez avec les règles d’Ostrom, en gardant le même nombre de bateaux." : "Rejouez avec les règles d’Ostrom, en gardant le même nombre de bateaux, et comparez le gain total."}`;
+        t = S < 15 ? `<b>Le lac est vide</b> après ${season} saisons. C’est la tragédie de Hardin. Chacun avait intérêt à pêcher plus, et tous y ont perdu. Activez les règles d’Ostrom et rejouez.`
+          : `<b>Partie terminée.</b> Stock final : ${fmt(S, 0)} poissons. Les quatre flottes ont gagné ensemble <b>${fmt(fleets.reduce((a, f) => a + f.profit, 0), 0)}</b>. Vous finissez ${rank === 1 ? "1<sup>er</sup>" : rank + "<sup>e</sup>"} sur 4. ${ostrom ? "Avec des règles décidées ensemble et des amendes graduées, même Brutus finit par respecter le quota. C’est la leçon d’Ostrom." : S < 350 ? "Le lac n’est pas vide, mais il est surexploité, au point qu’à la fin un bateau rapporte à peine ce qu’il coûte. C’est la tragédie des communs de Hardin, que les économistes décrivent aussi comme une rente dissipée (Gordon, 1954). Rejouez avec les règles d’Ostrom, en gardant le même nombre de bateaux." : "Rejouez avec les règles d’Ostrom, en gardant le même nombre de bateaux, et comparez le gain total."}`;
       }
       stage.querySelector("#lakeTxt").innerHTML = t;
       const ch = stage.querySelector("#lakeChart");
@@ -493,17 +493,17 @@
       const baisse = [fM < 0.97 && "moins de monnaie", fV < 0.97 && "une monnaie qui circule moins vite", fQ > 1.03 && "plus de production"].filter(Boolean);
       const liste = (a) => a.length > 1 ? a.slice(0, -1).join(", ") + " et " + a[a.length - 1] : a[0];
       let t;
-      if (slack && q < QCAP) t = `Tant qu’il reste des capacités inutilisées, la monnaie supplémentaire fait surtout monter la production. Les prix bougent peu. C’est l’argument keynésien. Hypothèse de ce modèle : 1 % de monnaie en plus donne environ 0,8 % de production en plus, jusqu’à ${QCAP}.`;
+      if (slack && q < QCAP) t = `Tant qu’il reste des capacités inutilisées, la monnaie supplémentaire fait surtout monter la production. Les prix bougent peu, et c’est l’argument keynésien. Ce modèle suppose que 1 % de monnaie en plus donne environ 0,8 % de production en plus, jusqu’à ${QCAP}.`;
       else if (slack) t = `Les usines tournent à plein (Q = ${QCAP}). Au-delà, chaque billet imprimé ne fait plus monter que les prix.`;
       else if (ratio > 20) t = `Les prix ont été multipliés par ${fmt(ratio, 0)}. Quand la création monétaire s’emballe à ce point, on parle d’hyperinflation. En Allemagne, un pain coûtait environ 250 marks en janvier 1923 et 200 milliards de marks en novembre. Le Zimbabwe a émis en 2009 un billet de 100 000 milliards de dollars.`;
       else if (ratio > 1.3) t = !pareil(fM) && pareil(fV) && pareil(fQ)
-        ? `La production n’a pas bougé, la monnaie oui : les prix montent dans la même proportion. C’est le cœur de la théorie quantitative.`
-        : `Les prix montent : ${liste(hausse.length ? hausse : ["une dépense totale plus forte"])}. La dépense totale (M × V) progresse plus vite que la production (Q).`;
+        ? `La production n’a pas bougé, mais la monnaie a augmenté, et les prix montent dans la même proportion. C’est le cœur de la théorie quantitative.`
+        : `Les prix montent. En cause, ${liste(hausse.length ? hausse : ["une dépense totale plus forte"])}. La dépense totale (M × V) progresse plus vite que la production (Q).`;
       else if (ratio < 0.85) t = !pareil(fM) && pareil(fV) && pareil(fQ)
-        ? `Moins de monnaie pour la même production : les prix baissent. C’est la déflation, que Friedman reprochait à la Fed d’avoir laissée s’installer après 1929.`
-        : `Les prix baissent : ${liste(baisse.length ? baisse : ["une dépense totale plus faible"])}. La dépense totale (M × V) progresse moins vite que la production (Q).`;
-      else if (pareil(fM) && pareil(fV) && pareil(fQ)) t = `Prix stables : la monnaie croît au rythme de la production. Friedman proposait d’augmenter la masse monétaire de 3 à 5 % par an, quoi qu’il arrive.`;
-      else t = `Prix presque stables : les changements se compensent.${fM > 1.03 && fV < 0.97 ? " La monnaie a augmenté, mais elle circule moins vite : la dépense totale ne bouge presque pas." : " La dépense totale (M × V) évolue au même rythme que la production (Q)."}`;
+        ? `Avec moins de monnaie pour la même production, les prix baissent. C’est la déflation, que Friedman reprochait à la Fed d’avoir laissée s’installer après 1929.`
+        : `Les prix baissent. En cause, ${liste(baisse.length ? baisse : ["une dépense totale plus faible"])}. La dépense totale (M × V) progresse moins vite que la production (Q).`;
+      else if (pareil(fM) && pareil(fV) && pareil(fQ)) t = `Les prix restent stables, puisque la monnaie croît au rythme de la production. Friedman proposait d’augmenter la masse monétaire de 3 à 5 % par an, quoi qu’il arrive.`;
+      else t = `Les prix restent presque stables, car les changements se compensent.${fM > 1.03 && fV < 0.97 ? " La monnaie a augmenté, mais elle circule moins vite, si bien que la dépense totale ne bouge presque pas." : " La dépense totale (M × V) évolue au même rythme que la production (Q)."}`;
       stage.querySelector("#mTxt").innerHTML = t;
     }
     // pluie de billets
@@ -577,7 +577,7 @@
       res.innerHTML = `<p><b>Classement</b>, en points par tour${bruit ? ", avec 5 % d’erreurs" : ""}</p>
         <ol class="tn-bars">${cl.map((x) => `<li${x.id === "moi" ? ' class="moi"' : ""}><span>${x.nom}</span><i style="width:${Math.max(2, (x.moyenne / 5) * 100)}%"></i><b>${f2(x.moyenne)}</b></li>`).join("")}</ol>
         <p>${gentille(cl[0].id) ? `Le tournoi est gagné par « ${cl[0].nom.toLowerCase()} », une stratégie qui ne trahit jamais la première.` : `Le tournoi est gagné par « ${cl[0].nom.toLowerCase()} », une stratégie qui peut trahir la première.`}${nbG > 1 ? ` Les ${nbG} premières places reviennent à des stratégies qui ne trahissent jamais les premières.` : ""}${ttGagne && !bruit ? ` « Toujours trahir » ne gagne jamais moins que son adversaire dans une rencontre, et finit pourtant ${tt + 1}<sup>e</sup>. Battre l’autre et gagner beaucoup sont deux choses différentes.` : ""}${moi >= 0 ? ` Votre stratégie finit ${moi + 1 === 1 ? "1<sup>re</sup>" : moi + 1 + "<sup>e</sup>"} sur ${cl.length}.` : ""}</p>
-        <p>${bruit ? "Avec des erreurs, une trahison accidentelle peut déclencher une suite de représailles entre deux stratégies qui se vengent. Comparez ce classement au précédent. Selon les stratégies en présence, pardonner aide à sortir des représailles ou fait se laisser exploiter, et le hasard des erreurs peut séparer deux stratégies presque égales." : "Le classement dépend des stratégies inscrites. Retirez-en une ou ajoutez la vôtre, et il peut changer."} Dans les deux tournois organisés par Robert Axelrod (1980), avec 14 puis 62 programmes envoyés par des chercheurs, c’est donnant-donnant qui l’avait emporté.</p>`;
+        <p>${bruit ? "Avec des erreurs, une trahison accidentelle peut déclencher une suite de représailles entre deux stratégies qui se vengent. Comparez ce classement au précédent. Selon les stratégies en présence, pardonner aide à sortir des représailles ou expose au contraire à se faire exploiter, et le hasard des erreurs peut séparer deux stratégies presque égales." : "Le classement dépend des stratégies inscrites. Retirez-en une ou ajoutez la vôtre, et il peut changer."} Dans les deux tournois organisés par Robert Axelrod (1980), avec 14 puis 62 programmes envoyés par des chercheurs, c’est donnant-donnant qui l’avait emporté.</p>`;
       res.hidden = false;
       live.textContent = `Tournoi terminé. Premier, ${cl[0].nom}, avec ${f2(cl[0].moyenne)} points par tour.`;
       const r = res.getBoundingClientRect(); if (r.top < 60 || r.top > window.innerHeight - 80) res.scrollIntoView({ block: "start", behavior: "instant" });
@@ -799,7 +799,7 @@
       if (role === "proposeur") {
         const meilleur = Array.from({ length: 11 }, (_, o) => ({ o, g: (10 - o) * U.repondants(o, 10) / 10 })).reduce((m, x) => (x.g > m.g ? x : m));
         finir(`<p><b>Partie terminée.</b> Sur ${etat.manches} manches, vos gains moyens cumulés font ${pt(total)}.</p>
-          <p>Avec ces répondants simulés, l’offre la plus rentable en moyenne est de ${meilleur.o} points, pour un gain moyen de ${pt(meilleur.g)}. Offrir trop peu fait souvent refuser, offrir beaucoup coûte cher. Ces répondants sont une illustration, pas une mesure.</p>
+          <p>Avec ces répondants simulés, l’offre la plus rentable en moyenne est de ${meilleur.o} points, pour un gain moyen de ${pt(meilleur.g)}. Une offre trop basse est souvent refusée, une offre généreuse coûte cher. Ces répondants sont une illustration, pas une mesure.</p>
           <p>La théorie qui ne retient que le gain prévoit une offre minimale, acceptée faute de mieux. En laboratoire, les offres les plus fréquentes se situent entre 40 et 50 % de la somme, et les offres basses sont souvent refusées. Si les vrais proposeurs offrent souvent un peu plus que l’offre la plus rentable, c’est par prudence face au refus, et souvent par souci d’équité.</p>`, apresCoup);
       } else {
         const refus = etat.tours.filter((t) => !t.accepte), perdu = refus.reduce((s, t) => s + t.offre, 0);
@@ -826,7 +826,7 @@
       if (!etat.fini) { live(dernier); if (apresCoup) { const b = $("#sgBoard [data-opt]"); if (b) b.focus({ preventScroll: true }); } return; }
       finir(`<p><b>Partie terminée.</b> En moyenne, ${Math.round((score / n) * 100)} % des partenaires simulés vous auraient fait gagner, en répondant comme vous ou, pour le partage, par une demande compatible. Si chacun avait répondu au hasard, la chance de tomber d’accord serait d’une sur deux pour pile ou face, et d’une sur dix pour le nombre.</p>
         <p>À la question du partage, il suffit que les deux demandes ne dépassent pas 100. Demander 30 ou 40 est plus sûr, mais rapporte moins. Le partage égal attire parce que chacun pense que l’autre y pensera aussi.</p>
-        <p>Thomas Schelling a montré en 1960 que les gens s’accordent bien plus souvent que le hasard, sur une réponse qui paraît évidente à tous, un « point focal ». Dans ses petites enquêtes, menées en anglais, la plupart choisissaient « face » (heads, qui vient en premier dans « heads or tails »), presque tous midi, et une majorité le guichet d’information de la gare Grand Central à New York. Les partenaires simulés imitent ce comportement, leurs réponses sont une illustration, pas une mesure.</p>`, apresCoup);
+        <p>Thomas Schelling a montré en 1960 que les gens tombent d’accord bien plus souvent que par hasard, en choisissant une réponse qui paraît évidente à tous, un « point focal ». Dans ses petites enquêtes, menées en anglais, la plupart choisissaient « face » (heads, qui vient en premier dans « heads or tails »), presque tous midi, et une majorité le guichet d’information de la gare Grand Central à New York. Les partenaires simulés imitent ce comportement. Leurs réponses sont une illustration, pas une mesure.</p>`, apresCoup);
     }
 
     /* ----- Bien public ----- */
@@ -892,7 +892,7 @@
         <div class="pd-score"><div><small>Vous</small><b>${fmt1(etat.scoreMoi)}</b></div><div class="pd-tour">${etat.fini ? "Partie terminée" : `Manche ${n + 1} sur ${etat.tours}`}</div><div><small>Adversaire</small><b>${fmt1(etat.scoreLui)}</b></div></div>
         ${n ? `<div class="pd-hist" role="group" aria-label="Historique des coups"><div><small>Vous</small>${etat.moi.map((c, i) => tuile(c, etat.engage[i] === "moi")).join("")}<span class="sr-only">${etat.moi.map((c, i) => `manche ${i + 1}, vous ${c === "C" ? "cédez" : etat.engage[i] === "moi" ? "vous engagez et foncez" : "foncez"}`).join(", ")}</span></div>
           <div><small>Lui</small>${etat.lui.map((c, i) => tuile(c, etat.engage[i] === "lui")).join("")}<span class="sr-only">${etat.lui.map((c, i) => `manche ${i + 1}, il ${c === "C" ? "cède" : etat.engage[i] === "lui" ? "s’engage et fonce" : "fonce"}`).join(", ")}</span></div></div>` : ""}
-        ${!etat.fini && lui1 ? `<p class="pg-annonce">Votre adversaire annonce qu’il fonce. Il a jeté son volant par la fenêtre, il ne peut plus revenir en arrière.</p>` : ""}
+        ${!etat.fini && lui1 ? `<p class="pg-annonce">Votre adversaire annonce qu’il fonce. Il a jeté son volant par la fenêtre et ne peut plus revenir en arrière.</p>` : ""}
         ${etat.fini ? "" : `<div class="pd-btns" style="margin-top:12px"><button type="button" class="pd-b pd-c" id="pgC">Céder</button><button type="button" class="pd-b pd-t" id="pgF">Foncer</button>${etat.engagement && !lui1 ? `<button type="button" class="pd-b pg-e" id="pgE">M’engager à foncer</button>` : ""}</div>`}
         <div class="pd-matw"><table class="pd-mat" aria-label="Rappel des gains, en points. Le premier chiffre est votre gain."><tr><th></th><th>Il cède</th><th>Il fonce</th></tr><tr><th>Vous cédez</th><td>3 et 3</td><td>1 et 5</td></tr><tr><th>Vous foncez</th><td>5 et 1</td><td>−4 et −4</td></tr></table></div>`;
       const adv = $("#pgAdv"), eng = $("#pgEng");
@@ -912,7 +912,7 @@
       finir(`<p><b>Partie terminée.</b> Votre adversaire jouait « <b>${s.nom.toLowerCase()}</b> ». Il ${s.court}. Vous avez ${pt(etat.scoreMoi)}, lui ${pt(etat.scoreLui)}. ${col ? `Il y a eu ${col} collision${col > 1 ? "s" : ""}.` : "Il n’y a eu aucune collision."}</p>
         <p>Face au même adversaire, avec le même hasard :</p>
         <ul class="pd-alt">${alt.map((a) => `<li>${a.label}, vous ${pt(a.vous)}, lui ${pt(a.lui)}</li>`).join("")}</ul>
-        <p>Ce jeu a deux équilibres où chacun joue toujours le même coup, l’un cède et l’autre fonce. Chacun voudrait être celui qui fonce, et si les deux s’obstinent, c’est la collision. Celui qui s’engage le premier, de façon visible et irrévocable, pousse l’autre à céder. Thomas Schelling (1960) a montré que se lier les mains peut donner un avantage. Mais deux engagements qui se croisent mènent droit à la collision.</p>`, apresCoup);
+        <p>Ce jeu a deux équilibres où chacun joue toujours le même coup. Dans chacun d’eux, un joueur cède et l’autre fonce. Chacun voudrait être celui qui fonce, et si les deux s’obstinent, c’est la collision. Celui qui s’engage le premier, de façon visible et irrévocable, pousse l’autre à céder. Thomas Schelling (1960) a montré que se lier les mains peut donner un avantage. Mais deux engagements qui se croisent mènent droit à la collision.</p>`, apresCoup);
     }
 
     /* ----- Enchère du dollar ----- */
@@ -935,7 +935,7 @@
       }
       const s = E.PROFILS[etat.adversaire], moi = etat.gagnant === "moi";
       $("#sgTxt").innerHTML = moi ? `Vous emportez le billet pour ${etat.miseMoi} points.` : `Votre adversaire emporte le billet pour ${etat.miseLui} points.`;
-      finir(`<p><b>Enchère terminée.</b> ${moi ? `Vous emportez le billet de 10 points pour ${pt(etat.miseMoi)}, votre gain est de ${pt(etat.gainMoi)}. Votre adversaire paie sa mise de ${pt(etat.miseLui)} sans rien recevoir.` : `Votre adversaire emporte le billet pour ${pt(etat.miseLui)}. ${etat.miseMoi ? `Vous payez votre mise de ${pt(etat.miseMoi)} sans rien recevoir.` : "Vous ne payez rien."}`} Le vendeur encaisse ${pt(etat.encaisse)} pour un billet qui en vaut 10.</p>
+      finir(`<p><b>Enchère terminée.</b> ${moi ? `Vous emportez le billet de 10 points pour ${pt(etat.miseMoi)}, soit un gain de ${pt(etat.gainMoi)}. Votre adversaire paie sa mise de ${pt(etat.miseLui)} sans rien recevoir.` : `Votre adversaire emporte le billet pour ${pt(etat.miseLui)}. ${etat.miseMoi ? `Vous payez votre mise de ${pt(etat.miseMoi)} sans rien recevoir.` : "Vous ne payez rien."}`} Le vendeur encaisse ${pt(etat.encaisse)} pour un billet qui en vaut 10.</p>
         <p>Votre adversaire était « <b>${s.nom.toLowerCase()}</b> ». Il ${s.court}.</p>
         <p>À chaque relance, le calcul semble raisonnable. Celui qui est deuxième perd sa mise s’il abandonne, alors qu’une mise de plus pourrait lui faire gagner le billet. Mais l’autre fait le même calcul, et les mises peuvent monter au-delà de la valeur du billet. Ce qui est déjà payé ne revient pas, quoi qu’on fasse ensuite. C’est un coût irrécupérable, et il ne devrait pas guider la décision suivante. Martin Shubik, qui a décrit ce jeu en 1971, notait que les enchères dépassent souvent la valeur du billet. Les guerres d’usure et les projets qu’on n’ose plus arrêter suivent la même pente.</p>`, apresCoup);
     }
