@@ -1041,6 +1041,16 @@ input[type=range]{width:100%; accent-color:var(--note)}
 .map-tip{position:absolute; pointer-events:none; background:var(--ink); color:var(--paper); padding:10px 12px; border-radius:8px; font-size:13px; max-width:260px; transform:translate(-50%, calc(-100% - 14px)); opacity:0; transition:opacity .15s}
 
 /* Crises */
+.dc-zone{margin:0 0 34px}
+.dc-head{max-width:760px; margin-bottom:16px}
+.dc-head h2{font:400 clamp(26px,3.2vw,34px)/1.1 var(--f-display); margin:8px 0 8px}
+.dc-head p{margin:0; font-size:15px; color:var(--ink-soft); line-height:1.55}
+.dc-card{border-top:3px solid var(--serial)}
+.dc-card b{font-size:23px}
+.dc-go{margin-top:auto; font-weight:700; font-size:14px; color:var(--serial)}
+@media (hover:hover) and (pointer:fine){ .dc-card:hover .dc-go{text-decoration:underline; text-underline-offset:3px} }
+.dc-card:focus-visible{outline:2px solid var(--ink); outline-offset:2px}
+.dc-sep{margin:0 0 14px; padding-top:22px; border-top:1px solid var(--line)}
 .crisis-tabs{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px}
 .crisis-box{display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:20px; background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:22px}
 .phase-btns{display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:6px; margin-top:12px}
@@ -1706,7 +1716,7 @@ html.oec-invite footer{padding-bottom:188px}
           <a href="#questions" data-nav="questions"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-questions"/></svg></span><span><b>Grandes questions</b><small><span data-total="questions:L">Neuf</span> énigmes qui divisent depuis des siècles</small></span></a>
           <a href="#histoire" data-nav="histoire"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-histoire"/></svg></span><span><b>Histoire</b><small>Onze époques et une frise de vingt-quatre siècles</small></span></a>
           <a href="#tournants" data-nav="tournants"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-tournants"/></svg></span><span><b>Grands tournants</b><small>De Bretton Woods à l’euro, les moments qui ont changé l’économie mondiale</small></span></a>
-          <a href="#crises" data-nav="crises"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-crises"/></svg></span><span><b>Crises</b><small><span data-total="krachs:L">Cinq</span> crises, phase par phase</small></span></a>
+          <a href="#crises" data-nav="crises"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-crises"/></svg></span><span><b>Crises</b><small>Trois grands dossiers, <span data-total="krachs:l">neuf</span> crises phase par phase</small></span></a>
           <a href="#chiffres" data-nav="chiffres"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chiffres"/></svg></span><span><b>Les chiffres</b><small>Inflation, chômage, croissance et dette de dix économies</small></span></a>
         </div>
       </div>
@@ -1778,7 +1788,7 @@ html.oec-invite footer{padding-bottom:188px}
     <a href="#questions" data-nav="questions"><b>Grandes questions</b><small><span data-total="questions:L">Neuf</span> énigmes qui divisent depuis des siècles</small></a>
     <a href="#histoire" data-nav="histoire"><b>Histoire</b><small>De la cité grecque à nos jours</small></a>
     <a href="#tournants" data-nav="tournants"><b>Grands tournants</b><small>Les moments qui ont changé l’économie mondiale</small></a>
-    <a href="#crises" data-nav="crises"><b>Crises</b><small><span data-total="krachs:L">Cinq</span> crises, phase par phase</small></a>
+    <a href="#crises" data-nav="crises"><b>Crises</b><small>Trois grands dossiers, <span data-total="krachs:l">neuf</span> crises phase par phase</small></a>
     <a href="#chiffres" data-nav="chiffres"><b>Les chiffres</b><small>Données réelles de dix économies</small></a>
   </div>
   <div class="mnav-fam"><p class="eyebrow">Économistes</p>
@@ -1926,7 +1936,7 @@ html.oec-invite footer{padding-bottom:188px}
           <a href="#questions" data-nav="questions"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-questions"/></svg></span><span><b>Grandes questions</b><small><span data-total="questions:L">Neuf</span> énigmes qui divisent depuis des siècles</small></span></a>
           <a href="#histoire" data-nav="histoire"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-histoire"/></svg></span><span><b>Histoire</b><small>Onze époques et une frise de vingt-quatre siècles</small></span></a>
           <a href="#tournants" data-nav="tournants"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-tournants"/></svg></span><span><b>Grands tournants</b><small>De Bretton Woods à l’euro, les moments qui ont changé l’économie mondiale</small></span></a>
-          <a href="#crises" data-nav="crises"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-crises"/></svg></span><span><b>Crises</b><small><span data-total="krachs:L">Cinq</span> crises, phase par phase</small></span></a>
+          <a href="#crises" data-nav="crises"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-crises"/></svg></span><span><b>Crises</b><small>Trois grands dossiers, <span data-total="krachs:l">neuf</span> crises phase par phase</small></span></a>
           <a href="#chiffres" data-nav="chiffres"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chiffres"/></svg></span><span><b>Les chiffres</b><small>Inflation, chômage, croissance et dette de dix économies</small></span></a>
         </div>
         <div class="mm-side"><p class="eyebrow">Accès direct</p>
@@ -2198,11 +2208,20 @@ html.oec-invite footer{padding-bottom:188px}
     <div class="wrap">
       <div class="sec-head">
         <div><p class="eyebrow">Anatomie des krachs</p><h1>Toutes les bulles se ressemblent</h1></div>
-        <p>Tulipes, actions de Law, Wall Street, Internet, subprimes : à chaque fois la même histoire en cinq actes, décrite par l’historien Charles Kindleberger dans Manias, Panics, and Crashes (1978). Suivez-les phase par phase, et apprenez à repérer les signes d’une bulle.</p>
+        <p>Des tulipes hollandaises à la zone euro, les crises financières suivent souvent la même histoire en cinq actes, décrite par l’historien Charles Kindleberger dans Manias, Panics, and Crashes (1978). Commencez par les trois grands dossiers, puis suivez chaque crise phase par phase pour apprendre à repérer les signes d’une bulle.</p>
       </div>
+      <div class="dc-zone">
+        <div class="dc-head"><p class="eyebrow">Les grands dossiers</p><h2>Trois crises qui ont changé le monde</h2><p>Causes, mécanismes, conséquences et débats d’économistes, avec des schémas, des exercices corrigés sur trois niveaux et un quiz pour vérifier sa compréhension.</p></div>
+        <div class="qgrid dc-grid">
+          <a class="qcard dc-card" href="#dc-krach-1929"><span class="k">1924-1939 · 20 min de lecture</span><b>Le krach de 1929 et la Grande Dépression</b><p>De la bulle de Wall Street aux paniques bancaires, de l’étalon-or à la montée du nazisme, et jusqu’à Genève. Comment un krach est devenu la pire dépression de l’histoire moderne.</p><span class="dc-go">Lire le dossier →</span></a>
+          <a class="qcard dc-card" href="#dc-subprimes-2008"><span class="k">2001-2010 · 18 min de lecture</span><b>La crise des subprimes et la Grande Récession</b><p>Crédits toxiques, titrisation, faillite de Lehman Brothers et sauvetage d’UBS. Pourquoi la finance mondiale a vacillé, et pourquoi on n’a pas revécu 1929.</p><span class="dc-go">Lire le dossier →</span></a>
+          <a class="qcard dc-card" href="#dc-zone-euro-2010"><span class="k">2009-2018 · 20 min de lecture</span><b>La crise de la dette en zone euro</b><p>La Grèce, l’Irlande, l’Espagne, Chypre et l’Italie, l’austérité et ses conséquences sociales et politiques, et le franc suisse qui s’envole.</p><span class="dc-go">Lire le dossier →</span></a>
+        </div>
+      </div>
+      <div class="dc-sep"><span class="eyebrow">Toutes les crises, phase par phase</span></div>
       <div class="map-howto">
         <ol class="map-steps">
-          <li><b>1</b><span><strong>Choisissez une crise.</strong> Cinq épisodes, de la tulipomanie des années 1630 aux subprimes de 2008.</span></li>
+          <li><b>1</b><span><strong>Choisissez une crise.</strong> <span data-total="krachs:L">Neuf</span> épisodes, de la tulipomanie des années 1630 à la crise de la zone euro.</span></li>
           <li><b>2</b><span><strong>Suivez la bulle.</strong> Avancez d’une phase à l’autre : le point glisse sur la courbe et le récit change.</span></li>
           <li><b>3</b><span><strong>Comparez.</strong> Passez à une autre crise à la même phase : vous verrez que l’histoire se répète.</span></li>
         </ol>

@@ -25,7 +25,8 @@ const COEUR = [
 /* FICHIERS:debut (généré par outils/maj-application.py, ne pas modifier à la main) */
 const FICHIERS = [
   "actualites.js", "app.js", "application.js", "approfondissements.js", "chargement.js", "chiffres.js",
-  "chronique.js", "concepts.js", "confort.js", "data.js", "debates.js", "defis.js",
+  "chronique.js", "concepts.js", "confort.js", "crises-1929.js", "crises-2008.js", "crises-zone-euro.js",
+  "data.js", "debates.js", "defis.js",
   "economists.js", "editeur.js", "enseigner.js", "epoques.js", "examens-1.js", "examens-2.js",
   "examens-3.js", "examens-reserves.js", "examens.js", "exercices-commerce.js", "exercices-croissance.js", "exercices-emploi.js",
   "exercices-etat.js", "exercices-finance.js", "exercices-inegalites.js", "exercices-jeux.js", "exercices-marche.js", "exercices-monnaie.js",

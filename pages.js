@@ -16,6 +16,9 @@
   /* Les grands tournants : la liste (titre, période, chapeau) est dans chargement.js, le texte dans un fichier chargé à l’ouverture */
   const TOURNANTS = () => (OEC.lazy && OEC.lazy.tournants) || [];
   const TOURNANT = (id) => TOURNANTS().find((t) => t.id === id);
+  /* Grands dossiers de la rubrique Crises : même catalogue et même mise en page, adresse #dc-… */
+  const estDC = (t) => !!t && t.rubrique === "crises";
+  const tHref = (t) => (estDC(t) ? "#dc-" : "#t-") + t.id;
 
   const life = (e) => e.vie[0] < 0 ? `${-e.vie[0]}–${-e.vie[1]} av. J.-C.` : `${e.vie[0]}–${e.vie[1] ?? ""}`;
   const schoolVar = (e) => `var(${OEC.schools[e.ecole].token})`;
@@ -44,7 +47,8 @@
     if (h.startsWith("eco-") && ECO[h.slice(4)] && ECO[h.slice(4)].idees) return { v: "eco", id: h.slice(4) };
     if (h.startsWith("q-") && OEC.questions.some((q) => q.id === h.slice(2))) return { v: "question", id: h.slice(2) };
     if (h.startsWith("c-") && CONCEPT[h.slice(2)]) return { v: "concept", id: h.slice(2) };
-    if (h.startsWith("t-") && TOURNANT(h.slice(2))) return { v: "tournant", id: h.slice(2) };
+    if (h.startsWith("t-") && TOURNANT(h.slice(2)) && !estDC(TOURNANT(h.slice(2)))) return { v: "tournant", id: h.slice(2) };
+    if ((h.startsWith("dc-") && estDC(TOURNANT(h.slice(3)))) || (h.startsWith("t-") && estDC(TOURNANT(h.slice(2))))) { const id = h.slice(h.indexOf("-") + 1); return { v: "tournant", id, dc: true }; }
     if (h.startsWith("ep-")) return { v: "histoire", anchor: h };
     /* un duel, une crise ou un simulateur précis : la rubrique, avec l’élément choisi */
     if (h.startsWith("controverse-") && OEC.debates.some((d) => d.id === h.slice(12))) return { v: "controverses", debat: h.slice(12) };
@@ -109,7 +113,7 @@
     if (r.v === "tournants") renderTournants();
     if (r.v === "concept") { renderConcept(r.id); readKey = "c-" + r.id; }
     if (r.v === "chiffres" && OEC.chiffres) OEC.chiffres.page($("#chiffresZone"), r.sub);
-    const navKey = NAV_OF[r.v] || r.v;
+    const navKey = r.dc ? "crises" : NAV_OF[r.v] || r.v;
     $$("[data-nav]").forEach((a) => { const on = a.dataset.nav === navKey; a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     const entree = r.v === "positionnement" ? "decouvrir" : ENTREE[navKey];
     $$("[data-mm]").forEach((b) => b.classList.toggle("on", b.dataset.mm === entree));
@@ -215,7 +219,7 @@
   const RUB_DE = { tournant: "tournants", question: "questions", concept: "concepts", eco: "pantheon" };
   function filAriane(r) {
     const bar = $("#filBar"), ol = $("#filOl"); if (!bar || !ol) return;
-    const rub = RUB_DE[r.v] || r.v, ent = r.v === "positionnement" ? "decouvrir" : ENTREE[NAV_OF[rub] || rub];
+    const rub = r.dc ? "crises" : RUB_DE[r.v] || r.v, ent = r.v === "positionnement" ? "decouvrir" : ENTREE[NAV_OF[rub] || rub];
     const items = [];
     if (ENTREES[ent] && ENTREES[ent][1] !== r.v) items.push([ENTREES[ent][0], ENTREES[ent][1]]);
     if (RUBRIQUE[rub]) items.push([RUBRIQUE[rub], rub]);
@@ -587,19 +591,20 @@
   const tItem = (t, col) => `<li class="tc-item"><a href="#t-${t.id}" style="--tc:${col}"><span class="tc-year">${t.debut}</span><b>${t.court}</b><span class="k">${t.periode} · ${t.min} min ${readPill("t-" + t.id)}</span><p>${premPhrase(t.chapo)}</p></a></li>`;
   function renderTournants() {
     const z = $("#tIndex"); if (!z) return;
-    const L = TOURNANTS().slice().sort((a, b) => a.debut - b.debut);
+    const L = TOURNANTS().filter((t) => !estDC(t)).sort((a, b) => a.debut - b.debut);
     let debut = -Infinity;
     z.innerHTML = T_ERAS.map((e) => { const items = L.filter((t) => t.debut >= debut && t.debut < e.fin); debut = e.fin; return items.length ? `<section class="tc-era-bloc"><div class="tc-era"><h2>${e.nom}</h2><p>${e.per}. ${e.txt}</p></div><ol class="tc-list">${items.map((t) => tItem(t, e.col)).join("")}</ol></section>` : ""; }).join("");
   }
   function renderTournant(id) {
-    const list = TOURNANTS().slice().sort((a, b) => a.debut - b.debut), i = list.findIndex((t) => t.id === id), t = list[i];
+    const dc = estDC(TOURNANT(id)), list = TOURNANTS().filter((t) => estDC(t) === dc).sort((a, b) => a.debut - b.debut), i = list.findIndex((t) => t.id === id), t = list[i];
     const prev = list[i - 1], next = list[i + 1], T = (OEC.tournants || {})[id] || { html: `<p>${t.chapo}</p>`, auteurs: [] };
     const L = T.liens || {}, more = [];
     (L.questions || []).forEach((q) => { const x = OEC.questions.find((y) => y.id === q); if (x) more.push(questionCard(x)); });
     (L.debats || []).forEach((d) => { const x = OEC.debates.find((y) => y.id === d); if (x) more.push(debateCard(x)); });
     (L.crises || []).forEach((c) => { const x = OEC.crises.find((y) => y.id === c); if (x) more.push(crisisCard(x)); });
     if (L.lab != null) more.push(labCard(L.lab));
-    (L.tournants || []).forEach((v) => { const x = TOURNANT(v); if (x) more.push(`<a class="next-card" href="#t-${x.id}"><span class="ico">${ICONE("tournants")}</span><span><small>Grand tournant</small>${x.court}</span></a>`); });
+    (L.tournants || []).forEach((v) => { const x = TOURNANT(v); if (x) more.push(`<a class="next-card" href="${tHref(x)}"><span class="ico">${ICONE(estDC(x) ? "crises" : "tournants")}</span><span><small>${estDC(x) ? "Dossier de crise" : "Grand tournant"}</small>${x.court}</span></a>`); });
+    if (dc) list.filter((x) => x.id !== id).forEach((x) => more.push(`<a class="next-card" href="${tHref(x)}"><span class="ico">${ICONE("crises")}</span><span><small>Dossier de crise</small>${x.court}</span></a>`));
     const keys = [...new Set([...(T.notions || []), ...(T.html.match(/#c-([a-z0-9-]+)"/g) || []).map((m) => m.slice(3, -1))])].filter((k) => CONCEPT[k]);
     const inner = $("#tpageInner");
     const Q = T.quiz;
@@ -617,14 +622,14 @@
           <button class="${blocs ? "on" : ""}" aria-pressed="${blocs}" data-set="oec-blocs" data-val="blocs">Blocs repliables</button>
         </div>${blocs ? `<div class="seg"><button data-allblocs="1">Tout ouvrir</button><button data-allblocs="0">Tout fermer</button></div>` : ""}</div>`;
     inner.innerHTML = `
-      <header class="article-head"><p class="eyebrow">Grand tournant · ${t.periode} · ${minutes(words(T.html.split("<h3>S’exercer")[0].replace(/<figure[\s\S]*?<\/figure>/g, "")))} min de lecture, puis exercices ${readPill("t-" + id)}</p><h1>${t.titre}</h1><p class="chapo">${t.chapo}</p>${pres}</header>
+      <header class="article-head"><p class="eyebrow">${dc ? "Dossier de crise" : "Grand tournant"} · ${t.periode} · ${minutes(words(T.html.split("<h3>S’exercer")[0].replace(/<figure[\s\S]*?<\/figure>/g, "")))} min de lecture, puis exercices ${readPill("t-" + id)}</p><h1>${t.titre}</h1><p class="chapo">${t.chapo}</p>${pres}</header>
       <div class="article-layout">
         <article class="prose">${corps}${quiz}</article>
         <aside class="aside" id="tAside"></aside>
       </div>
       <nav class="pager">
-        ${prev ? `<a href="#t-${prev.id}"><small>← Tournant précédent</small><b>${prev.titre}</b></a>` : `<a href="#tournants"><small>← Retour</small><b>Tous les grands tournants</b></a>`}
-        ${next ? `<a href="#t-${next.id}"><small>Tournant suivant →</small><b>${next.titre}</b></a>` : `<a href="#histoire"><small>Et maintenant →</small><b>La frise de l’histoire</b></a>`}
+        ${prev ? `<a href="${tHref(prev)}"><small>← ${dc ? "Dossier précédent" : "Tournant précédent"}</small><b>${prev.titre}</b></a>` : dc ? `<a href="#crises"><small>← Retour</small><b>Toutes les crises</b></a>` : `<a href="#tournants"><small>← Retour</small><b>Tous les grands tournants</b></a>`}
+        ${next ? `<a href="${tHref(next)}"><small>${dc ? "Dossier suivant" : "Tournant suivant"} →</small><b>${next.titre}</b></a>` : dc ? `<a href="#crises"><small>Et maintenant →</small><b>Les crises, phase par phase</b></a>` : `<a href="#histoire"><small>Et maintenant →</small><b>La frise de l’histoire</b></a>`}
       </nav>`;
     $$("[data-set]", inner).forEach((b) => b.addEventListener("click", () => { setPref(b.dataset.set, b.dataset.val); renderTournant(id); window.scrollTo(0, 0); }));
     $$("[data-allblocs]", inner).forEach((b) => b.addEventListener("click", () => $$("details.bloc", inner).forEach((d) => (d.open = b.dataset.allblocs === "1"))));
@@ -924,7 +929,7 @@
     OEC.concepts.forEach((c) => INDEX.push({ t: "Notions", label: c.nom, sub: c.court, href: "#c-" + c.id, txt: norm(c.nom + " " + c.court + " " + c.texte) }));
     OEC.questions.forEach((q) => INDEX.push({ t: "Grandes questions", label: q.titre, sub: q.chapo, href: "#q-" + q.id, txt: norm(q.titre + " " + q.chapo + " " + q.html) }));
     OEC.debates.forEach((d) => INDEX.push({ t: "Controverses", label: `${debateTitle(d)} : ${d.titre}`, sub: d.contexte, href: "#controverse-" + d.id, attr: `data-debat="${d.id}"`, txt: norm(debateTitle(d) + " " + d.titre + " " + d.contexte + " " + d.rounds.map((r) => r[1]).join(" ")) }));
-    TOURNANTS().forEach((t) => { const T = (OEC.tournants || {})[t.id]; INDEX.push({ t: "Grands tournants", label: t.titre, sub: t.chapo, href: "#t-" + t.id, txt: norm(t.titre + " " + t.chapo + " " + (T ? T.html : "")) }); });
+    TOURNANTS().forEach((t) => { const T = (OEC.tournants || {})[t.id]; INDEX.push({ t: estDC(t) ? "Crises" : "Grands tournants", label: t.titre, sub: t.chapo, href: tHref(t), txt: norm(t.titre + " " + t.chapo + " " + (T ? T.html : "")) }); });
     OEC.crises.forEach((c) => INDEX.push({ t: "Crises", label: c.nom, sub: `${c.lieu} · ${c.annee}`, href: "#crise-" + c.id, attr: `data-crisis="${c.id}"`, txt: norm(c.nom + " " + c.phases.join(" ") + " " + c.lecon) }));
     OEC.timeline.forEach((ev, i) => INDEX.push({ t: "Frise", label: `${ev.y < 0 ? "−" + Math.abs(ev.y) : ev.y} · ${ev.t}`, sub: ev.d, href: "#histoire", attr: `data-tl="${i}"`, txt: norm(ev.y + " " + ev.t + " " + ev.d) }));
     INDEX.push({ t: "Pages", label: "Les familles de pensée", sub: "Orthodoxes et hétérodoxes : comment se situent les économistes", href: "#familles", txt: norm("familles de pensée orthodoxie hétérodoxie hétérodoxe courant dominant post-keynésiens institutionnalistes régulation féministe école autrichienne marxisme néoclassiques") });
