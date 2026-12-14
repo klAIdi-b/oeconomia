@@ -32,7 +32,7 @@
     familles: "familles-de-pensee", genealogie: "genealogie", frise: "histoire", chiffres: "chiffres", examens: "examens", accueil: "index",
     decouvrir: "decouvrir", comprendre: "comprendre", debattre: "debattre", "s-entrainer": "s-entrainer", economistes: "economistes", tournants: "grands-tournants" };
   const pageDe = (h) => {
-    const m = h.match(/^(eco|c|q|t|parcours|methode|controverse|crise|simulateur)-(.+)$/), P = { eco: "economiste", c: "notion", q: "question", t: "tournant", parcours: "parcours", methode: "methode", controverse: "controverse", crise: "crise", simulateur: "simulateur" };
+    const m = h.match(/^(eco|c|q|t|dc|parcours|methode|controverse|crise|simulateur)-(.+)$/), P = { eco: "economiste", c: "notion", q: "question", t: "tournant", dc: "dossier-crise", parcours: "parcours", methode: "methode", controverse: "controverse", crise: "crise", simulateur: "simulateur" };
     if (m) return `${P[m[1]]}-${m[2]}.html`;
     if (h.startsWith("ex-")) return "exercices.html#" + h;
     if (h.startsWith("chiffres-")) return "chiffres.html#" + h;
