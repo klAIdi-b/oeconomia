@@ -40,7 +40,7 @@
   OEC.tournants["impots"] = {
     auteurs: ["smith", "piketty"],
     notions: ["bien-public", "externalite", "choix-public", "elasticite"],
-    liens: { questions: ["etat", "inegalites"], situations: ["assurance", "loyer"] },
+    liens: { questions: ["etat", "inegalites"], situations: ["assurance", "loyer", "temps-partiel"] },
     quiz: { theme: "etat", quiz: [
       { q: "Avec un barème progressif, que se passe-t-il quand un revenu passe dans la tranche supérieure ?", o: ["Tout le revenu est désormais imposé au taux le plus élevé", "Le contribuable doit remplir une nouvelle déclaration", "Seuls les francs au-dessus du seuil sont imposés au taux plus élevé", "Le contribuable change de commune d’imposition"], c: 2,
         e: "Un barème progressif applique chaque taux à une tranche de revenu. Franchir un seuil ne change rien aux francs gagnés en dessous. Seuls les francs supplémentaires paient le taux plus élevé. En s’en tenant au barème, gagner plus fait donc toujours gagner plus après impôt, même si une part plus grande de chaque franc supplémentaire est prélevée. La perte de certaines aides liées au revenu peut toutefois créer des effets de seuil." },
