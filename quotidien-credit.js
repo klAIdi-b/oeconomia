@@ -27,9 +27,9 @@
     const maj = () => {
       const C = +q("vqcM").value, t = +q("vqcT").value, n = +q("vqcD").value, inf = +q("vqcI").value, i = t / 1200;
       const M = i ? C * i / (1 - Math.pow(1 + i, -n)) : C / n, tot = M * n;
-      q("vqcM-o").textContent = chf(C); q("vqcT-o").textContent = t.toFixed(1) + " %"; q("vqcD-o").textContent = n + " mois"; q("vqcI-o").textContent = inf.toFixed(1) + " %";
+      q("vqcM-o").textContent = chf(C); q("vqcT-o").textContent = t.toFixed(1).replace(".", ",") + " %"; q("vqcD-o").textContent = n + " mois"; q("vqcI-o").textContent = inf.toFixed(1).replace(".", ",") + " %";
       q("vqcR1").textContent = chf(M); q("vqcR2").textContent = chf(tot); q("vqcR3").textContent = chf(tot - C);
-      q("vqcR4").textContent = (t - inf).toFixed(1).replace("-0.0", "0.0") + " %";
+      q("vqcR4").textContent = (t - inf).toFixed(1).replace(".", ",").replace("-0,0", "0,0") + " %";
       q("vqcMsg").textContent = `Les intérêts représentent ${Math.round((tot - C) / C * 100)} % de la somme empruntée. ` +
         (t - inf < 0 ? "Le taux réel est négatif. L’inflation prévue réduit la valeur de la dette plus vite que les intérêts ne la font grossir." : "Plus la durée s’allonge, plus la mensualité baisse, mais plus le coût total des intérêts monte.");
     };

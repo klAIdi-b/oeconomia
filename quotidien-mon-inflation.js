@@ -20,8 +20,8 @@
     const maj = () => {
       const w = P.map((x, k) => Math.max(0, +el.querySelector(`[data-w="${k}"]`).value || 0)), h = P.map((x, k) => +el.querySelector(`[data-h="${k}"]`).value || 0);
       const sw = w.reduce((a, b) => a + b, 0), off = P.reduce((a, x, k) => a + x[1] * h[k], 0) / 100, moi = sw ? w.reduce((a, x, k) => a + x * h[k], 0) / sw : 0;
-      el.querySelector("#vqiO").textContent = off.toFixed(2) + " %"; el.querySelector("#vqiM").textContent = moi.toFixed(2) + " %";
-      el.querySelector("#vqiMsg").textContent = (Math.abs(sw - 100) > 0.5 ? `Les parts totalisent ${sw.toFixed(1)} %. Le calcul les ramène à 100. ` : "") +
+      el.querySelector("#vqiO").textContent = off.toFixed(2).replace(".", ",") + " %"; el.querySelector("#vqiM").textContent = moi.toFixed(2).replace(".", ",") + " %";
+      el.querySelector("#vqiMsg").textContent = (Math.abs(sw - 100) > 0.5 ? `Les parts totalisent ${sw.toFixed(1).replace(".", ",")} %. Le calcul les ramène à 100. ` : "") +
         (Math.abs(moi - off) < 0.1 ? "Ce budget ressemble au panier moyen. Son inflation est presque la même que l’inflation officielle." : moi > off ? "Ce ménage subit une inflation plus forte que la moyenne, parce qu’il dépense davantage pour les postes dont les prix montent le plus." : "Ce ménage subit une inflation plus faible que la moyenne, parce que les postes dont les prix montent pèsent moins dans son budget.");
     };
     el.querySelectorAll("input").forEach((x) => x.addEventListener("input", maj));
