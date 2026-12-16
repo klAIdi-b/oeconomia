@@ -99,7 +99,7 @@
             "C’est un dilemme du prisonnier. Sans publicité, elles gagneraient 6 + 6 = 12 millions. Mais chacune craint que l’autre en profite, et une promesse de renoncer à la publicité ne serait pas crédible sans moyen de la faire respecter.") }
       ] },
       { titre: "Document sur la flambée du cacao", consigne: "Lisez le document, puis répondez aux questions.",
-        support: P("La Côte d’Ivoire et le Ghana produisent à eux deux environ 60 % du cacao mondial. En 2023 et en 2024, des pluies excessives, puis la sécheresse et une maladie des cacaoyers (le virus du <i>swollen shoot</i>) y ont fait chuter les récoltes.",
+        support: P("La Côte d’Ivoire et le Ghana produisent à eux deux environ la moitié du cacao mondial. En 2023 et en 2024, des pluies excessives, puis la sécheresse et une maladie des cacaoyers (le virus du <i>swollen shoot</i>) y ont fait chuter les récoltes.",
           "Sur le marché à terme de New York, la tonne de cacao, qui valait environ 2 500 dollars au début de 2023, a dépassé 10 000 dollars au printemps 2024. Les chocolatiers ont relevé leurs prix et réduit le poids de certaines tablettes.") +
           `<p class="ex-source">D’après l’Organisation internationale du cacao (ICCO), rapports trimestriels 2024, et les cotations de l’ICE Futures US.</p>`,
         questions: [
