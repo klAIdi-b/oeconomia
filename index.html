@@ -232,6 +232,7 @@ body[data-view="boussole"] [data-view="boussole"], body[data-view="tutorat"] [da
 body[data-view="concepts"] [data-view="concepts"], body[data-view="concept"] [data-view="concept"], body[data-view="actualite"] [data-view="actualite"], body[data-view="entrainement"] [data-view="entrainement"], body[data-view="methode"] [data-view="methode"], body[data-view="sources"] [data-view="sources"], body[data-view="progression"] [data-view="progression"], body[data-view="parcours"] [data-view="parcours"], body[data-view="enseigner"] [data-view="enseigner"], body[data-view="apropos"] [data-view="apropos"], body[data-view="familles"] [data-view="familles"], body[data-view="revision"] [data-view="revision"], body[data-view="positionnement"] [data-view="positionnement"], body[data-view="chiffres"] [data-view="chiffres"], body[data-view="examens"] [data-view="examens"]{display:block}
 /* L’économie du quotidien : liste des situations et petits calculs */
 .vq-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:16px}
+.vq-parcours{margin:0 0 22px; font-size:15px; color:var(--ink-soft)}
 .vq-h{grid-column:1/-1; margin:22px 0 -4px; font:400 24px/1.2 var(--f-serif, serif); color:var(--ink)} .vq-h:first-child{margin-top:0} .vq-h small{font:500 13px/1 var(--f-mono, monospace); color:var(--ink-soft); margin-left:6px; vertical-align:middle}
 .vq-card{display:flex; flex-direction:column; gap:6px; padding:20px; border:1px solid var(--line); border-radius:var(--r); background:var(--card); color:inherit; text-decoration:none}
 .vq-card:hover, .vq-card:focus-visible{border-color:var(--note)}
@@ -1931,6 +1932,7 @@ html.oec-invite footer{padding-bottom:188px}
         <div><p class="eyebrow">L’économie du quotidien</p><h1>L’économie commence au supermarché</h1></div>
         <p>Un crédit, un loyer, une prime d’assurance, une déclaration d’impôt, un plein d’essence. Chaque situation part d’un cas concret, explique le mécanisme économique qui se cache derrière, propose un petit calcul et se termine par un quiz. Les fiches expliquent des mécanismes et ne donnent aucun conseil financier personnel.</p>
       </div>
+      <p class="vq-parcours">Pour une première lecture dans l’ordre, de la plus simple à la plus riche, le <a href="#parcours-quotidien">parcours guidé « L’économie du quotidien »</a> enchaîne sept situations.</p>
       <div class="vq-grid" id="vqIndex"></div>
     </div>
   </section>

@@ -44,7 +44,7 @@
   OEC.tournants = OEC.tournants || {};
   OEC.tournants["temps-partiel"] = {
     auteurs: ["waring"],
-    notions: ["travail-non-remunere", "cout-opportunite", "division-travail"],
+    notions: ["travail-non-remunere", "cout-opportunite", "division-travail", "avantage-comparatif"],
     liens: { questions: ["inegalites"], situations: ["impots", "epargner"] },
     quiz: { theme: "emploi", quiz: [
       { q: "Une personne passe de 100 % à 60 % avec un salaire de 90 000 francs à plein temps. Pourquoi son salaire assuré au 2e pilier baisse-t-il davantage que son salaire ?", o: ["Parce que la caisse de pension applique un taux d’intérêt plus bas", "Parce que la loi réduit de moitié les cotisations à temps partiel", "Parce que la même déduction de coordination est retirée d’un salaire plus petit", "Parce que l’employeur cesse de cotiser en dessous de 80 %"], c: 2,

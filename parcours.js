@@ -5,7 +5,7 @@
    Une étape compte comme faite quand la notice, le dossier ou le portrait est « lu », quand la moitié des exercices
    du niveau sont réussis (6 sur 12), ou, pour les autres (simulateur, crise, controverse, fiche), quand on l’a ouverte.
    Tout est enregistré dans le navigateur : « oec-parcours » (étapes ouvertes, parcours en cours).
-   Pour ajouter un parcours : compléter la liste P ci-dessous (types d’étapes : c, q, eco, lab, crise, debat, ex, m). */
+   Pour ajouter un parcours : compléter la liste P ci-dessous (types d’étapes : c, q, eco, lab, crise, debat, ex, m, vq pour une situation de L’économie du quotidien). */
 (function () {
   "use strict";
   const P = [
@@ -125,13 +125,25 @@
         ["c:coordination", "Se retrouver sans se parler, grâce aux points focaux et aux conventions."],
         ["c:menace-credible", "Raisonner à rebours, distinguer une menace crédible d’une menace en l’air, et se lier les mains."],
         ["lab:7", "Six jeux pour mettre ces idées à l’épreuve, du concours de beauté à l’enchère du dollar."],
-        ["exs:sj2-coordination,sj2-vf-repetes,sj2-rebours", "Un exercice par objectif, <a href=#ex-sj2-coordination>la chasse au cerf</a>, <a href=#ex-sj2-vf-repetes>coopérer quand le jeu se répète</a> et <a href=#ex-sj2-rebours>entrer sur le marché ?</a>"]] }
+        ["exs:sj2-coordination,sj2-vf-repetes,sj2-rebours", "Un exercice par objectif, <a href=#ex-sj2-coordination>la chasse au cerf</a>, <a href=#ex-sj2-vf-repetes>coopérer quand le jeu se répète</a> et <a href=#ex-sj2-rebours>entrer sur le marché ?</a>"]] },
+    { id: "quotidien", titre: "L’économie du quotidien", accroche: "Un rabais est-il toujours un rabais, et pourquoi élargir une autoroute ne supprime-t-il pas les bouchons ? Sept situations de tous les jours pour voir l’économie à l’œuvre.",
+      intro: "Un plein d’essence, un rabais en vitrine, un loyer, un crédit, une prime d’assurance, un bouchon sur l’autoroute, un salaire horaire au bas de l’échelle. Derrière chacune de ces situations se cache un mécanisme économique. Ce parcours les enchaîne de la plus simple à la plus riche. Il part des prix, passe par les taux et les incitations, et finit sur un débat que les économistes n’ont pas tranché.",
+      objectifs: ["Relier une situation de tous les jours à un mécanisme économique", "Expliquer le rôle des prix, des taux d’intérêt et des incitations", "Distinguer un fait établi d’un débat encore ouvert entre économistes"],
+      etapes: [
+        ["vq:essence", "Première situation, le prix à la pompe. L’offre et la demande se rencontrent, mais les taxes et la faible réaction des automobilistes au prix comptent aussi."],
+        ["vq:soldes", "Un rabais en vitrine. Ce que le client gagne vraiment, et pourquoi les magasins baissent leurs prix à certains moments plutôt que toute l’année."],
+        ["vq:loyer", "Quand l’offre ne peut pas suivre la demande. La rareté et l’emplacement font les loyers élevés, et les règles du bail expliquent pourquoi deux voisins ne paient pas le même prix."],
+        ["vq:credit", "Le prix du temps. Le taux d’intérêt, la durée et l’inflation font le vrai coût d’un emprunt, et la loi en fixe souvent un plafond."],
+        ["vq:assurance", "Quand l’assureur ne sait pas tout. L’aléa moral explique les franchises, la sélection adverse explique pourquoi l’assurance de base est obligatoire."],
+        ["vq:embouteillages", "Un coût que l’on fait payer aux autres. Chaque voiture de plus ralentit tout le monde, et un péage peut donner un prix à ce coût."],
+        ["vq:salaire-minimum", "Pour finir, un débat ouvert. Le modèle de base prévoit des pertes d’emplois, beaucoup d’études en trouvent peu, d’autres davantage, et l’explication fait encore discuter."],
+        ["exs:fi1-credit,m2-recette,et2-lamal,et1-externalite,em1-fait-valeur", "Pour vérifier ce que vous avez retenu : <a href=#ex-fi1-credit>ce que coûte un achat à crédit</a>, <a href=#ex-m2-recette>élasticité et recette</a>, <a href=#ex-et2-lamal>pourquoi l’assurance maladie est obligatoire</a>, <a href=#ex-et1-externalite>une externalité négative</a> et <a href=#ex-em1-fait-valeur>constat ou jugement de valeur</a>."]] },
   ];
 
   const KEY = "oec-parcours";
   const NIV = { 1: "Découverte", 2: "Intermédiaire", 3: "Avancé" };
   const PREFIX = { m: "marche", mo: "monnaie", cr: "croissance", em: "emploi", co: "commerce", in: "inegalites", et: "etat", fi: "finance", vi: "visions", sj: "jeux" };
-  const MIN = { c: 7, q: 20, eco: 12, lab: 8, crise: 8, debat: 10, ex: 30, exs: 15, m: 8, page: 6 };
+  const MIN = { c: 7, q: 20, eco: 12, lab: 8, crise: 8, debat: 10, ex: 30, exs: 15, m: 8, page: 6, vq: 10 };
   const get = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || "") || d; } catch (e) { return d; } };
   let S = get(KEY, {}); S.vus = S.vus || [];
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
@@ -150,6 +162,7 @@
     if (t === "lab") { href = "#labo"; attr = `data-lab="${id}"`; titre = (OEC.labNames || [])[+id] || "Simulateur"; type = "Simulateur"; }
     if (t === "crise") { const c = (OEC.crises || []).find((x) => x.id === id); href = "#crises"; attr = `data-crisis="${id}"`; titre = c ? c.nom : id; type = c ? `Crise · ${c.annee}` : "Crise"; }
     if (t === "debat") { const d = (OEC.debates || []).find((x) => x.id === id); href = "#controverses"; attr = `data-debat="${id}"`; titre = d ? `${nomCourt(d.a)} contre ${nomCourt(d.b)} : ${d.titre}` : id; type = "Controverse"; }
+    if (t === "vq") { const x = ((OEC.lazy && OEC.lazy.tournants) || []).find((y) => y.id === id); href = "#vq-" + id; titre = x ? x.titre : id; type = "Situation du quotidien"; fait = lu.has("t-" + id); }
     if (t === "m") { const m = (OEC.methode || []).find((x) => x.id === id); href = "#methode-" + id; titre = m ? m.titre : id; type = "Fiche de méthode"; }
     if (t === "page") { const PAGES = { familles: "Les familles de pensée : orthodoxes et hétérodoxes" }; href = "#" + id; titre = PAGES[id] || id; type = "Page"; }
     if (t === "ex") {
