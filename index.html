@@ -1262,7 +1262,66 @@ a.xm-carte:focus-visible{border-color:var(--note)} @media (hover:hover) and (poi
 }
 @media (max-width:1023px){ .top .aff, .mm{display:none!important} }
 
-body[data-view="decouvrir"] [data-view="decouvrir"], body[data-view="comprendre"] [data-view="comprendre"], body[data-view="debattre"] [data-view="debattre"], body[data-view="s-entrainer"] [data-view="s-entrainer"], body[data-view="genealogie"] [data-view="genealogie"]{display:block}
+body[data-view="decouvrir"] [data-view="decouvrir"], body[data-view="comprendre"] [data-view="comprendre"], body[data-view="debattre"] [data-view="debattre"], body[data-view="s-entrainer"] [data-view="s-entrainer"], body[data-view="genealogie"] [data-view="genealogie"], body[data-view="carte"] [data-view="carte"]{display:block}
+/* ===== Carte des idées (carte.js, données carte-donnees.js) ===== */
+.ct-barre{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px}
+.ct-chip{background:var(--card); color:var(--ink)}
+.ct-chip[aria-pressed="true"]{background:var(--note-soft); border-color:color-mix(in srgb, var(--note) 45%, var(--line)); color:var(--ink)}
+.ct-chip[aria-pressed="false"]{color:var(--ink-soft)}
+.ct-chip[aria-pressed="false"] .ct-picto{opacity:.35}
+.ct-nb{color:var(--ink-soft); font-weight:500}
+.ct-cherche{position:relative; flex:1 1 280px; max-width:420px}
+.ct-cherche input::placeholder{color:var(--ink-soft); opacity:1}
+.ct-cherche input{width:100%; font:inherit; font-size:15px; padding:9px 14px; border:1px solid var(--line-fort); border-radius:var(--r-btn); background:var(--card); color:var(--ink)}
+.ct-res{position:absolute; z-index:5; left:0; right:0; top:calc(100% + 4px); margin:0; padding:6px; list-style:none; background:var(--card); border:1px solid var(--line); border-radius:12px; box-shadow:var(--ombre-flottant)}
+.ct-res button{all:unset; box-sizing:border-box; display:flex; gap:8px; align-items:center; width:100%; padding:9px 10px; border-radius:8px; cursor:pointer; min-height:44px}
+.ct-res button:hover, .ct-res button:focus-visible{background:var(--paper-2); outline:none}
+.ct-res small{margin-left:auto; color:var(--ink-soft); font-size:12px}
+.ct-vide{padding:9px 10px; color:var(--ink-soft)}
+.ct-grille{display:grid; grid-template-columns:minmax(0,1fr) clamp(300px,22vw,400px); gap:16px}
+.ct-scene{position:relative; background:var(--card); border:1px solid var(--line); border-radius:var(--r); overflow:hidden; height:max(520px, calc(100vh - 300px))}
+.ct-scene svg{display:block; width:100%; height:100%; cursor:grab; touch-action:none}
+.ct-scene svg.glisse{cursor:grabbing}
+.ct-scene svg:focus-visible{outline:3px solid var(--note); outline-offset:-3px}
+.ct-zoom{position:absolute; right:12px; bottom:12px; display:flex; flex-direction:column; gap:6px}
+.ct-zoom button{width:44px; height:44px; border-radius:10px; border:1px solid var(--line-fort); background:var(--card); color:var(--ink); font-size:18px; cursor:pointer; display:grid; place-items:center}
+.ct-l{stroke:var(--ink-soft); stroke-opacity:.16; stroke-width:calc(.8px / var(--k,1))}
+:root[data-theme="dark"] .ct-l{stroke-opacity:.09}
+.ct-l.f{stroke-dasharray:calc(3px / var(--k,1)) calc(3px / var(--k,1))}
+.choix .ct-l{stroke-opacity:.04}
+.choix .ct-l.on{stroke:var(--ink); stroke-opacity:.5; stroke-width:calc(1.3px / var(--k,1))}
+.ct-n{cursor:pointer}
+.ct-n text{font:500 calc(12px / var(--k,1))/1 var(--f-body); fill:var(--ink); paint-order:stroke; stroke:var(--card); stroke-width:calc(3px / var(--k,1)); stroke-linejoin:round}
+.ct-hit{fill:transparent; r:max(var(--r0, 0px), calc(16px / var(--k,1)))}
+.ct-n.dim{opacity:.1}
+.ct-n.sel text{font:500 calc(18px / var(--k,1))/1 var(--f-display); stroke-width:calc(5px / var(--k,1))}
+.ct-n.sel .fo{stroke:var(--ink); stroke-width:calc(3px / var(--k,1))}
+.k0 .fo, .ct-picto.k0 .fo{fill:var(--note)}
+.k1 .fo, .ct-picto.k1 .fo{fill:var(--ink-2)}
+.k2 .fo, .ct-picto.k2 .fo{fill:var(--serial)}
+.k3 .fo, .ct-picto.k3 .fo{fill:var(--card); stroke:var(--ink-2); stroke-width:calc(1.8px / var(--k,1))}
+.k4 .fo, .ct-picto.k4 .fo{fill:var(--card); stroke:var(--note); stroke-width:calc(1.8px / var(--k,1))}
+.ct-picto{flex:none; overflow:visible}
+.ct-picto .fo{--k:1}
+.anim .ct-n{transition:transform .4s ease}
+.anim .ct-l{transition:x1 .4s ease, y1 .4s ease, x2 .4s ease, y2 .4s ease}
+#ctVue{transition:none}
+.ct-panneau{background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:18px; height:max(520px, calc(100vh - 300px)); overflow:auto}
+.ct-panneau h2{font-family:var(--f-display); font-weight:500; font-size:24px; line-height:1.15; margin:4px 0 12px}
+.ct-aide{color:var(--ink-soft); font-size:15px}
+.ct-ouvrir{margin-bottom:12px; min-height:44px}
+.ct-filvu{display:flex; gap:6px; align-items:center; overflow-x:auto; padding:2px 0 8px; margin-bottom:4px; scrollbar-width:thin}
+.ct-filvu span{font-size:12px; color:var(--ink-soft); flex:none}
+.ct-filvu button{flex:none; border:1px solid var(--line-fort); background:transparent; color:var(--ink); border-radius:99px; padding:6px 11px; font:inherit; font-size:13px; cursor:pointer; white-space:nowrap}
+.ct-g h3{display:flex; gap:7px; align-items:center; font:600 12px/1.3 var(--f-body); letter-spacing:.06em; text-transform:uppercase; color:var(--ink-soft); margin:16px 0 4px}
+.ct-g ul{list-style:none; margin:0; padding:0}
+.ct-g li button{all:unset; box-sizing:border-box; display:flex; gap:8px; align-items:center; width:100%; min-height:44px; padding:8px 0; border-bottom:1px solid var(--line); cursor:pointer; color:var(--ink)}
+.ct-g li button:hover{color:var(--note)}
+.ct-g li button:focus-visible, .ct-tous:focus-visible, .ct-filvu button:focus-visible{outline:2px solid var(--note); outline-offset:2px}
+.ct-tous{border:0; background:none; color:var(--note); font:inherit; font-weight:600; padding:10px 0; min-height:44px; cursor:pointer; text-decoration:underline; text-underline-offset:3px}
+.ct-legende{font-size:13px; color:var(--ink-soft); margin-top:10px}
+@media (max-width:1023px){ .ct-scene, .ct-legende{display:none} .ct-grille{display:block} .ct-panneau{height:auto; padding:16px} .ct-chip{min-height:44px} .ct-filvu button{min-height:44px} .ct-ouvrir{position:fixed; left:16px; right:72px; bottom:calc(12px + env(safe-area-inset-bottom)); z-index:20; justify-content:center; margin:0; box-shadow:0 6px 18px rgba(0,0,0,.2)} .ct-panneau{padding-bottom:76px} .ct-barre-f{flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; margin-inline:-16px; padding-inline:16px} .ct-barre-f .ct-chip{flex:none} }
+@media (min-width:1600px){ #carte .wrap{max-width:min(92vw,2000px)} }
 /* ===== Grand écran, lot 2 : pages d’entrée, fil d’Ariane, précédent et suivant, retour en haut, plan du pied de page ===== */
 .fil-bar{padding-top:18px}
 .fil{display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px; list-style:none; margin:0; padding:0; font-size:13.5px; color:var(--ink-soft)}
@@ -1743,6 +1802,7 @@ html.oec-invite footer{padding-bottom:188px}
           <a href="#tournants" data-nav="tournants"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-tournants"/></svg></span><span><b>Grands tournants</b><small>De Bretton Woods à l’euro, les moments qui ont changé l’économie mondiale</small></span></a>
           <a href="#crises" data-nav="crises"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-crises"/></svg></span><span><b>Crises</b><small>Trois grands dossiers, <span data-total="krachs:l">neuf</span> crises phase par phase</small></span></a>
           <a href="#chiffres" data-nav="chiffres"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chiffres"/></svg></span><span><b>Les chiffres</b><small>Inflation, chômage, croissance et dette de dix économies</small></span></a>
+          <a href="#carte" data-nav="carte"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-histoire"/></svg></span><span><b>Carte des idées</b><small>Toutes les pages du site, reliées entre elles</small></span></a>
         </div>
       </div>
       <div class="mm-side"><p class="eyebrow">Accès direct</p>
@@ -1757,7 +1817,7 @@ html.oec-invite footer{padding-bottom:188px}
         <div class="mm-list">
           <a href="#pantheon" data-nav="pantheon"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-economistes"/></svg></span><span><b>Portraits</b><small><span data-total="economistes">39</span> auteurs, d’Aristote à Stephanie Kelton</small></span></a>
           <a href="#familles"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-questions"/></svg></span><span><b>Familles de pensée</b><small>Orthodoxes et hétérodoxes</small></span></a>
-          <a href="#genealogie"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-histoire"/></svg></span><span><b>Généalogie des idées</b><small>Qui a influencé qui, sur une carte</small></span></a>
+          <a href="#genealogie"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-histoire"/></svg></span><span><b>Généalogie des idées</b><small>Qui a influencé qui, d’un auteur à l’autre</small></span></a>
         </div>
       </div>
       <div class="mm-side"><p class="eyebrow">Accès direct</p>
@@ -1816,6 +1876,7 @@ html.oec-invite footer{padding-bottom:188px}
     <a href="#tournants" data-nav="tournants"><b>Grands tournants</b><small>Les moments qui ont changé l’économie mondiale</small></a>
     <a href="#crises" data-nav="crises"><b>Crises</b><small>Trois grands dossiers, <span data-total="krachs:l">neuf</span> crises phase par phase</small></a>
     <a href="#chiffres" data-nav="chiffres"><b>Les chiffres</b><small>Données réelles de dix économies</small></a>
+    <a href="#carte" data-nav="carte"><b>Carte des idées</b><small>Toutes les pages du site, reliées entre elles</small></a>
   </div>
   <div class="mnav-fam"><p class="eyebrow">Économistes</p>
     <a href="#pantheon" data-nav="pantheon"><b>Portraits</b><small><span data-total="economistes">39</span> portraits, d’Aristote à aujourd’hui</small></a>
@@ -1977,6 +2038,7 @@ html.oec-invite footer{padding-bottom:188px}
           <a href="#tournants" data-nav="tournants"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-tournants"/></svg></span><span><b>Grands tournants</b><small>De Bretton Woods à l’euro, les moments qui ont changé l’économie mondiale</small></span></a>
           <a href="#crises" data-nav="crises"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-crises"/></svg></span><span><b>Crises</b><small>Trois grands dossiers, <span data-total="krachs:l">neuf</span> crises phase par phase</small></span></a>
           <a href="#chiffres" data-nav="chiffres"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chiffres"/></svg></span><span><b>Les chiffres</b><small>Inflation, chômage, croissance et dette de dix économies</small></span></a>
+          <a href="#carte" data-nav="carte"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-histoire"/></svg></span><span><b>Carte des idées</b><small>Toutes les pages du site, reliées entre elles</small></span></a>
         </div>
         <div class="mm-side"><p class="eyebrow">Accès direct</p>
         <ul><li><a href="#parcours-inflation">L’inflation<small>parcours</small></a></li><li><a href="#c-pib">Le PIB et ses limites<small>notion</small></a></li><li><a href="#c-multiplicateur">Le multiplicateur<small>notion</small></a></li></ul>
@@ -2203,6 +2265,24 @@ html.oec-invite footer{padding-bottom:188px}
   </section>
 
   <!-- GENEALOGIE -->
+  <!-- CARTE DES IDÉES (carte.js, chargé à la demande) -->
+  <section class="block" data-view="carte" id="carte">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow">Comprendre</p><h1>Carte des idées</h1></div>
+        <p>Les notions, les économistes, les grandes questions, les controverses, les grands tournants et les situations du quotidien, reliés comme dans le site. <span id="ctCompte"></span></p>
+      </div>
+      <div class="ct-barre ct-barre-f" id="ctFiltres" role="group" aria-label="Types de pages affichés"></div>
+      <div class="ct-barre"><div class="ct-cherche" role="search"><label class="sr-only" for="ctQ">Chercher une page sur la carte</label><input type="search" id="ctQ" placeholder="Chercher sur la carte (Keynes, inflation…)" autocomplete="off"><ul class="ct-res" id="ctRes" hidden></ul></div></div>
+      <div class="ct-grille">
+        <div class="ct-scene"><svg id="ctSvg" tabindex="0" role="img" aria-label="Réseau des pages du site. Flèches pour se déplacer, plus et moins pour zoomer. Le panneau voisin donne la même information sous forme de liste."><g id="ctVue"><g id="ctLiens"></g><g id="ctNoeuds"></g></g></svg>
+          <div class="ct-zoom"><button type="button" id="ctZp" aria-label="Zoomer">+</button><button type="button" id="ctZm" aria-label="Dézoomer">−</button><button type="button" id="ctZ0" aria-label="Vue d’ensemble">⤢</button></div></div>
+        <aside class="ct-panneau" id="ctPanneau" aria-live="polite" aria-label="Voisins de la page choisie"></aside>
+      </div>
+      <p class="ct-legende">Trait plein, un lien entre deux pages. Pointillé, une filiation entre économistes (« Qui a influencé qui »). La <a href="#genealogie">généalogie des idées</a> détaille ces filiations.</p>
+    </div>
+  </section>
+
   <section class="block" data-view="genealogie" id="genealogie">
     <div class="wrap">
       <div class="sec-head">
@@ -2574,7 +2654,7 @@ html.oec-invite footer{padding-bottom:188px}
       <div class="fam-grid">
         <article class="fam-card fam-anc" data-famille="precurseurs"><span class="fam-tag">Les précurseurs</span><h3>Avant l’économie</h3><p>Philosophes, historiens et administrateurs qui ont réfléchi à la richesse, à l’impôt et au commerce avant que l’économie devienne une discipline.</p><p class="fam-crit">Ils rappellent que les grandes questions économiques sont aussi des questions morales et politiques.</p><div class="fam-chips"><a class="chip" href="#eco-aristote">Aristote</a><a class="chip" href="#eco-khaldoun">Ibn Khaldoun</a><a class="chip" href="#eco-mun">Thomas Mun</a><a class="chip" href="#eco-quesnay">François Quesnay</a></div></article>
       </div>
-      <p class="fam-more">Pour voir ces écoles s’affronter : les <a href="#controverses">controverses</a>, dont <a href="#controverses" data-debat="polanyi-hayek">Polanyi contre Hayek</a> et <a href="#controverses" data-debat="kelton-summers">Kelton contre Summers</a>. Pour voir qui a influencé qui : la <a href="#genealogie">carte des influences</a>.</p>
+      <p class="fam-more">Pour voir ces écoles s’affronter : les <a href="#controverses">controverses</a>, dont <a href="#controverses" data-debat="polanyi-hayek">Polanyi contre Hayek</a> et <a href="#controverses" data-debat="kelton-summers">Kelton contre Summers</a>. Pour voir qui a influencé qui : la <a href="#genealogie">généalogie des idées</a>.</p>
     </div>
   </section>
 
@@ -2603,7 +2683,7 @@ html.oec-invite footer{padding-bottom:188px}
 <footer>
   <nav class="pied-plan" aria-label="Plan du site">
     <div><p class="pied-t">Découvrir</p><ul><li><a href="#quotidien">L’économie du quotidien</a></li><li><a href="#parcours">Parcours guidés</a></li><li><a href="#boussole">Quel économiste êtes-vous ?</a></li><li><a href="#positionnement">Test de niveau</a></li><li><a href="#actualite">Actualité</a></li></ul></div>
-    <div><p class="pied-t">Comprendre</p><ul><li><a href="#concepts">Notions</a></li><li><a href="#questions">Grandes questions</a></li><li><a href="#histoire">Histoire</a></li><li><a href="#tournants">Grands tournants</a></li><li><a href="#crises">Crises</a></li><li><a href="#chiffres">Les chiffres</a></li></ul></div>
+    <div><p class="pied-t">Comprendre</p><ul><li><a href="#concepts">Notions</a></li><li><a href="#questions">Grandes questions</a></li><li><a href="#histoire">Histoire</a></li><li><a href="#tournants">Grands tournants</a></li><li><a href="#crises">Crises</a></li><li><a href="#chiffres">Les chiffres</a></li><li><a href="#carte">Carte des idées</a></li></ul></div>
     <div><p class="pied-t">Économistes</p><ul><li><a href="#pantheon">Portraits</a></li><li><a href="#familles">Familles de pensée</a></li><li><a href="#genealogie">Généalogie des idées</a></li></ul></div>
     <div><p class="pied-t">Débattre</p><ul><li><a href="#controverses">Controverses</a></li><li><a href="#tutorat">ŒconoChat</a></li></ul></div>
     <div><p class="pied-t">S’entraîner</p><ul><li><a href="#entrainement">Exercices</a></li><li><a href="#labo">Simulateurs</a></li><li><a href="#methode">Méthode</a></li><li><a href="#examens">Examens blancs</a></li><li><a href="#revision">Révision du jour</a></li><li><a href="#progression">Ma progression</a></li></ul></div>

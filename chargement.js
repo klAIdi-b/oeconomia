@@ -30,10 +30,11 @@
   const VUES = { histoire: "histoire", questions: "grandes-questions", concepts: "notions", pantheon: "economistes", crises: "crises", controverses: "controverses", actualite: "actualite",
     tutorat: "tutorat", boussole: "boussole", labo: "simulateurs", entrainement: "exercices", methode: "methode", sources: "sources", parcours: "parcours", enseigner: "enseigner", apropos: "a-propos",
     familles: "familles-de-pensee", genealogie: "genealogie", frise: "histoire", chiffres: "chiffres", examens: "examens", accueil: "index",
-    decouvrir: "decouvrir", comprendre: "comprendre", debattre: "debattre", "s-entrainer": "s-entrainer", economistes: "economistes", tournants: "grands-tournants", quotidien: "quotidien" };
+    decouvrir: "decouvrir", comprendre: "comprendre", debattre: "debattre", "s-entrainer": "s-entrainer", economistes: "economistes", tournants: "grands-tournants", quotidien: "quotidien", carte: "carte" };
   const pageDe = (h) => {
     const m = h.match(/^(eco|c|q|t|dc|vq|parcours|methode|controverse|crise|simulateur)-(.+)$/), P = { eco: "economiste", c: "notion", q: "question", t: "tournant", dc: "dossier-crise", vq: "quotidien", parcours: "parcours", methode: "methode", controverse: "controverse", crise: "crise", simulateur: "simulateur" };
     if (m) return `${P[m[1]]}-${m[2]}.html`;
+    if (h.startsWith("carte-")) return "carte.html#" + h;
     if (h.startsWith("ex-")) return "exercices.html#" + h;
     if (h.startsWith("chiffres-")) return "chiffres.html#" + h;
     if (h.startsWith("examens-")) return "examens.html#" + h;
@@ -89,8 +90,8 @@
   };
   /* Arrivée directe sur une rubrique chargée à la demande : ses scripts sont téléchargés tout de suite, en parallèle
      des autres (préchargement seul ; ils s’exécutent quand la rubrique s’ouvre) */
-  const A_LA_DEMANDE = { labo: ["jeux.js", "labs.js", "simulateurs-guide.js"], tutorat: ["tutorat.js"] };
-  (A_LA_DEMANDE[location.hash.slice(1)] || []).forEach((f) => {
+  const A_LA_DEMANDE = { labo: ["jeux.js", "labs.js", "simulateurs-guide.js"], tutorat: ["tutorat.js"], carte: ["carte-donnees.js", "carte.js"] };
+  (A_LA_DEMANDE[location.hash.slice(1).replace(/^carte-.*/, "carte")] || []).forEach((f) => {
     const l = document.createElement("link"); l.rel = "preload"; l.as = "script"; l.href = f; document.head.appendChild(l);
   });
   OEC.lazy = {
@@ -124,6 +125,8 @@
       if (r.v === "tutorat" && !(window.OECTUTOR && OECTUTOR.pret)) return busy(script("tutorat.js")).then(() => window.OECTUTOR.init());
       if (r.v === "enseigner" && !charges.has("enseigner.js")) return busy(script("jeux.js").then(() => script("enseigner.js")));
       if (r.v === "chiffres" && !OEC.chiffres) return this.chiffres();
+      /* Carte des idées : données et dessin, chargés à la première ouverture */
+      if (r.v === "carte" && !window.OECCARTE) return busy(script("carte-donnees.js").then(() => script("carte.js")));
       if (r.v === "positionnement" && !charges.has("positionnement.js")) return busy(script("positionnement.js"));
       if (r.v === "examens" && !charges.has("examens.js")) return busy(script("examens.js"));
       return null;

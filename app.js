@@ -300,7 +300,7 @@
     debate = OEC.debates.find((d) => d.id === id);
     $$(".bout").forEach((b) => b.classList.toggle("on", b.dataset.id === id));
     renderArenaHead();
-    $("#arenaCtx").innerHTML = `<b style="color:var(--ink)">${debate.titre}</b> ${debate.contexte}`;
+    $("#arenaCtx").innerHTML = `<b style="color:var(--ink)">${debate.titre}</b> ${debate.contexte} <a href="#carte-controverse-${debate.id}">Voir ses liens sur la carte</a>`;
     scores = { a: 0, b: 0 }; shown = 0; started = false; finished = false; busy = false; updateMeter();
     const chat = $("#chat"); chat.innerHTML = "";
     chat.appendChild(el("p", { class: "muted", style: "margin:auto; text-align:center; font-size:14px" }, `${debate.rounds.length} répliques vous attendent. Vous passez à la suivante quand vous êtes prêt.`));
