@@ -654,7 +654,11 @@
   function renderQuotidien() {
     const z = $("#vqIndex"); if (!z) return;
     const L = TOURNANTS().filter(estVQ).sort((a, b) => a.debut - b.debut);
-    z.innerHTML = L.map((t) => `<a class="vq-card" href="#vq-${t.id}"><span class="k">${t.periode} · ${t.min} min ${readPill("t-" + t.id)}</span><b>${t.titre}</b><p>${premPhrase(t.chapo)}</p></a>`).join("");
+    /* Regroupement par thème, dans cet ordre ; une période inconnue tombe dans « Autres situations » */
+    const GR = [["Argent et crédit", ["Argent et crédit"]], ["Logement", ["Logement"]], ["Prix et budget", ["Prix et budget"]], ["Consommation", ["Consommation"]], ["Travail", ["Travail", "Travail et retraite"]], ["Impôts et assurances", ["État et impôts", "Santé et assurance"]], ["Société et loisirs", ["Société", "Loisirs"]]];
+    const carte = (t) => `<a class="vq-card" href="#vq-${t.id}"><span class="k">${t.periode} · ${t.min} min ${readPill("t-" + t.id)}</span><b>${t.titre}</b><p>${premPhrase(t.chapo)}</p></a>`;
+    const connus = GR.flatMap((g) => g[1]), autres = L.filter((t) => !connus.includes(t.periode));
+    z.innerHTML = GR.concat(autres.length ? [["Autres situations", [...new Set(autres.map((t) => t.periode))]]] : []).map(([nom, per]) => { const G = L.filter((t) => per.includes(t.periode)); return G.length ? `<h2 class="vq-h">${nom} <small>${G.length}</small></h2>${G.map(carte).join("")}` : ""; }).join("");
   }
 
   /* ---------- Page « économiste » ---------- */
