@@ -238,6 +238,8 @@ body[data-view="concepts"] [data-view="concepts"], body[data-view="concept"] [da
 .vq-card:hover, .vq-card:focus-visible{border-color:var(--note)}
 .vq-card .k{font-size:12.5px; color:var(--ink-soft)}
 .vq-card b{font-family:var(--f-serif, serif); font-size:19px; line-height:1.25}
+.ad-grid{margin-bottom:28px} .ad-une{grid-column:1/-1; border-color:var(--note)} .ad-une b{font-size:24px} .ad-tag{font-family:inherit; font-size:inherit; color:var(--note); margin-right:4px}
+.ad-date{font-size:14px; color:var(--ink-soft); border-left:3px solid var(--note); padding-left:10px} .ad-vieille{font-size:14px; background:var(--note-soft); padding:8px 12px; border-radius:var(--r)}
 .vq-card p{margin:0; font-size:14.5px; color:var(--ink-soft)}
 .vq-banner .vq-ico{display:grid; place-items:center; width:48px; height:48px; flex:none}
 .vq-banner .vq-ico .ic{width:34px; height:34px}
@@ -1301,6 +1303,7 @@ body[data-view="decouvrir"] [data-view="decouvrir"], body[data-view="comprendre"
 .k2 .fo, .ct-picto.k2 .fo{fill:var(--serial)}
 .k3 .fo, .ct-picto.k3 .fo{fill:var(--card); stroke:var(--ink-2); stroke-width:calc(1.8px / var(--k,1))}
 .k4 .fo, .ct-picto.k4 .fo{fill:var(--card); stroke:var(--note); stroke-width:calc(1.8px / var(--k,1))}
+.k5 .fo, .ct-picto.k5 .fo{fill:var(--note-soft); stroke:var(--note); stroke-width:calc(1.8px / var(--k,1))}
 .ct-picto{flex:none; overflow:visible}
 .ct-picto .fo{--k:1}
 .anim .ct-n{transition:transform .4s ease}
@@ -1783,7 +1786,7 @@ html.oec-invite footer{padding-bottom:188px}
           <a href="#parcours" data-nav="parcours"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-parcours"/></svg></span><span><b>Parcours guidés</b><small>Un sujet, étape par étape, sans prérequis</small></span></a>
           <a href="#boussole"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-jeux"/></svg></span><span><b>Quel économiste êtes-vous ?</b><small>Dix situations, environ cinq minutes</small></span></a>
           <a href="#positionnement"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-examens"/></svg></span><span><b>Test de niveau</b><small>Trois minutes pour savoir par où commencer</small></span></a>
-          <a href="#actualite" data-nav="actualite"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-actualite"/></svg></span><span><b>Actualité</b><small>Un fait récent expliqué, trois questions</small></span></a>
+          <a href="#actualite" data-nav="actualite"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-actualite"/></svg></span><span><b>L’actualité décodée</b><small>Un fait récent expliqué chaque mois</small></span></a>
         </div>
       </div>
       <div class="mm-side"><p class="eyebrow">Accès direct</p>
@@ -1835,7 +1838,7 @@ html.oec-invite footer{padding-bottom:188px}
         </div>
       </div>
       <div class="mm-side"><p class="eyebrow">Accès direct</p>
-        <ul><li><a href="#controverses">Keynes contre Hayek<small>duel</small></a></li><li><a href="#boussole">Quel économiste êtes-vous ?<small>test</small></a></li><li><a href="#actualite">L’actualité en débat<small>chaque mois</small></a></li></ul>
+        <ul><li><a href="#controverses">Keynes contre Hayek<small>duel</small></a></li><li><a href="#boussole">Quel économiste êtes-vous ?<small>test</small></a></li><li><a href="#actualite">L’actualité décodée<small>chaque mois</small></a></li></ul>
         <a class="mm-tout" href="#controverses">Toutes les controverses →</a>
       </div>
     </div>
@@ -1867,7 +1870,7 @@ html.oec-invite footer{padding-bottom:188px}
     <a href="#parcours" data-nav="parcours"><b>Parcours guidés</b><small>Un sujet, étape par étape</small></a>
     <a href="#boussole"><b>Quel économiste êtes-vous ?</b><small>Dix situations, environ cinq minutes</small></a>
     <a href="#positionnement" data-nav="positionnement"><b>Test de niveau</b><small>Trois minutes pour savoir par où commencer</small></a>
-    <a href="#actualite" data-nav="actualite"><b>Actualité</b><small>Un fait récent expliqué</small></a>
+    <a href="#actualite" data-nav="actualite"><b>L’actualité décodée</b><small>Un fait récent expliqué</small></a>
   </div>
   <div class="mnav-fam"><p class="eyebrow">Comprendre</p>
     <a href="#concepts" data-nav="concepts"><b>Notions</b><small><span data-total="notions">56</span> notions expliquées simplement</small></a>
@@ -2013,7 +2016,7 @@ html.oec-invite footer{padding-bottom:188px}
           <a href="#parcours" data-nav="parcours"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-parcours"/></svg></span><span><b>Parcours guidés</b><small>Un sujet, étape par étape, sans prérequis</small></span></a>
           <a href="#boussole"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-jeux"/></svg></span><span><b>Quel économiste êtes-vous ?</b><small>Dix situations, environ cinq minutes</small></span></a>
           <a href="#positionnement"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-examens"/></svg></span><span><b>Test de niveau</b><small>Trois minutes pour savoir par où commencer</small></span></a>
-          <a href="#actualite" data-nav="actualite"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-actualite"/></svg></span><span><b>Actualité</b><small>Un fait récent expliqué, trois questions</small></span></a>
+          <a href="#actualite" data-nav="actualite"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-actualite"/></svg></span><span><b>L’actualité décodée</b><small>Un fait récent expliqué chaque mois</small></span></a>
         </div>
         <div class="mm-side"><p class="eyebrow">Accès direct</p>
         <ul><li><a href="#parcours-inflation">Comprendre l’inflation<small>parcours</small></a></li><li><a href="#parcours-crises">Pourquoi les crises reviennent<small>parcours</small></a></li><li><a href="#parcours-marche">Comment se forment les prix<small>parcours</small></a></li></ul>
@@ -2061,7 +2064,7 @@ html.oec-invite footer{padding-bottom:188px}
           <a href="#tutorat" data-nav="tutorat"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-oeconochat"/></svg></span><span><b>ŒconoChat</b><small>Interroger un économiste (compte Claude requis)</small></span></a>
         </div>
         <div class="mm-side"><p class="eyebrow">Accès direct</p>
-        <ul><li><a href="#controverses">Keynes contre Hayek<small>duel</small></a></li><li><a href="#boussole">Quel économiste êtes-vous ?<small>test</small></a></li><li><a href="#actualite">L’actualité en débat<small>chaque mois</small></a></li></ul>
+        <ul><li><a href="#controverses">Keynes contre Hayek<small>duel</small></a></li><li><a href="#boussole">Quel économiste êtes-vous ?<small>test</small></a></li><li><a href="#actualite">L’actualité décodée<small>chaque mois</small></a></li></ul>
         <a class="mm-tout" href="#controverses">Toutes les controverses →</a>
       </div>
       </div>
@@ -2113,8 +2116,8 @@ html.oec-invite footer{padding-bottom:188px}
   <section class="block" data-view="actualite" id="actualite">
     <div class="wrap">
       <div class="sec-head">
-        <div><p class="eyebrow">Le coin de l’actualité</p><h1>L’économie en train de se faire</h1></div>
-        <p>Ce qui vient de se passer en Suisse ou dans le monde, expliqué simplement à partir de sources officielles. Trois questions pour comprendre, puis vous faire votre propre avis. Un nouveau sujet toutes les deux semaines.</p>
+        <div><p class="eyebrow">L’actualité décodée</p><h1>L’économie en train de se faire</h1></div>
+        <p>Chaque mois, un fait d’actualité économique expliqué en trois minutes. Ce qui s’est passé, les notions en jeu, le mécanisme, les pièges du débat public et ce que disent les différents camps, puis un quiz de trois questions. Chaque fiche porte sa date de rédaction.</p>
       </div>
       <div class="defi-slot" data-defi="actualite"></div>
       <div id="actuList"></div>
@@ -2486,7 +2489,7 @@ html.oec-invite footer{padding-bottom:188px}
         </ul>
 
         <h3>Mises à jour</h3>
-        <p>Dernière mise à jour importante : <b>novembre 2026</b>. Les chiffres et les événements récents (taux de la BNS, droits de douane, votations) reflètent la situation connue à cette date. La rubrique <a href="#actualite">Actualité</a> est complétée régulièrement.</p>
+        <p>Dernière mise à jour importante : <b>novembre 2026</b>. Les chiffres et les événements récents (taux de la BNS, droits de douane, votations) reflètent la situation connue à cette date. La rubrique <a href="#actualite">L’actualité décodée</a> reçoit une nouvelle fiche chaque mois.</p>
         <ul class="journal">
           <li><b>Novembre 2026, première étape.</b> Notices longues pour les 47 notions, à deux niveaux de lecture ; portraits complets des 34 économistes ; les 9 grandes questions transformées en dossiers ; test « Quel économiste êtes-vous ? » avec mises en situation ; page Entraînement (192 exercices en 8 thèmes et 3 niveaux) ; boîte à outils de méthode (12 fiches) ; rubrique Actualité ; affichage amélioré sur téléphone ; cette page.</li>
           <li><b>Novembre 2026, deuxième étape.</b> Nouveaux économistes (Stiglitz, Mazzucato, Polanyi, Kalecki, Aglietta, Waring, Kelton) et quatre notions (encastrement, monnaie endogène, travail non rémunéré, mode de régulation) ; page des familles de pensée ; parcours guidés ; page Enseigner ; relecture des citations, des simulateurs et du suivi des exercices. Les totaux affichés sur le site sont calculés automatiquement.</li>
@@ -2682,7 +2685,7 @@ html.oec-invite footer{padding-bottom:188px}
 
 <footer>
   <nav class="pied-plan" aria-label="Plan du site">
-    <div><p class="pied-t">Découvrir</p><ul><li><a href="#quotidien">L’économie du quotidien</a></li><li><a href="#parcours">Parcours guidés</a></li><li><a href="#boussole">Quel économiste êtes-vous ?</a></li><li><a href="#positionnement">Test de niveau</a></li><li><a href="#actualite">Actualité</a></li></ul></div>
+    <div><p class="pied-t">Découvrir</p><ul><li><a href="#quotidien">L’économie du quotidien</a></li><li><a href="#parcours">Parcours guidés</a></li><li><a href="#boussole">Quel économiste êtes-vous ?</a></li><li><a href="#positionnement">Test de niveau</a></li><li><a href="#actualite">L’actualité décodée</a></li></ul></div>
     <div><p class="pied-t">Comprendre</p><ul><li><a href="#concepts">Notions</a></li><li><a href="#questions">Grandes questions</a></li><li><a href="#histoire">Histoire</a></li><li><a href="#tournants">Grands tournants</a></li><li><a href="#crises">Crises</a></li><li><a href="#chiffres">Les chiffres</a></li><li><a href="#carte">Carte des idées</a></li></ul></div>
     <div><p class="pied-t">Économistes</p><ul><li><a href="#pantheon">Portraits</a></li><li><a href="#familles">Familles de pensée</a></li><li><a href="#genealogie">Généalogie des idées</a></li></ul></div>
     <div><p class="pied-t">Débattre</p><ul><li><a href="#controverses">Controverses</a></li><li><a href="#tutorat">ŒconoChat</a></li></ul></div>

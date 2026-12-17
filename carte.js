@@ -4,7 +4,7 @@
 (function () {
   "use strict";
   const D = OEC.carte;
-  const TYPES = [["Notions", "Notion"], ["Économistes", "Économiste"], ["Questions et controverses", "Question ou controverse"], ["Histoire", "Grand tournant ou crise"], ["Quotidien", "Situation du quotidien"]];
+  const TYPES = [["Notions", "Notion"], ["Économistes", "Économiste"], ["Questions et controverses", "Question ou controverse"], ["Histoire", "Grand tournant ou crise"], ["Quotidien", "Situation du quotidien"], ["Actualité", "Fiche d’actualité décodée"]];
   const FIL_MAX = 5, PAR_GROUPE = 6;
 
   /* ---------- Logique, sans document ---------- */
@@ -43,9 +43,10 @@
   const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
   const FORME = (t, r) => t === 2 ? `<rect class="fo" x="${-r}" y="${-r}" width="${2 * r}" height="${2 * r}" rx="1.5"/>`
     : t === 3 ? `<path class="fo" d="M0 ${-r * 1.2}L${r * 1.1} ${r * 0.8}L${-r * 1.1} ${r * 0.8}Z"/>`
-    : t === 4 ? `<rect class="fo" x="${-r}" y="${-r}" width="${2 * r}" height="${2 * r}" rx="${r * 0.5}"/>` : `<circle class="fo" r="${r}"/>`;
+    : t === 4 ? `<rect class="fo" x="${-r}" y="${-r}" width="${2 * r}" height="${2 * r}" rx="${r * 0.5}"/>`
+    : t === 5 ? `<path class="fo" d="M0 ${-r * 1.25}L${r * 1.25} 0L0 ${r * 1.25}L${-r * 1.25} 0Z"/>` : `<circle class="fo" r="${r}"/>`;
   const PICTO = (t) => `<svg class="ct-picto k${t}" viewBox="-7 -7 14 14" width="12" height="12" aria-hidden="true">${FORME(t, 4.5)}</svg>`;
-  const actifs = new Set([0, 1, 2, 3, 4]);
+  const actifs = new Set([0, 1, 2, 3, 4, 5]);
   let filiations = false, sel = null, fil = [], ouverts = new Set(), T = { k: 1, x: 0, y: 0 }, el = {}, pret = false;
   const visible = (n) => actifs.has(n.t);
   const rayon = (n) => 4 + Math.sqrt(n.v.length) * 1.4;

@@ -1,5 +1,7 @@
-/* Œconomia — le coin de l'actualité économique
-   Un numéro toutes les deux semaines, le plus récent en tête du tableau.
+/* Œconomia — L’actualité décodée et ses brèves
+   Les fiches décodées (une par mois, adresse #ad-…) sont des entrées de la table TOURNANTS (rubrique « actualite ») de chargement.js,
+   avec leur texte dans actualite-*.js. Ce fichier les liste en tête de la page #actualite et sur l’accueil.
+   Plus bas, les brèves (tableau ci-dessous), le plus récent en tête.
    Chaque numéro : n, periode, portee ("Suisse" ou "Monde"), titre, resume (avec nos mots, ≤ 100 mots),
    chiffre { valeur, legende }, sources [{ nom, titre, date, url }], concepts (id de concepts.js, le premier est la notion principale),
    questions [{ niveau: "Comprendre" | "Expliquer" | "Réfléchir", q, pistes }]. */
@@ -33,6 +35,7 @@ OEC.actualites = [
 (function () {
   "use strict";
   const list = (OEC.actualites || []).slice().sort((a, b) => b.n - a.n);
+  const AD = ((OEC.lazy && OEC.lazy.tournants) || []).filter((t) => t.rubrique === "actualite").sort((a, b) => b.debut - a.debut);
   const CONCEPT = {}; (OEC.concepts || []).forEach((c) => (CONCEPT[c.id] = c));
   const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const conceptLink = (id) => CONCEPT[id] ? `<a href="#c-${id}">${esc(CONCEPT[id].nom)}</a>` : "";
@@ -66,19 +69,16 @@ OEC.actualites = [
   function render() {
     const box = document.getElementById("actuList");
     if (box) {
-      if (!list.length) { box.innerHTML = `<p class="muted">Aucune actualité pour le moment.</p>`; }
-      else {
-        const [last, ...old] = list;
-        box.innerHTML = numero(last) + `<div class="actu-archive"><p class="eyebrow">Numéros précédents</p>${old.length
-          ? old.map((a) => `<details class="bloc"><summary><span class="bnum">N° ${a.n}</span><span class="btxt"><b>${esc(a.titre)}</b><small>${esc(a.portee)} · ${esc(a.periode)}</small></span><span class="bchev"></span></summary><div class="bbody">${numero(a)}</div></details>`).join("")
-          : `<p class="muted">Les anciens numéros seront rangés ici.</p>`}</div>`;
-      }
+      const fiche = (t, i) => `<a class="vq-card${i ? "" : " ad-une"}" href="#ad-${t.id}"><span class="k">${i ? "" : "<b class=\"ad-tag\">La fiche du mois</b> "}${esc(t.periode)} · ${t.min} min et un quiz</span><b>${esc(t.titre)}</b><p>${esc(t.chapo)}</p></a>`;
+      const breves = list.map((a) => `<details class="bloc"><summary><span class="bnum">N° ${a.n}</span><span class="btxt"><b>${esc(a.titre)}</b><small>${esc(a.portee)} · ${esc(a.periode)}</small></span><span class="bchev"></span></summary><div class="bbody">${numero(a)}</div></details>`).join("");
+      box.innerHTML = (AD.length ? `<div class="vq-grid ad-grid">${AD.map(fiche).join("")}</div>` : `<p class="muted">Aucune fiche pour le moment.</p>`)
+        + (list.length ? `<div class="actu-archive"><h2 class="vq-h">Brèves</h2><p class="muted">Un fait court, un chiffre et trois questions ouvertes.</p>${breves}</div>` : "");
     }
     const home = document.getElementById("homeActu");
-    if (home && list.length) {
-      const a = list[0];
-      home.innerHTML = `<div class="qstrip-head"><p class="eyebrow">L’actualité économique</p><a href="#actualite" class="more">Lire et répondre →</a></div>
-        <a class="qcard actu-home" href="#actualite"><span class="k">${esc(a.portee)} · N° ${a.n}</span><b>${esc(a.titre)}</b><p>${esc(a.chiffre.valeur)} : ${esc(a.chiffre.legende)}.</p></a>`;
+    if (home && AD.length) {
+      const t = AD[0];
+      home.innerHTML = `<div class="qstrip-head"><p class="eyebrow">L’actualité décodée</p><a href="#actualite" class="more">Toutes les fiches →</a></div>
+        <a class="qcard actu-home" href="#ad-${t.id}"><span class="k">${esc(t.periode)} · ${t.min} min et un quiz</span><b>${esc(t.titre)}</b><p>${esc(t.chapo.split(". ")[0])}.</p></a>`;
     }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", render); else render();
