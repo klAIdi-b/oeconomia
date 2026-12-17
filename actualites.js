@@ -1,5 +1,5 @@
 /* Œconomia — L’actualité décodée et ses brèves
-   Les fiches décodées (une par mois, adresse #ad-…) sont des entrées de la table TOURNANTS (rubrique « actualite ») de chargement.js,
+   Les fiches décodées (une toutes les deux semaines, adresse #ad-…) sont des entrées de la table TOURNANTS (rubrique « actualite ») de chargement.js,
    avec leur texte dans actualite-*.js. Ce fichier les liste en tête de la page #actualite et sur l’accueil.
    Plus bas, les brèves (tableau ci-dessous), le plus récent en tête.
    Chaque numéro : n, periode, portee ("Suisse" ou "Monde"), titre, resume (avec nos mots, ≤ 100 mots),
@@ -69,7 +69,7 @@ OEC.actualites = [
   function render() {
     const box = document.getElementById("actuList");
     if (box) {
-      const fiche = (t, i) => `<a class="vq-card${i ? "" : " ad-une"}" href="#ad-${t.id}"><span class="k">${i ? "" : "<b class=\"ad-tag\">La fiche du mois</b> "}${esc(t.periode)} · ${t.min} min et un quiz</span><b>${esc(t.titre)}</b><p>${esc(t.chapo)}</p></a>`;
+      const fiche = (t, i) => `<a class="vq-card${i ? "" : " ad-une"}" href="#ad-${t.id}"><span class="k">${i ? "" : "<b class=\"ad-tag\">La dernière fiche</b> "}${esc(t.periode)} · ${t.min} min et un quiz</span><b>${esc(t.titre)}</b><p>${esc(t.chapo)}</p></a>`;
       const breves = list.map((a) => `<details class="bloc"><summary><span class="bnum">N° ${a.n}</span><span class="btxt"><b>${esc(a.titre)}</b><small>${esc(a.portee)} · ${esc(a.periode)}</small></span><span class="bchev"></span></summary><div class="bbody">${numero(a)}</div></details>`).join("");
       box.innerHTML = (AD.length ? `<div class="vq-grid ad-grid">${AD.map(fiche).join("")}</div>` : `<p class="muted">Aucune fiche pour le moment.</p>`)
         + (list.length ? `<div class="actu-archive"><h2 class="vq-h">Brèves</h2><p class="muted">Un fait court, un chiffre et trois questions ouvertes.</p>${breves}</div>` : "");
