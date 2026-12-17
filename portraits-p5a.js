@@ -55,7 +55,7 @@ ${vieMises}
       { id: "epoque", titre: "Le monde qu’il voulait comprendre", html: `
 <p>Mises traverse l’effondrement de l’Empire austro-hongrois, l’hyperinflation autrichienne de 1921-1922, la montée des partis socialistes et communistes, la révolution russe, la Grande Dépression, le nazisme et la guerre. Dans chacun de ces bouleversements, il voit la conséquence d’un même abandon, celui du libéralisme classique au profit de l’étatisme, du nationalisme et du socialisme.</p>
 <p>À Vienne, la social-démocratie gouverne la ville, et le marxisme austro-marxiste domine une partie de la vie intellectuelle. Au début des années 1920, de nombreux économistes pensent qu’une économie planifiée, sans marché, pourrait être plus efficace et plus juste. L’expérience soviétique du « communisme de guerre » semble offrir à cette idée un terrain d’essai grandeur nature.</p>
-<p>Mises défend l’héritage de l’école autrichienne de Carl Menger et de Böhm-Bawerk, fondée sur l’utilité subjective, contre l’école historique allemande, qui refuse les théories générales, et contre l’économie mathématique de <a href="#eco-walras">Walras</a>, qu’il juge incapable de saisir l’action humaine dans le temps.</p>` },
+<p>Mises défend l’héritage de l’école autrichienne de <a href="#eco-menger">Carl Menger</a> et de Böhm-Bawerk, fondée sur l’utilité subjective, contre l’école historique allemande, qui refuse les théories générales, et contre l’économie mathématique de <a href="#eco-walras">Walras</a>, qu’il juge incapable de saisir l’action humaine dans le temps.</p>` },
       { id: "pensee", titre: "La pensée, pas à pas", html: `
 <h4>1. La valeur de la monnaie</h4>
 <p><b>La question.</b> Pourquoi accepte-t-on des billets qui ne valent rien en eux-mêmes ?</p>

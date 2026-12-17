@@ -505,5 +505,70 @@ OEC.economists = [
     citation: "Leur déficit est notre excédent.",
     source: "Le Mythe du déficit, titre du chapitre 4, 2020",
     bio: "Formée à Cambridge et à la New School de New York, Kelton enseigne à l’université du Missouri à Kansas City, foyer de la théorie moderne de la monnaie, avant de rejoindre l’université de Stony Brook. Elle est économiste en chef de la minorité démocrate de la commission budgétaire du Sénat américain en 2015, puis conseillère économique des campagnes présidentielles de Bernie Sanders en 2016 et en 2020. Son livre Le Mythe du déficit, paru en 2020, devient un succès de librairie.",
-    x: 0.86, y: -0.38 }
+    x: 0.86, y: -0.38 },
+  { id: "menger", nom: "Carl Menger", ini: "CM", vie: [1840, 1921], pays: "Autriche", ecole: "autrich", famille: "autrichiens",
+    devise: "Fonde l’école autrichienne et la théorie de la valeur subjective, l’un des trois pionniers de la révolution marginaliste de 1871.",
+    oeuvre: ["Principes d’économie", "1871"],
+    idees: [
+      "La valeur n’est pas dans les choses. Elle naît du jugement que chacun porte sur l’importance d’un bien pour ses besoins, quand ce bien est rare.",
+      "La valeur d’une unité dépend de l’usage le moins important qu’elle permet de satisfaire, idée qu’on appellera l’utilité marginale.",
+      "Les moyens de production, ou biens d’ordre supérieur, tirent leur valeur des biens de consommation qu’ils servent à produire, et non l’inverse.",
+      "La monnaie n’a été inventée par personne. Elle est née peu à peu des échanges, quand les marchands ont adopté les biens les plus faciles à revendre."
+    ],
+    citation: "La valeur n’est donc pas inhérente aux biens, elle n’en est pas une propriété.",
+    source: "Principes d’économie, chapitre 3, 1871",
+    bio: "Né en Galicie, alors province autrichienne, Menger est d’abord journaliste économique puis fonctionnaire. Ses Principes d’économie, parus en 1871, lui ouvrent l’université de Vienne, où il devient professeur extraordinaire, c’est-à-dire sans chaire, en 1873, puis titulaire en 1879. Précepteur du prince héritier Rodolphe de 1876 à 1878, il mène à partir de 1883 contre l’école historique allemande de Gustav Schmoller une longue querelle des méthodes. Ses disciples Böhm-Bawerk et Wieser, puis Mises et Hayek, forment l’école autrichienne.",
+    x: -0.8, y: 0.1 },
+  { id: "fisher", nom: "Irving Fisher", ini: "IF", vie: [1867, 1947], pays: "États-Unis", ecole: "neoclass", famille: "neoclassiques",
+    devise: "Donne sa forme moderne à la théorie quantitative de la monnaie, distingue taux d’intérêt nominal et réel, et explique les grandes crises par la déflation par la dette.",
+    oeuvre: ["Le Pouvoir d’achat de la monnaie", "1911"],
+    idees: [
+      "L’équation des échanges MV = PT relie la quantité de monnaie et sa vitesse de circulation au niveau des prix et au volume des transactions.",
+      "Le taux d’intérêt réel est à peu près égal au taux nominal moins l’inflation attendue. Quand celle-ci monte, les taux nominaux suivent.",
+      "Le taux d’intérêt équilibre l’impatience de ceux qui veulent consommer tout de suite et les occasions d’investir de ceux qui peuvent attendre.",
+      "Dans une économie surendettée, la baisse des prix alourdit le poids réel des dettes et entretient la crise. Plus les débiteurs remboursent, plus ils doivent."
+    ],
+    citation: "Plus les débiteurs remboursent, plus ils doivent.",
+    source: "« The Debt-Deflation Theory of Great Depressions », Econometrica, 1933",
+    bio: "Professeur à Yale toute sa carrière, Fisher est l’un des premiers économistes mathématiciens américains. Inventeur d’un système de fiches qui le rend millionnaire, militant de la santé publique, de la prohibition et, plus sombrement, de l’eugénisme, il est ruiné par le krach de 1929, qu’il n’avait pas vu venir. Premier président de la Société d’économétrie, il tire de la crise sa théorie de la déflation par la dette, redécouverte par Minsky et Bernanke.",
+    x: 0, y: -0.8 },
+  { id: "coase", nom: "Ronald Coase", ini: "RC", vie: [1910, 2013], pays: "Royaume-Uni et États-Unis", ecole: "chicago", famille: "institutionnalistes",
+    devise: "Explique l’existence des entreprises par les coûts de transaction et montre que, puisque négocier coûte, le droit et les institutions décident de l’efficacité.",
+    oeuvre: ["« The Problem of Social Cost »", "1960"],
+    idees: [
+      "Utiliser le marché coûte, pour chercher, négocier et faire respecter les contrats. L’entreprise existe parce qu’elle évite une partie de ces coûts de transaction.",
+      "L’entreprise grandit tant qu’organiser une activité en interne coûte moins cher que de l’acheter sur le marché.",
+      "Une nuisance a deux côtés. Empêcher A de nuire à B revient aussi à nuire à A, et il faut choisir quel dommage éviter.",
+      "Si négocier ne coûtait rien, les parties atteindraient la meilleure solution quel que soit le partage des droits. Comme négocier coûte, le droit compte."
+    ],
+    citation: "Le signe distinctif de l’entreprise est le remplacement du mécanisme des prix.",
+    source: "« The Nature of the Firm », Economica, 1937",
+    bio: "Né dans la banlieue de Londres, Coase étudie à la London School of Economics et visite en 1931-1932 les usines américaines pour comprendre pourquoi les entreprises existent. Il émigre aux États-Unis en 1951 et enseigne à l’université de Chicago à partir de 1964, où il dirige le Journal of Law and Economics. Prix Nobel en 1991, il inspire la nouvelle économie institutionnelle et l’analyse économique du droit. Il meurt en 2013, à 102 ans.",
+    x: -0.55, y: 0.6 },
+  { id: "arrow", nom: "Kenneth Arrow", ini: "KA", vie: [1921, 2017], pays: "États-Unis", ecole: "neoclass", famille: "neoclassiques",
+    devise: "Démontre qu’aucune règle de vote n’est parfaite, prouve avec Debreu l’existence de l’équilibre général et ouvre l’économie de l’information.",
+    oeuvre: ["Social Choice and Individual Values", "1951"],
+    idees: [
+      "Dès qu’il y a trois options, aucune règle de vote ne peut respecter à la fois quelques exigences démocratiques simples. C’est le théorème d’impossibilité.",
+      "Avec Gérard Debreu, il prouve en 1954 qu’il peut exister des prix qui équilibrent tous les marchés à la fois, sous des conditions précises.",
+      "Un équilibre de concurrence est efficace si les marchés sont complets, l’information parfaite et les externalités absentes. Sans ces conditions, il ne l’est en général pas.",
+      "En santé, le patient en sait moins que son médecin. L’incertitude et l’asymétrie d’information expliquent les institutions particulières de ce secteur."
+    ],
+    citation: "Pratiquement toute transaction commerciale comporte en elle-même un élément de confiance.",
+    source: "« Gifts and Exchanges », Philosophy & Public Affairs, 1972",
+    bio: "Né à New York dans une famille appauvrie par la crise de 1929, Arrow étudie les mathématiques, sert comme météorologue pendant la guerre, puis rejoint la Commission Cowles. Sa thèse de 1951 contient le théorème d’impossibilité. Professeur à Stanford et à Harvard, il reçoit en 1972, à 51 ans, le prix Nobel avec John Hicks. Plusieurs de ses doctorants recevront à leur tour le prix. Il est l’oncle de Lawrence Summers.",
+    x: 0.25, y: -0.9 },
+  { id: "solow", nom: "Robert Solow", ini: "RS", vie: [1924, 2023], pays: "États-Unis", ecole: "keynes", famille: "neoclassiques",
+    devise: "Construit le modèle de croissance de référence et montre que le progrès technique, plus que l’accumulation du capital, explique l’enrichissement de long terme.",
+    oeuvre: ["« A Contribution to the Theory of Economic Growth »", "1956"],
+    idees: [
+      "Le capital a des rendements décroissants. Accumuler des machines sans progrès technique mène à un état stationnaire où la production par habitant cesse de croître.",
+      "Épargner davantage élève le niveau de vie, mais pas son rythme de croissance à long terme, qui dépend du progrès technique.",
+      "Les pays pauvres en capital peuvent croître plus vite que les riches et s’en rapprocher, à épargne et institutions comparables.",
+      "En 1957, il attribue l’essentiel de la croissance américaine par heure de travail au « résidu », c’est-à-dire au progrès technique au sens large."
+    ],
+    citation: "On voit l’ère de l’informatique partout, sauf dans les statistiques de productivité.",
+    source: "« We’d Better Watch Out », The New York Times Book Review, 1987",
+    bio: "Né à Brooklyn, Solow interrompt ses études à Harvard pour servir en Afrique du Nord et en Italie. Il entre au MIT en 1949 et y passe toute sa carrière, aux côtés de Paul Samuelson. Ses articles de 1956 et 1957 fondent la théorie moderne de la croissance. Conseiller du président Kennedy, prix Nobel en 1987, il forme plusieurs futurs lauréats, dont Joseph Stiglitz et George Akerlof. Il meurt en 2023, à 99 ans.",
+    x: 0.35, y: -0.75 }
 ];

@@ -5,7 +5,7 @@
 OEC.questions = [
   { id: "valeur", titre: "D’où vient la valeur des choses ?", court: "La valeur",
     chapo: "Pourquoi l’eau, indispensable à la vie, ne coûte-t-elle presque rien, quand un diamant inutile vaut une fortune ? Pendant deux siècles, cette énigme a divisé les économistes entre ceux qui cherchaient la valeur dans le travail et ceux qui la cherchaient dans l’utilité.",
-    auteurs: ["aristote", "smith", "ricardo", "marx", "walras", "marshall", "say", "kahneman"],
+    auteurs: ["aristote", "smith", "ricardo", "marx", "walras", "marshall", "say", "kahneman", "menger"],
     liens: { debat: "smith-marx", lab: 0 },
     html: `
 <h3>Une distinction héritée d’Aristote</h3>
@@ -23,7 +23,7 @@ OEC.questions = [
 
   { id: "monnaie", titre: "Qu’est-ce que la monnaie, et qui doit la contrôler ?", court: "La monnaie",
     chapo: "Marchandise précieuse, simple convention ou instrument de l’État ? La nature de la monnaie commande une question très pratique : peut-on en créer pour soutenir l’activité, ou cela ne produit-il jamais que de l’inflation ?",
-    auteurs: ["aristote", "ricardo", "keynes", "friedman", "hayek", "lucas", "summers", "krugman"],
+    auteurs: ["aristote", "ricardo", "keynes", "friedman", "hayek", "lucas", "summers", "krugman", "fisher"],
     liens: { debat: "friedman-samuelson", lab: 5, crise: "law" },
     html: `
 <h3>Convention ou marchandise</h3>
@@ -42,7 +42,7 @@ OEC.questions = [
 
   { id: "crises", titre: "Pourquoi les économies de marché connaissent-elles des crises ?", court: "Les crises",
     chapo: "Accident extérieur, erreur de politique ou propriété intrinsèque du capitalisme ? La réponse à cette question détermine ce qu’on attend de l’État lorsque l’économie s’effondre.",
-    auteurs: ["say", "malthus", "marx", "schumpeter", "keynes", "hayek", "friedman", "minsky", "lucas", "krugman"],
+    auteurs: ["say", "malthus", "marx", "schumpeter", "keynes", "hayek", "friedman", "minsky", "lucas", "krugman", "fisher"],
     liens: { debat: "keynes-hayek", lab: 1, crise: "krach29" },
     html: `
 <h3>Une surproduction générale est-elle possible ?</h3>
@@ -50,7 +50,7 @@ OEC.questions = [
 <h3>Les crises comme propriété du système</h3>
 <p>Pour <a href="#eco-marx">Marx</a>, les crises ne sont pas des accidents : elles naissent de la course à l’accumulation, de la tendance à produire au-delà de ce que les salariés peuvent acheter, et de la baisse tendancielle du taux de profit. Elles sont aussi le moyen par lequel le système se purge et recommence. En 1862, le médecin Clément Juglar montre, statistiques à l’appui, que les crises commerciales reviennent périodiquement, tous les sept à onze ans environ. <a href="#eco-schumpeter">Schumpeter</a> rattache ces cycles à l’arrivée des innovations en grappes, qui bouleversent les structures existantes.</p>
 <h3>1929 : quatre explications rivales</h3>
-<p>La Grande Dépression oblige la discipline à se réinventer. <a href="#eco-keynes">Keynes</a> l’explique par l’effondrement de la <dfn data-g="demande-effective">demande effective</dfn> : quand les entrepreneurs n’anticipent plus de débouchés, ils cessent d’investir, et la baisse des salaires aggrave la situation au lieu de la corriger. Le <dfn data-g="multiplicateur">multiplicateur</dfn> amplifie la chute dans un sens, et pourrait amplifier la relance dans l’autre. <a href="#eco-hayek">Hayek</a> y voit au contraire la liquidation d’investissements erronés, financés par le crédit facile des années 1920. Irving Fisher, ruiné par le krach, décrit en 1933 la spirale de la <dfn data-g="deflation">déflation</dfn> par la dette : en vendant pour rembourser, les débiteurs font baisser les prix, ce qui alourdit le poids réel de leurs dettes. Trente ans plus tard, <a href="#eco-friedman">Friedman</a> et Anna Schwartz accusent la Réserve fédérale d’avoir laissé fondre la masse monétaire (<a href="#crises" data-crisis="krach29">voir le krach</a>).</p>
+<p>La Grande Dépression oblige la discipline à se réinventer. <a href="#eco-keynes">Keynes</a> l’explique par l’effondrement de la <dfn data-g="demande-effective">demande effective</dfn> : quand les entrepreneurs n’anticipent plus de débouchés, ils cessent d’investir, et la baisse des salaires aggrave la situation au lieu de la corriger. Le <dfn data-g="multiplicateur">multiplicateur</dfn> amplifie la chute dans un sens, et pourrait amplifier la relance dans l’autre. <a href="#eco-hayek">Hayek</a> y voit au contraire la liquidation d’investissements erronés, financés par le crédit facile des années 1920. <a href="#eco-fisher">Irving Fisher</a>, ruiné par le krach, décrit en 1933 la spirale de la <dfn data-g="deflation">déflation</dfn> par la dette : en vendant pour rembourser, les débiteurs font baisser les prix, ce qui alourdit le poids réel de leurs dettes. Trente ans plus tard, <a href="#eco-friedman">Friedman</a> et Anna Schwartz accusent la Réserve fédérale d’avoir laissé fondre la masse monétaire (<a href="#crises" data-crisis="krach29">voir le krach</a>).</p>
 <h3>L’instabilité née de la stabilité</h3>
 <p>Après 1945, les économies occidentales connaissent trois décennies de croissance sans crise majeure. Les modèles macroéconomiques dominants, de <a href="#eco-lucas">Lucas</a> à ses successeurs, traitent les récessions comme des réponses à des chocs extérieurs. <a href="#eco-minsky">Hyman Minsky</a>, longtemps marginal, soutient au contraire que les périodes de calme poussent emprunteurs et prêteurs à prendre des risques croissants, jusqu’à rendre le système fragile : la stabilité est déstabilisante. L’historien Charles Kindleberger en tire en 1978 une anatomie des bulles financières.</p>
 <p>La crise de 2008 a donné à Minsky une célébrité posthume (<a href="#crises" data-crisis="subprimes">voir la crise des subprimes</a>). En 2009, <a href="#eco-krugman">Paul Krugman</a> publie dans le New York Times Magazine un article intitulé « Comment les économistes ont-ils pu se tromper à ce point ? ». En 2022, le Nobel récompense Ben Bernanke, Douglas Diamond et Philip Dybvig pour leurs travaux sur le rôle des banques dans les crises : l’instabilité financière est revenue au cœur de la macroéconomie.</p>`
@@ -91,7 +91,7 @@ OEC.questions = [
 
   { id: "etat", titre: "Jusqu’où doit aller l’État ?", court: "L’État",
     chapo: "Aucun économiste sérieux n’a jamais défendu un marché sans État, ni un État sans marché. Toute l’histoire de la discipline tient dans le déplacement de la frontière entre les deux, et dans la découverte de solutions qui ne relèvent ni de l’un ni de l’autre.",
-    auteurs: ["quesnay", "smith", "mill", "keynes", "hayek", "mises", "samuelson", "galbraith", "friedman", "ostrom", "acemoglu"],
+    auteurs: ["quesnay", "smith", "mill", "keynes", "hayek", "mises", "samuelson", "galbraith", "friedman", "ostrom", "acemoglu", "coase", "arrow"],
     liens: { debat: "ostrom-hardin", lab: 4 },
     html: `
 <h3>Laisser faire, mais pas tout</h3>

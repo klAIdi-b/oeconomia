@@ -138,7 +138,7 @@ ${pigou}
 <p>Une entreprise qui pollue ne paie que ses propres coûts, ses matières premières, son énergie, ses salaires. Les dégâts qu’elle cause aux voisins ou à la planète ne figurent pas dans ses comptes. Elle produit donc plus que ce qui serait raisonnable pour la société. À l’inverse, celui qui rend service aux autres sans être payé, comme l’apiculteur dont les abeilles pollinisent les vergers voisins, en fait moins qu’il ne le faudrait.</p>
 ${pigou}
 <h3>Trois solutions</h3>
-<p>L’économiste Arthur Pigou propose en 1920 de faire payer au pollueur le dommage qu’il cause, par une taxe. Ronald Coase répond en 1960 que, si les personnes concernées peuvent négocier, elles trouveront parfois seules une solution. Enfin, l’État peut fixer un plafond de pollution et vendre des permis que les entreprises s’échangent. La Suisse applique notamment une taxe sur le CO₂ des combustibles, dont la plus grande partie est rendue à la population.</p>
+<p>L’économiste Arthur Pigou propose en 1920 de faire payer au pollueur le dommage qu’il cause, par une taxe. <a href="#eco-coase">Ronald Coase</a> répond en 1960 que, si les personnes concernées peuvent négocier, elles trouveront parfois seules une solution. Enfin, l’État peut fixer un plafond de pollution et vendre des permis que les entreprises s’échangent. La Suisse applique notamment une taxe sur le CO₂ des combustibles, dont la plus grande partie est rendue à la population.</p>
 <h3>À retenir</h3>
 <p>Les externalités expliquent pourquoi le marché seul ne protège pas l’environnement, et le changement climatique en est l’exemple le plus grave. La notice complète présente les expériences réelles et leurs limites.</p>`,
       quiz: [0, 1]

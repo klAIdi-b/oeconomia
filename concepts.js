@@ -27,7 +27,7 @@ OEC.concepts = [
     court: "La satisfaction apportée par la dernière unité consommée d’un bien. Elle diminue en général avec la quantité.",
     texte: "Le premier verre d’eau étanche une soif intense, le dixième ne sert plus qu’à arroser une plante. Hermann Gossen formule l’idée dès 1854, puis Jevons, Menger et Walras la redécouvrent chacun de leur côté entre 1871 et 1874. Elle éclaire d’abord la demande. Un consommateur répartit son budget de sorte que le dernier franc dépensé lui apporte la même satisfaction dans tous les usages. Elle résout aussi le paradoxe de l’eau et du diamant. Parce qu’elle est abondante, l’eau a une utilité marginale faible, alors que le diamant, rare, a une utilité marginale élevée. Le raisonnement « à la marge » a ensuite gagné toute l’économie, du coût marginal à la productivité marginale du travail et à la propension marginale à consommer. Pareto a montré qu’il n’est même pas nécessaire de mesurer l’utilité, puisqu’un simple classement des préférences suffit.",
     exemple: "Un restaurateur décide d’ouvrir le dimanche si la recette de ce jour supplémentaire dépasse son coût supplémentaire, quel que soit le profit moyen de la semaine.",
-    auteurs: ["walras", "marshall", "pareto"], questions: ["valeur"], voir: ["valeur-usage", "offre-demande", "optimum-pareto"] },
+    auteurs: ["walras", "marshall", "pareto", "menger"], questions: ["valeur"], voir: ["valeur-usage", "offre-demande", "optimum-pareto"] },
 
   { id: "prix-naturel", nom: "Prix naturel et prix de marché", cat: "valeur",
     court: "Chez les classiques, le prix de marché fluctue autour d’un prix naturel qui couvre salaires, profits et rentes aux taux ordinaires.",
@@ -57,7 +57,7 @@ OEC.concepts = [
     court: "Situation où l’offre égale la demande simultanément sur tous les marchés, les prix étant interdépendants.",
     texte: "Walras part en 1874 d’une idée forte. Les marchés ne peuvent pas être étudiés isolément, puisque le salaire influe sur la demande de tous les biens, et le prix du pétrole sur celui de tous les transports. Il écrit l’économie comme un système d’équations simultanées. Arrow et Debreu démontrent en 1954 qu’un tel équilibre existe sous certaines conditions (préférences convexes, absence de rendements croissants, marchés complets). Les deux théorèmes du bien-être établissent qu’il est efficace au sens de Pareto. Mais les travaux de Sonnenschein, Mantel et Debreu montrent dans les années 1970 que rien ne garantit qu’il soit unique ni stable. L’équilibre général reste le cadre de référence de la microéconomie théorique et des modèles appliqués de politique commerciale ou fiscale.",
     exemple: "Une taxe carbone change le prix de l’énergie, donc celui de l’acier, des transports, de l’alimentation et finalement les salaires réels. Seul un modèle d’équilibre général permet de suivre ces effets en chaîne.",
-    auteurs: ["walras", "pareto", "samuelson"], questions: ["valeur"], voir: ["optimum-pareto", "offre-demande"] },
+    auteurs: ["walras", "pareto", "samuelson", "arrow"], questions: ["valeur"], voir: ["optimum-pareto", "offre-demande"] },
 
   { id: "cout-opportunite", nom: "Coût d’opportunité", cat: "valeur",
     court: "La valeur de la meilleure option à laquelle on renonce en faisant un choix.",
@@ -106,7 +106,7 @@ OEC.concepts = [
     court: "Relation inverse observée entre taux de chômage et taux d’inflation.",
     texte: "En 1958, A. W. Phillips trouve sur près d’un siècle de données britanniques une relation stable. Quand le chômage est faible, les salaires montent vite. Samuelson et Solow la transposent aux prix en 1960 et y voient une sorte de menu offert aux gouvernants, qui pourraient choisir un peu plus d’inflation contre un peu moins de chômage. Friedman et Phelps objectent en 1967-1968 que la relation dépend des anticipations. Dès que l’inflation devient attendue, la courbe se déplace, et à long terme elle est verticale au niveau du chômage naturel. La stagflation des années 1970 semble leur donner raison. Depuis les années 1990, la courbe paraît très « plate », l’inflation réagissant peu au chômage. Elle a pourtant semblé se redresser lors de la remontée des prix de 2021-2022, à la surprise de beaucoup.",
     exemple: "En 2019, le chômage américain tombe à 3,5 % sans que l’inflation dépasse 2 %, signe d’une courbe de Phillips aplatie.",
-    auteurs: ["samuelson", "friedman", "lucas"], questions: ["monnaie", "crises"], voir: ["taux-naturel", "anticipations-rationnelles", "stagflation"] },
+    auteurs: ["samuelson", "friedman", "lucas", "solow"], questions: ["monnaie", "crises"], voir: ["taux-naturel", "anticipations-rationnelles", "stagflation"] },
 
   { id: "taux-naturel", nom: "Taux de chômage naturel", cat: "macro",
     court: "Le taux de chômage compatible avec une inflation stable, déterminé par les structures du marché du travail.",
@@ -160,20 +160,20 @@ OEC.concepts = [
     court: "Un modèle qui explique la croissance de long terme par l’accumulation du capital, la population et le progrès technique.",
     texte: "Robert Solow propose en 1956 le modèle de référence de la croissance. Son point de départ est que le capital a des rendements décroissants. Chaque machine supplémentaire rapporte moins que la précédente. Un pays qui ne fait qu’épargner et investir atteint donc un état stationnaire où le revenu par habitant cesse de croître. Épargner davantage élève alors son revenu par habitant, mais pas son rythme de croissance à long terme. Seul le progrès technique permet une croissance durable. En 1957, Solow calcule qu’il explique sept huitièmes de la hausse de la production par heure aux États-Unis de 1909 à 1949. Le modèle prédit aussi que les pays pauvres rattrapent les riches. Dans les faits, ce rattrapage ne s’observe guère qu’entre pays aux conditions comparables. Les théories de la croissance endogène et des institutions sont nées de ses limites.",
     exemple: "La Corée du Sud a rattrapé les pays riches en investissant massivement dans les machines et l’éducation, puis sa croissance a ralenti à mesure que le rattrapage s’achevait.",
-    auteurs: ["samuelson", "lucas", "krugman", "acemoglu"], questions: ["croissance", "inegalites", "ia-emploi"], voir: ["destruction-creatrice", "institutions-inclusives", "pib", "stagnation-seculaire"] },
+    auteurs: ["samuelson", "lucas", "krugman", "acemoglu", "solow"], questions: ["croissance", "inegalites", "ia-emploi"], voir: ["destruction-creatrice", "institutions-inclusives", "pib", "stagnation-seculaire"] },
 
   /* ---------- Monnaie et finance ---------- */
   { id: "fonctions-monnaie", nom: "Fonctions de la monnaie", cat: "monnaie",
     court: "La monnaie sert d’unité de compte, d’intermédiaire des échanges et de réserve de valeur.",
     texte: "Aristote voit déjà la monnaie comme une mesure commune qui rend les biens commensurables. Les économistes lui reconnaissent trois fonctions. Unité de compte, elle permet d’exprimer tous les prix dans un même étalon. Intermédiaire des échanges, elle évite la « double coïncidence des besoins » du troc. Réserve de valeur, elle permet de différer une dépense. Les classiques insistent sur la deuxième fonction, Keynes sur la troisième, qui permet de garder sa richesse sous forme liquide, et donc de ne pas la dépenser. Aujourd’hui, la monnaie est créée principalement par les banques commerciales lorsqu’elles accordent des crédits, sous le contrôle de la banque centrale. Quant aux cryptomonnaies, leur volatilité les rend peu aptes à servir d’unité de compte.",
     exemple: "Dans l’Allemagne de 1923, le mark perd sa fonction de réserve de valeur. À l’automne 1923, certaines entreprises versent les salaires deux fois par jour, aussitôt dépensés.",
-    auteurs: ["aristote", "keynes", "hayek"], questions: ["monnaie"], voir: ["theorie-quantitative", "preference-liquidite"] },
+    auteurs: ["aristote", "keynes", "hayek", "menger"], questions: ["monnaie"], voir: ["theorie-quantitative", "preference-liquidite"] },
 
   { id: "theorie-quantitative", nom: "Théorie quantitative de la monnaie", cat: "monnaie",
     court: "Théorie selon laquelle le niveau général des prix varie proportionnellement à la quantité de monnaie.",
     texte: "Jean Bodin attribue en 1568 la hausse des prix européens à l’afflux d’argent américain. En 1752, Hume en tire le mécanisme d’ajustement par les flux de métal précieux entre pays. Irving Fisher l’écrit en 1911 sous forme d’équation, M × V = P × T, avec T le volume des transactions. On la note aujourd’hui M × V = P × Q, où M est la masse monétaire, V la vitesse de circulation, P le niveau des prix et Q la production réelle. Telle quelle, c’est une identité comptable, toujours vraie. Elle ne devient une théorie que si l’on suppose V et Q indépendants de M. Friedman la réhabilite dans les années 1950 et 1960. Elle explique bien les hyperinflations et les tendances de long terme. Elle fonctionne en revanche mal à court terme et en période de crise, quand la vitesse de circulation chute brutalement, comme après 2008.",
     exemple: "Entre 2008 et 2014, la base monétaire américaine est multipliée par plus de quatre sans provoquer d’inflation, car les banques conservent ces liquidités.",
-    auteurs: ["friedman", "ricardo", "keynes"], questions: ["monnaie"], voir: ["politique-monetaire", "fonctions-monnaie", "trappe-liquidite"], lab: 5 },
+    auteurs: ["friedman", "ricardo", "keynes", "fisher"], questions: ["monnaie"], voir: ["politique-monetaire", "fonctions-monnaie", "trappe-liquidite"], lab: 5 },
 
   { id: "politique-monetaire", nom: "Politique monétaire", cat: "monnaie",
     court: "L’action de la banque centrale sur le coût de l’argent, d’abord pour garder des prix stables.",
@@ -197,7 +197,7 @@ OEC.concepts = [
     court: "Chez Minsky, l’idée que les périodes de stabilité poussent à un endettement croissant qui rend le système fragile.",
     texte: "Minsky part d’un constat. Une économie capitaliste moderne est un réseau d’engagements financiers, où chacun doit honorer ses dettes avec des revenus futurs incertains. Après une crise, prêteurs et emprunteurs sont prudents. À mesure que les années passent sans incident, la confiance grandit, les marges de sécurité s’amenuisent et l’on passe du financement couvert au financement spéculatif, puis au financement Ponzi, où l’on ne paie plus ses intérêts qu’en empruntant encore ou en revendant des actifs. Le système devient alors vulnérable au moindre choc, une hausse des taux ou une baisse des prix des actifs, qui déclenche des ventes forcées en cascade. La stabilité est donc déstabilisante. La crise de 2008 a fait de cette hypothèse une référence pour les régulateurs.",
     exemple: "Entre 2001 et 2006, les crédits immobiliers américains passent de prêts classiques à des prêts à taux d’appel, puis à des prêts sans vérification de revenus, pariant sur la hausse continue des prix.",
-    auteurs: ["minsky", "keynes", "galbraith"], questions: ["crises"], voir: ["cycles", "preteur-dernier-ressort", "alea-moral"], crise: "subprimes" },
+    auteurs: ["minsky", "keynes", "galbraith", "fisher"], questions: ["crises"], voir: ["cycles", "preteur-dernier-ressort", "alea-moral"], crise: "subprimes" },
 
   { id: "preteur-dernier-ressort", nom: "Prêteur en dernier ressort", cat: "monnaie",
     court: "Rôle de la banque centrale qui prête aux banques solvables mais à court de liquidités pour éviter les paniques.",
@@ -259,7 +259,7 @@ OEC.concepts = [
     court: "Situation où l’on ne peut améliorer le sort de personne sans détériorer celui d’au moins une autre personne.",
     texte: "Pareto propose ce critère en 1906 pour juger les situations économiques sans comparer le bonheur des individus. Il est au cœur de l’économie du bien-être et de ses deux théorèmes. Le premier établit qu’un équilibre de concurrence parfaite est Pareto-optimal. Le second, que tout optimum peut être atteint par le marché après une redistribution forfaitaire des dotations. Le critère reste minimal. Il ne dit rien de la justice de la répartition, et une situation très inégale peut fort bien être optimale. Il est aussi souvent impuissant à trancher, car la plupart des politiques font des gagnants et des perdants. Les économistes recourent alors au critère de Kaldor-Hicks. Une mesure y est jugée souhaitable si les gagnants pourraient indemniser les perdants, même si l’indemnisation n’a pas lieu.",
     exemple: "Partager un gâteau entre deux personnes est Pareto-optimal quelle que soit la part de chacune, tant qu’aucune miette n’est perdue.",
-    auteurs: ["pareto", "samuelson", "sen"], questions: ["inegalites", "etat"], voir: ["equilibre-general", "surplus", "capabilites"] },
+    auteurs: ["pareto", "samuelson", "sen", "arrow"], questions: ["inegalites", "etat"], voir: ["equilibre-general", "surplus", "capabilites"] },
 
   { id: "capabilites", nom: "Capabilités", cat: "repartition",
     court: "Chez Sen, l’ensemble des modes de vie qu’une personne est réellement en mesure de choisir.",
@@ -283,13 +283,13 @@ OEC.concepts = [
     court: "Effet d’une activité sur des tiers, positif ou négatif, qui n’est pas pris en compte par les prix.",
     texte: "Marshall en a l’intuition avec les économies externes, et Arthur Pigou en tire en 1920 une théorie des défaillances du marché. Une usine qui pollue une rivière impose un coût aux pêcheurs sans le payer. Comme ce coût n’entre pas dans ses calculs, elle produit trop. À l’inverse, un apiculteur dont les abeilles pollinisent les vergers voisins rend un service non rémunéré, et il produit trop peu. Pigou propose de corriger ces écarts par des taxes et des subventions. Ronald Coase objecte en 1960 que les parties peuvent négocier directement si les droits de propriété sont clairs et les coûts de transaction faibles. Le changement climatique est souvent décrit comme la plus grande externalité de l’histoire, et la taxe carbone comme une taxe pigouvienne.",
     exemple: "La Suisse prélève depuis 2008 une taxe sur le CO₂ des combustibles, dont une large part est redistribuée à la population.",
-    auteurs: ["marshall", "samuelson", "ostrom"], questions: ["etat", "climat"], voir: ["bien-public", "biens-communs"] },
+    auteurs: ["marshall", "samuelson", "ostrom", "coase"], questions: ["etat", "climat"], voir: ["bien-public", "biens-communs"] },
 
   { id: "bien-public", nom: "Bien public", cat: "repartition",
     court: "Bien non rival et non excluable, que le marché ne peut fournir correctement.",
     texte: "Samuelson en donne en 1954 une définition rigoureuse. Un bien est non rival si son usage par l’un ne diminue pas celui des autres, et non excluable si l’on ne peut empêcher personne d’en profiter. La défense nationale, l’éclairage public, la recherche fondamentale ou un phare en sont des exemples. Puisque nul ne peut en être écarté, chacun a intérêt à laisser les autres payer. C’est le problème du passager clandestin. Le marché en fournit donc trop peu, ce qui justifie leur financement par l’impôt. Les économistes distinguent aussi les biens de club, excluables mais non rivaux (une autoroute à péage peu fréquentée), et les biens communs, rivaux mais non excluables (une pêcherie).",
     exemple: "En 1974, Ronald Coase a nuancé l’exemple classique. Il montre que des phares anglais ont longtemps été construits par des particuliers et payés par des droits perçus sur les navires dans les ports. Des historiens ont depuis rappelé que l’État autorisait ces phares et fixait ces droits.",
-    auteurs: ["samuelson", "smith"], questions: ["etat", "climat"], voir: ["externalite", "biens-communs", "dilemme-prisonnier"] },
+    auteurs: ["samuelson", "smith", "coase"], questions: ["etat", "climat"], voir: ["externalite", "biens-communs", "dilemme-prisonnier"] },
 
   { id: "biens-communs", nom: "Biens communs", cat: "repartition",
     court: "Ressources rivales mais difficilement excluables, exposées à la surexploitation en l’absence de règles.",
@@ -308,7 +308,7 @@ OEC.concepts = [
     court: "Situation où une partie à l’échange en sait davantage que l’autre sur la qualité de ce qui est échangé.",
     texte: "George Akerlof publie en 1970 « The Market for Lemons » sur le marché des voitures d’occasion. Le vendeur connaît l’état de sa voiture, l’acheteur non. Faute de pouvoir juger, celui-ci ne propose qu’un prix moyen, qui décourage les propriétaires de bonnes voitures de vendre. Il ne reste alors que les « citrons », les voitures de mauvaise qualité, et le marché peut disparaître. C’est la sélection adverse. Michael Spence montre que les diplômes peuvent servir de signal de compétence, et Joseph Stiglitz analyse le rationnement du crédit et de l’assurance. Tous trois reçoivent le Nobel en 2001. L’asymétrie d’information aide à comprendre l’existence des garanties, des marques et des réputations, ainsi que de la réglementation financière et sanitaire.",
     exemple: "Les plateformes de location entre particuliers reposent sur les notes et commentaires, qui réduisent l’asymétrie entre hôte et voyageur.",
-    auteurs: ["stiglitz", "hayek"], questions: ["etat"], voir: ["alea-moral", "encheres"] },
+    auteurs: ["stiglitz", "hayek", "arrow"], questions: ["etat"], voir: ["alea-moral", "encheres"] },
 
   { id: "equilibre-nash", nom: "Équilibre de Nash", cat: "institutions",
     court: "Une situation où personne ne peut améliorer son sort en changeant seul de stratégie, compte tenu de ce que font les autres.",
@@ -382,5 +382,5 @@ OEC.concepts = [
     court: "Application aux hommes politiques et aux fonctionnaires de l’hypothèse d’intérêt personnel.",
     texte: "James Buchanan et Gordon Tullock publient en 1962 The Calculus of Consent. Ils reprochent à l’économie publique de supposer un État bienveillant qui corrige les défaillances du marché. Or, selon les théoriciens des choix publics, les élus cherchent à être réélus, les administrations à accroître leur budget, les groupes d’intérêt à obtenir des privilèges. Les défaillances de l’État peuvent donc être aussi graves que celles du marché. Les petits groupes très motivés, comme les producteurs d’un secteur protégé, l’emportent souvent sur les grands groupes diffus, comme les consommateurs, ce que Mancur Olson avait analysé en 1965. Buchanan reçoit le Nobel en 1986. Ses critiques jugent la théorie trop cynique, et aveugle au rôle des idées et des valeurs dans la vie publique.",
     exemple: "Dans les pays riches, les subventions agricoles profitent à des exploitants peu nombreux et bien organisés. Elles coûtent un peu à chacun des millions de contribuables et de consommateurs, qui ne s’en aperçoivent guère.",
-    auteurs: ["friedman", "hayek", "mises"], questions: ["etat"], voir: ["bien-public"] }
+    auteurs: ["friedman", "hayek", "mises", "arrow"], questions: ["etat"], voir: ["bien-public"] }
 ];

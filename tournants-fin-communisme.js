@@ -234,7 +234,7 @@ ${retenir([
   "La Pologne choisit la thérapie de choc en 1990 et retrouve vite la croissance. La Russie libère ses prix en 1992, mais connaît une inflation énorme, des privatisations captées par les oligarques et une longue crise.",
   "Tous les pays connaissent une récession de transition, mais les pays d’Europe centrale, ancrés à l’Union européenne, s’en sortent bien mieux que la Russie et l’Ukraine.",
   "Les économistes débattent encore de la vitesse des réformes, mais beaucoup jugent décisifs la qualité des institutions et l’ordre des réformes."
-], `les notions <a href="#c-equilibre-general">équilibre général</a>, <a href="#c-institutions-inclusives">institutions inclusives</a>, <a href="#c-theorie-quantitative">théorie quantitative</a>, <a href="#c-rente">rente</a> et <a href="#c-alea-moral">aléa moral</a>, et les grands tournants <a href="#t-chine">sur la Chine</a>, <a href="#t-consensus-washington">sur le consensus de Washington</a> et <a href="#t-hyperinflation-1923">sur l’hyperinflation de 1923</a>.`)}
+], `les notions <a href="#c-equilibre-general">équilibre général</a>, <a href="#c-institutions-inclusives">institutions inclusives</a>, <a href="#c-theorie-quantitative">théorie quantitative</a>, <a href="#c-rente">rente</a> et <a href="#c-alea-moral">aléa moral</a>, la controverse <a href="#controverse-lange-hayek" data-debat="lange-hayek">entre Lange et Hayek</a>, et les grands tournants <a href="#t-chine">sur la Chine</a>, <a href="#t-consensus-washington">sur le consensus de Washington</a> et <a href="#t-hyperinflation-1923">sur l’hyperinflation de 1923</a>.`)}
 `
   };
 })();

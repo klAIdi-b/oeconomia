@@ -2,7 +2,7 @@
 OEC.questions.push(
   { id: "croissance", titre: "D’où vient la croissance ?", court: "La croissance",
     chapo: "Pendant des millénaires, le niveau de vie moyen a peu progressé. Depuis deux siècles, il a été multiplié par plus de dix dans les pays riches. Expliquer ce basculement, et pourquoi il n’a pas touché tous les pays, est peut-être la question la plus importante de l’économie.",
-    auteurs: ["smith", "malthus", "ricardo", "marx", "schumpeter", "keynes", "lucas", "acemoglu", "summers"],
+    auteurs: ["smith", "malthus", "ricardo", "marx", "schumpeter", "keynes", "lucas", "acemoglu", "summers", "solow"],
     liens: { debat: "acemoglu-schumpeter" },
     html: `
 <h3>Le monde malthusien</h3>

@@ -9,8 +9,8 @@
   const bar = (n, t) => `<span class="pg-bar"><i style="width:${t ? Math.round((100 * n) / t) : 0}%"></i></span>`;
 
   /* ---------- Badges : de petits jalons, calculés à partir de ce qui est déjà enregistré ---------- */
-  const HETERO = ["marx", "robinson", "kalecki", "minsky", "kelton", "veblen", "galbraith", "polanyi", "mazzucato", "aglietta", "waring", "mises", "hayek"];
-  const DOMINANT = ["smith", "ricardo", "walras", "marshall", "pareto", "samuelson", "friedman", "lucas", "krugman", "summers", "stiglitz", "kahneman", "duflo", "acemoglu", "piketty", "sen", "ostrom"];
+  const HETERO = ["marx", "robinson", "kalecki", "minsky", "kelton", "veblen", "galbraith", "polanyi", "mazzucato", "aglietta", "waring", "mises", "hayek", "menger"];
+  const DOMINANT = ["smith", "ricardo", "walras", "marshall", "pareto", "samuelson", "friedman", "lucas", "krugman", "summers", "stiglitz", "kahneman", "duflo", "acemoglu", "piketty", "sen", "ostrom", "fisher", "coase", "arrow", "solow"];
   function badges(lu, nbOk, ok, themes) {
     const defis = get("oec-defis", []).length, pc = get("oec-parcours", {}), finis = (pc.finis || []).length;
     const cLus = (OEC.concepts || []).filter((c) => lu.has("c-" + c.id)).length, qLus = (OEC.questions || []).filter((q) => lu.has("q-" + q.id)).length;

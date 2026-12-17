@@ -87,7 +87,7 @@
 
   OEC.tournants = OEC.tournants || {};
   OEC.tournants["chine"] = {
-    auteurs: ["acemoglu", "stiglitz", "krugman", "schumpeter"],
+    auteurs: ["acemoglu", "stiglitz", "krugman", "schumpeter", "coase"],
     notions: ["modele-solow", "institutions-inclusives", "avantage-comparatif", "destruction-creatrice", "rendements-croissants"],
     liens: { questions: ["commerce", "inegalites", "etat"], crises: [], lab: 3, tournants: ["fin-communisme", "gatt-omc", "decolonisation", "consensus-washington", "crise-asiatique"] },
     quiz: { theme: "commerce", quiz: [
@@ -235,7 +235,7 @@ ${retenir([
   "La Chine choisit le gradualisme, en testant chaque réforme avant de l’étendre, et le Parti garde le monopole du pouvoir.",
   "La croissance atteint environ 10 % par an pendant plus de trente ans. Près de 800 millions de personnes sortent de la pauvreté extrême.",
   "Les inégalités, la pollution, l’endettement, le vieillissement et le ralentissement de la croissance posent la question de la suite."
-], `les notions <a href="#c-modele-solow">modèle de Solow</a>, <a href="#c-institutions-inclusives">institutions inclusives</a>, <a href="#c-avantage-comparatif">avantage comparatif</a>, <a href="#c-destruction-creatrice">destruction créatrice</a> et <a href="#c-rendements-croissants">rendements croissants</a>, et les grands tournants <a href="#t-fin-communisme">sur la sortie du communisme</a>, <a href="#t-gatt-omc">sur le GATT et l’OMC</a> et <a href="#t-decolonisation">sur la décolonisation</a>.`)}
+], `les notions <a href="#c-modele-solow">modèle de Solow</a>, <a href="#c-institutions-inclusives">institutions inclusives</a>, <a href="#c-avantage-comparatif">avantage comparatif</a>, <a href="#c-destruction-creatrice">destruction créatrice</a> et <a href="#c-rendements-croissants">rendements croissants</a>, le portrait de <a href="#eco-coase">Coase</a>, et les grands tournants <a href="#t-fin-communisme">sur la sortie du communisme</a>, <a href="#t-gatt-omc">sur le GATT et l’OMC</a> et <a href="#t-decolonisation">sur la décolonisation</a>.`)}
 `
   };
 })();

@@ -105,7 +105,7 @@
 
   OEC.tournants = OEC.tournants || {};
   OEC.tournants["trente-glorieuses"] = {
-    auteurs: ["keynes", "friedman", "aglietta", "lucas"],
+    auteurs: ["keynes", "friedman", "aglietta", "lucas", "solow"],
     notions: ["courbe-phillips", "stagflation", "anticipations-rationnelles", "modele-solow", "mode-regulation"],
     liens: { questions: ["monnaie", "etat"], crises: [], lab: 5, tournants: ["bretton-woods", "plan-marshall", "thatcher-reagan", "dette-1982"] },
     quiz: { theme: "monnaie", quiz: [
@@ -180,7 +180,7 @@ ${figPetrole}
 <p>La Suisse est l’un des pays les plus touchés. Sa production recule fortement en 1975, et plus de 300 000 emplois, environ un sur dix, disparaissent de 1973 à 1976. Pourtant, le chômage officiel reste très bas. Beaucoup de travailleurs étrangers, dont le permis n’est pas renouvelé, quittent le pays, et l’assurance chômage ne devient obligatoire qu’en 1977. On a parlé d’« exportation du chômage ».</p>
 
 <h3>La courbe de Phillips se dérègle</h3>
-<p>En 1958, l’économiste néo-zélandais Alban William Phillips avait montré qu’au Royaume-Uni, sur près d’un siècle, les salaires montaient plus vite quand le chômage était bas. En 1960, les Américains Paul Samuelson et Robert Solow en tirent une règle pour la politique économique, une sorte de menu où un gouvernement pourrait choisir entre un peu plus d’inflation et un peu moins de chômage. C’est la <dfn data-g="courbe-phillips">courbe de Phillips</dfn>.</p>
+<p>En 1958, l’économiste néo-zélandais Alban William Phillips avait montré qu’au Royaume-Uni, sur près d’un siècle, les salaires montaient plus vite quand le chômage était bas. En 1960, les Américains Paul Samuelson et <a href="#eco-solow">Robert Solow</a> en tirent une règle pour la politique économique, une sorte de menu où un gouvernement pourrait choisir entre un peu plus d’inflation et un peu moins de chômage. C’est la <dfn data-g="courbe-phillips">courbe de Phillips</dfn>.</p>
 <p>En 1967 et 1968, <a href="#eco-friedman">Milton Friedman</a> et Edmund Phelps contestent cette idée. Selon eux, le choix n’existe qu’à court terme. Si l’inflation monte durablement, les salariés finissent par la prévoir et réclament des hausses de salaire qui en tiennent compte. Les économistes parlent d’<dfn data-g="anticipations">anticipations</dfn>. Le chômage revient alors à son niveau de départ, que Friedman appelle le taux naturel. C’est le chômage qui subsiste même quand l’économie tourne normalement, le temps que les gens changent d’emploi ou que leurs compétences trouvent preneur. Mais l’inflation, elle, est désormais plus forte.</p>
 <p>Prenons un exemple. La banque centrale crée plus de monnaie et les prix montent de 5 %. La première année, les salaires ne suivent pas tout de suite. Le travail devient meilleur marché pour les entreprises, qui embauchent. L’année suivante, les salariés s’attendent à 5 % d’inflation et obtiennent 5 % de plus. Le coût du travail revient à son niveau de départ, les embauches supplémentaires disparaissent, et seule l’inflation reste. Pour garder le chômage plus bas, il faudrait donc, selon ce raisonnement, une inflation toujours plus forte.</p>
 <p>Les années 1970 semblent leur donner raison. Aux États-Unis, chômage et inflation montent ensemble. Les gouvernements qui relancent la demande pour combattre le chômage obtiennent surtout plus d’inflation.</p>

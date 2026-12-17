@@ -38,14 +38,20 @@ OEC.influences = [
   ["marx","kalecki","i"],["kalecki","robinson","i"],["kalecki","minsky","i"],
   ["marx","aglietta","i"],["keynes","aglietta","i"],
   ["keynes","waring","c"],
-  ["keynes","kelton","i"],["minsky","kelton","i"],["kelton","summers","c"]
+  ["keynes","kelton","i"],["minsky","kelton","i"],["kelton","summers","c"],
+  ["menger","mises","i"],["menger","hayek","i"],["menger","schumpeter","i"],["ricardo","menger","c"],
+  ["walras","fisher","i"],["fisher","friedman","i"],["fisher","minsky","i"],["fisher","keynes","c"],
+  ["coase","ostrom","i"],["coase","acemoglu","c"],["samuelson","coase","c"],
+  ["walras","arrow","i"],["samuelson","arrow","i"],["arrow","sen","i"],["arrow","stiglitz","i"],["hayek","arrow","c"],
+  ["keynes","solow","i"],["samuelson","solow","i"],["robinson","solow","c"],["solow","stiglitz","i"],["solow","acemoglu","i"]
 ];
 
 /* La frise, la table ronde et les crises sont dans chronique.js */
 
 /* Les débats du Ring sont dans debates.js */
 OEC.extraSpeakers = {
-  hardin: { id: "hardin", nom: "Garrett Hardin", ini: "GH", vie: [1915, 2003], ecole: "hetero", devise: "Biologiste, auteur de « La tragédie des communs » (1968)." }
+  hardin: { id: "hardin", nom: "Garrett Hardin", ini: "GH", vie: [1915, 2003], ecole: "hetero", devise: "Biologiste, auteur de « La tragédie des communs » (1968)." },
+  lange: { id: "lange", nom: "Oskar Lange", ini: "OL", vie: [1904, 1965], ecole: "marx", devise: "Économiste polonais, théoricien du socialisme de marché (1936-1937)." }
 };
 
 OEC.quiz = [

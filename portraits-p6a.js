@@ -102,7 +102,7 @@ ${synthese}
       { titre: "Le MIT, faute de Harvard", html: `
 <p>En 1940, Harvard ne propose pas de poste permanent au brillant jeune Samuelson. L’antisémitisme qui régnait dans une partie de l’université est souvent avancé pour expliquer ce refus. L’historien Roger Backhouse y ajoute d’autres raisons, comme la méfiance envers un spécialiste d’économie mathématique et l’offre attrayante du MIT. Samuelson rejoint donc le MIT, alors surtout une école d’ingénieurs, sans grande tradition en économie. Il y attire Robert Solow, Franco Modigliani et d’autres futurs prix Nobel, et fait du département l’un des plus prestigieux du monde, à la hauteur de Harvard.</p>` },
       { titre: "La controverse perdue", html: `
-<p>Dans les années 1950 et 1960, Samuelson défend contre Joan <a href="#eco-robinson">Robinson</a> et les économistes de Cambridge, en Angleterre, l’usage d’un « capital » agrégé dans les modèles de croissance. En 1966, il reconnaît publiquement dans un article, « Un résumé », que ses adversaires ont raison sur le plan logique. Il est rare qu’un économiste de ce rang admette ainsi, par écrit, une défaite théorique.</p>` }
+<p>Dans les années 1950 et 1960, Samuelson défend contre Joan <a href="#eco-robinson">Robinson</a> et les économistes de Cambridge, en Angleterre, l’usage d’un « capital » agrégé dans les modèles de croissance. En 1966, il reconnaît publiquement dans un article, « Un résumé », que ses adversaires ont raison sur le plan logique. Il est rare qu’un économiste de ce rang admette ainsi, par écrit, une défaite théorique (<a href="#controverse-robinson-samuelson" data-debat="robinson-samuelson">voir la controverse</a>).</p>` }
     ],
     objections: `
 <h4>1. La synthèse trahit Keynes</h4>
@@ -238,7 +238,7 @@ ${vieMinsky}
       { id: "epoque", titre: "Le monde qu’il voulait comprendre", html: `
 <p>Minsky grandit pendant la Grande Dépression, qui marque profondément sa génération. Après la guerre, les États-Unis connaissent une longue période de stabilité financière, sans crise bancaire majeure de 1945 au milieu des années 1960. Beaucoup d’économistes en concluent que les crises appartiennent au passé.</p>
 <p>Minsky, lui, voit les crises financières revenir à partir du milieu des années 1960, avec la crise du crédit de 1966, la faillite de Penn Central en 1970, la crise de 1974-1975, la crise de la dette des pays en développement et celle des caisses d’épargne dans les années 1980, puis le krach de 1987. Chaque fois, l’intervention de la banque centrale et de l’État évite une dépression, mais la fragilité se reconstitue.</p>
-<p>À ses yeux, l’économie dominante, qui étudie des équilibres sans monnaie ni banques, est incapable de comprendre ces phénomènes. Il se réclame d’une lecture de <a href="#eco-keynes">Keynes</a> centrée sur l’incertitude, la finance et l’investissement, et de l’analyse des crises d’Irving Fisher.</p>` },
+<p>À ses yeux, l’économie dominante, qui étudie des équilibres sans monnaie ni banques, est incapable de comprendre ces phénomènes. Il se réclame d’une lecture de <a href="#eco-keynes">Keynes</a> centrée sur l’incertitude, la finance et l’investissement, et de l’analyse des crises d’<a href="#eco-fisher">Irving Fisher</a>.</p>` },
       { id: "pensee", titre: "La pensée, pas à pas", html: `
 <h4>1. Une économie de Wall Street</h4>
 <p><b>La question.</b> Qu’est-ce qui fait tourner une économie capitaliste ?</p>

@@ -47,7 +47,12 @@
     kalecki: "Sobre, précis, un peu ironique ; raisonne par l’investissement, les profits, les marges et les rapports de force entre salariés et patrons ; attentif aux obstacles politiques au plein emploi.",
     aglietta: "Professeur rigoureux et nuancé ; raisonne par grandes périodes du capitalisme, institutions, régulation, monnaie comme lien social et souveraineté ; aime replacer l’actualité dans le temps long.",
     waring: "Présente la pensée de Marilyn Waring : travail non rémunéré, limites du PIB, comptes du temps et de la nature, économie féministe.",
-    kelton: "Présente la pensée de Stephanie Kelton : théorie moderne de la monnaie, souveraineté monétaire, inflation comme vraie limite, garantie d’emploi."
+    kelton: "Présente la pensée de Stephanie Kelton : théorie moderne de la monnaie, souveraineté monétaire, inflation comme vraie limite, garantie d’emploi.",
+    menger: "Juriste et ancien journaliste, rigoureux et polémique ; part toujours des besoins des individus et de la rareté pour expliquer la valeur, les prix et les institutions ; défend la théorie contre l’histoire pure.",
+    fisher: "Mathématicien enthousiaste et réformateur ; raisonne par équations simples, indices et taux réels ; obsédé par la stabilité du pouvoir d’achat ; reconnaît son erreur de 1929 et en tire la déflation par la dette.",
+    coase: "Modeste, ironique, attaché aux faits ; pose des questions simples que les manuels oublient ; raisonne par coûts de transaction, droits de propriété et comparaison concrète des institutions ; se méfie de l’économie du tableau noir.",
+    arrow: "Mathématicien d’une curiosité universelle, précis et modeste ; raisonne par théorèmes et par conditions, distingue ce qu’un résultat prouve de ce qu’il ne prouve pas ; attentif à l’incertitude, à l’information et à la confiance.",
+    solow: "Pédagogue plein d’humour et de bon sens ; raisonne par petits modèles simples confrontés aux chiffres ; se méfie des théories trop ambitieuses comme des modèles à agent unique ; aime dire ce qu’on ne sait pas."
   };
 
   const THEMES = [

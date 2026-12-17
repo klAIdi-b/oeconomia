@@ -107,7 +107,7 @@
 
   OEC.tournants = OEC.tournants || {};
   OEC.tournants["etalon-or"] = {
-    auteurs: ["keynes", "friedman", "polanyi", "mises"],
+    auteurs: ["keynes", "friedman", "polanyi", "mises", "fisher"],
     notions: ["fonctions-monnaie", "theorie-quantitative", "taux-de-change", "politique-monetaire", "preteur-dernier-ressort"],
     liens: { questions: ["monnaie", "commerce"], crises: ["krach29"], lab: 5, tournants: ["new-deal", "bretton-woods", "euro"] },
     quiz: { theme: "monnaie", quiz: [
@@ -271,7 +271,7 @@ ${retenir([
   "Le système donne des prix stables sur un siècle et facilite le crédit international, mais il impose la déflation et le chômage aux pays en déficit et fait dépendre la monnaie des mines.",
   "Reconstruit après 1918 sous une forme plus fragile, il transmet la Grande Dépression. Les pays qui le quittent tôt se relèvent plus vite.",
   "Le débat d’aujourd’hui porte moins sur l’or que sur le choix entre une règle stricte et le jugement d’une banque centrale."
-], `les notions <a href="#c-fonctions-monnaie">fonctions de la monnaie</a>, <a href="#c-theorie-quantitative">théorie quantitative</a>, <a href="#c-taux-de-change">taux de change</a> et <a href="#c-preteur-dernier-ressort">prêteur en dernier ressort</a>, la grande question <a href="#q-monnaie">sur la monnaie</a>, les portraits de <a href="#eco-keynes">Keynes</a>, de <a href="#eco-polanyi">Polanyi</a> et de <a href="#eco-mises">Mises</a>, <a href="#crise-krach29">la crise de 1929</a>, le <a href="#simulateur-planche-a-billets">simulateur de la planche à billets</a>, <a href="#chiffres">Les chiffres</a> et la <a href="#histoire">frise de l’histoire</a>.`)}
+], `les notions <a href="#c-fonctions-monnaie">fonctions de la monnaie</a>, <a href="#c-theorie-quantitative">théorie quantitative</a>, <a href="#c-taux-de-change">taux de change</a> et <a href="#c-preteur-dernier-ressort">prêteur en dernier ressort</a>, la grande question <a href="#q-monnaie">sur la monnaie</a>, les portraits de <a href="#eco-keynes">Keynes</a>, de <a href="#eco-polanyi">Polanyi</a>, de <a href="#eco-mises">Mises</a> et de <a href="#eco-fisher">Fisher</a>, <a href="#crise-krach29">la crise de 1929</a>, le <a href="#simulateur-planche-a-billets">simulateur de la planche à billets</a>, <a href="#chiffres">Les chiffres</a> et la <a href="#histoire">frise de l’histoire</a>.`)}
 `
   };
 })();

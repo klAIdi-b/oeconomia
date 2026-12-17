@@ -242,6 +242,7 @@ ${vieHayek}
 <p><b>Son raisonnement.</b> Le système des prix résout ce problème. Un prix qui monte signale une rareté, et chacun ajuste ses décisions sans en connaître la cause. C’est pourquoi, pour Hayek, la planification centrale est condamnée à l’échec, puisqu’elle prive l’économie de ce moyen de communication.</p>
 <p><b>Un exemple.</b> Hayek prend celui de l’étain. Si une mine ferme ou si un nouvel usage apparaît, le prix de l’étain monte. Des milliers d’utilisateurs l’économisent ou le remplacent, sans savoir pourquoi, et l’ensemble s’ajuste comme si quelqu’un l’avait organisé.</p>
 <p><a href="#c-equilibre-general">Pour aller plus loin, la notice « Équilibre général », qui présente aussi le débat sur le calcul socialiste →</a></p>
+<p><a href="#controverse-lange-hayek" data-debat="lange-hayek">Pour aller plus loin, la controverse avec Oskar Lange, « Un plan peut-il remplacer le marché ? » →</a></p>
 ${etain}
 <h4>4. La route de la servitude</h4>
 <p><b>La question.</b> La planification de l’économie menace-t-elle la liberté ?</p>

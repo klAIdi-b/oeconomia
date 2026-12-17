@@ -102,7 +102,7 @@
 
   OEC.tournants = OEC.tournants || {};
   OEC.tournants["hyperinflation-1923"] = {
-    auteurs: ["keynes", "friedman", "kelton", "mises"],
+    auteurs: ["keynes", "friedman", "kelton", "mises", "fisher"],
     notions: ["theorie-quantitative", "fonctions-monnaie", "politique-monetaire", "anticipations-rationnelles", "taux-de-change"],
     liens: { questions: ["monnaie"], crises: ["weimar", "law"], lab: 5, tournants: ["etalon-or", "bretton-woods", "plan-marshall", "fin-communisme"] },
     quiz: { theme: "monnaie", quiz: [
@@ -253,7 +253,7 @@ ${retenir([
   "Elle s’emballe par la fuite devant la monnaie, qui fait exploser la vitesse de circulation, et par l’effet Olivera-Tanzi, qui détruit la valeur des impôts.",
   "Elle s’arrête vite avec une monnaie nouvelle en quantité limitée, la fin du financement monétaire de l’État et un budget équilibré, comme en novembre 1923.",
   "Elle ruine les épargnants et efface les dettes. Elle a laissé en Allemagne une méfiance durable envers l’inflation, qui a marqué la Bundesbank puis la Banque centrale européenne."
-], `les notions <a href="#c-theorie-quantitative">théorie quantitative</a>, <a href="#c-fonctions-monnaie">fonctions de la monnaie</a>, <a href="#c-anticipations-rationnelles">anticipations rationnelles</a> et <a href="#c-politique-monetaire">politique monétaire</a>, la grande question <a href="#q-monnaie">sur la monnaie</a>, les portraits de <a href="#eco-friedman">Friedman</a>, de <a href="#eco-keynes">Keynes</a> et de <a href="#eco-kelton">Kelton</a>, la fiche de crise <a href="#crise-weimar">sur l’hyperinflation allemande</a>, le <a href="#simulateur-planche-a-billets">simulateur de la planche à billets</a>, <a href="#chiffres">Les chiffres</a> et la <a href="#histoire">frise de l’histoire</a>.`)}
+], `les notions <a href="#c-theorie-quantitative">théorie quantitative</a>, <a href="#c-fonctions-monnaie">fonctions de la monnaie</a>, <a href="#c-anticipations-rationnelles">anticipations rationnelles</a> et <a href="#c-politique-monetaire">politique monétaire</a>, la grande question <a href="#q-monnaie">sur la monnaie</a>, les portraits de <a href="#eco-friedman">Friedman</a>, de <a href="#eco-keynes">Keynes</a>, de <a href="#eco-kelton">Kelton</a> et de <a href="#eco-fisher">Fisher</a>, la fiche de crise <a href="#crise-weimar">sur l’hyperinflation allemande</a>, le <a href="#simulateur-planche-a-billets">simulateur de la planche à billets</a>, <a href="#chiffres">Les chiffres</a> et la <a href="#histoire">frise de l’histoire</a>.`)}
 `
   };
 })();
