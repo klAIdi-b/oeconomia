@@ -1,6 +1,6 @@
 # Œconomia
 
-Site francophone d'histoire de la pensée économique, pour le grand public et pour les élèves de l'auteur (école de commerce à Genève). Application d'une seule page en HTML, CSS et JavaScript, sans serveur ni dépendance externe. Voir README.md pour le fonctionnement.
+Site francophone d'histoire de la pensée économique, pour le grand public, avec une portée internationale. Application d'une seule page en HTML, CSS et JavaScript, sans serveur ni dépendance externe. Voir README.md pour le fonctionnement.
 
 ## Rédaction
 

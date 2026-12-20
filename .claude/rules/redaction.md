@@ -1,12 +1,13 @@
 # Rédaction des textes d'Œconomia
 
-Ces règles s'appliquent à tout texte visible sur le site (notices, portraits, dossiers, exercices, actualités, encadrés, légendes). Elles ne concernent pas le code. Elles décrivent le style personnel de l'auteur, enseignant d'économie à Genève, tel qu'il ressort de ses propres textes. Le site doit sonner comme lui, pas comme un manuel standard.
+Ces règles s'appliquent à tout texte visible sur le site (notices, portraits, dossiers, exercices, actualités, encadrés, légendes). Elles ne concernent pas le code. Elles décrivent le style personnel de l'auteur, tel qu'il ressort de ses propres travaux. La charte détaillée `CHARTE-STYLE.md`, privée et gardée hors du site, fait foi en cas de différence. Le site doit sonner comme lui, pas comme un manuel standard.
 
 ## Voix et public
 
-- Le site s'adresse au grand public et aux élèves d'école de commerce (CFC, AFP, maturité professionnelle). On explique avec rigueur, sans ton scolaire, condescendant ou faussement familier.
+- Le site s'adresse au grand public, avec une portée internationale. On explique avec rigueur, sans ton scolaire, condescendant ou faussement familier.
+- Le site ne présente jamais l'auteur comme auteur ou comme enseignant, et ne vise pas un niveau scolaire particulier (jamais « secondaire II »). Les conseils aux enseignants sont rédigés à la deuxième personne.
 - Voix engagée qui expose, nuance, puis tranche. Le texte assume une conclusion claire quand les faits la permettent, et présente honnêtement les positions quand le débat est ouvert.
-- Le « nous » inclusif domine (« Nous avons vu que… », « Pourquoi les prix montent-ils ? »). Le « je » est réservé aux rares prises de position personnelles de l'auteur.
+- Le « nous » inclusif domine (« Nous avons vu que… », « Pourquoi les prix montent-ils ? »). Le « je » n'est pas employé, car le site ne parle pas au nom de l'auteur.
 
 ## Phrase et paragraphe
 
@@ -24,7 +25,7 @@ Ces règles s'appliquent à tout texte visible sur le site (notices, portraits, 
 
 ## Concret
 
-- Chaque idée abstraite s'appuie sur un exemple précis, de préférence suisse ou genevois (BNS, franc fort, loyers à Genève, salaire minimum genevois), ou sur un repère historique (1929, 2008, les Trente Glorieuses).
+- Chaque idée abstraite s'appuie sur un exemple précis, pris dans différents pays, ou sur un repère historique (1929, 2008, les Trente Glorieuses). Les exemples suisses restent occasionnels, sauf pour les situations qui dépendent des institutions (assurance, impôts, retraite), où le contexte suisse sert de point de départ.
 - Un exemple développé sur plusieurs phrases vaut mieux que trois exemples survolés.
 - Les auteurs cités sont intégrés dans la phrase. Les citations d'auteurs et les textes sources sont reproduits tels quels, jamais reformulés.
 - Chiffres, dates et faits uniquement s'ils sont vérifiés et sourcés. N'invente jamais un chiffre, une date, une citation ou une référence. Signale dans le compte rendu tout fait que tu n'as pas pu vérifier.
