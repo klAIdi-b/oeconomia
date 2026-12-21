@@ -216,6 +216,8 @@ body[data-view="concepts"] [data-view="concepts"], body[data-view="concept"] [da
 .ad-date{font-size:14px; color:var(--ink-soft); border-left:3px solid var(--note); padding-left:10px} .ad-vieille{font-size:14px; background:var(--note-soft); padding:8px 12px; border-radius:var(--r)}
 .vq-card p{margin:0; font-size:14.5px; color:var(--ink-soft)}
 .vq-banner .vq-ico{display:grid; place-items:center; width:48px; height:48px; flex:none}
+.tuto-banner.vq-banner{grid-template-columns:auto minmax(0,1fr) auto}
+@media (max-width:720px){ .tuto-banner.vq-banner{grid-template-columns:auto minmax(0,1fr)} .vq-banner .go{grid-column:2} }
 .vq-banner .vq-ico .ic{width:34px; height:34px}
 .vq-calc{margin:20px 0; padding:18px 20px; border:1px solid var(--line); border-radius:var(--r); background:var(--card); display:grid; gap:14px}
 .vq-calc .vq-t{font-weight:700; margin:0}
@@ -735,6 +737,24 @@ img[src*="images/portraits/"]:is([width="40"], [width="42"], [width="48"], [widt
 img[src*="images/portraits/"]:is([width="84"], [width="110"], [width="170"]){--al:4px}
 .ic{width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; --gic:var(--gold); flex:none}
 .next-card img{width:34px; height:34px; flex:none}
+.stack-plus summary{margin-top:10px; padding:10px 0; cursor:pointer; font-size:14px; font-weight:600; color:var(--note)}
+/* Une seule suite mise en avant à la fin d’un article */
+.prose .suite{display:flex; gap:20px; align-items:center; margin:44px 0 0; padding:24px 26px; border-radius:var(--r); background:var(--sapin); color:var(--sur-sapin); text-decoration:none}
+.suite-tetes{display:flex; flex:none} .suite-tetes img{width:62px; height:62px} .suite-tetes img + img{margin-left:-14px}
+.suite-txt{flex:1; min-width:0; display:grid; gap:6px} .suite-txt small{font-size:13px; font-weight:600; color:var(--sapin-clair)}
+.suite-txt b{font:400 27px/1.15 var(--f-display); text-wrap:balance} .suite-txt span{font-size:15.5px; line-height:1.5; color:var(--sapin-clair)}
+.suite-go{flex:none; font-size:26px; transition:transform .2s}
+@media (hover:hover) and (pointer:fine){ .suite:hover .suite-go{transform:translateX(5px)} }
+@media (prefers-reduced-motion:reduce){ .suite-go{transition:none} }
+@media (max-width:560px){ .prose .suite{flex-wrap:wrap; gap:14px; padding:22px 20px} .suite-txt{flex-basis:100%} .suite-txt b{font-size:24px} .suite-go{display:none} }
+@media print{ .suite{display:none !important} }
+/* Accueil : questions de tous les jours pour commencer */
+.departs{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:12px}
+.depart{display:flex; flex-direction:column; justify-content:space-between; gap:18px; padding:18px 20px; border:1.5px solid var(--line); border-radius:var(--r); background:var(--card); color:var(--ink); text-decoration:none}
+.depart b{font:400 21px/1.22 var(--f-display); text-wrap:balance} .depart .insec{white-space:nowrap} .depart small{font-size:13.5px; color:var(--note); font-weight:600}
+@media (hover:hover) and (pointer:fine){ .depart:hover{border-color:var(--note)} }
+@media (max-width:1000px){ .departs{grid-template-columns:repeat(2, minmax(0,1fr))} }
+@media (max-width:480px){ .departs{grid-template-columns:minmax(0,1fr)} .depart{gap:8px; padding:15px 18px} }
 .face-list{display:flex; flex-wrap:wrap; gap:6px}
 .face-list a{display:inline-flex; gap:6px; align-items:center; padding:4px 10px 4px 4px; border:1px solid var(--line); border-radius:99px; font-size:13px; font-weight:600; text-decoration:none; color:var(--ink); background:var(--card)}
 .face-list img{width:24px; height:24px}
@@ -1368,7 +1388,7 @@ footer{padding-bottom:56px}
   .theme-list{display:block; position:static; width:auto; max-height:none; overflow:visible; padding:0; background:none; border:0; box-shadow:none}
   #cpageInner .article-layout, #ecopageInner .article-layout{display:contents}
   #cpageInner .prose, #ecopageInner .prose{grid-column:2; margin-top:40px}
-  #cpageInner .aside, #ecopageInner .aside{grid-column:3; margin-top:40px}
+  #cpageInner .aside, #ecopageInner .aside{grid-column:3; margin-top:40px; position:static}
   #ecopageInner .eco-hero{gap:24px}
   #ecopageInner .eco-hero img{width:120px; height:120px}
 }
@@ -1704,7 +1724,7 @@ html .edito-defi .defi-opts button.ok{background:var(--note-soft); border-color:
 .tuto-banner{margin-top:56px}
 .qstrip-t{font-size:40px; line-height:1.05}
 @media (max-width:720px){ .qstrip-t{font-size:32px} }
-#portes > .wrap > .qstrip-head{align-items:flex-end; margin:52px 0 20px}
+#portes > .wrap > .qstrip-head{align-items:flex-end; margin:52px 0 20px; flex-wrap:wrap}
 #portes > .wrap > .qstrip-head .more{font-weight:600; color:var(--ink); border-bottom:1.5px solid var(--ink); text-decoration:none}
 .ens-banner{margin-top:44px}
 /* Plus de bande vide : la marge basse réservée aux boutons flottants passe dans le pied de page */
@@ -1916,8 +1936,8 @@ html.oec-invite footer{padding-bottom:188px}
       <p class="readstats" id="readStats" hidden></p>
       <a class="tuto-banner vq-banner" href="#quotidien"><span class="vq-ico"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-quotidien"/></svg></span><span><b>L’économie du quotidien</b><p>Pourquoi le loyer monte, ce que coûte vraiment un crédit, à quoi sert la franchise de l’assurance maladie. L’économie expliquée à partir de situations de tous les jours.</p></span><span class="go">Les situations →</span></a>
       <a class="tuto-banner" href="#tutorat"><span class="faces" id="tutoFaces"></span><span><b>Interroger un économiste</b><p>Posez vos questions d’actualité à Keynes, Smith, Hayek ou Ostrom, ou confrontez deux avis opposés. Nécessite un compte Claude connecté.</p></span><span class="go">ŒconoChat →</span></a>
-      <div class="qstrip-head"><h2 class="qstrip-t">Dix notions pour commencer</h2><a href="#concepts" class="more">Tout le dictionnaire →</a></div>
-      <div class="cchips big" id="homeConcepts"></div>
+      <div class="qstrip-head"><h2 class="qstrip-t">Des questions pour commencer</h2><a href="#concepts" class="more">Tout le dictionnaire →</a></div>
+      <div class="departs" id="homeConcepts"></div>
       <a class="ens-banner" href="#enseigner" aria-labelledby="ensBanT ensBanGo"><span class="ens-ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M3 9l9-5 9 5-9 5-9-5z M7 11.5v4.5c0 1.5 2.5 3 5 3s5-1.5 5-3v-4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><div><b id="ensBanT">Vous enseignez l’économie ?</b><p>Des séquences prêtes à l’emploi, des jeux à mener en classe avec un tableau à projeter, des fiches élèves Word à modifier, et <span data-total="exercices">360</span> exercices corrigés.</p></div><span class="go" id="ensBanGo">Enseigner avec Œconomia →</span></a>
     </div>
   </section>

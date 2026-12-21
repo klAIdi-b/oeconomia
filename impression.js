@@ -137,7 +137,7 @@ ${DOC_CSS.replace(/\.pr-/g, "#printArea .pr-").replace(/#printArea \.pr-doc \.pr
     const c = node.cloneNode(true);
     c.querySelectorAll("details").forEach((d) => d.setAttribute("open", ""));
     c.querySelectorAll(".qopts").forEach((q) => { const ol = document.createElement("ol"); ol.type = "A"; ol.className = "pr-qopts"; q.querySelectorAll("button").forEach((b) => { const li = document.createElement("li"); li.textContent = b.textContent; ol.appendChild(li); }); q.replaceWith(ol); });
-    c.querySelectorAll("aside, .aside, nav, button, input, textarea, select, script, .ncontrols, .readpill, .lien-manuel, .ex-wait").forEach((e) => e.remove());
+    c.querySelectorAll("aside, .aside, nav, button, input, textarea, select, script, .suite, .ncontrols, .readpill, .lien-manuel, .ex-wait").forEach((e) => e.remove());
     c.querySelectorAll("[contenteditable]").forEach((e) => e.removeAttribute("contenteditable"));
     c.querySelectorAll(".oec-editable, .oec-modifie").forEach((e) => e.classList.remove("oec-editable", "oec-modifie"));
     return c.innerHTML;

@@ -439,6 +439,24 @@
   const carteCard = (cle) => `<a class="next-card" href="#carte-${cle}"><span class="ico">${ICONE("histoire")}</span><span><small>Carte des idées</small>Voir ses liens sur la carte</span></a>`;
   const questionCard = (q) => `<a class="next-card" href="#q-${q.id}"><span class="ico">${ICONE("questions")}</span><span><small>Grande question</small>${q.titre}</span></a>`;
   const tlCard = (ev, i) => `<a class="next-card" href="#histoire" data-tl="${i}"><span class="ico">${ev.y < 0 ? "−" + Math.abs(ev.y) : ev.y}</span><span><small>Sur la frise</small>${ev.t}</span></a>`;
+  /* « À lire ensuite » : une seule proposition en fin d’article, la première que le visiteur n’a pas encore lue.
+     Les autres liens restent dans la colonne « Pour continuer », quatre visibles et le reste replié. */
+  const visages = (...ids) => `<span class="suite-tetes">${ids.map((x) => `<img loading="lazy" src="${A.portrait(x)}" alt="" width="62" height="62">`).join("")}</span>`;
+  const SUITE = {
+    debat: (d, id) => { const autre = d.a === id ? d.b : d.b === id ? d.a : null;
+      return { href: "#controverse-" + d.id, attr: ` data-debat="${d.id}"`, genre: "Controverse", titre: autre ? `Et si ${ECO[autre].nom} avait raison ?` : d.titre,
+        txt: autre ? `${d.titre} Les deux points de vue, face à face. À vous de vous faire un avis.` : `${ECO[d.a].nom} et ${ECO[d.b].nom} ne sont pas d’accord. Leurs arguments, face à face.`, img: autre ? visages(autre) : visages(d.a, d.b) }; },
+    question: (q) => ({ href: "#q-" + q.id, cle: "q-" + q.id, genre: "Grande question", titre: q.titre, txt: premPhrase(q.chapo) }),
+    sujet: (t) => ({ href: tHref(t), cle: "t-" + t.id, genre: `${estDC(t) ? "Dossier de crise" : estVQ(t) ? "Situation du quotidien" : estAD(t) ? "Dans l’actualité" : "Grand tournant"} · ${t.min} min`, titre: t.titre, txt: premPhrase(t.chapo) }),
+    notion: (c) => ({ href: "#c-" + c.id, cle: "c-" + c.id, genre: "Notion", titre: c.nom, txt: c.court }),
+    auteur: (e) => ({ href: "#eco-" + e.id, cle: "eco-" + e.id, genre: "Économiste", titre: e.nom, txt: e.devise, img: visages(e.id) })
+  };
+  const choisirSuite = (L) => L.find((x) => !x.cle || !isRead(x.cle)) || L[0];
+  const suiteHTML = (x) => x ? `<a class="suite" href="${x.href}"${x.attr || ""}>${x.img || ""}<span class="suite-txt"><small>À lire ensuite · ${x.genre}</small><b>${x.titre}</b><span>${x.txt}</span></span><span class="suite-go" aria-hidden="true">→</span></a>` : "";
+  const pileCartes = (cartes, suite) => {
+    const L = suite ? cartes.filter((c) => !c.includes(`href="${suite.href}"`)) : cartes;
+    return `<div class="stack">${L.slice(0, 4).join("")}</div>${L.length > 4 ? `<details class="stack-plus"><summary>${L.length === 5 ? "Voir une autre piste" : `Voir ${L.length - 4} autres pistes`}</summary><div class="stack">${L.slice(4).join("")}</div></details>` : ""}`;
+  };
   const qCardBig = (q) => `<a class="qcard" href="#q-${q.id}"><span class="k">${q.court} · ${minutes(words(q.html))} min ${readPill("q-" + q.id)}</span><b>${q.titre}</b><p>${q.chapo}</p><span class="faces">${q.auteurs.slice(0, 7).map((id) => `<img loading="lazy" src="${A.portrait(id)}" alt="" width="30" height="30" title="${ECO[id].nom}">`).join("")}</span></a>`;
 
   /* Sommaire : numérote les intertitres et produit la liste */
@@ -525,12 +543,23 @@
     const d = OEC.debates[Math.floor(Date.now() / 6048e5) % OEC.debates.length];
     z.innerHTML = `<a class="duel-home" href="#controverse-${d.id}"><span class="eyebrow">Controverse du moment</span><b>${debateTitle(d)}</b><p>${d.titre}. ${String(d.contexte).replace(/<[^>]+>/g, "")}</p><span class="go">Voir le duel →</span></a>`;
   }
+  /* Des questions de tous les jours pour commencer ; en dessous, la notion que la page fait découvrir */
+  const DEPART = [
+    ["Pourquoi mon loyer augmente-t-il ?", "#vq-loyer", "L’offre et la demande"],
+    ["Pourquoi tant d’applis sont-elles gratuites ?", "#vq-applis-gratuites", "Les effets de réseau"],
+    ["L’intelligence artificielle va-t-elle détruire des emplois ?", "#q-ia-emploi", "La destruction créatrice"],
+    ["Pourquoi y a-t-il encore des bouchons ?", "#vq-embouteillages", "Les externalités"],
+    ["Pourquoi les crises reviennent-elles ?", "#q-crises", "L’instabilité financière"],
+    ["Le bitcoin est-il une monnaie ?", "#vq-bitcoin", "Les fonctions de la monnaie"],
+    ["Pourquoi y a-t-il du chômage ?", "#q-chomage", "La demande effective"],
+    ["Pourquoi les billets de concert partent-ils si vite ?", "#vq-concert", "Le surplus et les enchères"]
+  ];
   function home() {
     portes(); duelDuMoment();
     const tf = $("#tutoFaces"); if (tf) tf.innerHTML = ["keynes", "smith", "hayek", "ostrom", "marx"].map((id) => `<img loading="lazy" src="${A.portrait(id)}" alt="" width="42" height="42">`).join("");
     $("#qIndex").innerHTML = OEC.questions.map(qCardBig).join("");
     const hc = $("#homeConcepts");
-    if (hc) hc.innerHTML = ["avantage-comparatif", "demande-effective", "destruction-creatrice", "trappe-liquidite", "plus-value", "externalite", "instabilite-financiere", "r-g", "aversion-pertes", "biens-communs"].map((id) => `<a href="#c-${id}">${CONCEPT[id].nom}</a>`).join("");
+    if (hc) hc.innerHTML = DEPART.map(([q, href, notion]) => `<a class="depart" href="${href}"><b>${q.replace(/\S+-(?:t-)?(?:il|elle)s?(?=\s)/g, `<span class="insec">$&</span>`)}</b><small>${notion}</small></a>`).join("");
     refreshCounts();
   }
   function refreshCounts() {
@@ -557,6 +586,7 @@
     if (CHIFFRES_Q[id]) more.push(chiffresCard(CHIFFRES_Q[id]));
     const keys = [...new Set((q.html.match(/data-g="([^"]+)"/g) || []).map((m) => m.slice(8, -1)))];
     OEC.concepts.forEach((c) => { if (c.questions.includes(id) && !keys.includes(c.id)) keys.push(c.id); });
+    const suite = choisirSuite([...(L.debat ? [SUITE.debat(OEC.debates.find((d) => d.id === L.debat))] : []), ...TOURNANTS().filter((t) => ((t.liens || {}).questions || []).includes(id)).map(SUITE.sujet), ...keys.filter((k) => CONCEPT[k]).map((k) => SUITE.notion(CONCEPT[k])), ...(next ? [SUITE.question(next)] : [])]);
     const inner = $("#qpageInner");
     /* quatre questions pour vérifier sa compréhension, puis les exercices du thème */
     const DQ = (OEC.dossierQuiz || {})[id];
@@ -577,7 +607,7 @@
     inner.innerHTML = `
       <header class="article-head"><p class="eyebrow">Grande question · ${q.court} · ${minutes(words(q.html))} min de lecture ${readPill("q-" + id)}</p><h1>${q.titre}</h1><p class="chapo">${q.chapo}</p>${pres}</header>
       <div class="article-layout">
-        <article class="prose">${corps}${quizDossier}</article>
+        <article class="prose">${corps}${quizDossier}${suiteHTML(suite)}</article>
         <aside class="aside" id="qAside"></aside>
       </div>
       <nav class="pager">
@@ -590,7 +620,7 @@
     $("#qAside").innerHTML = `${blocs ? "" : toc($(".prose", inner), "q")}
       <div><h4>Les auteurs</h4>${faceList(q.auteurs)}</div>
       ${keys.length ? `<div><h4>Concepts clés</h4>${conceptChips(keys)}</div>` : ""}
-      <div><h4>Pour continuer</h4><div class="stack">${more.join("")}</div></div>`;
+      <div><h4>Pour continuer</h4>${pileCartes(more, suite)}</div>`;
     $$("dfn", inner).forEach((d) => (d.tabIndex = 0));
     if (DQ) wireQuiz(inner);
   }
@@ -627,6 +657,8 @@
     if (!ad) more.push(...adCards((x) => [...((x.liens || {}).situations || []), ...((x.liens || {}).tournants || [])].includes(id)));
     if (dc) list.filter((x) => x.id !== id).forEach((x) => more.push(`<a class="next-card" href="${tHref(x)}"><span class="ico">${ICONE("crises")}</span><span><small>Dossier de crise</small>${x.court}</span></a>`));
     const keys = [...new Set([...(T.notions || []), ...(T.html.match(/#c-([a-z0-9-]+)"/g) || []).map((m) => m.slice(3, -1))])].filter((k) => CONCEPT[k]);
+    const parId = (src, ids, f) => (ids || []).map((v) => src.find((y) => y.id === v)).filter(Boolean).map((x) => f(x));
+    const suite = choisirSuite([...parId(OEC.questions, L.questions, SUITE.question), ...parId(OEC.debates, L.debats, SUITE.debat), ...parId(TOURNANTS(), [...(L.tournants || []), ...(L.situations || [])], SUITE.sujet), ...(next ? [SUITE.sujet(next)] : []), ...parId(OEC.concepts, keys, SUITE.notion)]);
     const inner = $("#tpageInner");
     const Q = T.quiz;
     const quiz = Q ? `<h3>Vérifier sa compréhension</h3><div class="quizbox">${Q.quiz.map((x, k) => `
@@ -645,7 +677,7 @@
     inner.innerHTML = `
       <header class="article-head"><p class="eyebrow">${genre} · ${t.periode} · ${minutes(words(T.html.split("<h3>S’exercer")[0].replace(/<figure[\s\S]*?<\/figure>/g, "")))} min de lecture, puis ${vq || ad ? "quiz" : "exercices"} ${readPill("t-" + id)}</p><h1>${t.titre}</h1><p class="chapo">${t.chapo}</p>${ad && t.redige && Date.now() - new Date(t.redige) > 365 * 864e5 ? `<p class="ad-vieille">Cette fiche a plus d’un an. Les faits décrits ont pu évoluer depuis.</p>` : ""}${pres}</header>
       <div class="article-layout">
-        <article class="prose">${corps}${quiz}</article>
+        <article class="prose">${corps}${quiz}${suiteHTML(suite)}</article>
         <aside class="aside" id="tAside"></aside>
       </div>
       <nav class="pager">
@@ -658,7 +690,7 @@
     $("#tAside").innerHTML = `${blocs ? "" : toc($(".prose", inner), "t")}
       ${(T.auteurs || []).length ? `<div><h4>Les économistes</h4>${faceList(T.auteurs)}</div>` : ""}
       ${keys.length ? `<div><h4>Notions clés</h4>${conceptChips(keys)}</div>` : ""}
-      ${more.length ? `<div><h4>Pour continuer</h4><div class="stack">${more.join("")}</div></div>` : ""}`;
+      ${more.length ? `<div><h4>Pour continuer</h4>${pileCartes(more, suite)}</div>` : ""}`;
     $$("dfn", inner).forEach((d) => (d.tabIndex = 0));
     if (Q) wireQuiz(inner);
     /* petits calculs interactifs : <div class="vq-calc" data-calc="nom"></div>, construits par OEC.calculs[nom] (fichier du sujet) */
@@ -695,6 +727,7 @@
     inSite.push(carteCard("eco-" + id));
     const concepts = OEC.concepts.filter((c) => c.auteurs.includes(id)).map((c) => c.id);
     const lect = (OEC.lectures[id] || []);
+    const suite = choisirSuite([...OEC.debates.filter((d) => d.a === id || d.b === id).map((d) => SUITE.debat(d, id)), ...OEC.questions.filter((q) => q.auteurs.includes(id)).map(SUITE.question), ...concepts.map((c) => SUITE.notion(CONCEPT[c])), ...[...to, ...from].map((x) => ECO[x]).filter((x) => x && x.devise).map(SUITE.auteur)]);
     const inner = $("#ecopageInner");
     inner.style.setProperty("--sc", schoolVar(e));
     const P = (OEC.portraits || {})[id];
@@ -724,7 +757,7 @@
       </header>
       ${pControls}
       <div class="article-layout">
-        <article class="prose">${body}</article>
+        <article class="prose">${body}${suiteHTML(suite)}</article>
         <aside class="aside" id="ecoAside"></aside>
       </div>
       <nav class="pager">
@@ -733,7 +766,7 @@
       </nav>`;
     $("#ecoAside").innerHTML = `${blocs ? "" : toc($(".prose", inner), "e")}
       ${concepts.length ? `<div><h4>Ses concepts</h4>${conceptChips(concepts)}</div>` : ""}
-      <div><h4>Dans Œconomia</h4><div class="stack">${inSite.join("")}</div></div>
+      <div><h4>Dans Œconomia</h4>${pileCartes(inSite, suite)}</div>
       <div><h4>Ses inspirations</h4>${faceList(from)}</div>
       <div><h4>Ses héritiers et contradicteurs</h4>${faceList(to)}</div>`;
     tocMobile(inner); spy();
@@ -812,6 +845,7 @@
     TOURNANTS().filter((t) => estVQ(t) && (t.notions || []).includes(id)).forEach((t) => more.push(vqCard(t)));
     more.push(...adCards((t) => (t.notions || []).includes(id)));
     more.push(carteCard("c-" + id));
+    const suite = choisirSuite([...TOURNANTS().filter((t) => estVQ(t) && (t.notions || []).includes(id)).map(SUITE.sujet), ...c.questions.map((v) => OEC.questions.find((q) => q.id === v)).filter(Boolean).map(SUITE.question), ...c.voir.filter((v) => CONCEPT[v]).map((v) => SUITE.notion(CONCEPT[v]))]);
     const inner = $("#cpageInner");
     const N = (OEC.notices || {})[id];
     const level = N && N.decouvrir && pref("oec-niveau", "decouvrir") === "decouvrir" ? "decouvrir" : "approfondir";
@@ -839,12 +873,12 @@
       <header class="article-head"><p class="eyebrow">${OEC.conceptCats[c.cat]}${N ? ` · ${level === "decouvrir" ? "lecture découverte" : "notice complète"}` : ""} ${readPill("c-" + id)}</p><h1>${c.nom}</h1><p class="chapo">${c.court}</p></header>
       ${controls}
       <div class="article-layout">
-        <article class="prose">${body}</article>
+        <article class="prose">${body}${suiteHTML(suite)}</article>
         <aside class="aside">
           <div id="cToc"></div>
           <div><h4>Auteurs</h4>${faceList(c.auteurs)}</div>
           ${c.voir.length ? `<div><h4>Voir aussi</h4>${conceptChips(c.voir)}</div>` : ""}
-          ${more.length || tutorId ? `<div><h4>Pour continuer</h4><div class="stack">${tutorId ? `<a class="next-card" href="#tutorat" data-tutor="${tutorId}"><span class="ico">${ICONE("oeconochat")}</span><span><small>ŒconoChat</small>En discuter avec ${["sen", "krugman", "summers", "acemoglu", "piketty", "duflo"].includes(tutorId) ? "un guide sur " : ""}${ECO[tutorId].nom}</span></a>` : ""}${more.join("")}</div></div>` : ""}
+          ${more.length || tutorId ? `<div><h4>Pour continuer</h4>${pileCartes([...(tutorId ? [`<a class="next-card" href="#tutorat" data-tutor="${tutorId}"><span class="ico">${ICONE("oeconochat")}</span><span><small>ŒconoChat</small>En discuter avec ${["sen", "krugman", "summers", "acemoglu", "piketty", "duflo"].includes(tutorId) ? "un guide sur " : ""}${ECO[tutorId].nom}</span></a>`] : []), ...more], suite)}</div>` : ""}
         </aside>
       </div>
       ${OEC.lazy && OEC.lazy.chiffresDe(id) ? `<section class="chiffres-encart" aria-label="Les chiffres réels"><span class="eyebrow">Les chiffres réels</span><div data-chiffres></div></section>` : ""}
