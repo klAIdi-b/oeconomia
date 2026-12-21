@@ -57,7 +57,7 @@ OEC.questions = [
   },
 
   { id: "commerce", titre: "Le commerce enrichit-il les nations ?", court: "Le commerce",
-    chapo: "Depuis le XVIe siècle, le débat oppose ceux qui voient dans l’échange international un jeu à somme positive et ceux qui y voient une compétition où il faut protéger ses industries. Les arguments ont changé ; la question demeure.",
+    chapo: "Quand deux pays échangent, s’enrichissent-ils tous les deux, ou l’un gagne-t-il ce que l’autre perd ? Depuis le XVIe siècle, les uns voient dans l’échange international un jeu à somme positive ; les autres, une compétition où il faut protéger ses industries. Les arguments ont changé, mais la question demeure.",
     auteurs: ["mun", "smith", "ricardo", "mill", "keynes", "samuelson", "krugman"],
     liens: { debat: "ricardo-malthus", lab: 2 },
     html: `
@@ -74,7 +74,7 @@ OEC.questions = [
   },
 
   { id: "inegalites", titre: "Les inégalités sont-elles le prix de la croissance ?", court: "Les inégalités",
-    chapo: "Ricardo voyait dans la répartition « le principal problème de l’économie politique ». Après une longue éclipse au XXe siècle, la question est revenue au premier plan avec la hausse des inégalités depuis les années 1980.",
+    chapo: "Faut-il accepter que certains gagnent beaucoup plus que d’autres pour que tous s’enrichissent ? Ricardo voyait déjà dans la répartition « le principal problème de l’économie politique ». Après une longue éclipse au XXe siècle, la question est revenue au premier plan avec la hausse des inégalités depuis les années 1980.",
     auteurs: ["smith", "ricardo", "mill", "marx", "pareto", "hayek", "sen", "piketty", "acemoglu", "duflo"],
     liens: { debat: "acemoglu-schumpeter" },
     html: `
@@ -90,7 +90,7 @@ OEC.questions = [
   },
 
   { id: "etat", titre: "Jusqu’où doit aller l’État ?", court: "L’État",
-    chapo: "Aucun économiste sérieux n’a jamais défendu un marché sans État, ni un État sans marché. Toute l’histoire de la discipline tient dans le déplacement de la frontière entre les deux, et dans la découverte de solutions qui ne relèvent ni de l’un ni de l’autre.",
+    chapo: "Très peu d’économistes ont défendu un marché sans État, ou un État sans marché. Où faut-il alors placer la frontière entre les deux ? Toute l’histoire de la discipline tient dans son déplacement, et dans la découverte de solutions qui ne relèvent ni de l’un ni de l’autre.",
     auteurs: ["quesnay", "smith", "mill", "keynes", "hayek", "mises", "samuelson", "galbraith", "friedman", "ostrom", "acemoglu", "coase", "arrow"],
     liens: { debat: "ostrom-hardin", lab: 4 },
     html: `
