@@ -1,7 +1,7 @@
 /* Œconomia — trois grandes questions supplémentaires */
 OEC.questions.push(
   { id: "croissance", titre: "D’où vient la croissance ?", court: "La croissance",
-    chapo: "Pendant des millénaires, le niveau de vie moyen a peu progressé. Depuis deux siècles, il a été multiplié par plus de dix dans les pays riches. Expliquer ce basculement, et pourquoi il n’a pas touché tous les pays, est peut-être la question la plus importante de l’économie.",
+    chapo: "Pendant des millénaires, le niveau de vie moyen a peu progressé. Puis, en deux siècles, il a été multiplié par plus de dix dans les pays riches. D’où vient ce basculement, et pourquoi n’a-t-il pas touché tous les pays ? C’est peut-être la question la plus importante de l’économie.",
     auteurs: ["smith", "malthus", "ricardo", "marx", "schumpeter", "keynes", "lucas", "acemoglu", "summers", "solow"],
     liens: { debat: "acemoglu-schumpeter" },
     html: `
@@ -20,7 +20,7 @@ OEC.questions.push(
   },
 
   { id: "chomage", titre: "Pourquoi y a-t-il du chômage ?", court: "Le chômage",
-    chapo: "Dans un marché parfait, le prix du travail devrait s’ajuster jusqu’à ce que tous ceux qui veulent travailler trouvent un emploi. Le chômage de masse a pourtant marqué le XXe siècle et persiste dans de nombreux pays. Les économistes en proposent des explications très différentes, qui appellent des politiques opposées.",
+    chapo: "Dans un marché parfait, le prix du travail devrait s’ajuster jusqu’à ce que tous ceux qui veulent travailler trouvent un emploi. Pourtant, le chômage de masse a marqué le XXe siècle et persiste dans de nombreux pays. Comment l’expliquer ? Les économistes donnent des réponses très différentes, qui appellent des politiques opposées.",
     auteurs: ["marx", "keynes", "robinson", "friedman", "summers", "duflo", "pareto"],
     liens: { debat: "keynes-hayek", lab: 1 },
     html: `
@@ -37,7 +37,7 @@ OEC.questions.push(
   },
 
   { id: "finance", titre: "À quoi sert la finance, et pourquoi déraille-t-elle ?", court: "La finance",
-    chapo: "La finance transforme l’épargne en investissement, répartit les risques et donne un prix à l’avenir. Elle est aussi à l’origine des crises les plus destructrices. Les économistes se divisent entre ceux qui voient dans les marchés financiers des mécanismes efficaces et ceux qui y voient une source d’instabilité.",
+    chapo: "La finance transforme l’épargne en investissement, répartit les risques et donne un prix à l’avenir. Elle est pourtant aussi à l’origine des crises les plus destructrices. Faut-il alors voir dans les marchés financiers des mécanismes efficaces, ou une source d’instabilité ? Les économistes sont divisés.",
     auteurs: ["smith", "keynes", "minsky", "friedman", "kahneman", "galbraith", "samuelson"],
     liens: { crise: "subprimes", debat: "friedman-samuelson" },
     html: `
