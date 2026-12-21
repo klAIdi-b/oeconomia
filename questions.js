@@ -4,7 +4,7 @@
 
 OEC.questions = [
   { id: "valeur", titre: "D’où vient la valeur des choses ?", court: "La valeur",
-    chapo: "Pourquoi l’eau, indispensable à la vie, ne coûte-t-elle presque rien, quand un diamant inutile vaut une fortune ? Pendant deux siècles, cette énigme a divisé les économistes entre ceux qui cherchaient la valeur dans le travail et ceux qui la cherchaient dans l’utilité.",
+    chapo: "Pourquoi l’eau, indispensable à la vie, ne coûte-t-elle presque rien, alors qu’un diamant, dont on se passe très bien, vaut une fortune ? Cette énigme a divisé les économistes pendant deux siècles. Les uns cherchaient la valeur dans le travail ; les autres, dans l’utilité.",
     auteurs: ["aristote", "smith", "ricardo", "marx", "walras", "marshall", "say", "kahneman", "menger"],
     liens: { debat: "smith-marx", lab: 0 },
     html: `
@@ -22,7 +22,7 @@ OEC.questions = [
   },
 
   { id: "monnaie", titre: "Qu’est-ce que la monnaie, et qui doit la contrôler ?", court: "La monnaie",
-    chapo: "Marchandise précieuse, simple convention ou instrument de l’État ? La nature de la monnaie commande une question très pratique : peut-on en créer pour soutenir l’activité, ou cela ne produit-il jamais que de l’inflation ?",
+    chapo: "La monnaie est-elle une marchandise précieuse, une simple convention ou un instrument de l’État ? La question paraît abstraite, et pourtant une autre, très pratique, en dépend : peut-on créer de la monnaie pour soutenir l’activité, ou n’obtient-on jamais que de l’inflation ?",
     auteurs: ["aristote", "ricardo", "keynes", "friedman", "hayek", "lucas", "summers", "krugman", "fisher"],
     liens: { debat: "friedman-samuelson", lab: 5, crise: "law" },
     html: `
@@ -41,7 +41,7 @@ OEC.questions = [
   },
 
   { id: "crises", titre: "Pourquoi les économies de marché connaissent-elles des crises ?", court: "Les crises",
-    chapo: "Accident extérieur, erreur de politique ou propriété intrinsèque du capitalisme ? La réponse à cette question détermine ce qu’on attend de l’État lorsque l’économie s’effondre.",
+    chapo: "Une crise est-elle un accident venu de l’extérieur, une erreur de politique ou une propriété du capitalisme lui-même ? De la réponse dépend ce que l’on attend de l’État lorsque l’économie s’effondre.",
     auteurs: ["say", "malthus", "marx", "schumpeter", "keynes", "hayek", "friedman", "minsky", "lucas", "krugman", "fisher"],
     liens: { debat: "keynes-hayek", lab: 1, crise: "krach29" },
     html: `
