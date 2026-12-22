@@ -114,7 +114,7 @@
       <p><button type="button" class="btn small ghost pg-reset">Effacer ma progression</button></p>`;
   }
   /* Ce qui forme la progression (les préférences d’affichage, thème et taille du texte, ne sont pas touchées) */
-  const PROGRESSION = ["oec-lu", "oec-ex", "oec-ex-pos", "oec-derniere", "oec-boussole", "oec-defis", "oec-parcours", "oec-actu-vue", "oec-chat-vu", "oec-seance"];
+  const PROGRESSION = ["oec-lu", "oec-ex", "oec-ex-pos", "oec-derniere", "oec-boussole", "oec-defis", "oec-parcours", "oec-actu-vue", "oec-chat-vu", "oec-seance", "oec-jour"];
   const TRANSFERT = [...PROGRESSION, "oec-profil", "oec-niveau"];
   const encoder = (o) => "OEC1-" + btoa(unescape(encodeURIComponent(JSON.stringify(o))));
   const decoder = (s) => { s = String(s || "").replace(/\s+/g, ""); if (!s.startsWith("OEC1-")) throw new Error("format"); return JSON.parse(decodeURIComponent(escape(atob(s.slice(5))))); };
