@@ -152,7 +152,8 @@ ${tauxBNS}` }
       duree: 5,
       html: `
 <h3>Le thermostat de l’économie</h3>
-<p>La plupart des banques centrales, de la Réserve fédérale américaine à la Banque centrale européenne ou à la Banque nationale suisse, ont une mission principale : garder des prix stables, en général une hausse des prix d’environ 2 % par an. Leur outil principal est le taux directeur. Quand les prix montent trop vite, elles le relèvent : emprunter coûte plus cher, on dépense moins, et la hausse des prix ralentit. Quand l’économie faiblit, elles le baissent.</p>
+<p>Ce qui coûtait 100 euros en coûte 110 un an plus tard. Voilà, en moyenne, ce que vivent les habitants de la zone euro en 2022, quand l’inflation atteint environ 10 %. Qui peut freiner une telle hausse, et comment ?</p>
+<p>C’est le travail des banques centrales. La plupart d’entre elles, de la Réserve fédérale américaine à la Banque centrale européenne ou à la Banque nationale suisse, ont une mission principale : garder des prix stables, en général une hausse des prix d’environ 2 % par an. Leur outil principal est le taux directeur. Quand les prix montent trop vite, elles le relèvent : emprunter coûte plus cher, on dépense moins, et la hausse des prix ralentit. Quand l’économie faiblit, elles le baissent.</p>
 ${transmission}
 <h3>2022 : le retour de l’inflation</h3>
 <p>Après la pandémie et l’invasion de l’Ukraine, l’inflation atteint environ 9 % aux États-Unis et 10 % dans la zone euro. Les banques centrales réagissent en relevant leurs taux à un rythme inédit depuis des décennies. La Réserve fédérale passe ainsi de près de zéro à plus de 5 % en un peu plus d’un an. L’inflation recule ensuite, mais le crédit ralentit nettement, en particulier dans l’immobilier.</p>

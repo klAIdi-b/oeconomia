@@ -151,7 +151,8 @@ ${fuites}
       duree: 5,
       html: `
 <h3>Une dépense qui fait des petits</h3>
-<p>Quand l’État construit une école pour 100 millions de francs, cet argent devient le salaire des maçons et le chiffre d’affaires des fournisseurs. Ceux-ci en dépensent une partie au restaurant ou dans les magasins, dont les propriétaires dépensent à leur tour, et ainsi de suite. Au bout du compte, le revenu du pays augmente de plus que les 100 millions de départ. Si chacun dépense 80 % de ce qu’il reçoit, le total atteint 100 × 1 / (1 − 0,8), soit 500 millions. En général, le revenu augmente de 1 / (1 − c) fois la dépense de départ, où c est la part de chaque franc reçu qui est dépensée. C’est le <b>multiplicateur</b>, mis en équation par Richard Kahn en 1931 et popularisé par <a href="#eco-keynes">Keynes</a>.</p>
+<p>Quand l’État construit une école pour 100 millions de francs, cet argent devient le salaire des maçons et le chiffre d’affaires des fournisseurs. Ceux-ci en dépensent une partie au restaurant ou dans les magasins, dont les propriétaires dépensent à leur tour, et ainsi de suite. Au bout du compte, le revenu du pays augmente de plus que les 100 millions de départ. C’est le <b>multiplicateur</b>, mis en équation par Richard Kahn en 1931 et popularisé par <a href="#eco-keynes">Keynes</a>.</p>
+<p>De combien, exactement ? Si chacun dépense 80 % de ce qu’il reçoit, le total atteint 100 × 1 / (1 − 0,8), soit 500 millions. En général, le revenu augmente de 1 / (1 − c) fois la dépense de départ, où c est la part de chaque franc reçu qui est dépensée.</p>
 ${vagues}
 <h3>Les fuites</h3>
 <p>Mais à chaque étape, une partie de l’argent sort du circuit. Elle part en impôts, en épargne, ou en achats de produits étrangers. Dans un petit pays très ouvert, comme la Suisse, l’Irlande ou la Belgique, une grande partie de la dépense profite aux pays voisins, et le multiplicateur est faible.</p>

@@ -154,10 +154,11 @@ ${triangle}
       duree: 5,
       html: `
 <h3>Combien vaut une monnaie ?</h3>
-<p>Le taux de change est le prix d’une monnaie dans une autre : par exemple, combien de dollars il faut pour obtenir un euro. Depuis sa création en 1999, l’euro a valu entre environ 0,83 et 1,60 dollar. Ces variations changent le prix de tout ce qu’on achète ou vend à l’étranger.</p>
+<p>Le 24 juin 2016, au lendemain du vote britannique sur la sortie de l’Union européenne, la livre sterling perd environ 8 % face au dollar en une journée. Les billets sont les mêmes que la veille, et pourtant ils valent moins à l’étranger.</p>
+<p>C’est que le prix d’une monnaie dans une autre varie sans cesse. Ce prix s’appelle le taux de change : par exemple, combien de dollars il faut pour obtenir un euro. Depuis sa création en 1999, l’euro a valu entre environ 0,83 et 1,60 dollar. Ces variations changent le prix de tout ce qu’on achète ou vend à l’étranger.</p>
 ${marche}
 <h3>Pourquoi c’est important</h3>
-<p>Quand une monnaie s’apprécie, les voyages à l’étranger et les produits importés coûtent moins cher à ses habitants, mais ses exportations deviennent plus chères pour les étrangers. Le 24 juin 2016, au lendemain du vote britannique sur la sortie de l’Union européenne, la livre sterling perd environ 8 % face au dollar en une journée, ce qui renchérit les importations des Britanniques. À l’inverse, le 15 janvier 2015, quand la Banque nationale suisse abandonne son cours plancher face à l’euro, le franc s’envole, et les exportateurs suisses voient leurs prix augmenter de plus de 10 % en un jour pour leurs clients européens.</p>
+<p>Quand une monnaie s’apprécie, les voyages à l’étranger et les produits importés coûtent moins cher à ses habitants, mais ses exportations deviennent plus chères pour les étrangers. La chute de la livre, en 2016, produit l’effet contraire et renchérit les importations des Britanniques. Le 15 janvier 2015, en revanche, quand la Banque nationale suisse abandonne son cours plancher face à l’euro, le franc s’envole, et les exportateurs suisses voient leurs prix augmenter de plus de 10 % en un jour pour leurs clients européens.</p>
 <h3>À retenir</h3>
 <p>Le taux de change dépend à long terme des écarts d’inflation, et à court terme des taux d’intérêt et de la confiance. La notice complète présente la parité des pouvoirs d’achat, le triangle d’incompatibilité et le débat sur les interventions.</p>`,
       quiz: [0, 1]

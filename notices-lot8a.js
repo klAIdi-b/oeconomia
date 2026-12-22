@@ -305,7 +305,8 @@ ${durees}
       duree: 5,
       html: `
 <h3>L’économie avance par vagues</h3>
-<p>L’économie ne croît pas en ligne droite. Des périodes où la production et l’emploi augmentent, les expansions, alternent avec des périodes où ils reculent, les récessions. C’est ce qu’on appelle les <b>cycles économiques</b>. Dans la presse, on parle souvent de récession quand le PIB, corrigé de la hausse des prix, recule deux trimestres de suite. En 1862 déjà, le Français Clément Juglar remarquait que les crises revenaient tous les sept à onze ans environ.</p>
+<p>En 1862, le Français Clément Juglar fait une observation troublante. Les crises, que beaucoup prennent alors pour des accidents, reviennent tous les sept à onze ans environ. Et si elles faisaient partie de la marche normale de l’économie ?</p>
+<p>Celle-ci, en effet, ne croît pas en ligne droite. Des périodes où la production et l’emploi augmentent, les expansions, alternent avec des périodes où ils reculent, les récessions. C’est ce qu’on appelle les <b>cycles économiques</b>. Dans la presse, on parle souvent de récession quand le PIB, corrigé de la hausse des prix, recule deux trimestres de suite.</p>
 ${phases}
 <h3>Pourquoi ces vagues ?</h3>
 <p>Les explications varient. Pour <a href="#eco-keynes">Keynes</a>, l’investissement des entreprises dépend de leur confiance, et ses variations sont amplifiées. D’autres accusent le crédit trop facile, qui gonfle des bulles, ou des chocs comme une flambée du pétrole ou une pandémie. La plupart des économistes pensent qu’un choc au hasard est amplifié par le fonctionnement de l’économie.</p>

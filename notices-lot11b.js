@@ -167,7 +167,8 @@ ${entree}
       duree: 5,
       html: `
 <h3>Partir de la fin</h3>
-<p>Quand les décisions se suivent, il faut se demander comment l’autre réagira. On résout alors le jeu en commençant par la dernière décision, puis en remontant. C’est l’induction à rebours.</p>
+<p>Un parent menace de supprimer les vacances si la chambre n’est pas rangée. Le fera-t-il vraiment ? L’enfant, lui, a déjà fait le calcul : si les vacances sont annulées, le parent en sera privé aussi. La menace ne l’impressionne donc guère.</p>
+<p>Sans le savoir, il est parti de la fin. Quand les décisions se suivent, il faut en effet se demander comment l’autre réagira. On résout alors le jeu en commençant par la dernière décision, puis en remontant. C’est l’induction à rebours.</p>
 ${entree}
 <h3>Les menaces qui ne valent rien</h3>
 <p>Une menace n’impressionne que si son auteur aura intérêt à l’exécuter. Sinon, l’autre peut tranquillement l’ignorer. Pour être cru, il faut parfois se lier les mains, comme Ulysse attaché au mât de son navire pour résister au chant des sirènes.</p>
@@ -313,7 +314,8 @@ ${malediction}
       duree: 5,
       html: `
 <h3>Faire rivaliser les acheteurs</h3>
-<p>Un vendeur qui ignore combien les acheteurs sont prêts à payer peut les faire rivaliser. Les règles de l’enchère changent tout. Prix qui monte ou qui descend, offres publiques ou secrètes, gagnant qui paie son offre ou la suivante.</p>
+<p>Aux Pays-Bas, on vend des fleurs aux enchères à l’envers. Le prix part très haut, puis il descend, et le premier acheteur qui l’accepte emporte le lot. Attendre permet de payer moins cher, mais attendre trop longtemps, c’est laisser les fleurs à un autre.</p>
+<p>Un vendeur qui ignore combien les acheteurs sont prêts à payer peut ainsi les faire rivaliser. Et les règles de l’enchère changent tout : prix qui monte ou qui descend, offres publiques ou secrètes, gagnant qui paie son offre ou la suivante.</p>
 ${formats}
 <h3>Deux idées clés</h3>
 <p>William Vickrey montre en 1961 que si le gagnant paie la deuxième offre, chacun a intérêt à offrir sa vraie valeur. Et quand personne ne connaît bien la valeur du bien, le gagnant est souvent celui qui l’a le plus surestimée. C’est la malédiction du vainqueur.</p>
@@ -461,7 +463,7 @@ ${societes}` },
       duree: 5,
       html: `
 <h3>Un partage à prendre ou à laisser</h3>
-<p>Un joueur reçoit 10 points et propose une part à un autre. Si l’autre refuse, personne ne gagne rien. La théorie prédit une offre minuscule, acceptée faute de mieux. Dans la réalité, les offres les plus fréquentes sont de 4 ou 5 points, et beaucoup refusent les offres trop basses.</p>
+<p>Vous recevez 10 points, et vous devez en proposer une part à un inconnu. S’il refuse, personne ne gagne rien. Combien lui offrez-vous ? La théorie prédit une offre minuscule, acceptée faute de mieux. Dans la réalité, pourtant, les offres les plus fréquentes sont de 4 ou 5 points, et beaucoup refusent les offres trop basses.</p>
 ${ultimatumArbre}
 <h3>L’équité compte</h3>
 <p>Dans le jeu du dictateur, où l’autre ne peut rien refuser, beaucoup de gens donnent quand même une part. Et les comportements varient d’une société à l’autre, selon ses normes de partage.</p>
