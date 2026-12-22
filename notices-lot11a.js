@@ -361,8 +361,9 @@ ${partie}
     ],
     sections: [
       { id: "depart", titre: "La question de départ. Comment s’accorder sans se parler ?", html: `
-<p>Le <a href="#c-dilemme-prisonnier">dilemme du prisonnier</a> oppose l’intérêt de chacun à celui de tous. Beaucoup de situations obéissent à une autre logique. Personne n’a intérêt à tricher, chacun veut simplement agir comme les autres. Toute la difficulté est de deviner ce qu’ils vont faire.</p>
-<p>Le philosophe Jean-Jacques Rousseau l’illustre en 1755 par une chasse au cerf, où chaque chasseur doit tenir son poste au lieu de courir après un lièvre. Deux siècles plus tard, l’économiste américain Thomas Schelling en fait un objet d’étude à part entière dans La Stratégie du conflit (1960), suivi par le philosophe américain David Lewis dans Convention (1969). Schelling reçoit le prix Nobel en 2005.</p>` },
+<p>Des chasseurs se postent pour prendre un cerf. Chacun doit tenir sa place, sans quoi l’animal s’échappe. Soudain, un lièvre passe. Faut-il rester, ou courir après lui ? Tout dépend de ce que feront les autres. Le philosophe Jean-Jacques Rousseau imagine cette chasse au cerf en 1755, et elle illustre une difficulté que l’on retrouve partout.</p>
+<p>Le <a href="#c-dilemme-prisonnier">dilemme du prisonnier</a> oppose l’intérêt de chacun à celui de tous. Beaucoup de situations obéissent pourtant à une autre logique : personne n’a intérêt à tricher, chacun veut simplement agir comme les autres. Toute la difficulté est de deviner ce qu’ils vont faire.</p>
+<p>Deux siècles après Rousseau, l’économiste américain Thomas Schelling en fait un objet d’étude à part entière dans La Stratégie du conflit (1960), suivi par le philosophe américain David Lewis dans Convention (1969). Schelling reçoit le prix Nobel en 2005.</p>` },
       { id: "raisonnement", titre: "Le raisonnement pas à pas", html: `
 <h4>1. Plusieurs équilibres</h4>
 <p>Si tout le monde roule à droite, personne n’a intérêt à rouler à gauche, et inversement. Les deux situations sont des <a href="#c-equilibre-nash">équilibres de Nash</a>. La théorie dit qu’elles sont stables toutes les deux, mais reste muette sur celle qui s’imposera.</p>

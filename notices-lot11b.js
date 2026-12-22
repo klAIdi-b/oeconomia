@@ -359,7 +359,8 @@ ${formats}
     ],
     sections: [
       { id: "depart", titre: "La question de départ. Sommes-nous seulement intéressés ?", html: `
-<p>Les modèles économiques supposent souvent que chacun cherche à maximiser son propre gain. Pour mettre cette hypothèse à l’épreuve, il faut des situations simples, où l’intérêt personnel et l’équité conduisent à des prédictions différentes. Le jeu de l’ultimatum est l’une d’elles.</p>
+<p>Un inconnu reçoit 10 francs, et il doit les partager avec vous. Il vous en propose un seul et garde les neuf autres. Si vous acceptez, chacun repart avec sa part ; si vous refusez, personne ne reçoit rien. Que faites-vous ? Un franc vaut mieux que rien, et pourtant, dans les expériences, beaucoup refusent.</p>
+<p>Voilà le jeu de l’ultimatum. Les modèles économiques supposent souvent que chacun cherche à maximiser son propre gain. Or, pour mettre cette hypothèse à l’épreuve, il faut des situations simples, comme celle-ci, où l’intérêt personnel et l’équité conduisent à des prédictions différentes.</p>
 <p>Les premiers à l’étudier en laboratoire, en 1982, sont trois économistes allemands, Werner Güth, Rolf Schmittberger et Bernd Schwarze. En 1986, Daniel <a href="#eco-kahneman">Kahneman</a>, Jack Knetsch et Richard Thaler proposent une variante encore plus simple, qui deviendra le jeu du dictateur. Ces deux jeux comptent aujourd’hui parmi les plus étudiés de toute l’économie expérimentale.</p>` },
       { id: "raisonnement", titre: "Le raisonnement pas à pas", html: `
 <h4>1. La règle de l’ultimatum</h4>
