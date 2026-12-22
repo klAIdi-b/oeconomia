@@ -31,7 +31,7 @@
   OEC.tournants = OEC.tournants || {};
   OEC.tournants["mon-inflation"] = {
     auteurs: ["kahneman"],
-    notions: ["theorie-quantitative", "aversion-pertes", "politique-monetaire"],
+    notions: ["inflation", "theorie-quantitative", "aversion-pertes", "politique-monetaire"],
     liens: { situations: ["credit", "loyer"] },
     quiz: { theme: "monnaie", quiz: [
       { q: "Comment l’Office fédéral de la statistique fixe-t-il le poids de chaque poste dans l’indice des prix ?", o: ["Selon la part de ce poste dans le budget moyen des ménages", "Selon le nombre de produits différents vendus dans ce poste", "Selon la hausse de prix observée l’année précédente", "Selon le choix du Conseil fédéral au début de chaque année"], c: 0,

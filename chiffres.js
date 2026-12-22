@@ -13,7 +13,7 @@
   const ORDRE = ["inflation", "croissance", "chomage", "pibhab", "dette", "taux"];
   const COURT = { inflation: "Inflation", croissance: "Croissance", chomage: "Chômage", pibhab: "PIB par habitant", dette: "Dette publique", taux: "Taux directeurs" };
   /* Notions du site liées à chaque série (liens seulement, sans commentaire) */
-  const NOTIONS = { inflation: ["theorie-quantitative", "stagflation", "politique-monetaire"], croissance: ["pib", "cycles", "modele-solow"],
+  const NOTIONS = { inflation: ["inflation", "theorie-quantitative", "stagflation", "politique-monetaire"], croissance: ["pib", "cycles", "modele-solow"],
     chomage: ["courbe-phillips", "hysterese", "taux-naturel"], pibhab: ["pib", "modele-solow", "capabilites"], dette: ["equivalence-ricardienne", "stagnation-seculaire"],
     taux: ["politique-monetaire", "trappe-liquidite", "preference-liquidite"] };
   /* Repères chronologiques, affichés seulement sur demande */

@@ -106,7 +106,7 @@ OEC.concepts = [
     court: "Relation inverse observée entre taux de chômage et taux d’inflation.",
     texte: "En 1958, A. W. Phillips trouve sur près d’un siècle de données britanniques une relation stable. Quand le chômage est faible, les salaires montent vite. Samuelson et Solow la transposent aux prix en 1960 et y voient une sorte de menu offert aux gouvernants, qui pourraient choisir un peu plus d’inflation contre un peu moins de chômage. Friedman et Phelps objectent en 1967-1968 que la relation dépend des anticipations. Dès que l’inflation devient attendue, la courbe se déplace, et à long terme elle est verticale au niveau du chômage naturel. La stagflation des années 1970 semble leur donner raison. Depuis les années 1990, la courbe paraît très « plate », l’inflation réagissant peu au chômage. Elle a pourtant semblé se redresser lors de la remontée des prix de 2021-2022, à la surprise de beaucoup.",
     exemple: "En 2019, le chômage américain tombe à 3,5 % sans que l’inflation dépasse 2 %, signe d’une courbe de Phillips aplatie.",
-    auteurs: ["samuelson", "friedman", "lucas", "solow"], questions: ["monnaie", "crises"], voir: ["taux-naturel", "anticipations-rationnelles", "stagflation"] },
+    auteurs: ["samuelson", "friedman", "lucas", "solow"], questions: ["monnaie", "crises"], voir: ["inflation", "taux-naturel", "anticipations-rationnelles", "stagflation"] },
 
   { id: "taux-naturel", nom: "Taux de chômage naturel", cat: "macro",
     court: "Le taux de chômage compatible avec une inflation stable, déterminé par les structures du marché du travail.",
@@ -118,7 +118,7 @@ OEC.concepts = [
     court: "Combinaison d’une croissance faible, d’un chômage élevé et d’une forte inflation.",
     texte: "Le terme apparaît au Royaume-Uni en 1965. Il désigne une situation que la courbe de Phillips des années 1960 faisait paraître improbable, celle où l’inflation et le chômage montent ensemble. Les années 1970 en offrent l’exemple type, avec les chocs pétroliers de 1973 et 1979, l’indexation des salaires sur les prix et des anticipations d’inflation désancrées. Les remèdes keynésiens se heurtent alors à un dilemme. Relancer aggrave l’inflation, freiner aggrave le chômage. La stagflation a ouvert la voie au tournant monétariste et à la priorité donnée à la stabilité des prix. Le risque a été évoqué à nouveau en 2022, après la flambée de l’énergie consécutive à l’invasion de l’Ukraine.",
     exemple: "En 1974-1975, les États-Unis connaissent à la fois une inflation supérieure à 10 % et un chômage qui atteint 9 %.",
-    auteurs: ["friedman", "keynes"], questions: ["monnaie", "crises"], voir: ["courbe-phillips", "taux-naturel"] },
+    auteurs: ["friedman", "keynes"], questions: ["monnaie", "crises"], voir: ["inflation", "courbe-phillips", "taux-naturel"] },
 
   { id: "anticipations-rationnelles", nom: "Anticipations rationnelles", cat: "macro",
     court: "Hypothèse selon laquelle les agents utilisent toute l’information disponible et ne se trompent pas systématiquement.",
@@ -167,19 +167,25 @@ OEC.concepts = [
     court: "La monnaie sert d’unité de compte, d’intermédiaire des échanges et de réserve de valeur.",
     texte: "Aristote voit déjà la monnaie comme une mesure commune qui rend les biens commensurables. Les économistes lui reconnaissent trois fonctions. Unité de compte, elle permet d’exprimer tous les prix dans un même étalon. Intermédiaire des échanges, elle évite la « double coïncidence des besoins » du troc. Réserve de valeur, elle permet de différer une dépense. Les classiques insistent sur la deuxième fonction, Keynes sur la troisième, qui permet de garder sa richesse sous forme liquide, et donc de ne pas la dépenser. Aujourd’hui, la monnaie est créée principalement par les banques commerciales lorsqu’elles accordent des crédits, sous le contrôle de la banque centrale. Quant aux cryptomonnaies, leur volatilité les rend peu aptes à servir d’unité de compte.",
     exemple: "Dans l’Allemagne de 1923, le mark perd sa fonction de réserve de valeur. À l’automne 1923, certaines entreprises versent les salaires deux fois par jour, aussitôt dépensés.",
-    auteurs: ["aristote", "keynes", "hayek", "menger"], questions: ["monnaie"], voir: ["theorie-quantitative", "preference-liquidite"] },
+    auteurs: ["aristote", "keynes", "hayek", "menger"], questions: ["monnaie"], voir: ["inflation", "theorie-quantitative", "preference-liquidite"] },
+
+  { id: "inflation", nom: "Inflation", cat: "monnaie",
+    court: "Une hausse générale et durable des prix, qui fait perdre de la valeur à la monnaie.",
+    texte: "Quand un seul produit renchérit, c’est ce produit qui devient cher ; quand presque tous les prix montent et continuent de monter, c’est la monnaie qui perd de sa valeur. On mesure l’inflation en suivant chaque mois le prix d’un panier de biens et de services. Elle peut partir d’une demande trop forte, de coûts qui grimpent, comme ceux de l’énergie, ou d’une création de monnaie excessive. Elle dure surtout quand chacun s’y attend, parce que salaires et tarifs sont alors relevés d’avance. Elle appauvrit ceux dont le revenu ne suit pas et ronge l’épargne, mais elle allège les dettes à taux fixe. La plupart des banques centrales visent environ 2 % par an, car une baisse générale des prix, la déflation, pose elle aussi de sérieux problèmes. Le poids de chaque cause reste débattu entre économistes.",
+    exemple: "Un salaire augmente de 3 % alors que les prix montent de 5 %. La fiche de paie affiche plus, mais elle permet d’acheter environ 2 % de choses en moins.",
+    auteurs: ["friedman", "keynes", "fisher", "lucas"], questions: ["monnaie", "crises"], voir: ["theorie-quantitative", "politique-monetaire", "courbe-phillips", "stagflation", "anticipations-rationnelles"] },
 
   { id: "theorie-quantitative", nom: "Théorie quantitative de la monnaie", cat: "monnaie",
     court: "Théorie selon laquelle le niveau général des prix varie proportionnellement à la quantité de monnaie.",
     texte: "Jean Bodin attribue en 1568 la hausse des prix européens à l’afflux d’argent américain. En 1752, Hume en tire le mécanisme d’ajustement par les flux de métal précieux entre pays. Irving Fisher l’écrit en 1911 sous forme d’équation, M × V = P × T, avec T le volume des transactions. On la note aujourd’hui M × V = P × Q, où M est la masse monétaire, V la vitesse de circulation, P le niveau des prix et Q la production réelle. Telle quelle, c’est une identité comptable, toujours vraie. Elle ne devient une théorie que si l’on suppose V et Q indépendants de M. Friedman la réhabilite dans les années 1950 et 1960. Elle explique bien les hyperinflations et les tendances de long terme. Elle fonctionne en revanche mal à court terme et en période de crise, quand la vitesse de circulation chute brutalement, comme après 2008.",
     exemple: "Entre 2008 et 2014, la base monétaire américaine est multipliée par plus de quatre sans provoquer d’inflation, car les banques conservent ces liquidités.",
-    auteurs: ["friedman", "ricardo", "keynes", "fisher"], questions: ["monnaie"], voir: ["politique-monetaire", "fonctions-monnaie", "trappe-liquidite"], lab: 5 },
+    auteurs: ["friedman", "ricardo", "keynes", "fisher"], questions: ["monnaie"], voir: ["inflation", "politique-monetaire", "fonctions-monnaie", "trappe-liquidite"], lab: 5 },
 
   { id: "politique-monetaire", nom: "Politique monétaire", cat: "monnaie",
     court: "L’action de la banque centrale sur le coût de l’argent, d’abord pour garder des prix stables.",
     texte: "La banque centrale fixe un taux directeur, qui se répercute sur les taux des crédits, des hypothèques et de l’épargne. Quand l’inflation monte, elle le relève. Le crédit devient plus cher, la demande ralentit, la monnaie s’apprécie, et la hausse des prix se calme, avec un délai d’un à deux ans. Quand l’économie faiblit, elle le baisse. La crédibilité compte autant que le taux. Si chacun croit à des prix stables, salaires et prix s’ajustent en conséquence. Depuis 2008, les banques centrales recourent aussi à des instruments exceptionnels, comme les taux négatifs, les achats massifs de titres et, en Suisse, les interventions sur le marché des changes. Leur indépendance et l’étendue de leur mandat restent débattues.",
     exemple: "Face à une inflation de plus de 9 % en 2022, la Réserve fédérale américaine a relevé son taux directeur de près de zéro à plus de 5 % en un peu plus d’un an.",
-    auteurs: ["friedman", "keynes", "lucas", "kelton"], questions: ["monnaie", "crises", "dette"], voir: ["taux-de-change", "theorie-quantitative", "monnaie-endogene", "trappe-liquidite", "anticipations-rationnelles", "preteur-dernier-ressort", "courbe-phillips"] },
+    auteurs: ["friedman", "keynes", "lucas", "kelton"], questions: ["monnaie", "crises", "dette"], voir: ["inflation", "taux-de-change", "theorie-quantitative", "monnaie-endogene", "trappe-liquidite", "anticipations-rationnelles", "preteur-dernier-ressort", "courbe-phillips"] },
 
   { id: "preference-liquidite", nom: "Préférence pour la liquidité", cat: "monnaie",
     court: "Chez Keynes, le désir de détenir de la monnaie plutôt que des titres, qui détermine le taux d’intérêt.",

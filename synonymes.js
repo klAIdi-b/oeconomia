@@ -3,10 +3,12 @@
 window.OEC = window.OEC || {};
 OEC.synonymes = {
   inflation: ["comprendre l’inflation", "mon inflation", "théorie quantitative", "politique monétaire", "hyperinflation"],
-  "hausse des prix": ["comprendre l’inflation", "mon inflation", "théorie quantitative"],
+  "hausse des prix": ["comprendre l’inflation", "mon inflation", "inflation", "théorie quantitative"],
   prix: ["offre et demande", "comment se forment les prix", "mon inflation", "élasticité"],
-  "prix montent": ["comprendre l’inflation", "mon inflation", "théorie quantitative"],
-  "prix augmentent": ["comprendre l’inflation", "mon inflation", "théorie quantitative"],
+  "prix montent": ["comprendre l’inflation", "mon inflation", "inflation", "théorie quantitative"],
+  "prix augmentent": ["comprendre l’inflation", "mon inflation", "inflation", "théorie quantitative"],
+  "pouvoir achat": ["mon inflation", "inflation"],
+  deflation: ["inflation", "stagnation séculaire"],
   "vie chere": ["mon inflation", "comprendre l’inflation"],
   chomage: ["pourquoi y a-t-il du chômage", "taux de chômage naturel", "hystérèse", "courbe de phillips"],
   emploi: ["pourquoi y a-t-il du chômage", "détruire des emplois", "salaire minimum"],
