@@ -42,7 +42,7 @@
 
   OEC.notices["politique-monetaire"] = {
     essentiel: [
-      "La politique monétaire est l’action de la banque centrale sur le coût et la quantité de monnaie, dans le but principal de garder des prix stables. Son instrument principal est le taux directeur, qui influence tous les autres taux d’intérêt de l’économie.",
+      "L’instrument principal de la banque centrale est le taux directeur, qui influence tous les autres taux d’intérêt de l’économie. Elle agit ainsi sur le coût de l’argent, et sur la quantité de monnaie.",
       "Quand l’inflation monte, la banque centrale relève son taux : le crédit devient plus cher, la demande ralentit, la monnaie s’apprécie, et la hausse des prix se calme, avec un délai d’un à deux ans. Quand l’économie faiblit, elle baisse son taux. En Suisse, la BNS agit aussi sur le cours du franc.",
       "Le débat porte sur les objectifs (les prix seulement, ou aussi l’emploi et la stabilité financière), sur l’indépendance des banques centrales, et sur les instruments exceptionnels utilisés depuis 2008 : taux négatifs, achats massifs de titres, interventions sur les devises."
     ],
@@ -158,7 +158,7 @@ ${transmission}
 <h3>2022 : le retour de l’inflation</h3>
 <p>Après la pandémie et l’invasion de l’Ukraine, l’inflation atteint environ 9 % aux États-Unis et 10 % dans la zone euro. Les banques centrales réagissent en relevant leurs taux à un rythme inédit depuis des décennies. La Réserve fédérale passe ainsi de près de zéro à plus de 5 % en un peu plus d’un an. L’inflation recule ensuite, mais le crédit ralentit nettement, en particulier dans l’immobilier.</p>
 <h3>À retenir</h3>
-<p>La banque centrale agit sur le coût de l’argent, avec un délai d’un à deux ans. La notice complète présente les canaux de transmission, les instruments exceptionnels et le débat sur son indépendance.</p>`,
+<p>La banque centrale agit sur le coût de l’argent, avec un délai d’un à deux ans.</p>`,
       quiz: [0, 1]
     },
     resumes: {

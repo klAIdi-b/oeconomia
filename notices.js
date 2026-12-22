@@ -173,7 +173,7 @@ OEC.notices["institutions-inclusives"] = {
 <h3>Un exemple : deux pays de diamants</h3>
 <p>Le Botswana et la Sierra Leone ont tous deux découvert des diamants au XXe siècle. Au Botswana, les premiers dirigeants ont confié les mines à l’État, investi les revenus dans les routes et les écoles, et respecté les élections : le pays a connu l’une des croissances les plus rapides d’Afrique. En Sierra Leone, un parti unique s’est approprié la richesse, et les diamants ont fini par financer une guerre civile. Mêmes ressources, règles différentes, destins opposés.</p>
 <h3>À retenir</h3>
-<p>La richesse d’un pays dépend moins de ce qu’il a que de la manière dont il est gouverné. Cette idée est aujourd’hui l’une des plus influentes de l’économie du développement, mais elle reste discutée : la Chine a connu une croissance très rapide sans démocratie, et d’autres chercheurs insistent sur l’éducation ou la géographie. La notice complète présente ces débats en détail.</p>`,
+<p>La richesse d’un pays dépend moins de ce qu’il a que de la manière dont il est gouverné. Cette idée est aujourd’hui l’une des plus influentes de l’économie du développement, mais elle reste discutée : la Chine a connu une croissance très rapide sans démocratie, et d’autres chercheurs insistent sur l’éducation ou la géographie.</p>`,
     quiz: [0, 2]
   };
 

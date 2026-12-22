@@ -186,7 +186,7 @@ ${progressions}
 <h3>Démenti, mais pas oublié</h3>
 <p>Malthus n’a pas prévu que l’agriculture deviendrait beaucoup plus productive, ni que les familles feraient volontairement moins d’enfants en s’enrichissant. Ses idées ont pourtant inspiré Darwin, puis les débats sur les ressources et l’environnement. L’économiste Keynes, de son côté, l’admirait pour avoir soutenu que la demande peut manquer.</p>
 <h3>À retenir</h3>
-<p>Malthus a posé la question des limites de la croissance face aux ressources. Le portrait complet présente sa vie, sa pensée et ses héritiers.</p>`,
+<p>Malthus a posé la question des limites de la croissance face aux ressources.</p>`,
       quiz: [1, 4]
     },
     resumes: {
@@ -364,7 +364,7 @@ ${facteurs}
 <h3>La loi des débouchés</h3>
 <p>Son idée la plus célèbre tient en une phrase. En produisant et en vendant, on gagne de quoi acheter autre chose. On peut produire trop de certains biens, mais pas trop de tout. Keynes contestera vivement cette idée en 1936, en soutenant que la demande peut manquer quand on garde son argent.</p>
 <h3>À retenir</h3>
-<p>Say a fait connaître Smith en Europe et placé la production et l’entrepreneur au cœur de l’économie. Le portrait complet présente sa vie, ses idées et les débats qu’il a suscités.</p>`,
+<p>Say a fait connaître Smith en Europe et placé la production et l’entrepreneur au cœur de l’économie.</p>`,
       quiz: [1, 3]
     },
     resumes: {

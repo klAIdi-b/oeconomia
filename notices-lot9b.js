@@ -27,7 +27,7 @@
 
   OEC.notices["travail-non-remunere"] = {
     essentiel: [
-      "Le travail non rémunéré regroupe les tâches domestiques, les soins aux enfants et aux proches, et le bénévolat. Il produit des biens et des services utiles, mais comme il ne passe pas par un marché, le PIB ne le compte pas.",
+      "Préparer un repas ou s’occuper d’un enfant est un travail utile. Mais comme il ne passe pas par un marché, le PIB ne le compte pas.",
       "En Suisse, on y consacre davantage d’heures qu’au travail payé : 9,8 milliards d’heures en 2020, pour une valeur estimée par l’OFS à 434 milliards de francs. Les femmes en assurent la plus grande part.",
       "Mis en lumière par Marilyn Waring en 1988, ce travail est aujourd’hui mesuré par de nombreux offices statistiques. Il touche les retraites, l’égalité salariale, l’accueil des enfants et le vieillissement de la population."
     ],
@@ -138,7 +138,7 @@ ${heures}
 <h3>Pourquoi c’est important</h3>
 <p>Ce qui n’est pas compté pèse moins dans les décisions. Une économie budgétaire qui reporte du travail sur les familles peut sembler gratuite, alors que les familles en paient le prix, en temps et parfois en revenus. Les retraites des personnes qui ont réduit leur travail payé pour s’occuper des autres en dépendent aussi.</p>
 <h3>À retenir</h3>
-<p>Le travail non rémunéré est l’un des plus grands secteurs de l’économie, et l’un des moins visibles. La notice complète présente les méthodes de mesure, les débats et les politiques.</p>`,
+<p>Le travail non rémunéré est l’un des plus grands secteurs de l’économie, et l’un des moins visibles.</p>`,
       quiz: [0, 1]
     },
     resumes: {
@@ -280,7 +280,7 @@ ${formes}
 <h3>Quand les règles s’usent</h3>
 <p>À la fin des années 1960, la productivité ralentit et la concurrence internationale augmente. Le cercle se rompt, et c’est une « grande crise », qui oblige à inventer de nouvelles règles. Depuis les années 1980, la finance occupe une place centrale.</p>
 <h3>À retenir</h3>
-<p>Le capitalisme change de forme au fil de l’histoire, et chaque période a ses propres règles. La notice complète présente le raisonnement, les faits et les critiques.</p>`,
+<p>Le capitalisme change de forme au fil de l’histoire, et chaque période a ses propres règles.</p>`,
       quiz: [0, 2]
     },
     resumes: {

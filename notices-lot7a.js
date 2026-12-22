@@ -164,7 +164,7 @@ ${ciseaux}
 <h3>Quand on fixe le prix par la loi</h3>
 <p>Un prix maximum trop bas crée des pénuries et des files d’attente, comme aux stations-service américaines en 1973. Un prix minimum trop haut crée des excédents : la Suisse a longtemps accumulé du beurre et du fromage à cause de prix garantis aux producteurs de lait.</p>
 <h3>À retenir</h3>
-<p>Le modèle est simple et puissant, mais il suppose une vraie concurrence et une bonne information. La notice complète présente le raisonnement, les preuves et les limites.</p>`,
+<p>Le modèle est simple et puissant, mais il suppose une vraie concurrence et une bonne information.</p>`,
       quiz: [0, 2]
     },
     resumes: {
@@ -334,7 +334,7 @@ ${triangles}
 <h3>Ce que coûte une taxe</h3>
 <p>Une taxe rapporte des recettes à l’État, mais empêche aussi des échanges qui auraient profité à l’acheteur comme au vendeur. Cette perte, qui ne profite à personne, s’appelle la perte sèche. Elle augmente vite : une taxe deux fois plus élevée en crée environ quatre fois plus.</p>
 <h3>À retenir</h3>
-<p>Le surplus mesure le gain de l’échange. La notice complète présente le calcul, les exemples et les limites de cette mesure.</p>`,
+<p>Le surplus mesure le gain de l’échange.</p>`,
       quiz: [0, 2]
     },
     resumes: {

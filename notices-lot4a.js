@@ -48,7 +48,7 @@
 
   OEC.notices["valeur-travail"] = {
     essentiel: [
-      "La théorie de la valeur-travail affirme que la valeur d’échange d’un bien dépend de la quantité de travail nécessaire pour le produire, y compris le travail passé incorporé dans les outils et les matières.",
+      "Le travail compté n’est pas seulement celui du dernier ouvrier. Il comprend aussi le travail passé, incorporé dans les outils et les matières.",
       "Esquissée par Locke et Smith, systématisée par Ricardo, elle devient chez Marx le fondement d’une théorie de l’exploitation. Elle se heurte cependant à une difficulté majeure : les prix réels ne sont pas proportionnels aux quantités de travail quand les industries utilisent des proportions différentes de capital.",
       "La révolution marginaliste l’a remplacée dans l’économie dominante par une théorie fondée sur l’utilité et la rareté. Elle reste discutée chez les économistes marxistes et sraffaiens, et la question qu’elle posait, ce que vaut le travail, n’a pas disparu."
     ],
@@ -161,7 +161,7 @@ ${incorporé}
 <h3>De Ricardo à Marx</h3>
 <p>Karl <a href="#eco-marx">Marx</a> utilise cette théorie pour expliquer le profit : si seul le travail crée de la valeur, le profit du patron vient du travail que l’ouvrier fournit sans être payé. Mais une difficulté apparaît : les prix réels ne correspondent pas exactement aux quantités de travail, car les entreprises qui utilisent beaucoup de machines doivent aussi rémunérer leur capital.</p>
 <h3>À retenir</h3>
-<p>À partir des années 1870, la plupart des économistes abandonnent cette théorie : pour eux, la valeur dépend du désir qu’on a d’un bien et de sa rareté. Mais la question posée par la valeur-travail, ce que vaut le travail et comment on le rémunère, reste au cœur des débats. La notice complète présente le raisonnement et les controverses.</p>`,
+<p>À partir des années 1870, la plupart des économistes abandonnent cette théorie : pour eux, la valeur dépend du désir qu’on a d’un bien et de sa rareté. Mais la question posée par la valeur-travail, ce que vaut le travail et comment on le rémunère, reste au cœur des débats.</p>`,
       quiz: [0, 1]
     },
     resumes: {
@@ -310,7 +310,7 @@ ${gravitation}
 <h3>Le retour vers l’équilibre</h3>
 <p>Si un produit se vend plus cher que ce qu’il coûte, ceux qui le fabriquent gagnent beaucoup, et d’autres se lancent à leur tour ; l’offre augmente, et le prix redescend. Si le prix tombe sous le coût, des producteurs abandonnent, l’offre diminue, et le prix remonte. En 2021, le prix du transport maritime a été multiplié par cinq ou plus ; deux ans plus tard, après la construction de nouveaux navires, il était revenu presque à la normale.</p>
 <h3>À retenir</h3>
-<p>Cette « gravitation » ne fonctionne que si la concurrence joue. Un monopole, une rareté organisée ou des obstacles au commerce peuvent maintenir les prix durablement trop hauts. La notice complète présente les exemples et les limites de cette idée.</p>`,
+<p>Cette « gravitation » ne fonctionne que si la concurrence joue. Un monopole, une rareté organisée ou des obstacles au commerce peuvent maintenir les prix durablement trop hauts.</p>`,
       quiz: [0, 1]
     },
     resumes: {

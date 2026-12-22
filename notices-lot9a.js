@@ -28,7 +28,7 @@
 
   OEC.notices["encastrement"] = {
     essentiel: [
-      "L’encastrement désigne l’idée, formulée par Karl Polanyi en 1944, que l’économie est prise dans les relations sociales, politiques et culturelles, et ne fonctionne jamais comme une sphère séparée de la société.",
+      "L’idée est formulée par Karl Polanyi en 1944. Pour lui, l’économie ne peut pas être détachée de la société.",
       "Pendant la plus grande partie de l’histoire, la production et l’échange étaient réglés par la parenté, la religion ou le pouvoir. Le XIXe siècle tente l’inverse : faire du marché le régulateur de toute la société, y compris du travail, de la terre et de la monnaie.",
       "La notion est au cœur des débats sur la place du marché : jusqu’où laisser les prix décider, et que faut-il protéger ? Elle a été reprise et transformée par la sociologie économique, qui montre que même les marchés modernes reposent sur la confiance et les réseaux."
     ],
@@ -141,7 +141,7 @@ ${formes}
 <h3>Une question toujours actuelle</h3>
 <p>Faut-il payer les donneurs de sang ? Vendre l’eau comme une marchandise ? Ces débats posent la même question : qu’est-ce qui doit rester, en partie, hors du marché ?</p>
 <h3>À retenir</h3>
-<p>Le marché est une manière d’organiser l’économie parmi d’autres, et il repose toujours sur des règles sociales. La notice complète présente le raisonnement, les preuves et les critiques.</p>`,
+<p>Le marché est une manière d’organiser l’économie parmi d’autres, et il repose toujours sur des règles sociales.</p>`,
       quiz: [0, 1]
     },
     resumes: {
@@ -289,7 +289,7 @@ ${deuxVues}
 <h3>Un débat public</h3>
 <p>Ce mécanisme méconnu a nourri des débats publics. En 2015, un rapport commandé par le gouvernement islandais propose de réserver la création de monnaie à la banque centrale. En 2018, les Suisses rejettent à environ 76 % une initiative allant dans le même sens.</p>
 <h3>À retenir</h3>
-<p>La monnaie naît surtout du crédit, et disparaît quand on rembourse. La notice complète présente le raisonnement, les preuves et le débat avec les monétaristes.</p>`,
+<p>La monnaie naît surtout du crédit, et disparaît quand on rembourse.</p>`,
       quiz: [0, 4]
     },
     resumes: {

@@ -28,7 +28,7 @@
 
   OEC.notices["optimum-pareto"] = {
     essentiel: [
-      "Une situation est optimale au sens de Pareto lorsqu’il est impossible d’améliorer le sort d’une personne sans détériorer celui d’au moins une autre. Elle est inefficace s’il reste des améliorations possibles pour quelqu’un sans perte pour personne.",
+      "Tant qu’on peut encore améliorer le sort de quelqu’un sans perte pour personne, la situation est inefficace. Quand ce n’est plus possible, elle est optimale au sens de Pareto.",
       "Ce critère, proposé par Vilfredo Pareto en 1906, permet de juger l’efficacité sans comparer le bonheur de personnes différentes. Les théorèmes du bien-être montrent qu’un marché parfaitement concurrentiel atteint un tel optimum.",
       "Mais le critère est muet sur l’équité : une situation où une seule personne possède presque tout peut être optimale. Et presque toutes les politiques réelles font des gagnants et des perdants, ce qui oblige à des jugements que le critère de Pareto ne permet pas de trancher."
     ],
@@ -140,7 +140,7 @@ ${frontiere}
 <h3>Efficace ne veut pas dire juste</h3>
 <p>C’est la limite du critère : une situation où une seule personne a presque tout peut être efficace, puisqu’on ne peut rien lui prendre sans la léser. Et presque toutes les réformes réelles font des gagnants et des perdants. Les économistes utilisent alors un critère élargi : une réforme est bonne si les gagnants pourraient indemniser les perdants. Mais si l’indemnisation n’a pas lieu, les perdants restent perdants.</p>
 <h3>À retenir</h3>
-<p>Le critère de Pareto sert à repérer le gaspillage, pas à décider ce qui est juste. Les choix de répartition, comme dans une réforme des retraites, restent des choix politiques. La notice complète présente les théorèmes, les exemples et les critiques.</p>`,
+<p>Le critère de Pareto sert à repérer le gaspillage, pas à décider ce qui est juste. Les choix de répartition, comme dans une réforme des retraites, restent des choix politiques.</p>`,
       quiz: [0, 1]
     },
     resumes: {
@@ -286,7 +286,7 @@ ${chaine}
 <h3>Pourquoi le bonheur déclaré ne suffit pas</h3>
 <p>Sen remarque aussi que les personnes très démunies apprennent souvent à se contenter de peu. Leur satisfaction déclarée peut être élevée alors que leur situation est mauvaise. Il faut donc regarder leurs possibilités réelles, pas seulement ce qu’elles disent ressentir.</p>
 <h3>À retenir</h3>
-<p>Cette idée a inspiré l’Indice de développement humain des Nations unies, qui classe les pays selon la santé, l’éducation et le revenu, et dont la Suisse occupe l’une des toutes premières places. La notice complète présente le raisonnement, les exemples et les débats.</p>`,
+<p>Cette idée a inspiré l’Indice de développement humain des Nations unies, qui classe les pays selon la santé, l’éducation et le revenu, et dont la Suisse occupe l’une des toutes premières places.</p>`,
       quiz: [0, 2]
     },
     resumes: {

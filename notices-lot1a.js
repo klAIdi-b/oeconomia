@@ -157,7 +157,7 @@ ${rounds}
 <h3>Le multiplicateur</h3>
 <p>Pour sortir de ce blocage, Keynes propose que l’État dépense, par exemple en construisant des routes ou des écoles. Les 100 millions versés aux entreprises deviennent des salaires ; les salariés en dépensent une partie chez des commerçants, qui en dépensent à leur tour une partie, et ainsi de suite. Au total, la richesse créée peut dépasser la dépense de départ : c’est le <b>multiplicateur</b>.</p>
 <h3>À retenir, et à discuter</h3>
-<p>Cette idée a inspiré les politiques de plein emploi d’après-guerre, puis les plans de relance de 2008 et 2020. Elle est discutée : la dépense publique doit être financée, elle peut prendre la place de la dépense privée, et si l’économie tourne déjà à plein, elle fait surtout monter les prix, un reproche adressé au plan américain de 2021. La notice complète présente les preuves et les débats.</p>`,
+<p>Cette idée a inspiré les politiques de plein emploi d’après-guerre, puis les plans de relance de 2008 et 2020. Elle est discutée : la dépense publique doit être financée, elle peut prendre la place de la dépense privée, et si l’économie tourne déjà à plein, elle fait surtout monter les prix, un reproche adressé au plan américain de 2021.</p>`,
       quiz: [0, 2]
     },
     resumes: {
@@ -318,7 +318,7 @@ ${gains}
 <h3>Ce qui compte : le coût de renoncer</h3>
 <p>La clé est le <b>coût d’opportunité</b> : ce à quoi on renonce en choisissant une activité. Chaque pays a toujours un domaine où ce coût est relativement faible. C’est pourquoi même un pays peu productif a sa place dans le commerce mondial, et même un pays très productif gagne à acheter ailleurs.</p>
 <h3>À retenir, et à discuter</h3>
-<p>L’idée explique une grande partie des bienfaits du commerce, mais pas tout. Le gain est collectif : les ouvriers des secteurs concurrencés peuvent perdre leur emploi, comme lors de la montée des exportations chinoises après 2001. Et certains pays ont choisi de protéger temporairement des industries pour créer de nouveaux avantages. La notice complète présente les preuves et ces débats.</p>`,
+<p>L’idée explique une grande partie des bienfaits du commerce, mais pas tout. Le gain est collectif : les ouvriers des secteurs concurrencés peuvent perdre leur emploi, comme lors de la montée des exportations chinoises après 2001. Et certains pays ont choisi de protéger temporairement des industries pour créer de nouveaux avantages.</p>`,
       quiz: [0, 1]
     },
     resumes: {

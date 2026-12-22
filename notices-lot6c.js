@@ -150,7 +150,7 @@ ${cloche}
 <h3>Et l’environnement ?</h3>
 <p>On a appliqué la même idée à la pollution : les pays polluent en s’industrialisant, puis dépolluent en s’enrichissant. C’est vrai pour certaines pollutions locales, comme la fumée des usines, beaucoup moins pour le climat.</p>
 <h3>À retenir</h3>
-<p>La croissance ne réduit pas automatiquement les inégalités. La notice complète présente le raisonnement, les tests et les débats.</p>`,
+<p>La croissance ne réduit pas automatiquement les inégalités.</p>`,
       quiz: [0, 2]
     },
     resumes: {
@@ -200,7 +200,7 @@ ${cloche}
 
   OEC.notices["consommation-ostentatoire"] = {
     essentiel: [
-      "La consommation ostentatoire désigne l’achat de biens et de services destinés à montrer sa richesse et son rang social plutôt qu’à satisfaire un besoin pratique. Le terme est forgé par Thorstein Veblen en 1899 dans la Théorie de la classe de loisir.",
+      "Le terme est forgé par Thorstein Veblen en 1899 dans la Théorie de la classe de loisir. Il vise les achats qui servent à montrer sa richesse.",
       "Elle implique que la satisfaction dépend aussi de ce que consomment les autres. Certains biens, dits de Veblen, sont même plus désirés quand leur prix augmente, et les dépenses de statut peuvent tourner à la course sans fin.",
       "L’idée a été prolongée par l’hypothèse du revenu relatif, les biens positionnels et l’économie du bonheur. Elle nourrit des propositions de taxation de la consommation de luxe et la critique de la croissance fondée sur la consommation."
     ],
@@ -315,7 +315,7 @@ ${veblen}
 <h3>Une course sans fin</h3>
 <p>Si chacun veut au moins égaler ses voisins, les dépenses des uns poussent celles des autres : une étude néerlandaise montre que les voisins des gagnants à la loterie achètent plus souvent une nouvelle voiture. Tout le monde dépense davantage, sans que personne ne gagne en rang. D’où l’idée, défendue par Robert Frank, de taxer davantage les grosses dépenses.</p>
 <h3>À retenir</h3>
-<p>Notre satisfaction dépend aussi de ce que possèdent les autres. La notice complète présente les théories, les preuves et les débats.</p>`,
+<p>Notre satisfaction dépend aussi de ce que possèdent les autres.</p>`,
       quiz: [0, 1]
     },
     resumes: {

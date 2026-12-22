@@ -169,7 +169,7 @@ ${deuxCourbes}
 <h3>Pourquoi c’est utile</h3>
 <p>Si les acheteurs réagissent peu, une hausse de prix rapporte plus au vendeur. C’est pourquoi les taxes sur le tabac rapportent beaucoup aux États, de l’Europe à l’Australie. À l’inverse, quand les acheteurs réagissent beaucoup, la hausse fait fuir les clients. Netflix en a fait l’expérience en 2011, en perdant environ 800 000 abonnés en trois mois après avoir augmenté ses prix d’environ 60 % aux États-Unis.</p>
 <h3>À retenir</h3>
-<p>Une demande est élastique quand il existe des substituts, que le bien n’est pas indispensable ou qu’il pèse lourd dans le budget. La notice complète présente le calcul, l’élasticité-revenu et croisée, et le débat sur les taxes.</p>`,
+<p>Une demande est élastique quand il existe des substituts, que le bien n’est pas indispensable ou qu’il pèse lourd dans le budget.</p>`,
       quiz: [0, 1]
     },
     resumes: {

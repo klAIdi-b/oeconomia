@@ -173,7 +173,7 @@ ${epingles}
 <h3>Une limite et un prix</h3>
 <p>On ne peut se spécialiser que s’il y a assez de clients : la division du travail est limitée par la taille du marché. Elle a aussi un prix humain, que Smith lui-même a souligné : un travail répétitif toute la vie peut abrutir. D’où son plaidoyer pour l’éducation publique.</p>
 <h3>À retenir</h3>
-<p>La spécialisation est une source majeure de richesse, de l’atelier jusqu’au commerce mondial. La notice complète présente les mécanismes, l’histoire et les critiques.</p>`,
+<p>La spécialisation est une source majeure de richesse, de l’atelier jusqu’au commerce mondial.</p>`,
       quiz: [0, 2]
     },
     resumes: {
@@ -342,7 +342,7 @@ ${coop}
 <p>En 1936, <a href="#eco-keynes">Keynes</a> objecte que l’argent gagné n’est pas toujours dépensé : en période d’inquiétude, on le garde. La demande manque alors partout à la fois, comme pendant la Grande Dépression. Une petite coopérative de baby-sitting à Washington l’a vécu en miniature : chacun voulait garder ses tickets, personne ne sortait, et plus personne ne gardait d’enfants.</p>
 ${coop}
 <h3>À retenir</h3>
-<p>Aujourd’hui, on admet souvent que Say a raison à long terme et Keynes en période de crise. La notice complète présente le débat en détail.</p>`,
+<p>Aujourd’hui, on admet souvent que Say a raison à long terme et Keynes en période de crise.</p>`,
       quiz: [0, 1]
     },
     resumes: {

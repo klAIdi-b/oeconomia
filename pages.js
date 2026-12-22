@@ -472,17 +472,32 @@
     });
     if (chap.length < 3) return html;
     const out = (nodes) => nodes.map((n) => (n.nodeType === 1 ? n.outerHTML : n.nodeType === 3 ? n.textContent.replace(/&/g, "&amp;").replace(/</g, "&lt;") : "")).join("");
-    return `${out(tete)}<p class="muted" style="font-size:14px">Ouvrez les chapitres dans l’ordre que vous voulez. Chacun indique son temps de lecture.</p>
+    return `${out(tete)}${presBlocs()}
       <div class="blocs">${chap.map((c, i) => { const h = out(c.nodes); return `
         <details class="bloc" id="bloc-ch${i + 1}">
           <summary><span class="bnum">${String(i + 1).padStart(2, "0")}</span><span class="btxt"><b>${c.titre}</b><small>${minutes(words(h))} min</small></span><span class="bchev" aria-hidden="true"></span></summary>
           <div class="bbody">${h}</div>
         </details>`; }).join("")}</div>`;
   }
-  function toc(container, label) {
+  function toc(container, label, replier) {
     const hs = $$("h3", container);
     hs.forEach((h, i) => (h.id = `${label}-s${i + 1}`));
-    return hs.length > 2 ? `<div class="toc-bloc"><h4>Sommaire</h4><ol class="toc">${hs.map((h) => `<li><a href="#${location.hash.slice(1)}" data-scroll="${h.id}">${h.textContent}</a></li>`).join("")}</ol></div>` : "";
+    return hs.length > 2 ? `<div class="toc-bloc"><h4>Sommaire</h4><ol class="toc">${hs.map((h) => `<li><a href="#${location.hash.slice(1)}" data-scroll="${h.id}">${h.textContent}</a></li>`).join("")}</ol>${replier ? presBtn("blocs", "Replier les chapitres") : ""}</div>` : "";
+  }
+  /* Présentation : texte continu (par défaut) ou chapitres repliés. Le bouton est sous le sommaire, ou au-dessus des blocs. */
+  const presBtn = (val, txt) => `<button type="button" class="pres-btn" data-pres="${val}">${txt}</button>`;
+  const presBlocs = () => `<p class="pres-ligne">${presBtn("continu", "Afficher le texte en continu")}<button type="button" class="pres-btn" data-allblocs="1">Tout ouvrir</button><button type="button" class="pres-btn" data-allblocs="0">Tout fermer</button></p>`;
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-pres], [data-allblocs]"), z = b && b.closest("#qpageInner, #tpageInner, #cpageInner, #ecopageInner"); if (!z) return;
+    if (b.dataset.allblocs) { $$("details.bloc", z).forEach((d) => (d.open = b.dataset.allblocs === "1")); return; }
+    setPref("oec-blocs", b.dataset.pres); window.scrollTo(0, 0);
+    if (z._rendre) z._rendre();
+  });
+  /* En texte continu, seul le chapitre « Sources » reste replié : la liste est longue et se lit rarement d’une traite. */
+  function sourcesRepliees(html) {
+    const k = html.lastIndexOf("<h3>Sources</h3>"); if (k < 0) return html;
+    const reste = html.slice(k + 16); if (/<h3[ >]/.test(reste)) return html;
+    return `${html.slice(0, k)}<details class="sources-repli"><summary>Sources</summary>${reste}</details>`;
   }
   document.addEventListener("click", (e) => {
     const a = e.target.closest("a[data-scroll]"); if (!a) return;
@@ -513,7 +528,7 @@
   function tocMobile(inner) {
     const ol = $(".aside .toc", inner), lay = $(".article-layout", inner); if (!ol || !lay) return;
     const d = document.createElement("details"); d.className = "toc-mobile";
-    d.innerHTML = `<summary>Sommaire (${ol.children.length})</summary>`; d.appendChild(ol.cloneNode(true)); lay.before(d);
+    d.innerHTML = `<summary>Sommaire (${ol.children.length})</summary>`; d.appendChild(ol.cloneNode(true)); const pb = $(".aside .toc-bloc .pres-btn", inner); if (pb) d.appendChild(pb.cloneNode(true)); lay.before(d);
   }
   /* Sommaire : la section en cours de lecture est marquée */
   let spyRaf = 0;
@@ -596,16 +611,11 @@
           <p class="qexpl" hidden>${x.e}</p></div>`).join("")}
         <p class="qscore" hidden></p></div>
         <p class="dq-train"><a class="btn small" href="#ex-${DQ.theme}-1">S’entraîner sur ce thème →</a></p>` : "";
-    /* Chapitres en blocs repliables (présentation par défaut, comme les notices en mode Approfondir) */
-    const blocs = pref("oec-blocs", "blocs") === "blocs";
-    const corps = blocs ? dossierBlocs(q.html) : q.html;
-    const pres = `<div class="ncontrols"><div class="seg" role="group" aria-label="Présentation">
-          <span class="seg-l">Présentation</span>
-          <button class="${!blocs ? "on" : ""}" aria-pressed="${!blocs}" data-set="oec-blocs" data-val="continu">Page continue</button>
-          <button class="${blocs ? "on" : ""}" aria-pressed="${blocs}" data-set="oec-blocs" data-val="blocs">Blocs repliables</button>
-        </div>${blocs ? `<div class="seg"><button data-allblocs="1">Tout ouvrir</button><button data-allblocs="0">Tout fermer</button></div>` : ""}</div>`;
+    /* Texte continu par défaut ; « Replier les chapitres », sous le sommaire, donne la présentation en blocs */
+    const blocs = pref("oec-blocs", "continu") === "blocs";
+    const corps = blocs ? dossierBlocs(q.html) : sourcesRepliees(q.html);
     inner.innerHTML = `
-      <header class="article-head"><p class="eyebrow">Grande question · ${q.court} · ${minutes(words(q.html))} min de lecture ${readPill("q-" + id)}</p><h1>${q.titre}</h1><p class="chapo">${q.chapo}</p>${pres}</header>
+      <header class="article-head"><p class="eyebrow">Grande question · ${q.court} · ${minutes(words(q.html))} min de lecture ${readPill("q-" + id)}</p><h1>${q.titre}</h1><p class="chapo">${q.chapo}</p></header>
       <div class="article-layout">
         <article class="prose">${corps}${quizDossier}${suiteHTML(suite)}</article>
         <aside class="aside" id="qAside"></aside>
@@ -614,13 +624,13 @@
         ${prev ? `<a href="#q-${prev.id}"><small>← Question précédente</small><b>${prev.titre}</b></a>` : `<a href="#questions"><small>← Retour</small><b>Toutes les questions</b></a>`}
         ${next ? `<a href="#q-${next.id}"><small>Question suivante →</small><b>${next.titre}</b></a>` : `<a href="#concepts"><small>Et maintenant →</small><b>Explorer les concepts</b></a>`}
       </nav>`;
-    $$("[data-set]", inner).forEach((b) => b.addEventListener("click", () => { setPref(b.dataset.set, b.dataset.val); renderQuestion(id); window.scrollTo(0, 0); }));
-    $$("[data-allblocs]", inner).forEach((b) => b.addEventListener("click", () => $$("details.bloc", inner).forEach((d) => (d.open = b.dataset.allblocs === "1"))));
     more.push(carteCard("q-" + id));
-    $("#qAside").innerHTML = `${blocs ? "" : toc($(".prose", inner), "q")}
+    inner._rendre = () => renderQuestion(id);
+    $("#qAside").innerHTML = `${blocs ? "" : toc($(".prose", inner), "q", true)}
       <div><h4>Les auteurs</h4>${faceList(q.auteurs)}</div>
       ${keys.length ? `<div><h4>Concepts clés</h4>${conceptChips(keys)}</div>` : ""}
       <div><h4>Pour continuer</h4>${pileCartes(more, suite)}</div>`;
+    tocMobile(inner); spy();
     $$("dfn", inner).forEach((d) => (d.tabIndex = 0));
     if (DQ) wireQuiz(inner);
   }
@@ -667,15 +677,10 @@
           <p class="qexpl" hidden>${x.e}</p></div>`).join("")}
         <p class="qscore" hidden></p></div>
         ${Q.theme ? `<p class="dq-train"><a class="btn small" href="#ex-${Q.theme}-1">S’entraîner sur ce thème →</a></p>` : ""}` : "";
-    const blocs = pref("oec-blocs", "blocs") === "blocs";
-    const corps = blocs ? dossierBlocs(T.html) : T.html;
-    const pres = `<div class="ncontrols"><div class="seg" role="group" aria-label="Présentation">
-          <span class="seg-l">Présentation</span>
-          <button class="${!blocs ? "on" : ""}" aria-pressed="${!blocs}" data-set="oec-blocs" data-val="continu">Page continue</button>
-          <button class="${blocs ? "on" : ""}" aria-pressed="${blocs}" data-set="oec-blocs" data-val="blocs">Blocs repliables</button>
-        </div>${blocs ? `<div class="seg"><button data-allblocs="1">Tout ouvrir</button><button data-allblocs="0">Tout fermer</button></div>` : ""}</div>`;
+    const blocs = pref("oec-blocs", "continu") === "blocs";
+    const corps = blocs ? dossierBlocs(T.html) : sourcesRepliees(T.html);
     inner.innerHTML = `
-      <header class="article-head"><p class="eyebrow">${genre} · ${t.periode} · ${minutes(words(T.html.split("<h3>S’exercer")[0].replace(/<figure[\s\S]*?<\/figure>/g, "")))} min de lecture, puis ${vq || ad ? "quiz" : "exercices"} ${readPill("t-" + id)}</p><h1>${t.titre}</h1><p class="chapo">${t.chapo}</p>${ad && t.redige && Date.now() - new Date(t.redige) > 365 * 864e5 ? `<p class="ad-vieille">Cette fiche a plus d’un an. Les faits décrits ont pu évoluer depuis.</p>` : ""}${pres}</header>
+      <header class="article-head"><p class="eyebrow">${genre} · ${t.periode} · ${minutes(words(T.html.split("<h3>S’exercer")[0].replace(/<figure[\s\S]*?<\/figure>/g, "")))} min de lecture, puis ${vq || ad ? "quiz" : "exercices"} ${readPill("t-" + id)}</p><h1>${t.titre}</h1><p class="chapo">${t.chapo}</p>${ad && t.redige && Date.now() - new Date(t.redige) > 365 * 864e5 ? `<p class="ad-vieille">Cette fiche a plus d’un an. Les faits décrits ont pu évoluer depuis.</p>` : ""}</header>
       <div class="article-layout">
         <article class="prose">${corps}${quiz}${suiteHTML(suite)}</article>
         <aside class="aside" id="tAside"></aside>
@@ -684,13 +689,13 @@
         ${prev ? `<a href="${tHref(prev)}"><small>← ${dc ? "Dossier précédent" : vq ? "Situation précédente" : ad ? "Fiche précédente" : "Tournant précédent"}</small><b>${prev.titre}</b></a>` : ad ? `<a href="#actualite"><small>← Retour</small><b>Toute l’actualité décodée</b></a>` : vq ? `<a href="#quotidien"><small>← Retour</small><b>Toutes les situations</b></a>` : dc ? `<a href="#crises"><small>← Retour</small><b>Toutes les crises</b></a>` : `<a href="#tournants"><small>← Retour</small><b>Tous les grands tournants</b></a>`}
         ${next ? `<a href="${tHref(next)}"><small>${dc ? "Dossier suivant" : vq ? "Situation suivante" : ad ? "Fiche suivante" : "Tournant suivant"} →</small><b>${next.titre}</b></a>` : ad ? `<a href="#actualite"><small>Et maintenant →</small><b>Toute l’actualité décodée</b></a>` : vq ? `<a href="#quotidien"><small>Et maintenant →</small><b>Toutes les situations</b></a>` : dc ? `<a href="#crises"><small>Et maintenant →</small><b>Les crises, phase par phase</b></a>` : `<a href="#histoire"><small>Et maintenant →</small><b>La frise de l’histoire</b></a>`}
       </nav>`;
-    $$("[data-set]", inner).forEach((b) => b.addEventListener("click", () => { setPref(b.dataset.set, b.dataset.val); renderTournant(id); window.scrollTo(0, 0); }));
-    $$("[data-allblocs]", inner).forEach((b) => b.addEventListener("click", () => $$("details.bloc", inner).forEach((d) => (d.open = b.dataset.allblocs === "1"))));
     more.push(carteCard(tHref(t).slice(1)));
-    $("#tAside").innerHTML = `${blocs ? "" : toc($(".prose", inner), "t")}
+    inner._rendre = () => renderTournant(id);
+    $("#tAside").innerHTML = `${blocs ? "" : toc($(".prose", inner), "t", true)}
       ${(T.auteurs || []).length ? `<div><h4>Les économistes</h4>${faceList(T.auteurs)}</div>` : ""}
       ${keys.length ? `<div><h4>Notions clés</h4>${conceptChips(keys)}</div>` : ""}
       ${more.length ? `<div><h4>Pour continuer</h4>${pileCartes(more, suite)}</div>` : ""}`;
+    tocMobile(inner); spy();
     $$("dfn", inner).forEach((d) => (d.tabIndex = 0));
     if (Q) wireQuiz(inner);
     /* petits calculs interactifs : <div class="vq-calc" data-calc="nom"></div>, construits par OEC.calculs[nom] (fichier du sujet) */
@@ -732,7 +737,7 @@
     inner.style.setProperty("--sc", schoolVar(e));
     const P = (OEC.portraits || {})[id];
     const level = P && P.decouvrir && pref("oec-niveau", "decouvrir") === "decouvrir" ? "decouvrir" : "approfondir";
-    const blocs = P && level === "approfondir" && pref("oec-blocs", "blocs") === "blocs";
+    const blocs = P && level === "approfondir" && pref("oec-blocs", "continu") === "blocs";
     const pControls = P ? levelControls(P, level, blocs, P.decouvrir ? (P.decouvrir.duree || minutes(words(P.decouvrir.html))) : 0, minutes(words(noticeBody(e, P, "approfondir", false)))) : "";
     const body = P ? noticeBody(e, P, level, blocs) : `
       ${e.citation ? (e.type === "formule" ? `<blockquote class="quote-block">${e.citation}<cite>Formule qui résume sa pensée, d’après ${e.source}. Ce ne sont pas ses mots exacts.</cite></blockquote>` : `<blockquote class="quote-block">« ${e.citation} »<cite>${e.source}</cite></blockquote>`) : ""}
@@ -752,7 +757,7 @@
       ${themeNav(famTitre, soeurs.slice().sort((a, b) => a.vie[0] - b.vie[0]).map((x) => ["eco-" + x.id, x.nom]), "eco-" + id)}
       <header class="eco-hero">
         <img loading="lazy" src="${A.portrait(id)}" alt="" width="170" height="170">
-        <div class="article-head"><p class="eyebrow" style="color:${schoolVar(e)}">${OEC.schools[e.ecole].label} · ${P ? (level === "decouvrir" ? "lecture découverte" : "portrait complet") : minutes(words(body)) + " min de lecture"} ${readPill("eco-" + id)}</p><h1>${e.nom}</h1>
+        <div class="article-head"><p class="eyebrow" style="color:${schoolVar(e)}">${OEC.schools[e.ecole].label} ${P ? "" : "· " + minutes(words(body)) + " min de lecture"} ${readPill("eco-" + id)}</p><h1>${e.nom}</h1>
           <p class="mono muted" style="margin-top:10px; font-size:14px">${life(e)} · ${e.pays} · <i>${e.oeuvre[0]}</i> (${e.oeuvre[1]})</p><p class="chapo">${e.devise}</p></div>
       </header>
       ${pControls}
@@ -764,7 +769,8 @@
         ${prev ? `<a href="#eco-${prev.id}"><small>← Auteur précédent</small><b>${prev.nom}</b></a>` : `<span></span>`}
         ${next ? `<a href="#eco-${next.id}"><small>Auteur suivant →</small><b>${next.nom}</b></a>` : `<a href="#pantheon"><small>Retour →</small><b>Tout le panthéon</b></a>`}
       </nav>`;
-    $("#ecoAside").innerHTML = `${blocs ? "" : toc($(".prose", inner), "e")}
+    inner._rendre = () => renderEco(id);
+    $("#ecoAside").innerHTML = `${blocs ? "" : toc($(".prose", inner), "e", level === "approfondir")}
       ${concepts.length ? `<div><h4>Ses concepts</h4>${conceptChips(concepts)}</div>` : ""}
       <div><h4>Dans Œconomia</h4>${pileCartes(inSite, suite)}</div>
       <div><h4>Ses inspirations</h4>${faceList(from)}</div>
@@ -783,18 +789,11 @@
           <button class="${level === "decouvrir" ? "on" : ""}" aria-pressed="${level === "decouvrir"}" data-set="oec-niveau" data-val="decouvrir">Découvrir <small>${shortLen} min</small></button>
           <button class="${level === "approfondir" ? "on" : ""}" aria-pressed="${level === "approfondir"}" data-set="oec-niveau" data-val="approfondir">Approfondir <small>${fullLen} min</small></button>
         </div>
-        ${level === "approfondir" ? `<div class="seg" role="group" aria-label="Présentation">
-          <span class="seg-l">Présentation</span>
-          <button class="${!blocs ? "on" : ""}" aria-pressed="${!blocs}" data-set="oec-blocs" data-val="continu">Page continue</button>
-          <button class="${blocs ? "on" : ""}" aria-pressed="${blocs}" data-set="oec-blocs" data-val="blocs">Blocs repliables</button>
-        </div>` : ""}
-        ${blocs ? `<div class="seg"><button data-allblocs="1">Tout ouvrir</button><button data-allblocs="0">Tout fermer</button></div>` : ""}
       </div>`;
   }
   function wireControls(inner, rerender) {
     wireQuiz(inner);
     $$("[data-set]", inner).forEach((b) => b.addEventListener("click", () => { setPref(b.dataset.set, b.dataset.val); rerender(); window.scrollTo(0, 0); }));
-    $$("[data-allblocs]", inner).forEach((b) => b.addEventListener("click", () => $$("details.bloc", inner).forEach((d) => (d.open = b.dataset.allblocs === "1"))));
   }
 
   /* ---------- Concepts ---------- */
@@ -829,7 +828,7 @@
         .sort((a, b) => a.nom.localeCompare(b.nom, "fr"));
       if (!items.length) return "";
       return `<div class="cgroup"><h3>${OEC.conceptCats[cat]}</h3><div class="cgrid">${items.map((c) =>
-        `<a class="ccard${hasN(c.id) ? " full" : ""}" href="#c-${c.id}">${hasN(c.id) ? `<span class="fullbadge">Notice complète</span>` : ""}<b>${c.nom} ${readPill("c-" + c.id)}</b><p>${c.court}</p><span class="faces">${c.auteurs.slice(0, 4).map((id) => `<img loading="lazy" src="${A.portrait(id)}" alt="" width="22" height="22" title="${ECO[id].nom}">`).join("")}</span></a>`).join("")}</div></div>`;
+        `<a class="ccard" href="#c-${c.id}"><b>${c.nom} ${readPill("c-" + c.id)}</b><p>${c.court}</p><span class="faces">${c.auteurs.slice(0, 4).map((id) => `<img loading="lazy" src="${A.portrait(id)}" alt="" width="22" height="22" title="${ECO[id].nom}">`).join("")}</span></a>`).join("")}</div></div>`;
     }).join("") || `<p class="muted">Aucune notion ne correspond à cette recherche.</p>`;
     const prem = $(".ccard[href^='#c-']", g), ap = $("#cApercu");
     if (ap && prem && !$(`.ccard[href="#c-${ap.dataset.id}"]`, g)) apercuNotion(prem.getAttribute("href").slice(3));
@@ -849,7 +848,7 @@
     const inner = $("#cpageInner");
     const N = (OEC.notices || {})[id];
     const level = N && N.decouvrir && pref("oec-niveau", "decouvrir") === "decouvrir" ? "decouvrir" : "approfondir";
-    const blocs = N && level === "approfondir" && pref("oec-blocs", "blocs") === "blocs";
+    const blocs = N && level === "approfondir" && pref("oec-blocs", "continu") === "blocs";
     const fullLen = N ? minutes(words(noticeBody(c, N, "approfondir", false))) : 0;
     const shortLen = N && N.decouvrir ? (N.decouvrir.duree || minutes(words(N.decouvrir.html))) : 0;
     const body = N ? noticeBody(c, N, level, blocs) : `<p>${c.texte}</p>${c.exemple ? `<div class="example"><span>Exemple</span><p>${c.exemple}</p></div>` : ""}`;
@@ -861,16 +860,10 @@
           <button class="${level === "decouvrir" ? "on" : ""}" aria-pressed="${level === "decouvrir"}" data-set="oec-niveau" data-val="decouvrir">Découvrir <small>${shortLen} min</small></button>
           <button class="${level === "approfondir" ? "on" : ""}" aria-pressed="${level === "approfondir"}" data-set="oec-niveau" data-val="approfondir">Approfondir <small>${fullLen} min</small></button>
         </div>
-        ${level === "approfondir" ? `<div class="seg" role="group" aria-label="Présentation">
-          <span class="seg-l">Présentation</span>
-          <button class="${!blocs ? "on" : ""}" aria-pressed="${!blocs}" data-set="oec-blocs" data-val="continu">Page continue</button>
-          <button class="${blocs ? "on" : ""}" aria-pressed="${blocs}" data-set="oec-blocs" data-val="blocs">Blocs repliables</button>
-        </div>` : ""}
-        ${blocs ? `<div class="seg"><button data-allblocs="1">Tout ouvrir</button><button data-allblocs="0">Tout fermer</button></div>` : ""}
       </div>` : "";
     inner.innerHTML = `
       ${themeNav(OEC.conceptCats[c.cat], list.map((x) => ["c-" + x.id, x.nom]), "c-" + id)}
-      <header class="article-head"><p class="eyebrow">${OEC.conceptCats[c.cat]}${N ? ` · ${level === "decouvrir" ? "lecture découverte" : "notice complète"}` : ""} ${readPill("c-" + id)}</p><h1>${c.nom}</h1><p class="chapo">${c.court}</p></header>
+      <header class="article-head"><p class="eyebrow">${OEC.conceptCats[c.cat]} ${readPill("c-" + id)}</p><h1>${c.nom}</h1><p class="chapo">${c.court}</p></header>
       ${controls}
       <div class="article-layout">
         <article class="prose">${body}${suiteHTML(suite)}</article>
@@ -889,11 +882,11 @@
     const enc = OEC.lazy && OEC.lazy.chiffresDe(id), zone = enc && $("[data-chiffres]", inner);
     if (zone) OEC.lazy.chiffres().then(() => { if (zone.isConnected) OEC.chiffres.encart(zone, enc); }, () => { zone.innerHTML = `<p class="muted">Le graphique n’a pas pu être chargé. <a href="#chiffres">Ouvrir Les chiffres</a></p>`; });
     if (N) {
-      $("#cToc").innerHTML = blocs ? "" : toc($(".prose", inner), "c");
+      inner._rendre = () => renderConcept(id);
+      $("#cToc").innerHTML = blocs ? "" : toc($(".prose", inner), "c", level === "approfondir");
       tocMobile(inner); spy();
       wireQuiz(inner);
       $$("[data-set]", inner).forEach((b) => b.addEventListener("click", () => { setPref(b.dataset.set, b.dataset.val); renderConcept(id); window.scrollTo(0, 0); }));
-      $$("[data-allblocs]", inner).forEach((b) => b.addEventListener("click", () => $$("details.bloc", inner).forEach((d) => (d.open = b.dataset.allblocs === "1"))));
     }
     else setTimeout(() => { if (location.hash === "#c-" + id) markRead("c-" + id); }, 8000);
   }
@@ -1018,7 +1011,12 @@
     ((OEC.lazy && OEC.lazy.examens) || []).forEach((x) => x.titre && INDEX.push({ t: "Examens", label: `Épreuve ${x.num || ""} : ${x.titre}`, sub: x.themes || "Examen blanc", href: "#examens-" + x.id, txt: norm(x.titre + " " + (x.themes || "") + " examen blanc") }));
     INDEX.push({ t: "Pages", label: "Carte des idées", sub: "Toutes les pages du site, reliées entre elles", href: "#carte", txt: norm("carte des idées réseau liens graphe") });
     INDEX.push({ t: "Pages", label: "Généalogie des idées", sub: "Qui a influencé qui, d’un auteur à l’autre", href: "#genealogie", txt: norm("généalogie des idées influence carte") });
+    INDEX.forEach((it) => { it.l = plat(it.label); it.txt = plat(it.label + " " + it.txt); });
   }
+  /* Même forme pour la question et les titres : sans accents, apostrophes ni ponctuation */
+  const plat = (s) => norm(s).replace(/&nbsp;/g, " ").replace(/œ/g, "oe").replace(/[^a-z0-9$€%]+/g, " ").trim();
+  const VIDES = new Set("a au aux avec c ce ces cela comment d de des du elle en est et il ils je l la le les leur ma mes mon n ne nos notre on ou par pas plus pour pourquoi qu que quel quelle quelles quels qui quoi s sa se ses son sont sur t un une vos votre y".split(" "));
+  const SECOND = new Set(["Frise", "Époques", "Examens", "Méthode", "Familles de pensée"]);
   /* vrai si a et b diffèrent d’une lettre au plus (ajout, retrait ou remplacement) */
   function unEcart(a, b) {
     if (a === b) return true; if (Math.abs(a.length - b.length) > 1) return false;
@@ -1027,30 +1025,42 @@
     return d + (a.length - i) + (b.length - j) <= 1;
   }
   function search(q) {
-    const n = norm(q).trim();
+    const n = plat(q);
     const out = $("#searchOut");
     if (n.length < 2) { out.innerHTML = `<p class="muted" style="padding:14px 4px">Tapez au moins deux lettres : un auteur, une notion, une date, un mot.</p>`; return; }
-    const terms = n.split(/\s+/);
-    /* Ordre : titre exact, puis début de titre, puis synonyme (synonymes.js), puis texte. Une lettre d’écart est tolérée pour les mots de cinq lettres et plus. */
-    const SYN = OEC.synonymes || {}, syn = [].concat(SYN[n] || [], ...terms.map((t) => SYN[t] || [])).map(norm);
+    /* Les petits mots (« pourquoi les prix montent ») ne comptent pas, sauf s’il n’y a qu’eux. */
+    const mots = n.split(/\s+/), utiles = mots.filter((t) => t.length > 1 && !VIDES.has(t)), terms = utiles.length ? utiles : mots;
+    /* Ordre : titre exact, tous les mots dans le titre, début de titre, synonymes (synonymes.js, dans l’ordre où ils sont écrits),
+       puis le texte. Une lettre d’écart est tolérée pour les mots de cinq lettres et plus. */
+    const SYN = {}; Object.entries(OEC.synonymes || {}).forEach(([k, v]) => (SYN[plat(k)] = v.map(plat)));
+    const cle = terms.join(" "), direct = SYN[n] || SYN[cle] || [], indirect = direct.length ? [] : [...new Set(terms.flatMap((t) => SYN[t] || []))];
     const proche = (t, l) => t.length >= 5 && l.split(/[^a-z0-9]+/).some((w) => Math.abs(w.length - t.length) <= 1 && unEcart(t, w));
     const scored = INDEX.map((it) => {
-      const l = norm(it.label); let s = 0;
-      const exact = terms.every((t) => it.txt.includes(t) || l.includes(t)), parSyn = syn.length && syn.some((x) => l.includes(x)), flou = !exact && terms.every((t) => it.txt.includes(t) || l.includes(t) || proche(t, l));
-      if (!exact && !parSyn && !flou) return null;
-      if (l === n) s += 100; if (l.startsWith(n)) s += 50; if (parSyn) s += 40; if (l.includes(n)) s += 25; if (flou) s += 10;
-      terms.forEach((t) => { if (l.includes(t)) s += 8; });
+      const l = it.l; let s = 0;
+      const exact = terms.every((t) => (t.length > 3 ? it.txt.includes(t) : (" " + it.txt + " ").includes(" " + t + " "))), kd = direct.findIndex((x) => l.includes(x)), ki = indirect.findIndex((x) => l.includes(x)), flou = !exact && terms.every((t) => it.txt.includes(t) || proche(t, l));
+      if (!exact && kd < 0 && ki < 0 && !flou) return null;
+      const dans = terms.filter((t) => (" " + l).includes(" " + t)).length;
+      if (l === n || l === cle) s += 100;
+      if (dans === terms.length) s += 45; else s += 8 * dans;
+      if (l.startsWith(cle)) s += 15;
+      if (it.t === "Économistes" && l.endsWith(" " + cle)) s += 40;
+      if (kd >= 0) s += 60 - 4 * Math.min(kd, 8); else if (ki >= 0) s += exact ? 30 : 14;
+      if (flou) s += 10;
+      if (SECOND.has(it.t)) s -= 20;
       return { it, s };
     }).filter(Boolean).sort((a, b) => b.s - a.s).slice(0, 40);
     if (!scored.length) { out.innerHTML = `<p class="muted" style="padding:14px 4px">Aucun résultat pour « ${q.replace(/[<>&]/g, "")} ».</p>`; return; }
+    const lien = (it) => `<a class="sres" href="${it.href}" ${it.attr || ""}>${it.img ? `<img loading="lazy" src="${A.portrait(it.img)}" alt="" width="30" height="30">` : ""}<span><b>${it.label}</b><small>${it.sub.replace(/<[^>]+>/g, "").slice(0, 110)}${it.sub.length > 110 ? "…" : ""}</small></span></a>`;
+    /* Les quatre réponses les plus proches d’abord, toutes rubriques confondues */
+    const tete = scored.length > 2 ? scored.filter((x) => x.s >= 35).slice(0, 4) : [];
     const groups = {}, meilleur = {};
-    scored.forEach(({ it, s }) => { (groups[it.t] = groups[it.t] || []).push(it); meilleur[it.t] = Math.max(meilleur[it.t] || 0, s); });
+    scored.filter((x) => !tete.includes(x)).forEach(({ it, s }) => { (groups[it.t] = groups[it.t] || []).push(it); meilleur[it.t] = Math.max(meilleur[it.t] || 0, s); });
     /* Ordre des groupes : d’abord ceux dont un titre contient le mot cherché, puis les autres ; dans chaque cas,
        notions, économistes, dossiers et parcours avant les controverses, la frise et le reste */
     const RANG = ["Pages", "Notions", "Économie du quotidien", "Actualité décodée", "Économistes", "Grandes questions", "Grands tournants", "Parcours guidés", "Controverses", "Crises", "Simulateurs", "Méthode", "Examens", "Familles de pensée"];
     const rang = (t) => (meilleur[t] >= 25 ? 0 : 1) * 100 + (RANG.includes(t) ? RANG.indexOf(t) : RANG.length);
-    out.innerHTML = Object.entries(groups).sort((a, b) => rang(a[0]) - rang(b[0])).map(([t, items]) => `<div class="sgroup"><h4>${t}</h4>${items.slice(0, 6).map((it) =>
-      `<a class="sres" href="${it.href}" ${it.attr || ""}>${it.img ? `<img loading="lazy" src="${A.portrait(it.img)}" alt="" width="30" height="30">` : ""}<span><b>${it.label}</b><small>${it.sub.replace(/<[^>]+>/g, "").slice(0, 110)}${it.sub.length > 110 ? "…" : ""}</small></span></a>`).join("")}</div>`).join("");
+    out.innerHTML = (tete.length ? `<div class="sgroup"><h4>Le plus proche</h4>${tete.map(({ it }) => lien(Object.assign({}, it, { sub: it.t + (it.sub ? " · " + it.sub : "") }))).join("")}</div>` : "")
+      + Object.entries(groups).sort((a, b) => rang(a[0]) - rang(b[0])).map(([t, items]) => `<div class="sgroup"><h4>${t}</h4>${items.slice(0, 6).map(lien).join("")}</div>`).join("");
   }
   function searchUI() {
     const dlg = $("#searchDlg"), input = $("#searchInput");

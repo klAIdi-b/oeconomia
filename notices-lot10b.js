@@ -46,7 +46,7 @@
 
   OEC.notices["modele-solow"] = {
     essentiel: [
-      "Le modèle de Solow (1956) explique la croissance de long terme par trois éléments : l’accumulation du capital, la croissance de la population et le progrès technique. C’est le modèle de référence de la théorie de la croissance.",
+      "Présenté par Robert Solow en 1956, ce modèle reste la référence de la théorie de la croissance.",
       "Le capital a des rendements décroissants : chaque machine de plus rapporte un peu moins que la précédente. Un pays qui ne fait qu’accumuler finit par atteindre un état stationnaire où le revenu par habitant cesse de croître. À long terme, seul le progrès technique permet une croissance durable.",
       "Le modèle prédit que les pays pauvres, qui ont peu de capital, devraient croître plus vite et rattraper les pays riches. Ce rattrapage s’observe surtout entre pays aux conditions comparables, ce qui a conduit les économistes vers les théories de la croissance endogène et le rôle des institutions."
     ],
@@ -161,7 +161,7 @@ ${residu}
 <p>À force d’accumuler, un pays atteint un plafond où la croissance du revenu par habitant s’arrête. Pour aller plus loin, il faut produire mieux avec les mêmes moyens : de nouvelles techniques, une meilleure organisation, des travailleurs mieux formés. Solow calcule qu’aux États-Unis, de 1909 à 1949, sept huitièmes de la hausse de la production par heure viennent de ce progrès.</p>
 ${residu}
 <h3>À retenir</h3>
-<p>Épargner et investir rend un pays plus riche, mais seul le progrès technique permet une croissance durable. La notice complète présente le raisonnement, la question du rattrapage des pays pauvres et les théories qui ont suivi.</p>`,
+<p>Épargner et investir rend un pays plus riche, mais seul le progrès technique permet une croissance durable.</p>`,
       quiz: [0, 2]
     },
     resumes: {

@@ -42,7 +42,7 @@
 
   OEC.notices["equilibre-nash"] = {
     essentiel: [
-      "Un équilibre de Nash est une situation où aucun des acteurs ne peut améliorer son sort en changeant seul de stratégie, compte tenu de ce que font les autres. Chacun joue la meilleure réponse aux choix des autres.",
+      "Dans un équilibre de Nash, chacun joue la meilleure réponse aux choix des autres. Personne n’a donc de raison de changer seul de stratégie.",
       "Cet équilibre n’est pas forcément le meilleur pour tous. Dans le dilemme du prisonnier, chacun a intérêt à trahir, et tous finissent moins bien lotis que s’ils avaient coopéré. Cette tension entre intérêt individuel et intérêt collectif éclaire les cartels, la course aux armements ou la lutte contre le changement climatique.",
       "John Nash démontre en 1950 qu’un tel équilibre existe dans tous les jeux comportant un nombre fini de joueurs et de stratégies, pourvu que chacun puisse choisir au hasard entre ses stratégies. La théorie des jeux est devenue un outil central de l’économie, de la science politique et de la biologie."
     ],
@@ -157,7 +157,7 @@ ${dilemme}
 <h3>L’équilibre de Nash</h3>
 <p>En 1950, le mathématicien John Nash définit une situation stable : chacun fait de son mieux compte tenu de ce que font les autres, et personne n’a intérêt à changer seul. Cet équilibre n’est pas toujours le meilleur pour tous, ce qui aide à comprendre pourquoi il est si difficile de coopérer pour le climat ou de faire tenir un cartel.</p>
 <h3>À retenir</h3>
-<p>Quand le résultat dépend des choix de chacun, l’intérêt individuel peut conduire à une issue mauvaise pour tous. La répétition, la confiance et les règles permettent parfois d’en sortir. La notice complète présente le raisonnement, les expériences et les débats.</p>`,
+<p>Quand le résultat dépend des choix de chacun, l’intérêt individuel peut conduire à une issue mauvaise pour tous. La répétition, la confiance et les règles permettent parfois d’en sortir.</p>`,
       quiz: [0, 1]
     },
     resumes: {

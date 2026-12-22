@@ -159,7 +159,7 @@ ${trajets}
 <h3>Agir vite</h3>
 <p>Si les crises laissent des cicatrices, il faut les combattre vite. C’est l’idée du chômage partiel, utilisé massivement en 2020 en Allemagne, en France, en Suisse et dans de nombreux autres pays : garder les salariés dans leur entreprise plutôt que de les licencier.</p>
 <h3>À retenir</h3>
-<p>Une récession peut coûter bien plus que ses quelques mois de baisse. La notice complète présente les mécanismes, les preuves et les débats.</p>`,
+<p>Une récession peut coûter bien plus que ses quelques mois de baisse.</p>`,
       quiz: [0, 4]
     },
     resumes: {
@@ -320,7 +320,7 @@ ${fonctions}
 <h3>Qui crée la monnaie ?</h3>
 <p>Aujourd’hui, l’essentiel de la monnaie n’est pas fait de billets, mais d’inscriptions sur des comptes bancaires, créées par les banques quand elles prêtent. À côté des monnaies officielles circulent aussi des monnaies complémentaires, comme le WIR, utilisé entre PME suisses depuis 1934, ou de nombreuses monnaies locales en Europe.</p>
 <h3>À retenir</h3>
-<p>La monnaie repose sur la confiance. La notice complète présente ses fonctions, son histoire et les débats actuels.</p>`,
+<p>La monnaie repose sur la confiance.</p>`,
       quiz: [0, 3]
     },
     resumes: {

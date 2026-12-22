@@ -173,7 +173,7 @@ ${entree}
 <h3>Les menaces qui ne valent rien</h3>
 <p>Une menace n’impressionne que si son auteur aura intérêt à l’exécuter. Sinon, l’autre peut tranquillement l’ignorer. Pour être cru, il faut parfois se lier les mains, comme Ulysse attaché au mât de son navire pour résister au chant des sirènes.</p>
 <h3>À retenir</h3>
-<p>Ce qui compte n’est pas ce qu’on annonce, mais ce qu’on aura intérêt à faire le moment venu. L’idée éclaire la concurrence, la négociation, la dissuasion et la politique monétaire. La notice complète présente le raisonnement, les faits et les débats.</p>`,
+<p>Ce qui compte n’est pas ce qu’on annonce, mais ce qu’on aura intérêt à faire le moment venu. L’idée éclaire la concurrence, la négociation, la dissuasion et la politique monétaire.</p>`,
       quiz: [0, 1]
     },
     resumes: {
@@ -320,7 +320,7 @@ ${formats}
 <h3>Deux idées clés</h3>
 <p>William Vickrey montre en 1961 que si le gagnant paie la deuxième offre, chacun a intérêt à offrir sa vraie valeur. Et quand personne ne connaît bien la valeur du bien, le gagnant est souvent celui qui l’a le plus surestimée. C’est la malédiction du vainqueur.</p>
 <h3>À retenir</h3>
-<p>Des fleurs aux fréquences de téléphonie mobile, les enchères sont partout, et leurs règles sont conçues par des spécialistes de la théorie des jeux. La notice complète présente le raisonnement, les faits et les débats.</p>`,
+<p>Des fleurs aux fréquences de téléphonie mobile, les enchères sont partout, et leurs règles sont conçues par des spécialistes de la théorie des jeux.</p>`,
       quiz: [0, 1]
     },
     resumes: {
@@ -468,7 +468,7 @@ ${ultimatumArbre}
 <h3>L’équité compte</h3>
 <p>Dans le jeu du dictateur, où l’autre ne peut rien refuser, beaucoup de gens donnent quand même une part. Et les comportements varient d’une société à l’autre, selon ses normes de partage.</p>
 <h3>À retenir</h3>
-<p>Les décisions économiques ne dépendent pas seulement du gain personnel. L’équité, la réciprocité et le regard des autres comptent aussi. La notice complète présente le raisonnement, les expériences et les débats.</p>`,
+<p>Les décisions économiques ne dépendent pas seulement du gain personnel. L’équité, la réciprocité et le regard des autres comptent aussi.</p>`,
       quiz: [0, 1]
     },
     resumes: {

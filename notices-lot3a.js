@@ -148,7 +148,7 @@ ${motifs}
 <h3>Le Japon, puis le monde</h3>
 <p>Le Japon a connu cette situation dès la fin des années 1990, puis les États-Unis, l’Europe et la Suisse après 2008. Les banques centrales ont dû inventer d’autres méthodes : acheter massivement des obligations, promettre de garder les taux bas longtemps, et même appliquer des taux négatifs. La Banque nationale suisse a maintenu un taux de −0,75 % de 2015 à 2022.</p>
 <h3>À retenir</h3>
-<p>Quand la confiance disparaît, la monnaie ne circule plus, et la banque centrale seule ne suffit pas toujours à relancer l’économie. La notice complète présente les expériences et les débats.</p>`,
+<p>Quand la confiance disparaît, la monnaie ne circule plus, et la banque centrale seule ne suffit pas toujours à relancer l’économie.</p>`,
       quiz: [0, 2]
     },
     resumes: {
@@ -298,7 +298,7 @@ ${valeur}
 <h3>Dans la vie de tous les jours</h3>
 <p>On demande plus cher pour revendre un objet qu’on ne l’aurait payé. On garde trop longtemps une action qui a perdu de la valeur pour ne pas « réaliser » la perte. On épargne plus facilement si l’épargne est prélevée sur une augmentation future plutôt que sur le salaire actuel. L’aversion aux pertes offre une explication commune à ces observations, même si d’autres causes, comme l’inertie, y contribuent sans doute.</p>
 <h3>À retenir</h3>
-<p>Nous ne sommes pas les calculateurs parfaitement rationnels des modèles économiques classiques. Cette découverte a valu le Nobel 2002 à Kahneman et a fondé l’économie comportementale. La notice complète présente les expériences et les débats sur l’ampleur de cet effet.</p>`,
+<p>Nous ne sommes pas les calculateurs parfaitement rationnels des modèles économiques classiques. Cette découverte a valu le Nobel 2002 à Kahneman et a fondé l’économie comportementale.</p>`,
       quiz: [0, 1]
     },
     resumes: {

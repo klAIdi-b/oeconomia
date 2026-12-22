@@ -180,7 +180,7 @@ ${torbel}
 <h3>Les conditions du succès</h3>
 <p>Ces communautés réussissent quand les droits de chacun sont clairs, quand les usagers fixent eux-mêmes les règles, se surveillent et sanctionnent progressivement les tricheurs, et quand les autorités reconnaissent leurs droits. Le village valaisan de Törbel en est un exemple célèbre.</p>
 <h3>À retenir</h3>
-<p>Entre l’État et le marché, il existe une troisième voie, l’organisation des usagers. Le portrait complet présente la vie d’Ostrom, ses découvertes et leurs limites.</p>`,
+<p>Entre l’État et le marché, il existe une troisième voie, l’organisation des usagers.</p>`,
       quiz: [0, 1]
     },
     resumes: {
@@ -366,7 +366,7 @@ ${famine}
 <h3>Le développement comme liberté</h3>
 <p>Pour Sen, le développement ne se mesure pas seulement au revenu, mais à ce que les gens peuvent réellement être et faire, comme être en bonne santé, instruits, libres de participer à la vie sociale. Cette idée a inspiré l’indice de développement humain des Nations unies, où la Suisse figure parmi les tout premiers pays.</p>
 <h3>À retenir</h3>
-<p>Sen a remis l’éthique et la pauvreté au centre de l’économie. Le portrait complet présente sa vie, ses idées et les débats qu’elles suscitent.</p>`,
+<p>Sen a remis l’éthique et la pauvreté au centre de l’économie.</p>`,
       quiz: [0, 2]
     },
     resumes: {

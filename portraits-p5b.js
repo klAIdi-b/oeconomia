@@ -185,7 +185,7 @@ ${monopsone}
 <h3>Une critique infatigable</h3>
 <p>Elle mène une longue bataille contre les économistes américains du MIT sur la mesure du capital, qu’ils finissent par reconnaître perdue en théorie. Mais ses jugements politiques, favorables à la Chine de Mao, lui sont reprochés, et elle n’a jamais reçu le prix Nobel.</p>
 <h3>À retenir</h3>
-<p>« Le but de l’étude de l’économie n’est pas d’acquérir un ensemble de réponses toutes faites aux questions économiques, mais d’apprendre à ne pas se laisser tromper par les économistes. » Le portrait complet présente sa vie, ses idées et ses controverses.</p>`,
+<p>« Le but de l’étude de l’économie n’est pas d’acquérir un ensemble de réponses toutes faites aux questions économiques, mais d’apprendre à ne pas se laisser tromper par les économistes. »</p>`,
       quiz: [0, 1]
     },
     resumes: {
@@ -367,7 +367,7 @@ ${vieGalbraith}
 <p>Pour Galbraith, l’économie moderne est dominée par de grandes entreprises dirigées par des équipes de spécialistes, la « technostructure ». Elles ne se contentent pas de répondre aux désirs des consommateurs, elles les façonnent par la publicité. L’État doit donc équilibrer leur pouvoir.</p>
 ${sequence}
 <h3>À retenir</h3>
-<p>Galbraith a mis le pouvoir et les priorités de la société au centre de l’économie. Le portrait complet présente sa vie, ses livres et ses critiques.</p>`,
+<p>Galbraith a mis le pouvoir et les priorités de la société au centre de l’économie.</p>`,
       quiz: [1, 3]
     },
     resumes: {

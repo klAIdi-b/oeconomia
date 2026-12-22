@@ -52,7 +52,7 @@
 
   OEC.notices["dilemme-prisonnier"] = {
     essentiel: [
-      "Le dilemme du prisonnier décrit une situation où chacun a intérêt à ne pas coopérer, quoi que fassent les autres, alors que tous seraient mieux lotis s’ils coopéraient. L’intérêt de chacun conduit à un résultat mauvais pour tous.",
+      "L’intérêt de chacun conduit ici à un résultat mauvais pour tous.",
       "Le jeu a été imaginé en 1950 par deux chercheurs de la RAND Corporation, Merrill Flood et Melvin Dresher. Le mathématicien Albert Tucker lui donne la même année l’histoire des deux prisonniers qui lui vaut son nom.",
       "On le retrouve dans les guerres de prix, la course aux armements, le dopage, la surpêche ou le climat. Il explique pourquoi la coopération ne va pas de soi, et pourquoi la confiance, la répétition, les contrats ou les règles comptent tant."
     ],
@@ -164,7 +164,7 @@ ${prisonniers}
 <h3>Partout autour de nous</h3>
 <p>On retrouve la même logique dans les guerres de prix, la course aux armements, le dopage ou la surpêche. Chaque fois, chacun a intérêt à ne pas coopérer, et tous finissent par y perdre.</p>
 <h3>À retenir</h3>
-<p>Quand chacun gagne à tricher quoi que fassent les autres, la coopération ne va pas de soi. Contrats, sanctions, répétition du jeu et confiance permettent d’en sortir. La notice complète présente le raisonnement, les expériences et les débats.</p>`,
+<p>Quand chacun gagne à tricher quoi que fassent les autres, la coopération ne va pas de soi. Contrats, sanctions, répétition du jeu et confiance permettent d’en sortir.</p>`,
       quiz: [0, 1]
     },
     resumes: {
@@ -321,7 +321,7 @@ ${partie}
 <h3>Les tournois d’Axelrod</h3>
 <p>En 1979 et 1980, le politologue Robert Axelrod fait s’affronter des programmes informatiques au dilemme du prisonnier répété. La victoire revient à la stratégie la plus simple, donnant-donnant. Elle coopère d’abord, rend chaque trahison et pardonne dès que l’autre revient à la coopération.</p>
 <h3>À retenir</h3>
-<p>L’avenir discipline le présent. La coopération tient quand on se reverra et que la fin n’est pas connue. Elle est fragile quand les joueurs sont nombreux, anonymes ou proches de la fin du jeu. La notice complète présente le raisonnement, les faits et les débats.</p>`,
+<p>L’avenir discipline le présent. La coopération tient quand on se reverra et que la fin n’est pas connue. Elle est fragile quand les joueurs sont nombreux, anonymes ou proches de la fin du jeu.</p>`,
       quiz: [0, 1]
     },
     resumes: {
@@ -468,7 +468,7 @@ ${rendezvous}
 <h3>Le point focal</h3>
 <p>Thomas Schelling observe que les gens s’accordent souvent sans se parler, sur une solution qui paraît évidente à tous. Les conventions, les lois et les normes techniques jouent ce rôle dans la vie courante. Mais la peur que les autres ne suivent pas peut aussi tirer tout le monde vers une mauvaise issue, comme lors d’une panique bancaire.</p>
 <h3>À retenir</h3>
-<p>Quand chacun veut faire comme les autres, la confiance et les conventions décident du résultat. La notice complète présente le raisonnement, les expériences et les débats.</p>`,
+<p>Quand chacun veut faire comme les autres, la confiance et les conventions décident du résultat.</p>`,
       quiz: [0, 1]
     },
     resumes: {

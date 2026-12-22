@@ -152,7 +152,7 @@ ${terres}
 <h3>Aujourd’hui : le logement</h3>
 <p>Depuis 1950, la forte hausse des prix des logements dans les pays riches vient surtout de la hausse du prix des terrains. C’est la rente de Ricardo, transposée aux villes. D’où l’idée, défendue par Henry George dès 1879, de taxer la valeur du sol, puisqu’elle ne récompense aucun effort. La Suisse prélève depuis 2014 au moins 20 % de la plus-value d’un terrain qui devient constructible.</p>
 <h3>À retenir</h3>
-<p>Une partie des revenus de la propriété ne rémunère aucun travail ni aucun investissement, mais la rareté et l’emplacement. La notice complète présente le raisonnement, les exemples et les débats.</p>`,
+<p>Une partie des revenus de la propriété ne rémunère aucun travail ni aucun investissement, mais la rareté et l’emplacement.</p>`,
       quiz: [0, 2]
     },
     resumes: {
@@ -301,7 +301,7 @@ ${paradoxe}
 <h3>Quand cela arrive-t-il ?</h3>
 <p>Le paradoxe joue surtout en période de crise, quand les entreprises n’osent pas investir l’épargne disponible. Le Japon des années 1990, où les entreprises remboursaient leurs dettes au lieu d’investir, et l’Europe des années 2010, où ménages, entreprises et États ont cherché à se désendetter en même temps, en sont des exemples. En temps normal, l’épargne est prêtée à ceux qui investissent, et elle enrichit la société à long terme.</p>
 <h3>À retenir</h3>
-<p>La dépense des uns est le revenu des autres. C’est pourquoi, en crise, l’État peut avoir intérêt à dépenser quand tout le monde économise. La notice complète présente le mécanisme, les exemples et les débats.</p>`,
+<p>La dépense des uns est le revenu des autres. C’est pourquoi, en crise, l’État peut avoir intérêt à dépenser quand tout le monde économise.</p>`,
       quiz: [0, 2]
     },
     resumes: {

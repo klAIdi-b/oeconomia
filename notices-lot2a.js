@@ -146,7 +146,7 @@ ${regimes}
 <h3>Pourquoi la confiance devient dangereuse</h3>
 <p>Après une crise, tout le monde est prudent. Puis les années passent, les prix montent, les défauts de paiement sont rares. Les banques prêtent plus facilement, les emprunteurs s’endettent davantage. Petit à petit, la part des emprunteurs fragiles augmente. Il suffit alors d’une hausse des taux ou d’une baisse des prix de l’immobilier pour que tout bascule : ceux qui ne peuvent plus payer vendent, les prix chutent, et la panique se propage.</p>
 <h3>À retenir</h3>
-<p>« La stabilité est déstabilisante. » Cette idée a été redécouverte après la crise de 2008 et inspire aujourd’hui les règles qui obligent les banques à mettre de l’argent de côté quand le crédit s’emballe. La notice complète présente les preuves historiques et les débats.</p>`,
+<p>« La stabilité est déstabilisante. » Cette idée a été redécouverte après la crise de 2008 et inspire aujourd’hui les règles qui obligent les banques à mettre de l’argent de côté quand le crédit s’emballe.</p>`,
       quiz: [0, 1]
     },
     resumes: {
@@ -310,7 +310,7 @@ ${journee}
 <h3>Deux façons de l’augmenter</h3>
 <p>Le patron peut allonger la journée de travail, ce qui a provoqué au XIXe siècle de longues luttes pour la limiter à dix, puis huit heures. Il peut aussi, grâce aux machines, rendre moins chers les produits que consomme l’ouvrier : son salaire couvre alors ses besoins en moins d’heures, et le reste de la journée produit davantage de plus-value.</p>
 <h3>À retenir, et à discuter</h3>
-<p>Cette théorie repose sur une idée que la plupart des économistes ont abandonnée, celle que seul le travail crée de la valeur. Mais la question qu’elle pose reste centrale : comment se partage la richesse produite entre les salaires et les profits ? Depuis les années 1980, la part des salaires a baissé dans de nombreux pays. La notice complète présente le raisonnement et les débats.</p>`,
+<p>Cette théorie repose sur une idée que la plupart des économistes ont abandonnée, celle que seul le travail crée de la valeur. Mais la question qu’elle pose reste centrale : comment se partage la richesse produite entre les salaires et les profits ? Depuis les années 1980, la part des salaires a baissé dans de nombreux pays.</p>`,
       quiz: [0, 1]
     },
     resumes: {

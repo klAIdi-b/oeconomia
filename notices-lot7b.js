@@ -47,7 +47,7 @@
 
   OEC.notices["cout-opportunite"] = {
     essentiel: [
-      "Le coût d’opportunité d’un choix est la valeur de la meilleure option à laquelle on renonce en le faisant. Une heure passée à étudier coûte l’heure de travail ou de loisir qu’on aurait pu avoir ; un franc dépensé ici ne peut plus l’être ailleurs.",
+      "Une heure passée à étudier coûte l’heure de travail ou de loisir qu’on aurait pu avoir ; un franc dépensé ici ne peut plus l’être ailleurs.",
       "C’est peut-être la notion la plus fondamentale du raisonnement économique : elle oblige à considérer ce qu’on ne voit pas, selon la formule de Frédéric Bastiat. Elle explique l’avantage comparatif, la différence entre bénéfice comptable et bénéfice économique, et l’erreur des coûts irrécupérables.",
       "Les études de comportement montrent que nous négligeons souvent les coûts d’opportunité, surtout quand ils ne prennent pas la forme d’une dépense visible."
     ],
@@ -162,7 +162,7 @@ ${fpp}
 <h3>Oublier le passé</h3>
 <p>À l’inverse, l’argent déjà dépensé et perdu ne doit pas influencer une décision. Continuer un projet raté parce qu’on y a beaucoup investi est une erreur classique, dite « erreur du Concorde ».</p>
 <h3>À retenir</h3>
-<p>Choisir, c’est renoncer. La notice complète présente le raisonnement, les erreurs fréquentes et les débats.</p>`,
+<p>Choisir, c’est renoncer.</p>`,
       quiz: [0, 1]
     },
     resumes: {
@@ -333,7 +333,7 @@ ${structures}
 <h3>Protéger la concurrence</h3>
 <p>Les autorités de la concurrence surveillent les ententes et les abus de position dominante. En Suisse, la COMCO a par exemple condamné BMW à 156 millions de francs d’amende en 2012 pour avoir empêché l’importation de voitures moins chères. Mais les profits récompensent aussi l’innovation, ce qui rend l’équilibre délicat.</p>
 <h3>À retenir</h3>
-<p>Le pouvoir de marché fait monter les prix et réduit les quantités. La notice complète présente les modèles, les preuves et les débats.</p>`,
+<p>Le pouvoir de marché fait monter les prix et réduit les quantités.</p>`,
       quiz: [0, 2]
     },
     resumes: {

@@ -180,7 +180,7 @@ ${courbeU}
 <h3>r > g</h3>
 <p>Dans Le Capital au XXIe siècle (2013), Piketty explique que le capital rapporte souvent plus que la croissance de l’économie. Les grandes fortunes, souvent héritées, augmentent alors plus vite que les salaires. Il propose un impôt progressif sur le patrimoine, à l’échelle internationale.</p>
 <h3>À retenir</h3>
-<p>Piketty a remis la question des inégalités au centre de l’économie. Le portrait complet présente sa méthode, ses idées et les nombreuses critiques qu’elles ont suscitées.</p>`,
+<p>Piketty a remis la question des inégalités au centre de l’économie.</p>`,
       quiz: [1, 2]
     },
     resumes: {
@@ -371,7 +371,7 @@ ${essai}
 <h3>De petits détails, de grands effets</h3>
 <p>Ses expériences montrent que de petites choses comptent beaucoup. En Inde, offrir un sac de lentilles aux familles qui font vacciner leurs enfants double le taux de vaccination complète. Au Kenya, les moustiquaires gratuites touchent bien plus de familles que les moustiquaires vendues, même à bas prix, et elles sont tout autant utilisées.</p>
 <h3>À retenir</h3>
-<p>Duflo a fait de la lutte contre la pauvreté une science expérimentale. Le portrait complet présente sa vie, ses résultats et les critiques de sa méthode.</p>`,
+<p>Duflo a fait de la lutte contre la pauvreté une science expérimentale.</p>`,
       quiz: [0, 1]
     },
     resumes: {

@@ -173,7 +173,7 @@ ${vieMill}
 <p>Dans De la liberté (1859), il pose un principe simple. On ne peut contraindre quelqu’un que pour l’empêcher de nuire aux autres, jamais « pour son propre bien ». Député, il propose en 1867 le droit de vote des femmes au Parlement britannique, une première.</p>
 ${harm}
 <h3>À retenir</h3>
-<p>Mill a uni économie, morale et défense des libertés. Le portrait complet présente sa vie, ses livres et ses contradictions.</p>`,
+<p>Mill a uni économie, morale et défense des libertés.</p>`,
       quiz: [1, 3]
     },
     resumes: {
@@ -366,7 +366,7 @@ ${optimum}
 <h3>Les inégalités et les élites</h3>
 <p>En étudiant les impôts de nombreux pays, Pareto découvre que les hauts revenus se répartissent selon une loi mathématique régulière. Déçu par la politique, il devient sociologue et décrit des élites qui se succèdent sans cesse. « L’histoire est un cimetière d’aristocraties », écrit-il.</p>
 <h3>À retenir</h3>
-<p>Pareto a fondé la microéconomie moderne et posé des questions durables sur les inégalités et le pouvoir. Le portrait complet présente sa vie, ses idées et leurs controverses.</p>`,
+<p>Pareto a fondé la microéconomie moderne et posé des questions durables sur les inégalités et le pouvoir.</p>`,
       quiz: [1, 4]
     },
     resumes: {

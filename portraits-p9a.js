@@ -181,7 +181,7 @@ ${asym}
 <h3>L’exemple du crédit</h3>
 <p>Une banque pourrait prêter à tout le monde en demandant un taux élevé. Elle ne le fait pas, car un taux élevé ferait fuir les emprunteurs sérieux et n’attirerait que les plus risqués. Elle préfère refuser des prêts. Des personnes solvables restent donc sans crédit.</p>
 <h3>À retenir</h3>
-<p>Pour Stiglitz, la « main invisible » d’Adam Smith suppose une information parfaite, qui n’existe pas, et les marchés ont donc besoin de règles. Le portrait complet présente ses travaux, sa querelle avec le FMI et les critiques qu’on lui adresse.</p>`,
+<p>Pour Stiglitz, la « main invisible » d’Adam Smith suppose une information parfaite, qui n’existe pas, et les marchés ont donc besoin de règles.</p>`,
       quiz: [0, 1]
     },
     resumes: {
@@ -371,7 +371,7 @@ ${iphone}
 <h3>Partager aussi les gains</h3>
 <p>Elle en tire deux idées. D’abord, l’État ne fait pas que réparer les marchés, il en crée de nouveaux, en investissant là où le privé n’ose pas. Ensuite, puisque le public prend les risques, il devrait recevoir une part des succès. Elle propose de fixer à l’action publique de grandes « missions », comme autrefois celle d’aller sur la Lune.</p>
 <h3>À retenir</h3>
-<p>Pour Mazzucato, l’innovation est une œuvre collective, dont l’État est souvent le premier investisseur. Le portrait complet présente ses arguments et les critiques sérieuses qu’ils suscitent.</p>`,
+<p>Pour Mazzucato, l’innovation est une œuvre collective, dont l’État est souvent le premier investisseur.</p>`,
       quiz: [0, 2]
     },
     resumes: {

@@ -152,7 +152,7 @@ ${hysterese}` },
 <p>Ce niveau n’est pas fixé une fois pour toutes. Après une longue crise, les chômeurs de longue durée perdent leurs compétences et leurs contacts, et les employeurs hésitent à les embaucher. Le chômage reste alors élevé même quand la croissance revient. C’est ce qu’on appelle l’<b>hystérèse</b>, observée en Europe dans les années 1980.</p>
 ${hysterese}
 <h3>À retenir</h3>
-<p>La Suisse, avec son système d’apprentissage, ou le Danemark, avec sa « flexicurité », ont un chômage durablement bas. Mais leurs recettes reposent sur des ensembles d’institutions difficiles à copier. La notice complète présente les théories et les débats.</p>`,
+<p>La Suisse, avec son système d’apprentissage, ou le Danemark, avec sa « flexicurité », ont un chômage durablement bas. Mais leurs recettes reposent sur des ensembles d’institutions difficiles à copier.</p>`,
       quiz: [0, 3]
     },
     resumes: {
@@ -188,7 +188,7 @@ ${hysterese}
 
   OEC.notices["utilite-marginale"] = {
     essentiel: [
-      "L’utilité marginale est la satisfaction supplémentaire apportée par la dernière unité consommée d’un bien. Elle diminue généralement à mesure que l’on en consomme davantage : le premier verre d’eau vaut beaucoup plus que le dixième.",
+      "Quand on a soif, le premier verre d’eau vaut beaucoup plus que le dixième. C’est cette satisfaction supplémentaire, de plus en plus faible, que mesure l’utilité marginale.",
       "Ce principe, découvert simultanément par Jevons, Menger et Walras au début des années 1870, résout le paradoxe de l’eau et du diamant et fonde la valeur sur l’utilité et la rareté plutôt que sur le travail. C’est la « révolution marginaliste ».",
       "Le raisonnement « à la marge » s’est étendu à toute l’économie (coût marginal, productivité marginale), mais il suscite des débats sur la mesure du bien-être, la comparaison entre personnes et la rationalité des choix."
     ],
@@ -302,7 +302,7 @@ ${verres}
 <h3>Une révolution</h3>
 <p>Trois économistes, Jevons en Angleterre, Menger en Autriche et <a href="#eco-walras">Walras</a> en Suisse, découvrent cette idée en même temps, vers 1871-1874. Elle bouleverse l’économie. La valeur d’un bien ne dépend plus du travail qu’il a coûté, mais du désir qu’on en a et de sa rareté. Et l’on prend l’habitude de raisonner « à la marge » : faut-il produire une unité de plus, embaucher une personne de plus, réviser une heure de plus ?</p>
 <h3>À retenir</h3>
-<p>Ce sont les comparaisons à la marge, et non les moyennes, qui guident les bonnes décisions. La notice complète présente l’histoire de cette idée, ses applications et ses critiques.</p>`,
+<p>Ce sont les comparaisons à la marge, et non les moyennes, qui guident les bonnes décisions.</p>`,
       quiz: [0, 1]
     },
     resumes: {

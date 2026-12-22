@@ -158,7 +158,7 @@ ${bagehot}
 <h3>Un dilemme</h3>
 <p>Sans ce pompier, les paniques peuvent ruiner l’économie, comme aux États-Unis dans les années 1930. Mais s’il intervient toujours, les banques risquent de devenir imprudentes. Pour beaucoup d’économistes, la crise de 2008 l’a montré à grande échelle, des États-Unis au Royaume-Uni et à la Suisse, et le dilemme est revenu en 2023 avec la faillite de la Silicon Valley Bank et la reprise forcée de Credit Suisse par UBS.</p>
 <h3>À retenir</h3>
-<p>Le prêteur en dernier ressort évite les catastrophes, mais doit être accompagné de règles strictes pour les banques. La notice complète présente l’histoire, les mécanismes et les débats.</p>`,
+<p>Le prêteur en dernier ressort évite les catastrophes, mais doit être accompagné de règles strictes pour les banques.</p>`,
       quiz: [0, 1]
     },
     resumes: {
@@ -330,7 +330,7 @@ ${olson}
 <h3>Des règles plutôt que des sauveurs</h3>
 <p>Plutôt que d’espérer des dirigeants vertueux, Buchanan propose des règles qui limitent les abus : équilibre budgétaire, référendums, décentralisation. La Suisse en offre des exemples, avec le frein à l’endettement accepté par 85 % des votants en 2001 et les référendums financiers des cantons.</p>
 <h3>À retenir</h3>
-<p>L’État aussi a ses défaillances, qu’il faut comparer à celles du marché. La notice complète présente les paradoxes du vote, les preuves et les critiques.</p>`,
+<p>L’État aussi a ses défaillances, qu’il faut comparer à celles du marché.</p>`,
       quiz: [0, 2]
     },
     resumes: {

@@ -30,7 +30,7 @@
 
   OEC.notices["pib"] = {
     essentiel: [
-      "Le produit intérieur brut mesure la valeur de tous les biens et services finaux produits sur le territoire d’un pays pendant une période. On peut le calculer par la production, en additionnant les valeurs ajoutées, par la dépense, ou par les revenus distribués.",
+      "On peut calculer le PIB de trois façons : par la production, en additionnant les valeurs ajoutées, par la dépense en biens et services finaux, ou par les revenus distribués.",
       "Inventé dans les années 1930 et 1940 pour comprendre la Grande Dépression et financer la guerre, il est devenu l’indicateur central de la politique économique. Sa croissance, corrigée de l’inflation, définit la croissance économique.",
       "Ses limites sont connues depuis l’origine : il ignore le travail domestique, l’environnement, les inégalités, le bien-être. Il peut aussi être faussé par les comptes des multinationales. D’où la recherche d’indicateurs complémentaires."
     ],
@@ -145,7 +145,7 @@ ${trois}
 <h3>Ce qu’il ne dit pas</h3>
 <p>Le PIB ne compte pas le repas cuisiné à la maison, le bénévolat ou la pollution. Un accident de voiture le fait même augmenter, par les réparations. Kuznets lui-même avertissait qu’il ne mesure pas le bien-être d’une nation. En Suisse, on en publie même une version corrigée des recettes des fédérations sportives, comme la FIFA, qui le font varier artificiellement.</p>
 <h3>À retenir</h3>
-<p>Le PIB mesure la production, pas le bonheur. La notice complète présente le calcul, son histoire et ses limites.</p>`,
+<p>Le PIB mesure la production, pas le bonheur.</p>`,
       quiz: [0, 2]
     },
     resumes: {
@@ -313,7 +313,7 @@ ${phases}
 <h3>Des récessions plus courtes</h3>
 <p>Depuis la guerre, les expansions durent en moyenne plusieurs années et les récessions moins d’un an. Des instituts publient chaque mois des indicateurs pour anticiper les retournements, comme les enquêtes auprès des directeurs d’achat aux États-Unis et en Europe, ou le baromètre conjoncturel du KOF en Suisse.</p>
 <h3>À retenir</h3>
-<p>Les cycles sont récurrents mais irréguliers, et difficiles à prévoir. La notice complète présente les théories, les faits et les débats.</p>`,
+<p>Les cycles sont récurrents mais irréguliers, et difficiles à prévoir.</p>`,
       quiz: [0, 1]
     },
     resumes: {

@@ -185,7 +185,7 @@ ${stagnation}
 <h3>Les cicatrices des crises</h3>
 <p>Avec Olivier Blanchard, Summers montre aussi qu’une récession peut laisser des traces durables. Les chômeurs de longue durée perdent leurs compétences, et l’économie produit moins même après la reprise. D’où son plaidoyer pour des relances rapides.</p>
 <h3>À retenir</h3>
-<p>Summers a renouvelé le débat sur la croissance lente et les taux bas. Le portrait complet présente sa carrière, ses idées et les critiques qu’il a suscitées.</p>`,
+<p>Summers a renouvelé le débat sur la croissance lente et les taux bas.</p>`,
       quiz: [2, 1]
     },
     resumes: {
@@ -368,7 +368,7 @@ ${nogales}
 <h3>Inclusives ou extractives</h3>
 <p>Les institutions « inclusives » donnent à chacun la possibilité d’entreprendre et de profiter de ses efforts. Les institutions « extractives » permettent à une petite élite de s’enrichir aux dépens des autres, et cette élite bloque les changements qui la menaceraient. C’est pourquoi la pauvreté peut durer des siècles.</p>
 <h3>À retenir</h3>
-<p>Pour Acemoglu, la prospérité dépend avant tout des règles politiques et économiques. Le portrait complet présente ses preuves historiques, ses travaux sur la technologie et les critiques qu’on lui adresse.</p>`,
+<p>Pour Acemoglu, la prospérité dépend avant tout des règles politiques et économiques.</p>`,
       quiz: [0, 1]
     },
     resumes: {

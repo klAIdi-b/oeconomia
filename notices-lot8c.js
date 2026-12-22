@@ -41,7 +41,7 @@
 
   OEC.notices["equivalence-ricardienne"] = {
     essentiel: [
-      "L’équivalence ricardienne est l’hypothèse selon laquelle financer les dépenses publiques par l’emprunt ou par l’impôt a les mêmes effets sur l’économie : les ménages, sachant que la dette d’aujourd’hui sera remboursée par des impôts demain, épargnent en conséquence.",
+      "Selon cette hypothèse, les ménages savent que la dette d’aujourd’hui sera remboursée par des impôts demain, et ils épargnent en conséquence.",
       "Formulée et aussitôt mise en doute par David Ricardo en 1820, elle est relancée en 1974 par Robert Barro. Si elle était vraie, une baisse d’impôt financée par la dette ne relancerait pas la consommation, et le déficit public ne réduirait pas l’épargne nationale.",
       "Elle repose sur des hypothèses fortes : ménages prévoyants, liés à leurs descendants, sans contraintes d’emprunt. Les études trouvent qu’elle ne tient qu’en partie, mais elle rappelle que les anticipations comptent pour l’efficacité de la politique budgétaire."
     ],
@@ -156,7 +156,7 @@ ${calendrier}
 <h3>Ce que montrent les faits</h3>
 <p>Quand les États-Unis ont envoyé des chèques d’impôts aux ménages en 2001 et 2008, ceux-ci en ont dépensé une grande partie en quelques mois. Beaucoup de ménages n’ont pas d’épargne et dépensent tout revenu supplémentaire. L’équivalence ne tient donc qu’en partie.</p>
 <h3>À retenir</h3>
-<p>Ce que les gens anticipent pour l’avenir influence l’effet des impôts et de la dette. La notice complète présente le raisonnement, ses hypothèses et les preuves.</p>`,
+<p>Ce que les gens anticipent pour l’avenir influence l’effet des impôts et de la dette.</p>`,
       quiz: [0, 4]
     },
     resumes: {
@@ -324,7 +324,7 @@ ${courbe}
 <h3>Le hasard et l’histoire</h3>
 <p>Avec les rendements croissants, une petite avance due au hasard peut devenir décisive : une technologie l’emporte parce qu’elle a été adoptée un peu plus tôt, pas forcément parce qu’elle est la meilleure. Le clavier QWERTY en serait un exemple, même si c’est discuté.</p>
 <h3>À retenir</h3>
-<p>Les rendements croissants expliquent la concentration des activités et des richesses. La notice complète présente les mécanismes, les preuves et les débats.</p>`,
+<p>Les rendements croissants expliquent la concentration des activités et des richesses.</p>`,
       quiz: [0, 2]
     },
     resumes: {

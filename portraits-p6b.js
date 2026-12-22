@@ -187,7 +187,7 @@ ${iles}
 <h3>La critique et la croissance</h3>
 <p>Lucas montre aussi que les modèles fondés sur le passé ne peuvent pas prévoir l’effet de politiques nouvelles, car les gens changent de comportement. Plus tard, il s’intéresse à la croissance et à l’éducation, qu’il juge bien plus importantes pour le bien-être que les cycles.</p>
 <h3>À retenir</h3>
-<p>Lucas a refondé la macroéconomie sur les anticipations et les choix individuels. Le portrait complet présente sa vie, ses idées et leurs critiques, notamment après 2008.</p>`,
+<p>Lucas a refondé la macroéconomie sur les anticipations et les choix individuels.</p>`,
       quiz: [0, 2]
     },
     resumes: {
@@ -374,7 +374,7 @@ ${cadrage}
 <h3>Perdre fait plus mal que gagner</h3>
 <p>Kahneman et Tversky montrent aussi que perdre 100 francs nous affecte plus que gagner 100 francs ne nous réjouit. Ces découvertes ont contribué à fonder l’économie comportementale et inspiré les « nudges », des petites incitations utilisées par les gouvernements, comme les options par défaut.</p>
 <h3>À retenir</h3>
-<p>Nous ne sommes pas les calculateurs parfaits des manuels d’économie. Le portrait complet présente la vie de Kahneman, ses découvertes et leurs limites.</p>`,
+<p>Nous ne sommes pas les calculateurs parfaits des manuels d’économie.</p>`,
       quiz: [0, 3]
     },
     resumes: {

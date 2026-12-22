@@ -69,7 +69,7 @@
 `;
   const style = document.createElement("style");
   style.textContent = `#printArea{display:none}
-.pr-btn, .pr-partage{margin-left:8px}
+.fin-actions{display:flex; flex-wrap:wrap; gap:8px; margin:28px 0 0}
 .pr-panel{position:fixed; left:50%; bottom:18px; transform:translateX(-50%); z-index:70; display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; max-width:calc(100% - 32px); padding:10px 14px; border-radius:var(--r); background:var(--card); border:1px solid var(--gold); box-shadow:0 8px 24px rgba(0,0,0,.18); font-size:14px}
 .pr-panel button{font:inherit}
 .pr-panel .pr-x{border:0; background:transparent; cursor:pointer; font-size:18px; color:var(--ink-soft)}
@@ -137,12 +137,12 @@ ${DOC_CSS.replace(/\.pr-/g, "#printArea .pr-").replace(/#printArea \.pr-doc \.pr
     const c = node.cloneNode(true);
     c.querySelectorAll("details").forEach((d) => d.setAttribute("open", ""));
     c.querySelectorAll(".qopts").forEach((q) => { const ol = document.createElement("ol"); ol.type = "A"; ol.className = "pr-qopts"; q.querySelectorAll("button").forEach((b) => { const li = document.createElement("li"); li.textContent = b.textContent; ol.appendChild(li); }); q.replaceWith(ol); });
-    c.querySelectorAll("aside, .aside, nav, button, input, textarea, select, script, .suite, .ncontrols, .readpill, .lien-manuel, .ex-wait").forEach((e) => e.remove());
+    c.querySelectorAll("aside, .aside, nav, button, input, textarea, select, script, .suite, .fin-actions, .pres-ligne, .toc-mobile, .ncontrols, .readpill, .lien-manuel, .ex-wait").forEach((e) => e.remove());
     c.querySelectorAll("[contenteditable]").forEach((e) => e.removeAttribute("contenteditable"));
     c.querySelectorAll(".oec-editable, .oec-modifie").forEach((e) => e.classList.remove("oec-editable", "oec-modifie"));
     return c.innerHTML;
   }
-  const PAGES = { concept: "#cpageInner", question: "#qpageInner", eco: "#ecopageInner" };
+  const PAGES = { concept: "#cpageInner", question: "#qpageInner", eco: "#ecopageInner", tournant: "#tpageInner" };
   function printPage() {
     const v = document.body.dataset.view, sel = PAGES[v], node = sel && document.querySelector(sel);
     if (!node) return;
@@ -156,11 +156,13 @@ ${DOC_CSS.replace(/\.pr-/g, "#printArea .pr-").replace(/#printArea \.pr-doc \.pr
   /* ----- Boutons ----- */
   function decorate() {
     Object.values(PAGES).forEach((sel) => {
-      const head = document.querySelector(sel + " .article-head");
-      if (head && !head.querySelector(".pr-btn")) {
+      /* À la fin du texte, juste avant « À lire ensuite » : en haut, ces boutons passaient avant la première phrase */
+      const prose = document.querySelector(sel + " .article-layout .prose");
+      if (prose && !prose.querySelector(".fin-actions")) {
         const b = document.createElement("button"); b.type = "button"; b.className = "btn small ghost pr-btn pr-page"; b.textContent = "Imprimer";
         b.title = "Imprimer cette page, ou l’enregistrer en PDF";
-        const t = head.querySelector("h1, h2"); (t || head).insertAdjacentElement(t ? "afterend" : "beforeend", b);
+        const z = document.createElement("div"); z.className = "fin-actions"; z.append(b);
+        const suite = prose.querySelector(":scope > .suite"); if (suite) suite.before(z); else prose.append(z);
         /* « Partager » : le menu de partage du téléphone, sinon le lien copié */
         const s = document.createElement("button"); s.type = "button"; s.className = "btn small ghost pr-partage"; s.textContent = "Partager";
         s.title = "Partager le lien de cette page";
@@ -168,7 +170,7 @@ ${DOC_CSS.replace(/\.pr-/g, "#printArea .pr-").replace(/#printArea \.pr-doc \.pr
       }
     });
   }
-  ["#cpageInner", "#qpageInner", "#ecopageInner"].forEach((sel) => { const n = document.querySelector(sel); if (n) new MutationObserver(decorate).observe(n, { childList: true }); });
+  Object.values(PAGES).forEach((sel) => { const n = document.querySelector(sel); if (n) new MutationObserver(decorate).observe(n, { childList: true }); });
   document.addEventListener("click", (e) => {
     if (e.target.closest(".pr-page")) { printPage(); return; }
     const sh = e.target.closest(".pr-partage");

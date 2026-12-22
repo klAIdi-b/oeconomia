@@ -216,7 +216,7 @@ ${vieKeynes}
 <h3>Son idée centrale</h3>
 <p>Dans sa Théorie générale (1936), il explique que les entreprises produisent ce qu’elles pensent pouvoir vendre. Si les ménages et les entreprises, inquiets, dépensent moins, la production baisse, et le chômage peut durer. Baisser les salaires ne suffit pas, car cela réduit aussi les achats. L’État doit alors soutenir la demande, par des taux d’intérêt bas et des dépenses publiques.</p>
 <h3>Son héritage</h3>
-<p>Ses idées ont inspiré les politiques de l’après-guerre, ont été très critiquées dans les années 1970 par Friedman et Lucas, puis sont revenues avec la crise de 2008. Le portrait complet raconte sa vie, détaille sa pensée et présente ses adversaires et ses héritiers.</p>`,
+<p>Ses idées ont inspiré les politiques de l’après-guerre, ont été très critiquées dans les années 1970 par Friedman et Lucas, puis sont revenues avec la crise de 2008.</p>`,
       quiz: [0, 1]
     },
     resumes: {

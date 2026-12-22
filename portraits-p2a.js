@@ -189,7 +189,7 @@ ${vieFriedman}
 <h3>Un libéral engagé</h3>
 <p>Friedman défend le libre marché, les changes flexibles, la fin du service militaire obligatoire aux États-Unis et des chèques pour choisir son école. Ses idées inspirent Reagan et Thatcher, mais ses liens avec le Chili de Pinochet lui sont vivement reprochés. En Suisse, la BNS adopte dès 1975 une politique monétaire dans son esprit.</p>
 <h3>À retenir</h3>
-<p>Friedman a remis la monnaie et la lutte contre l’inflation au centre de la politique économique. Le portrait complet présente sa vie, ses idées, ses combats et ses critiques.</p>`,
+<p>Friedman a remis la monnaie et la lutte contre l’inflation au centre de la politique économique.</p>`,
       quiz: [1, 2]
     },
     resumes: {
@@ -374,7 +374,7 @@ ${montres}
 <h3>Un exemple suisse</h3>
 <p>Dans les années 1970, la montre à quartz fait disparaître les deux tiers des emplois de l’horlogerie suisse. L’industrie renaît grâce à de nouvelles combinaisons, la Swatch puis le luxe. On y voit souvent une illustration de sa théorie.</p>
 <h3>À retenir</h3>
-<p>Schumpeter est le penseur de l’innovation et du changement. Le portrait complet présente sa vie, ses livres, ses prédictions et ses héritiers.</p>`,
+<p>Schumpeter est le penseur de l’innovation et du changement.</p>`,
       quiz: [0, 4]
     },
     resumes: {

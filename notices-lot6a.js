@@ -159,7 +159,7 @@ ${vagues}
 <h3>Un débat sans fin</h3>
 <p>Combien vaut vraiment le multiplicateur ? La plupart des estimations le situent un peu en dessous de 1 en temps normal. Il est plus fort en période de crise, quand beaucoup de gens et de machines sont inoccupés. En 2012 et 2013, le FMI a reconnu l’avoir sous-estimé pendant l’austérité européenne.</p>
 <h3>À retenir</h3>
-<p>La dépense de l’un est le revenu de l’autre. La notice complète présente le calcul, les limites et les preuves.</p>`,
+<p>La dépense de l’un est le revenu de l’autre.</p>`,
       quiz: [0, 2]
     },
     resumes: {
@@ -218,7 +218,7 @@ ${vagues}
 
   OEC.notices["stagflation"] = {
     essentiel: [
-      "La stagflation est la combinaison d’une croissance faible ou négative, d’un chômage élevé et d’une forte inflation. Le mot, formé de « stagnation » et d’« inflation », apparaît au milieu des années 1960 au Royaume-Uni.",
+      "Le mot, formé de « stagnation » et d’« inflation », apparaît au milieu des années 1960 au Royaume-Uni. La croissance y est faible, ou même négative.",
       "Elle s’explique surtout par des chocs d’offre, comme les chocs pétroliers de 1973 et 1979, qui renchérissent la production, et par des anticipations d’inflation devenues autonomes, qui entretiennent une spirale des prix et des salaires.",
       "Elle a ébranlé le consensus keynésien d’après-guerre, fondé sur la courbe de Phillips, et ouvert la voie au monétarisme et à l’indépendance des banques centrales. Elle met les politiques face à un dilemme : relancer aggrave l’inflation, freiner aggrave le chômage."
     ],
@@ -332,7 +332,7 @@ ${offre}
 <h3>Comment en sortir ?</h3>
 <p>Relancer l’économie aggrave l’inflation ; la freiner aggrave le chômage. Les États-Unis choisissent à partir de 1979 une politique très dure, avec des taux d’intérêt proches de 20 % : l’inflation tombe, mais au prix d’un chômage supérieur à 10 %. La Suisse et l’Allemagne, qui avaient agi plus tôt, s’en sortent plus vite.</p>
 <h3>À retenir</h3>
-<p>La stagflation a changé la politique économique. Elle a conduit, surtout dans les années 1990, à rendre la plupart des banques centrales indépendantes et à les charger de garder l’inflation basse. La notice complète présente le mécanisme, l’histoire et les débats.</p>`,
+<p>La stagflation a changé la politique économique. Elle a conduit, surtout dans les années 1990, à rendre la plupart des banques centrales indépendantes et à les charger de garder l’inflation basse.</p>`,
       quiz: [0, 1]
     },
     resumes: {

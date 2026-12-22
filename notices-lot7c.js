@@ -156,7 +156,7 @@ ${reseau}
 <h3>Une belle construction, discutée</h3>
 <p>Cette théorie suppose des conditions très idéales, et rien ne garantit que l’économie atteigne vraiment l’équilibre. Ses versions chiffrées servent pourtant à évaluer les accords commerciaux, de l’accord nord-américain de 1994 aux études commandées par la Confédération sur les accords bilatéraux avec l’Union européenne.</p>
 <h3>À retenir</h3>
-<p>L’équilibre général est le cadre le plus ambitieux de la théorie économique. La notice complète présente la construction, les débats et les usages.</p>`,
+<p>L’équilibre général est le cadre le plus ambitieux de la théorie économique.</p>`,
       quiz: [0, 1]
     },
     resumes: {
@@ -327,7 +327,7 @@ ${paradoxe}
 <h3>Ce que les prix ne disent pas</h3>
 <p>Beaucoup de choses très utiles n’ont pas de prix : le travail domestique, les services gratuits sur internet, l’air pur, la pollinisation par les abeilles. Le PIB, qui additionne les prix, les ignore. C’est pourquoi on cherche aujourd’hui d’autres mesures du bien-être.</p>
 <h3>À retenir</h3>
-<p>L’utilité et le prix ne se confondent pas. La notice complète présente l’histoire du paradoxe, sa solution et ses prolongements actuels.</p>`,
+<p>L’utilité et le prix ne se confondent pas.</p>`,
       quiz: [0, 1]
     },
     resumes: {

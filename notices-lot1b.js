@@ -36,7 +36,7 @@
 
   OEC.notices["theorie-quantitative"] = {
     essentiel: [
-      "La théorie quantitative affirme qu’à long terme, le niveau général des prix évolue en proportion de la quantité de monnaie en circulation : si l’on crée de la monnaie plus vite que l’économie ne produit de biens, les prix montent.",
+      "Si l’on crée de la monnaie plus vite que l’économie ne produit de biens, les prix montent. La théorie quantitative l’affirme pour le long terme.",
       "Elle s’écrit M × V = P × Q. C’est d’abord une identité comptable ; elle devient une théorie si l’on suppose que la vitesse de circulation et la production réelle ne dépendent pas de la monnaie.",
       "Elle explique très bien les hyperinflations et les tendances de long terme. Elle fonctionne mal à court terme et dans les crises, quand la monnaie est thésaurisée : après 2008, une création monétaire massive n’a pas provoqué d’inflation pendant plus d’une décennie."
     ],
@@ -152,7 +152,7 @@ ${weimar}
 <h3>Vrai à long terme, discuté à court terme</h3>
 <p>Sur des décennies, la relation est très solide. Les pays qui créent beaucoup de monnaie ont beaucoup d’inflation. Mais à court terme, les choses se compliquent. Après la crise de 2008, les banques centrales ont créé énormément de monnaie sans provoquer d’inflation, parce que cet argent est resté dans les banques au lieu d’être dépensé. En 2021-2022, au contraire, l’inflation est revenue, en partie à cause de la monnaie, en partie à cause des pénuries et de l’énergie.</p>
 <h3>À retenir</h3>
-<p>La monnaie ne crée pas de richesse par elle-même. À long terme, en imprimer trop fait monter les prix. Mais la vitesse à laquelle elle circule change avec la confiance, ce qui rend son effet difficile à prévoir. La notice complète présente les preuves et les débats.</p>`,
+<p>La monnaie ne crée pas de richesse par elle-même. À long terme, en imprimer trop fait monter les prix. Mais la vitesse à laquelle elle circule change avec la confiance, ce qui rend son effet difficile à prévoir.</p>`,
       quiz: [0, 2]
     },
     resumes: {
@@ -316,7 +316,7 @@ ${cycle}
 <h3>Un progrès qui fait des perdants</h3>
 <p>Ce processus explique une grande partie de la hausse de notre niveau de vie, de l’électricité à l’automobile et à l’ordinateur. Mais il fait aussi des victimes. Dans les années 1970, l’arrivée des montres à quartz a détruit une grande partie des emplois de l’horlogerie suisse, avant que la Swatch ne relance l’industrie en 1983. Ceux qui perdent leur emploi ne sont pas ceux qui profitent de l’innovation.</p>
 <h3>À retenir, et à discuter</h3>
-<p>La destruction créatrice est au cœur des débats actuels. Les géants du numérique la freinent-ils en rachetant leurs jeunes concurrents ? L’intelligence artificielle va-t-elle créer plus d’emplois qu’elle n’en détruit ? La notice complète présente les preuves et ces débats.</p>`,
+<p>La destruction créatrice est au cœur des débats actuels. Les géants du numérique la freinent-ils en rachetant leurs jeunes concurrents ? L’intelligence artificielle va-t-elle créer plus d’emplois qu’elle n’en détruit ?</p>`,
       quiz: [0, 4]
     },
     resumes: {

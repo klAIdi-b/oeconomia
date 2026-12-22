@@ -176,7 +176,7 @@ ${apports}
 <h3>Le manuel du monde entier</h3>
 <p>Son manuel, L’Économique (1948), a été lu par des millions d’étudiants. Il y combine les idées de Keynes, pour lutter contre le chômage, et celles des classiques, pour le fonctionnement des marchés. Pendant quinze ans, il débat avec Milton Friedman dans un grand magazine américain.</p>
 <h3>À retenir</h3>
-<p>Samuelson a façonné la manière dont on enseigne et pratique l’économie. Le portrait complet présente sa vie, ses idées et leurs critiques.</p>`,
+<p>Samuelson a façonné la manière dont on enseigne et pratique l’économie.</p>`,
       quiz: [0, 1]
     },
     resumes: {
@@ -363,7 +363,7 @@ ${cycleMinsky}
 <h3>Sauver sans encourager</h3>
 <p>Les banques centrales et les États évitent que les crises deviennent des catastrophes, mais en sauvant le système, ils encouragent de nouveaux excès. D’où l’idée, reprise après 2008, de freiner l’endettement pendant les périodes calmes, comme le font de nombreux pays avec le « volant anticyclique » de fonds propres imposé aux banques.</p>
 <h3>À retenir</h3>
-<p>« La stabilité est déstabilisante. » Le portrait complet présente la vie de Minsky, sa pensée et sa redécouverte.</p>`,
+<p>« La stabilité est déstabilisante. »</p>`,
       quiz: [0, 1]
     },
     resumes: {

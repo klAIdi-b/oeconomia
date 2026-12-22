@@ -151,7 +151,7 @@ ${viePolanyi}
 <p>Livrer le travail, la terre et la monnaie au marché menace la société. Elle se protège alors par des lois sociales, des syndicats, des tarifs. Quand cette protection devient impossible, comme dans les années 1930, l’ordre libéral s’effondre.</p>
 ${double}
 <h3>À retenir</h3>
-<p>Pour Polanyi, le marché est un outil précieux, mais il doit rester sous le contrôle de la société. Le portrait complet présente sa pensée, son face-à-face avec Hayek et les critiques qu’on lui adresse.</p>`,
+<p>Pour Polanyi, le marché est un outil précieux, mais il doit rester sous le contrôle de la société.</p>`,
       quiz: [0, 2]
     },
     resumes: {
@@ -311,7 +311,7 @@ ${vieKalecki}
 <p>En 1943, il prévient que l’État sait créer le plein emploi, mais que les chefs d’entreprise s’y opposeront, notamment parce qu’il donne du pouvoir aux salariés. La politique économique suivra un cycle, avec une relance quand le chômage monte et l’austérité quand il disparaît.</p>
 ${cycle}
 <h3>À retenir</h3>
-<p>Kalecki relie l’économie et les rapports de force. Le portrait complet présente sa vie, ses idées et les critiques qu’elles suscitent.</p>`,
+<p>Kalecki relie l’économie et les rapports de force.</p>`,
       quiz: [0, 2]
     },
     resumes: {
@@ -476,7 +476,7 @@ ${vieAglietta}
 <p>Après 1945, les ouvriers gagnent davantage à mesure qu’ils produisent plus, et achètent ce qu’ils fabriquent, des voitures, des réfrigérateurs, des télévisions. Ce cercle vertueux s’arrête au début des années 1970.</p>
 ${fordisme}
 <h3>À retenir</h3>
-<p>Aglietta invite à regarder le capitalisme comme une histoire de périodes, chacune avec ses règles. Le portrait complet présente aussi ses travaux sur la monnaie et les critiques qu’on lui adresse.</p>`,
+<p>Aglietta invite à regarder le capitalisme comme une histoire de périodes, chacune avec ses règles.</p>`,
       quiz: [0, 1]
     },
     resumes: {

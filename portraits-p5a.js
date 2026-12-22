@@ -182,7 +182,7 @@ ${calcul}
 <h3>Le crédit et les crises</h3>
 <p>Pour Mises, les crises viennent du crédit trop facile. Les banques prêtent trop, les entreprises investissent dans des projets que l’épargne ne permet pas de terminer, et la crise finit par corriger ces erreurs. Partisan de l’étalon-or, il se méfie des banques centrales.</p>
 <h3>À retenir</h3>
-<p>Mises a posé une question décisive sur le rôle des prix. Le portrait complet présente sa vie, sa pensée et ses critiques.</p>`,
+<p>Mises a posé une question décisive sur le rôle des prix.</p>`,
       quiz: [0, 3]
     },
     resumes: {
@@ -354,7 +354,7 @@ ${vieVeblen}
 <p>Dans La Théorie de l’entreprise (1904), Veblen oppose l’industrie et les affaires. D’un côté, les ingénieurs et les ouvriers cherchent à bien produire. De l’autre, les financiers cherchent le profit, quitte à freiner la production. Il critique aussi l’économie de son temps, qui fait de l’homme un simple calculateur de plaisirs, et veut une économie qui étudie l’évolution des habitudes et des institutions.</p>
 ${industrie}
 <h3>À retenir</h3>
-<p>Veblen est considéré comme le père de l’institutionnalisme et un grand critique de la société de consommation. Le portrait complet présente sa vie, ses idées et ses héritiers.</p>`,
+<p>Veblen est considéré comme le père de l’institutionnalisme et un grand critique de la société de consommation.</p>`,
       quiz: [0, 2]
     },
     resumes: {

@@ -179,7 +179,7 @@ ${intra}
 <h3>Pourquoi l’industrie se concentre</h3>
 <p>Le même raisonnement explique pourquoi les entreprises se regroupent dans certaines régions. Elles y trouvent des travailleurs et des clients, ce qui attire encore d’autres entreprises. Le cinéma à Hollywood, l’informatique dans la Silicon Valley ou la pharmacie à Bâle en sont des exemples.</p>
 <h3>À retenir</h3>
-<p>Krugman a renouvelé la théorie du commerce et de la géographie, puis défendu les idées keynésiennes après 2008. Le portrait complet présente sa vie, ses idées, ses erreurs reconnues et ses critiques.</p>`,
+<p>Krugman a renouvelé la théorie du commerce et de la géographie, puis défendu les idées keynésiennes après 2008.</p>`,
       quiz: [0, 1]
     },
     resumes: {

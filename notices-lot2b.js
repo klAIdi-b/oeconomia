@@ -140,7 +140,7 @@ ${pigou}
 <h3>Trois solutions</h3>
 <p>L’économiste Arthur Pigou propose en 1920 de faire payer au pollueur le dommage qu’il cause, par une taxe. <a href="#eco-coase">Ronald Coase</a> répond en 1960 que, si les personnes concernées peuvent négocier, elles trouveront parfois seules une solution. Enfin, l’État peut fixer un plafond de pollution et vendre des permis que les entreprises s’échangent. La Suisse applique notamment une taxe sur le CO₂ des combustibles, dont la plus grande partie est rendue à la population.</p>
 <h3>À retenir</h3>
-<p>Les externalités expliquent pourquoi le marché seul ne protège pas l’environnement, et le changement climatique en est l’exemple le plus grave. La notice complète présente les expériences réelles et leurs limites.</p>`,
+<p>Les externalités expliquent pourquoi le marché seul ne protège pas l’environnement, et le changement climatique en est l’exemple le plus grave.</p>`,
       quiz: [0, 1]
     },
     resumes: {
@@ -294,7 +294,7 @@ ${phillips}
 <h3>Une relation qui change</h3>
 <p>Dans les années 2010, le chômage baisse beaucoup sans faire monter les prix, et l’on se demande si la courbe existe encore. Puis, en 2021-2022, avec un marché du travail très tendu, l’inflation repart brusquement. Beaucoup d’économistes pensent aujourd’hui que la relation est bien plus forte quand l’économie est très tendue, et que la confiance dans la banque centrale compte beaucoup.</p>
 <h3>À retenir</h3>
-<p>On ne peut pas acheter durablement moins de chômage avec plus d’inflation, mais réduire l’inflation peut coûter des emplois pendant un temps. La notice complète présente les données et les débats.</p>`,
+<p>On ne peut pas acheter durablement moins de chômage avec plus d’inflation, mais réduire l’inflation peut coûter des emplois pendant un temps.</p>`,
       quiz: [1, 2]
     },
     resumes: {

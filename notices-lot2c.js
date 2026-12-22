@@ -140,7 +140,7 @@ ${compound}
 <h3>Un XXe siècle exceptionnel</h3>
 <p>Entre 1914 et 1950, les guerres, l’inflation, la crise de 1929 et des impôts très progressifs ont réduit les grandes fortunes. Les inégalités ont fortement baissé, et beaucoup ont cru que c’était définitif. Depuis 1980, elles remontent, surtout aux États-Unis.</p>
 <h3>À retenir, et à discuter</h3>
-<p>Piketty propose un impôt progressif sur les grandes fortunes. Ses critiques rappellent que la hausse du patrimoine vient surtout des prix de l’immobilier, que les fortunes se renouvellent, et que les institutions comptent davantage qu’une formule. La notice complète présente les données et ces débats.</p>`,
+<p>Piketty propose un impôt progressif sur les grandes fortunes. Ses critiques rappellent que la hausse du patrimoine vient surtout des prix de l’immobilier, que les fortunes se renouvellent, et que les institutions comptent davantage qu’une formule.</p>`,
       quiz: [0, 2]
     },
     resumes: {
@@ -305,7 +305,7 @@ ${principes}
 <p><a href="#eco-ostrom">Elinor Ostrom</a>, prix Nobel 2009, a étudié des centaines de cas réels. Elle a découvert que de nombreuses communautés gèrent très bien leurs ressources communes depuis des siècles, sans privatisation ni État. À Törbel, en Valais, les villageois gèrent leurs alpages depuis le Moyen Âge : personne ne peut y envoyer plus de vaches qu’il ne peut en nourrir l’hiver. Leur secret, ce sont des règles décidées ensemble, une surveillance mutuelle et des sanctions progressives.</p>
 ${principes}
 <h3>À retenir</h3>
-<p>Les ressources partagées ne sont pas condamnées, mais elles ont besoin de règles adaptées. Il n’existe pas de solution unique : selon les cas, la communauté, le marché ou l’État peuvent être les mieux placés. La notice complète présente les preuves et les débats.</p>`,
+<p>Les ressources partagées ne sont pas condamnées, mais elles ont besoin de règles adaptées. Il n’existe pas de solution unique : selon les cas, la communauté, le marché ou l’État peuvent être les mieux placés.</p>`,
       quiz: [0, 3]
     },
     resumes: {

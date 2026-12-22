@@ -160,7 +160,7 @@ ${epargneInv}
 <h3>Le plancher des taux</h3>
 <p>Une banque centrale ne peut pas descendre très en dessous de zéro, sinon les épargnants garderaient leurs billets. La Suisse a pourtant appliqué un taux de −0,75 % de 2015 à 2022. Selon Summers, quand cela ne suffit pas, l’économie reste au ralenti, ou ne se remet qu’en gonflant des bulles. Son remède est donc davantage d’investissement public.</p>
 <h3>À retenir</h3>
-<p>L’idée reste débattue : la remontée de l’inflation et des taux depuis 2022 a relancé la discussion. La notice complète présente les causes, les chiffres et les objections.</p>`,
+<p>L’idée reste débattue : la remontée de l’inflation et des taux depuis 2022 a relancé la discussion.</p>`,
       quiz: [0, 2]
     },
     resumes: {
@@ -328,7 +328,7 @@ ${spirale}
 <h3>Les solutions</h3>
 <p>Le marché et la société ont inventé des réponses : les garanties et les diplômes, qui servent de signaux, les notes en ligne, qui créent une réputation, les franchises au choix, qui font révéler son profil. Parfois, la loi impose une obligation : en Suisse, l’assurance maladie de base est obligatoire depuis 1996, pour que les personnes en bonne santé ne la quittent pas en laissant les malades payer seuls.</p>
 <h3>À retenir</h3>
-<p>Il existe aussi l’<b>aléa moral</b> : une fois protégé, on peut changer de comportement. La notice complète présente les deux mécanismes, les preuves et les débats.</p>`,
+<p>Il existe aussi l’<b>aléa moral</b> : une fois protégé, on peut changer de comportement.</p>`,
       quiz: [0, 3]
     },
     resumes: {

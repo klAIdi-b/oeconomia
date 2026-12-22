@@ -145,7 +145,7 @@ ${compte}
 <h3>Compter autrement</h3>
 <p>Waring propose de mesurer le temps passé à chaque activité, payée ou non, et l’état de la nature. Son livre de 1988 est souvent tenu pour le texte fondateur de l’économie féministe.</p>
 <h3>À retenir</h3>
-<p>Ce que l’on ne compte pas, on ne le voit pas, et on ne le finance pas. Le portrait complet présente ses idées et les débats qu’elles suscitent.</p>`,
+<p>Ce que l’on ne compte pas, on ne le voit pas, et on ne le finance pas.</p>`,
       quiz: [0, 1]
     },
     resumes: {
@@ -309,7 +309,7 @@ ${circuit}
 <h3>La vraie limite, l’inflation</h3>
 <p>L’État ne peut pas pour autant dépenser sans limite. S’il demande plus de travail et de ressources qu’il n’y en a, les prix montent. Pour Kelton, il faut surveiller l’inflation, pas la dette. Ses critiques jugent que cette idée encourage les gouvernements à trop dépenser. En 2019, Lawrence Summers juge même dans le Washington Post que l’adhésion à cette théorie est « la recette d’un désastre ».</p>
 <h3>À retenir</h3>
-<p>La théorie moderne de la monnaie déplace la question de la dette vers celle des ressources réelles. Le portrait complet présente ses arguments et ses critiques, de Summers à Krugman.</p>`,
+<p>La théorie moderne de la monnaie déplace la question de la dette vers celle des ressources réelles.</p>`,
       quiz: [0, 3]
     },
     resumes: {

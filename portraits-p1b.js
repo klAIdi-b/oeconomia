@@ -169,7 +169,7 @@ ${vieMarx}
 <h3>Un héritage immense et contesté</h3>
 <p>Ses idées ont inspiré les partis socialistes et les révolutions communistes du XXe siècle, avec des résultats souvent tragiques. Plusieurs de ses prédictions se sont révélées fausses, mais ses analyses de la concentration du capital et des crises restent discutées. En Suisse, Genève accueille en 1866 le premier congrès de l’Internationale ouvrière.</p>
 <h3>À retenir</h3>
-<p>Marx a fait du conflit entre capital et travail le cœur de l’économie. Le portrait complet présente sa vie, ses livres, ses critiques et ses héritiers.</p>`,
+<p>Marx a fait du conflit entre capital et travail le cœur de l’économie.</p>`,
       quiz: [0, 1]
     },
     resumes: {
@@ -352,7 +352,7 @@ ${etain}
 <h3>Un adversaire de Keynes</h3>
 <p>Dans les années 1930, Hayek débat avec <a href="#eco-keynes">Keynes</a> sur les causes des crises. Keynes l’emporte alors. Mais à partir des années 1970, les idées de Hayek inspirent Margaret Thatcher et le renouveau du libéralisme. Elles restent très discutées, notamment sur la justice sociale et les crises financières.</p>
 <h3>À retenir</h3>
-<p>Pour Hayek, la société est trop complexe pour être planifiée. Le portrait complet présente sa vie, ses livres, ses combats et ses critiques.</p>`,
+<p>Pour Hayek, la société est trop complexe pour être planifiée.</p>`,
       quiz: [0, 1]
     },
     resumes: {

@@ -184,7 +184,7 @@ ${deuxArts}
 <h3>Un héritage durable</h3>
 <p>Ses idées ont inspiré l’interdiction de l’usure au Moyen Âge et la notion de juste prix. Il a aussi distingué la valeur d’usage d’un objet de sa valeur d’échange, une idée reprise par Smith et Marx. Mais il justifiait aussi l’esclavage, ce qui est inacceptable aujourd’hui.</p>
 <h3>À retenir</h3>
-<p>Aristote a posé la question de la place de l’argent dans une vie bonne. Le portrait complet présente sa vie, ses idées et leur postérité.</p>`,
+<p>Aristote a posé la question de la place de l’argent dans une vie bonne.</p>`,
       quiz: [0, 2]
     },
     resumes: {
@@ -375,7 +375,7 @@ ${cycle}
 <h3>Un économiste avant l’heure</h3>
 <p>Il écrit que le travail est la source de la richesse, que la division du travail enrichit les villes, et que des impôts trop lourds découragent l’activité et finissent par rapporter moins. Ronald Reagan l’a cité en 1981 pour justifier ses baisses d’impôts.</p>
 <h3>À retenir</h3>
-<p>Ibn Khaldoun a cherché les lois qui gouvernent l’essor et le déclin des sociétés. Le portrait complet présente sa vie, sa pensée et sa redécouverte.</p>`,
+<p>Ibn Khaldoun a cherché les lois qui gouvernent l’essor et le déclin des sociétés.</p>`,
       quiz: [0, 3]
     },
     resumes: {

@@ -177,7 +177,7 @@ ${vieWalras}
 <h3>Un savant et un réformateur</h3>
 <p>Walras est aussi l’un des trois découvreurs de l’utilité marginale, en même temps que Jevons et Menger. Et il veut une société plus juste. Selon lui, l’État devrait posséder les terres et vivre de leurs loyers, pour ne pas taxer le travail. Après lui, Pareto continue son œuvre à Lausanne.</p>
 <h3>À retenir</h3>
-<p>Walras a fondé l’économie mathématique et fait de Lausanne un centre mondial de la théorie. Le portrait complet présente sa vie, ses idées et sa postérité.</p>`,
+<p>Walras a fondé l’économie mathématique et fait de Lausanne un centre mondial de la théorie.</p>`,
       quiz: [0, 1]
     },
     resumes: {
@@ -368,7 +368,7 @@ ${periodes}
 <h3>Un maître</h3>
 <p>Marshall invente des outils toujours enseignés, comme l’élasticité et le surplus du consommateur, et décrit les régions industrielles où les entreprises gagnent à être proches. Il forme Keynes et Pigou. Mathématicien, il conseille pourtant de traduire tout raisonnement en langage simple et de « brûler les mathématiques » si l’on ne trouve pas d’exemple réel.</p>
 <h3>À retenir</h3>
-<p>Marshall a fait de l’économie une discipline universitaire utile et concrète. Le portrait complet présente sa vie, sa méthode et sa postérité.</p>`,
+<p>Marshall a fait de l’économie une discipline universitaire utile et concrète.</p>`,
       quiz: [0, 2]
     },
     resumes: {

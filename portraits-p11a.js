@@ -155,7 +155,7 @@ ${vieMenger}
 <h3>La monnaie, née des échanges</h3>
 <p>Menger explique aussi que la monnaie n’a pas été inventée par un roi. Les marchands ont pris l’habitude d’accepter les biens les plus faciles à revendre, jusqu’à ce que l’un d’eux, souvent un métal précieux, devienne la monnaie.</p>
 <h3>À retenir</h3>
-<p>Avec Jevons et Walras, Menger a changé la manière de penser la valeur. Le portrait complet présente ses idées, sa querelle avec l’école historique et les critiques qui lui ont été adressées.</p>`,
+<p>Avec Jevons et Walras, Menger a changé la manière de penser la valeur.</p>`,
       quiz: [0, 1]
     },
     resumes: {
@@ -322,7 +322,7 @@ ${vieFisher}
 <p>Après le krach, il explique pourquoi la crise s’aggrave. Les emprunteurs vendent pour rembourser, les prix baissent, et chaque dollar de dette pèse plus lourd.</p>
 ${spirale}
 <h3>À retenir</h3>
-<p>Fisher a laissé des outils qu’utilisent encore les banques centrales. Le portrait complet présente sa pensée, ses erreurs et ses combats.</p>`,
+<p>Fisher a laissé des outils qu’utilisent encore les banques centrales.</p>`,
       quiz: [1, 2]
     },
     resumes: {
@@ -490,7 +490,7 @@ ${frontiere}
 <h3>Les nuisances, une affaire de négociation</h3>
 <p>Quand une activité gêne les voisins, Coase montre que, si négocier ne coûtait rien, les intéressés trouveraient seuls la meilleure solution. Mais négocier coûte, et c’est pourquoi le droit et les institutions comptent.</p>
 <h3>À retenir</h3>
-<p>Coase a fait entrer les coûts de transaction, le droit et les institutions dans l’analyse économique. Le portrait complet présente ses idées et les critiques qu’elles ont suscitées.</p>`,
+<p>Coase a fait entrer les coûts de transaction, le droit et les institutions dans l’analyse économique.</p>`,
       quiz: [0, 1]
     },
     resumes: {

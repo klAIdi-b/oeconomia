@@ -156,7 +156,7 @@ ${periodes}
 <h3>D’abord le Japon, puis tout le monde</h3>
 <p>Le Japon y est entré à la fin des années 1990, les États-Unis et l’Europe après la crise de 2008. La Banque centrale européenne, la Banque du Japon, la Suède, le Danemark et la Suisse ont même appliqué des taux négatifs. Les banques centrales ont inventé de nouveaux outils, comme les achats massifs d’obligations, et beaucoup d’économistes recommandent alors une relance par la dépense publique.</p>
 <h3>À retenir</h3>
-<p>À taux zéro, la politique monétaire classique perd sa force. La notice complète présente le mécanisme, les outils et les débats.</p>`,
+<p>À taux zéro, la politique monétaire classique perd sa force.</p>`,
       quiz: [0, 1]
     },
     resumes: {
@@ -331,7 +331,7 @@ ${trois}
 <h3>Ce que cela a changé</h3>
 <p>Si l’on ne peut pas surprendre les gens systématiquement, une politique de relance permanente ne fait qu’augmenter l’inflation. D’où l’importance de la crédibilité. Finn Kydland et Edward Prescott montrent en 1977 qu’une politique décidée au coup par coup perd sa crédibilité, et leurs successeurs en tirent l’idée de confier la monnaie à des banques centrales indépendantes. Depuis les années 1990, les banques centrales, comme la BNS, sont indépendantes et annoncent un objectif d’inflation clair, pour que chacun puisse anticiper leur politique.</p>
 <h3>À retenir</h3>
-<p>L’idée reste discutée : dans la réalité, les ménages prévoient souvent mal l’inflation. La notice complète présente le raisonnement, les preuves et les critiques.</p>`,
+<p>L’idée reste discutée : dans la réalité, les ménages prévoient souvent mal l’inflation.</p>`,
       quiz: [0, 3]
     },
     resumes: {

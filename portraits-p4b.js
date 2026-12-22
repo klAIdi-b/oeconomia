@@ -176,7 +176,7 @@ ${circuit}
 <h3>Critiqué par Smith</h3>
 <p>Adam Smith critiquera cette idée. Pour lui, la richesse d’un pays n’est pas son or, mais ce qu’il produit et consomme. Et le commerce profite aux deux partenaires. Pourtant, beaucoup de pays considèrent encore leurs excédents commerciaux comme une victoire.</p>
 <h3>À retenir</h3>
-<p>Mun est la grande voix du mercantilisme. Le portrait complet présente sa vie, sa pensée et sa postérité.</p>`,
+<p>Mun est la grande voix du mercantilisme.</p>`,
       quiz: [0, 2]
     },
     resumes: {
@@ -357,7 +357,7 @@ ${tableau}
 <h3>Le circuit de l’économie</h3>
 <p>En 1758, ce médecin dessine le Tableau économique, qui montre comment l’argent circule entre paysans, propriétaires et artisans. C’est la première image chiffrée de l’économie comme un circuit, que Marx admirera et dont descend la comptabilité nationale moderne.</p>
 <h3>À retenir</h3>
-<p>Quesnay s’est trompé sur la stérilité de l’industrie, mais il a inventé une manière de voir l’économie comme un tout. Le portrait complet présente sa vie, son école et ses héritiers.</p>`,
+<p>Quesnay s’est trompé sur la stérilité de l’industrie, mais il a inventé une manière de voir l’économie comme un tout.</p>`,
       quiz: [1, 2]
     },
     resumes: {

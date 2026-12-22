@@ -160,7 +160,7 @@ ${marche}
 <h3>Pourquoi c’est important</h3>
 <p>Quand une monnaie s’apprécie, les voyages à l’étranger et les produits importés coûtent moins cher à ses habitants, mais ses exportations deviennent plus chères pour les étrangers. La chute de la livre, en 2016, produit l’effet contraire et renchérit les importations des Britanniques. Le 15 janvier 2015, en revanche, quand la Banque nationale suisse abandonne son cours plancher face à l’euro, le franc s’envole, et les exportateurs suisses voient leurs prix augmenter de plus de 10 % en un jour pour leurs clients européens.</p>
 <h3>À retenir</h3>
-<p>Le taux de change dépend à long terme des écarts d’inflation, et à court terme des taux d’intérêt et de la confiance. La notice complète présente la parité des pouvoirs d’achat, le triangle d’incompatibilité et le débat sur les interventions.</p>`,
+<p>Le taux de change dépend à long terme des écarts d’inflation, et à court terme des taux d’intérêt et de la confiance.</p>`,
       quiz: [0, 1]
     },
     resumes: {

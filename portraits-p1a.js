@@ -178,7 +178,7 @@ ${vieSmith}
 <h3>Plus nuancé qu’on ne le dit</h3>
 <p>Smith n’est pas l’ennemi de l’État, auquel il confie la défense, la justice, les routes et l’éducation du peuple. Il se méfie surtout des marchands qui s’entendent pour faire monter les prix et des privilèges accordés par les gouvernements. Et il fonde la vie sociale sur la sympathie, notre capacité à nous mettre à la place des autres.</p>
 <h3>À retenir</h3>
-<p>Smith est le fondateur de l’économie politique, et un penseur bien plus complexe que son image de champion du laissez-faire. Le portrait complet présente sa vie, ses livres et ses héritiers.</p>`,
+<p>Smith est le fondateur de l’économie politique, et un penseur bien plus complexe que son image de champion du laissez-faire.</p>`,
       quiz: [1, 2]
     },
     resumes: {
@@ -354,7 +354,7 @@ ${vieRicardo}
 <h3>Le libre-échange</h3>
 <p>Son idée la plus célèbre est l’avantage comparatif : deux pays gagnent à commercer même si l’un est meilleur dans tout, à condition que chacun se spécialise là où il est relativement le plus fort. Cette idée reste au cœur des débats sur le commerce mondial.</p>
 <h3>À retenir</h3>
-<p>Ricardo a donné à l’économie sa méthode abstraite et ses grands débats sur la répartition. Le portrait complet présente sa vie, sa pensée et ses héritiers, de Marx à Krugman.</p>`,
+<p>Ricardo a donné à l’économie sa méthode abstraite et ses grands débats sur la répartition.</p>`,
       quiz: [0, 2]
     },
     resumes: {

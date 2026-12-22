@@ -156,7 +156,7 @@ ${condorcet}
 <h3>Le marché, à quelles conditions</h3>
 <p>Il prouve aussi qu’un équilibre de tous les marchés peut exister et être efficace, mais à des conditions très exigeantes. Il montre enfin que la santé échappe en partie au marché, parce que le patient en sait moins que son médecin.</p>
 <h3>À retenir</h3>
-<p>Arrow a montré ce que le vote et le marché peuvent faire, et ce qu’ils ne peuvent pas faire. Le portrait complet présente ses résultats et les débats qu’ils ont suscités.</p>`,
+<p>Arrow a montré ce que le vote et le marché peuvent faire, et ce qu’ils ne peuvent pas faire.</p>`,
       quiz: [0, 2]
     },
     resumes: {
@@ -325,7 +325,7 @@ ${courbe}
 <h3>Le progrès technique, moteur du long terme</h3>
 <p>Ce qui permet de s’enrichir durablement, c’est le progrès technique, autrement dit la capacité de produire davantage avec les mêmes ressources. En 1957, Solow mesure que l’essentiel de la hausse de la production par heure de travail aux États-Unis vient de ce progrès, et non de l’accumulation de capital.</p>
 <h3>À retenir</h3>
-<p>Le modèle de Solow reste le point de départ de toute réflexion sur la croissance. Le portrait complet présente ses idées et ce que ses critiques lui reprochent.</p>`,
+<p>Le modèle de Solow reste le point de départ de toute réflexion sur la croissance.</p>`,
       quiz: [0, 2]
     },
     resumes: {
