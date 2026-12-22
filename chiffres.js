@@ -46,11 +46,11 @@
     st.textContent = `
 .chf{border:1px solid var(--line); border-radius:var(--r); background:var(--card); padding:20px; margin:0 0 28px}
 .chf-head{display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 16px; align-items:baseline}
-.chf-head h2,.chf-head h3{margin:0; font:400 clamp(24px,2.4vw,30px)/1.15 var(--f-display)}
+.chf-head h2,.chf-head h3{margin:0; font:400 clamp(22px,2.4vw,30px)/1.15 var(--f-display)}
 .chf-unite{color:var(--ink-soft); font-size:14px}
 .chf-ctrl{display:flex; flex-direction:column; gap:10px; margin:14px 0 6px}
 .chf-pays{display:flex; flex-wrap:wrap; gap:6px}
-.chf-pays button{display:inline-flex; align-items:center; gap:7px; border:1px solid var(--line); background:var(--paper); border-radius:99px; padding:7px 12px; min-height:36px; font-size:13.5px; font-weight:600; cursor:pointer; color:var(--ink-soft)}
+.chf-pays button{display:inline-flex; align-items:center; gap:7px; border:1px solid var(--line); background:var(--paper); border-radius:99px; padding:7px 12px; min-height:36px; font-size:14px; font-weight:600; cursor:pointer; color:var(--ink-soft)}
 .chf-pays button i{width:14px; height:3px; border-radius:2px; background:var(--ink-soft); opacity:.35}
 .chf-pays button[aria-pressed="true"]{color:var(--ink); border-color:var(--ink)}
 .chf-pays button[aria-pressed="true"] i{opacity:1}
@@ -79,9 +79,9 @@
 .chf-src ul{margin:6px 0 0; padding-left:20px}
 .chf-src li{margin:0 0 4px}
 .chf details{margin-top:12px}
-.chf summary{cursor:pointer; font-weight:600; font-size:14.5px; padding:6px 0}
+.chf summary{cursor:pointer; font-weight:600; font-size:15px; padding:6px 0}
 .chf-table{max-width:100%; overflow-x:auto; max-height:420px; overflow-y:auto; border:1px solid var(--line); border-radius:8px; margin-top:8px}
-.chf-table table{border-collapse:collapse; font-size:13.5px; width:100%}
+.chf-table table{border-collapse:collapse; font-size:14px; width:100%}
 .chf-table th,.chf-table td{padding:5px 10px; text-align:right; white-space:nowrap; border-bottom:1px solid var(--line)}
 .chf-table thead th{position:sticky; top:0; background:var(--paper-2)}
 .chf-table th:first-child,.chf-table td:first-child{text-align:left}
@@ -93,7 +93,7 @@
 .chf-notions{margin-top:10px; font-size:14px}
 .chiffres-encart{margin:40px 0 8px}
 .chiffres-encart > .eyebrow{display:block; margin-bottom:10px}
-@media (max-width:640px){ .chf{padding:14px; margin-left:-4px; margin-right:-4px} .chf-bulle{font-size:12.5px; min-width:130px} }`;
+@media (max-width:640px){ .chf{padding:14px; margin-left:-4px; margin-right:-4px} .chf-bulle{font-size:13px; min-width:130px} }`;
     document.head.appendChild(st);
   }
 

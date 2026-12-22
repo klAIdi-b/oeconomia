@@ -395,41 +395,41 @@
 .lg{margin-bottom:16px}
 .lg-head{max-width:860px}
 .lg-head h3{font:400 clamp(26px, 3.2vw, 36px)/1.12 var(--f-display); margin:6px 0 8px}
-.lg-intro{font-size:16.5px; line-height:1.6; color:var(--ink-soft); margin:0 0 14px}
+.lg-intro{font-size:16px; line-height:1.6; color:var(--ink-soft); margin:0 0 14px}
 .lg-help{display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:12px; align-items:start}
 .lg-box{border:1px solid var(--line); border-radius:var(--r); background:var(--card); padding:0 16px}
 .lg-box summary{cursor:pointer; padding:12px 0; font-weight:700; font-size:15px}
 .lg-box[open] summary{border-bottom:1px solid var(--line); margin-bottom:10px}
-.lg-box ul{margin:0 0 10px; padding-left:18px; display:grid; gap:6px; font-size:14.5px; line-height:1.5}
-.lg-box > p{font-size:14.5px; margin:0 0 14px}
-.lg-box dl{margin:0 0 14px; font-size:14.5px; line-height:1.5}
+.lg-box ul{margin:0 0 10px; padding-left:18px; display:grid; gap:6px; font-size:15px; line-height:1.5}
+.lg-box > p{font-size:15px; margin:0 0 14px}
+.lg-box dl{margin:0 0 14px; font-size:15px; line-height:1.5}
 .lg-box dt{font-weight:700; margin-top:8px} .lg-box dd{margin:2px 0 0; color:var(--ink-soft)}
 .lg-exp{border:1.5px solid var(--note); border-radius:var(--r); background:var(--note-soft); padding:14px 16px; display:grid; gap:10px}
 .lg-exp-top{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px}
-.lg-exp-k{margin:0; font:600 11px/1 var(--f-engr); letter-spacing:.08em; text-transform:uppercase; color:var(--note)}
+.lg-exp-k{margin:0; font:600 12px/1 var(--f-engr); letter-spacing:.08em; text-transform:uppercase; color:var(--note)}
 .lg-tabs{display:flex; flex-wrap:wrap; gap:6px}
 .lg-t{width:44px; height:44px; border-radius:50%; border:1.5px solid var(--note); background:transparent; color:var(--note); font-weight:700; cursor:pointer}
 .lg-t.on{background:var(--note); color:var(--paper)}
-.lg-t.vu:not(.on)::after{content:"✓"; font-size:11px; margin-left:1px}
+.lg-t.vu:not(.on)::after{content:"✓"; font-size:12px; margin-left:1px}
 .lg-exp-b{display:grid; gap:10px; justify-items:start}
 .lg-exp-b p{margin:0}
-.lg-et-t{font-weight:700; font-size:17px} .lg-et-t span{display:block; font-weight:600; font-size:12px; color:var(--ink-soft); margin-bottom:2px}
-.lg-cons, .lg-q{font-size:14.5px; line-height:1.5}
-.lg-r{padding:10px 12px; border-radius:10px; background:var(--card); font-size:14.5px; line-height:1.55; display:grid; gap:10px; justify-items:start}
+.lg-et-t{font-weight:700; font-size:18px} .lg-et-t span{display:block; font-weight:600; font-size:12px; color:var(--ink-soft); margin-bottom:2px}
+.lg-cons, .lg-q{font-size:15px; line-height:1.5}
+.lg-r{padding:10px 12px; border-radius:10px; background:var(--card); font-size:15px; line-height:1.55; display:grid; gap:10px; justify-items:start}
 .lg-r[hidden]{display:none}
 .lg-pred{display:grid; gap:8px; width:100%}
-.lg-pred-q{font-size:14.5px; line-height:1.5}
+.lg-pred-q{font-size:15px; line-height:1.5}
 .lg-pred-o{display:flex; flex-wrap:wrap; gap:6px}
-.lg-po{font:600 13.5px var(--f-body); padding:7px 11px; min-height:44px; border-radius:999px; border:1.5px solid var(--note); background:var(--card); color:var(--ink); cursor:pointer; text-align:left}
+.lg-po{font:600 14px var(--f-body); padding:7px 11px; min-height:44px; border-radius:999px; border:1.5px solid var(--note); background:var(--card); color:var(--ink); cursor:pointer; text-align:left}
 .lg-po.on{background:var(--note); color:var(--paper)}
 .lg-po.bon:not(.on){border-style:dashed}
-.lg-pred-res{font-size:14.5px; line-height:1.5; padding:8px 10px; border-radius:8px; background:var(--card)}
+.lg-pred-res{font-size:15px; line-height:1.5; padding:8px 10px; border-radius:8px; background:var(--card)}
 .lg-pred-res.ok{border-left:3px solid var(--note)} .lg-pred-res.ko{border-left:3px solid var(--serial)}
 .lg-pred-res[hidden]{display:none}
-.lg-fin-x{color:var(--ink-soft); font-size:13.5px}
+.lg-fin-x{color:var(--ink-soft); font-size:14px}
 .lg-fin{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px; margin-top:16px}
 .lg-fin > div{padding:14px 16px; border:1px solid var(--line); border-radius:var(--r); background:var(--card)}
-.lg-fin p{margin:6px 0 0; font-size:14.5px; line-height:1.55}
+.lg-fin p{margin:6px 0 0; font-size:15px; line-height:1.55}
 .lg-liens{display:grid; gap:6px} .lg-liens a{color:var(--note); font-weight:600; text-decoration:none} .lg-liens a:hover{text-decoration:underline}
 @media (max-width: 900px){ .lg-help, .lg-fin{grid-template-columns:minmax(0,1fr)} }
 @media print{ .lg-exp{display:none} }`;

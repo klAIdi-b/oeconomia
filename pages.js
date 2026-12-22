@@ -755,8 +755,8 @@
     const famT = $(`#familles [data-famille="${e.famille}"] h3`), famTitre = soeurs.length > 1 && soeurs.every((x) => x.famille === e.famille) && famT ? famT.textContent : OEC.schools[e.ecole].label;
     inner.innerHTML = `
       ${themeNav(famTitre, soeurs.slice().sort((a, b) => a.vie[0] - b.vie[0]).map((x) => ["eco-" + x.id, x.nom]), "eco-" + id)}
-      <header class="eco-hero">
-        <img loading="lazy" src="${A.portrait(id)}" alt="" width="170" height="170">
+      <header class="eco-hero" style="--fd:${OEC.fondDessin(id)}">
+        <img class="eco-perso" src="${A.portrait(id)}" alt="" width="200" height="200">
         <div class="article-head"><p class="eyebrow" style="color:${schoolVar(e)}">${OEC.schools[e.ecole].label} ${P ? "" : "· " + minutes(words(body)) + " min de lecture"} ${readPill("eco-" + id)}</p><h1>${e.nom}</h1>
           <p class="mono muted" style="margin-top:10px; font-size:14px">${life(e)} · ${e.pays} · <i>${e.oeuvre[0]}</i> (${e.oeuvre[1]})</p><p class="chapo">${e.devise}</p></div>
       </header>
@@ -773,6 +773,7 @@
     $("#ecoAside").innerHTML = `${blocs ? "" : toc($(".prose", inner), "e", level === "approfondir")}
       ${concepts.length ? `<div><h4>Ses concepts</h4>${conceptChips(concepts)}</div>` : ""}
       <div><h4>Dans Œconomia</h4>${pileCartes(inSite, suite)}</div>
+      ${A.photo(id) ? `<div class="eco-photo"><h4>En image</h4><img loading="lazy" src="${A.photo(id)}" alt="Portrait de ${e.nom}" width="96" height="96"><p>Auteur et licence sur la page <a href="#sources">Sources</a>.</p></div>` : ""}
       <div><h4>Ses inspirations</h4>${faceList(from)}</div>
       <div><h4>Ses héritiers et contradicteurs</h4>${faceList(to)}</div>`;
     tocMobile(inner); spy();

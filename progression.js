@@ -40,7 +40,7 @@
   bcss.textContent = `.pg-badges{display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap:10px; margin:10px 0 28px}
 .pg-badge{display:flex; flex-direction:column; gap:2px; padding:12px 14px; border:1px dashed var(--line); border-radius:var(--r); text-decoration:none; color:var(--ink-soft); background:transparent}
 .pg-badge b{color:var(--ink-soft); font-size:15px}
-.pg-badge small{font-size:12.5px}
+.pg-badge small{font-size:13px}
 .pg-badge.got{border:1px solid var(--gold); background:var(--card); color:var(--ink)}
 .pg-badge.got b{color:var(--ink)}
 .pg-medal{font-size:22px; line-height:1; color:var(--line)}

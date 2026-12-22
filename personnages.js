@@ -1,5 +1,5 @@
 /* Œconomia — les personnages dessinés (accueil « À vous de trancher », duels, test « Quel économiste êtes-vous ? », suggestions de lecture).
-   Un dessin par débatteur de debates.js et par auteur placé sur la carte du test, au même format : 160 × 160, fond de couleur, buste, visage, regard, en aplats.
+   Un dessin par économiste du site, au même format : 160 × 160, fond de couleur, buste, visage, regard, en aplats.
    Dessins originaux, inspirés de l’allure de chacun. OEC.dessin(id) rend le SVG, ou une chaîne vide s’il n’y a pas de dessin. */
 (function () {
   "use strict";
@@ -227,6 +227,23 @@
       <path d="M43 80c-7-14-6-31 6-40 0 14-1 27-2 40zM117 80c7-14 6-31-6-40 0 14 1 27 2 40z" fill="#4A4441"/>${trait("M67 35q13-5 26 0", 2)}
       <g fill="#fff" fill-opacity=".5" stroke="#111014" stroke-width="4"><rect x="51" y="65" width="25" height="18" rx="6"/><rect x="84" y="65" width="25" height="18" rx="6"/><path d="M76 71h8"/></g>
       ${yeux(65, 95, 74)}${trait("M53 58q10-6 19 0M88 58q9-6 19 0", 5)}${trait("M80 80v10h-6", 2.6)}${trait("M66 99q14 8 28 0", 3)}`,
+    aristote: `${fond("#BFDFB2")}${buste("#F4F1EA")}<path d="M30 132c18-16 40-6 56 6l32 22H12c1-12 7-22 18-28z" fill="#E2DCCF"/>${trait("M34 138q26 0 50 20M50 128q26 4 46 22", 2).replace(/#111014/, "#BFB7A6")}
+      ${cou("#C98F6B")}${oreilles("#D9A27E")}<path d="M46 60c0-25 14-37 34-37s34 12 34 37v22c0 20-15 34-34 34S46 102 46 82z" fill="#E3AE8A"/>
+      <g fill="#8B8078"><circle cx="50" cy="48" r="10"/><circle cx="58" cy="35" r="11"/><circle cx="72" cy="28" r="11"/><circle cx="88" cy="28" r="11"/><circle cx="102" cy="35" r="11"/><circle cx="110" cy="48" r="10"/><circle cx="45" cy="62" r="7"/><circle cx="115" cy="62" r="7"/></g>
+      <path d="M45 80c-2 28 12 50 35 50s37-22 35-50c-6 10-13 14-21 13-8-4-20-4-28 0-8 1-15-3-21-13z" fill="#8B8078"/>${trait("M56 104q4 8 10 12M80 112v12M104 104q-4 8-10 12", 2).replace(/#111014/, "#6E645D")}
+      ${trait("M57 61q8-5 15 0M88 61q7-5 15 0", 3.6)}${yeux(66, 94, 72)}${trait("M80 73v13h-5", 2.6)}${trait("M72 101q8 4 16 0", 2.8)}`,
+    khaldoun: `${fond("#F2C27E")}${buste("#2F6B73")}<path d="M60 114l20 34 20-34 9 5-24 41H75l-24-41z" fill="#E9DFC8"/>
+      ${cou("#A96F4B")}${oreilles("#BC8159")}<path d="M46 60c0-25 14-37 34-37s34 12 34 37v22c0 20-15 34-34 34S46 102 46 82z" fill="#CB9068"/>
+      <path d="M47 80c-1 28 11 52 33 54 22-2 34-26 33-54-5 9-11 13-19 12-8-5-20-5-28 0-8 1-14-3-19-12z" fill="#2B211D"/>
+      <path d="M38 58c-6-28 14-46 42-46s48 18 42 46c-12-9-26-13-42-13s-30 4-42 13z" fill="#FBF8F1"/>${trait("M42 46q36-26 76-8M40 54q30-24 64-34M60 16q34 4 58 34", 2.2).replace(/#111014/, "#CFC6B2")}<path d="M108 48c12 6 16 24 12 46l-9 3c3-18 2-34-5-46z" fill="#EFE9DB"/>
+      ${trait("M56 64q8-5 16 0M88 64q8-5 16 0", 4)}${yeux(66, 94, 74)}${trait("M80 75v13h5", 2.6)}${trait("M72 101q8 4 16 0", 2.8).replace(/#111014/, "#D79C7C")}`,
+    mun: `${fond("#B9CDE8")}${buste("#26242B")}${trait("M80 136v24", 2).replace(/#111014/, "#5A5661")}
+      <g fill="#fff" stroke="#CDC8BE" stroke-width="2"><ellipse cx="80" cy="116" rx="46" ry="15"/></g>${trait("M42 116l12-4M50 124l12-7M64 129l7-9M80 131v-9M96 129l-7-9M110 124l-12-7M118 116l-12-4", 2).replace(/#111014/, "#CDC8BE")}
+      ${oreilles("#E8B08C")}<path d="M47 60c0-24 14-36 33-36s33 12 33 36v20c0 20-15 36-33 36S47 100 47 80z" fill="#F2C2A0"/>
+      <path d="M44 76c-3-10-2-20 1-28h70c3 8 4 18 1 28-3-6-5-11-6-16H50c-1 5-3 10-6 16z" fill="#7A4A2B"/>
+      <path d="M50 46c0-22 4-34 30-34s30 12 30 34z" fill="#2E2B36"/><path d="M34 50c10-9 82-9 92 0-4 7-88 7-92 0z" fill="#2E2B36"/><path d="M50 40h60v6H50z" fill="#D9A521"/>
+      ${trait("M57 65q8-4 15 0M88 65q7-4 15 0", 3.2)}${yeux(66, 94, 74)}${trait("M80 76v11h-5", 2.6)}
+      <path d="M60 97c5-7 14-8 20-4 6-4 15-3 20 4-8 3-14 2-20 0-6 2-12 3-20 0z" fill="#7A4A2B"/>${trait("M75 101q5 2 10 0", 2.4)}<path d="M70 106q10 5 20 0l-10 22z" fill="#7A4A2B"/>`,
     solow: `${fond("#F2BE8E")}${buste("#3D5A4C")}<path d="M60 113l20 22 20-22 8 8-22 24-6-8-6 8-22-24z" fill="#fff"/><path d="M75 128h10l4 24-9 8-9-8z" fill="#2F6DA8"/>
       ${cou("#D99E7B")}${oreilles("#E8B08C")}<path d="M46 60c0-25 14-37 34-37s34 12 34 37v22c0 20-15 34-34 34S46 102 46 82z" fill="#F2C2A0"/>
       <g fill="#CFCBC3"><circle cx="48" cy="50" r="10"/><circle cx="55" cy="36" r="12"/><circle cx="69" cy="27" r="12"/><circle cx="86" cy="25" r="12"/><circle cx="101" cy="32" r="12"/><circle cx="111" cy="46" r="11"/><circle cx="45" cy="64" r="7"/><circle cx="115" cy="62" r="8"/></g>
@@ -234,6 +251,9 @@
       ${yeux(65, 95, 74)}${trait("M56 57q8-4 16 0M88 57q8-4 16 0", 3)}${trait("M80 80v9h5", 2.6)}${trait("M63 97q17 14 34 0z", 3)}<path d="M66 98q14 11 28 0z" fill="#fff"/>`
   };
   OEC.dessin = (id, classe) => DESSINS[id] ? `<svg${classe ? ` class="${classe}"` : ""} viewBox="0 8 160 152" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">${DESSINS[id]}</svg>` : "";
+  /* Même dessin en adresse d’image, pour les <img> (médaillons des listes, têtes des portraits) */
+  const URI = {};
+  OEC.dessinSrc = (id) => URI[id] || (URI[id] = DESSINS[id] ? "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" id="oec-perso" width="320" height="320" viewBox="10 8 140 140">${DESSINS[id]}</svg>`) : "");
   /* Couleur de fond du dessin, pour prolonger la scène autour du personnage */
   OEC.fondDessin = (id) => ((DESSINS[id] || "").match(/fill="(#[0-9A-F]{6})"/i) || [])[1] || "transparent";
   /* Les deux adversaires d’une controverse, côte à côte */

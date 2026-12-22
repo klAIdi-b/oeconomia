@@ -255,14 +255,14 @@
   const css = document.createElement("style");
   css.textContent = `
 .pc-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap:14px; margin:8px 0 24px}
-.pc-card b{font-size:24px}
-.pc-card .pc-types{font-size:12.5px; color:var(--ink-soft)}
+.pc-card b{font-size:22px}
+.pc-card .pc-types{font-size:13px; color:var(--ink-soft)}
 .pc-card .pg-bar{margin-top:auto}
 .pc-retour{margin:0 0 12px} .pc-retour a{color:var(--note); text-decoration:none; font-weight:600}
 .pc-head{max-width:820px}
 .pc-detail .sec-head{display:none}
-.pc-head h1, .pc-head h2{margin:4px 0 12px; font:400 clamp(38px, 5vw, 60px)/1.02 var(--f-display)}
-.pc-intro{font-size:17px; line-height:1.6; color:var(--ink-soft)}
+.pc-head h1, .pc-head h2{margin:4px 0 12px; font:400 clamp(36px, 5vw, 60px)/1.02 var(--f-display)}
+.pc-intro{font-size:18px; line-height:1.6; color:var(--ink-soft)}
 .pc-obj{margin:16px 0; padding:14px 18px; border-radius:var(--r); background:var(--card); border:1px solid var(--line)}
 .pc-obj ul{margin:6px 0 0; padding-left:20px}
 .pc-cta{display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin:18px 0 26px}
@@ -273,11 +273,11 @@
 .pc-num{display:grid; place-items:center; width:36px; height:36px; border-radius:50%; border:1.5px solid var(--line); font-weight:700; font-size:15px}
 .pc-steps li.fait .pc-num{background:var(--note); border-color:var(--note); color:var(--paper)}
 .pc-steps li.vu .pc-num{border-color:var(--note); color:var(--note)}
-.pc-steps small{display:block; font-size:12.5px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.06em}
+.pc-steps small{display:block; font-size:13px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.06em}
 .pc-steps b{display:block; font-size:18px; margin:3px 0 4px}
 .pc-steps .pc-t{color:var(--ink); text-decoration:none} .pc-steps .pc-t:hover{color:var(--note); text-decoration:underline}
 .pc-steps p{margin:0; font-size:15px; color:var(--ink-soft); line-height:1.5}
-.pc-ensuite{font-size:24px; margin-top:10px}
+.pc-ensuite{font-size:22px; margin-top:10px}
 .pc-bar{position:fixed; right:16px; bottom:16px; z-index:54; display:flex; align-items:center; gap:14px; max-width:min(560px, calc(100vw - 90px)); padding:10px 10px 10px 16px; border-radius:14px; background:var(--card); color:var(--ink); border:1px solid var(--note); box-shadow:0 8px 24px rgba(0,0,0,.16)}
 .pc-bar[hidden]{display:none}
 body.pc-on footer{padding-bottom:96px}
@@ -289,7 +289,7 @@ body.pc-on footer{padding-bottom:96px}
 .pc-bar-act{display:flex; align-items:center; gap:4px; flex-shrink:0}
 .pc-bar-act .btn{white-space:nowrap}
 .pc-bar-x{border:0; background:transparent; font-size:22px; line-height:1; padding:4px 6px; color:var(--ink-soft); cursor:pointer}
-@media (max-width: 640px){ .pc-bar{left:70px; right:10px; bottom:10px; max-width:none; gap:6px; padding:8px 4px 8px 12px} .pc-bar-txt{flex:1} .pc-bar-txt span{font-size:13px} .pc-bar-txt small a{font-size:11px} .pc-long{display:none} .pc-short{display:inline} .pc-bar-act .btn{padding:8px 12px} .pc-steps li{grid-template-columns:32px minmax(0,1fr); gap:10px; padding:12px} .pc-num{width:30px; height:30px} .pc-steps b{font-size:16.5px} }
+@media (max-width: 640px){ .pc-bar{left:70px; right:10px; bottom:10px; max-width:none; gap:6px; padding:8px 4px 8px 12px} .pc-bar-txt{flex:1} .pc-bar-txt span{font-size:13px} .pc-bar-txt small a{font-size:12px} .pc-long{display:none} .pc-short{display:inline} .pc-bar-act .btn{padding:8px 12px} .pc-steps li{grid-template-columns:32px minmax(0,1fr); gap:10px; padding:12px} .pc-num{width:30px; height:30px} .pc-steps b{font-size:16px} }
 @media print{ .pc-bar{display:none !important} }`;
   document.head.appendChild(css);
 

@@ -38,96 +38,12 @@
     fireTheme();
   });
 
-  /* ---------- Rosaces guillochées (portraits) ---------- */
-  let portraitCache = {};
-  /* Adresse courte pour chaque rosace (blob:) plutôt qu’une image encodée de 119 000 caractères recopiée des centaines de fois dans la page.
-     Si le navigateur ou l’hébergeur refuse les adresses blob:, on garde l’image encodée. */
-  let BLOB = false, avantPolices = false;
-  const URL_ID = {};
-  function toUrl(c) {
-    const d = c.toDataURL("image/png");
-    if (!BLOB) return d;
-    try {
-      const bin = atob(d.slice(d.indexOf(",") + 1)), u = new Uint8Array(bin.length);
-      for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
-      return URL.createObjectURL(new Blob([u], { type: "image/png" }));
-    } catch (e) { return d; }
-  }
-  const testBlob = () => new Promise((ok) => {
-    try {
-      const c = document.createElement("canvas"); c.width = c.height = 1;
-      const d = c.toDataURL("image/png"), bin = atob(d.slice(d.indexOf(",") + 1)), u = new Uint8Array(bin.length);
-      for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
-      const url = URL.createObjectURL(new Blob([u], { type: "image/png" })), img = new Image();
-      const fin = (v) => { BLOB = v; ok(); };
-      img.onload = () => fin(true); img.onerror = () => fin(false); setTimeout(() => fin(BLOB), 400);
-      img.src = url;
-    } catch (e) { ok(); }
-  });
-  /* Polices : on n’attend plus qu’elles soient chargées pour afficher le site. Les initiales des rosaces dessinées avant
-     l’arrivée de Geist Serif sont redessinées ensuite, et les images déjà affichées sont mises à jour. */
-  function rafraichirPortraits() {
-    const anciens = Object.entries(portraitCache);
-    portraitCache = {};
-    const neuf = {};
-    anciens.forEach(([key, url]) => { if (key.endsWith(isDark() ? "d" : "l")) neuf[url] = portrait(URL_ID[url]); });
-    document.querySelectorAll("img").forEach((im) => { const n = neuf[im.getAttribute("src")]; if (n) im.setAttribute("src", n); });
-  }
+  /* ---------- Portraits : les personnages de personnages.js ---------- */
   function hash(s) { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
-  /* Les rosaces sont dessinées sur un canevas puis encodées en PNG : c’est coûteux (plus d’une seconde sur un téléphone moyen
-     pour toutes celles d’une page). On affiche d’abord une version légère (cercle et initiales, en SVG), et la vraie rosace
-     est dessinée quand le navigateur est inoccupé, puis remplace la version légère partout où elle est affichée. */
-  const aDessiner = []; let dessinPrevu = false;
-  const attendre = window.requestIdleCallback ? (f) => window.requestIdleCallback(f, { timeout: 2000 }) : (f) => setTimeout(() => f({ timeRemaining: () => 10, didTimeout: true }), 80);
-  function planifier() {
-    if (dessinPrevu) return; dessinPrevu = true;
-    attendre(function etape(dl) {
-      do { const key = aDessiner.shift(); if (key) finir(key); } while (aDessiner.length && !dl.didTimeout && dl.timeRemaining() > 8);
-      if (aDessiner.length) attendre(etape); else dessinPrevu = false;
-    });
-  }
-  function remplacer(a, b) { document.querySelectorAll("img").forEach((im) => { if (im.getAttribute("src") === a) im.setAttribute("src", b); }); }
-  function finir(key) {
-    if (!key.endsWith(isDark() ? "d" : "l") || !/^data:image\/svg/.test(portraitCache[key] || "")) return;   /* thème changé, ou déjà dessinée */
-    const id = key.slice(0, -1), leger = portraitCache[key], c = dessiner(id);
-    const poser = (url) => { if (portraitCache[key] !== leger) return; URL_ID[url] = id; portraitCache[key] = url; remplacer(leger, url); };
-    /* toBlob encode l’image en arrière-plan, sans bloquer la page ; à défaut, l’ancienne méthode */
-    if (BLOB && c.toBlob) c.toBlob((b) => poser(b ? URL.createObjectURL(b) : toUrl(c)), "image/png");
-    else poser(toUrl(c));
-  }
-  function esquisse(id) {
-    const e = ECO[id], col = schoolColor(id), card = cssVar("--card"), ink = cssVar("--ink"), gold = cssVar("--gold");
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240"><!--${id}--><circle cx="120" cy="120" r="113" fill="${card}" stroke="${col}" stroke-width="9"/><text x="120" y="140" text-anchor="middle" font-family="'Geist Serif', Georgia, serif" font-size="80" fill="${ink}">${e.ini}</text><rect x="94" y="158" width="52" height="3.5" fill="${gold}"/></svg>`;
-    return "data:image/svg+xml," + encodeURIComponent(svg);
-  }
-  /* Portraits libres de droits (images/portraits, crédits sur la page Sources) : photo en bichromie, anneau à la couleur
-     de l’école posé en CSS. Sans portrait sûr, un médaillon à initiales dessiné ci-dessous. */
+  const portrait = (id) => OEC.dessinSrc(id);
+  /* Portraits d’époque et photos libres de droits (crédits sur la page Sources) : montrés sur la page de l’économiste */
   const PHOTOS = new Set(["acemoglu","aristote","duflo","friedman","galbraith","kahneman","kelton","keynes","krugman","lucas","malthus","marshall","marx","mazzucato","mill","mises","ostrom","pareto","piketty","polanyi","quesnay","ricardo","robinson","samuelson","say","schumpeter","sen","smith","stiglitz","summers","veblen","walras","waring"]);
-  (function anneaux() {
-    const css = [...PHOTOS].filter((id) => ECO[id]).map((id) => `img[src$="portraits/${id}.jpg"]{--anneau:var(${OEC.schools[ECO[id].ecole].token})}`).join("");
-    document.head.appendChild(Object.assign(document.createElement("style"), { textContent: css }));
-  })();
-  function portrait(id) {
-    if (PHOTOS.has(id)) return "images/portraits/" + id + ".jpg";
-    const key = id + (isDark() ? "d" : "l");
-    if (portraitCache[key]) return portraitCache[key];
-    const leger = esquisse(id); URL_ID[leger] = id; portraitCache[key] = leger;
-    aDessiner.push(key); planifier();
-    return leger;
-  }
-  function dessiner(id) {
-    const e = ECO[id], S = 240, c = document.createElement("canvas");
-    c.width = c.height = S;
-    const g = c.getContext("2d"), col = schoolColor(id), cx = S / 2;
-    if (document.fonts && !document.fonts.check("400 92px \"Geist Serif\"")) avantPolices = true;
-    g.beginPath(); g.arc(cx, cx, 114, 0, Math.PI * 2); g.fillStyle = cssVar("--card"); g.fill();
-    g.lineWidth = 9; g.strokeStyle = col; g.beginPath(); g.arc(cx, cx, 113, 0, Math.PI * 2); g.stroke();
-    g.fillStyle = cssVar("--ink"); g.textAlign = "center"; g.textBaseline = "alphabetic";
-    g.font = "400 92px \"Geist Serif\", Georgia, serif";
-    g.fillText(e.ini, cx, 140);
-    g.fillStyle = cssVar("--gold"); g.fillRect(cx - 26, 158, 52, 3.5);
-    return c;
-  }
+  window.OECAPP.photo = (id) => PHOTOS.has(id) ? "images/portraits/" + id + ".jpg" : "";
   window.OECAPP.portrait = portrait;
 
   /* ---------- Frise ---------- */
@@ -221,7 +137,7 @@
     if (a.dataset.id === id) return; a.dataset.id = id;
     const d = OEC.debates.find((x) => x.a === id || x.b === id);
     a.style.setProperty("--sc", `var(${OEC.schools[e.ecole].token})`);
-    a.innerHTML = `<div class="md-tete"><img src="${portrait(id)}" alt="" width="56" height="56"><div><p class="eyebrow">${OEC.schools[e.ecole].label}</p><h2>${e.nom}</h2><p class="mono">${lifespan(e)} · ${e.pays}</p></div></div>
+    a.innerHTML = `<img class="md-perso" src="${portrait(id)}" alt="" width="160" height="160" style="background:${OEC.fondDessin(id)}"><div class="md-tete"><div><p class="eyebrow">${OEC.schools[e.ecole].label}</p><h2>${e.nom}</h2><p class="mono">${lifespan(e)} · ${e.pays}</p></div></div>
       <p class="md-devise">${e.devise}</p><ul class="md-idees">${e.idees.slice(0, 3).map((x) => `<li>${x}</li>`).join("")}</ul>
       <div class="md-btns"><a class="btn small" href="#eco-${id}">Lire le portrait</a>${d ? `<a class="btn small ghost" href="#controverse-${d.id}">Débats</a>` : ""}<a class="btn small ghost" href="#tutorat" data-tutor="${id}">ŒconoChat</a></div>`;
   }
@@ -256,7 +172,7 @@
       .filter((e) => (filterSchool === "all" || e.ecole === filterSchool) && (!q || norm(e.nom + " " + e.devise + " " + e.idees.join(" ")).includes(q)))
       .forEach((e) => {
         const b = el("button", { class: "eco", "data-id": e.id, style: `--sc:var(${OEC.schools[e.ecole].token})`, onclick: () => openEco(e.id) },
-          `<img loading="lazy" src="${portrait(e.id)}" alt="" width="84" height="84"><div><div class="n">${e.nom}</div><div class="v" style="margin-top:6px">${lifespan(e)}</div></div><p class="d">${e.devise}</p><span class="sch">${OEC.schools[e.ecole].label}</span>`);
+          `<img src="${portrait(e.id)}" alt="" width="160" height="160"><div><div class="n">${e.nom}</div><div class="v" style="margin-top:6px">${lifespan(e)}</div></div><p class="d">${e.devise}</p><span class="sch">${OEC.schools[e.ecole].label}</span>`);
         g.appendChild(b);
       });
     if (!g.children.length) g.appendChild(el("p", { class: "muted" }, "Aucun économiste ne correspond à cette recherche."));
@@ -384,7 +300,7 @@
     OEC.roundtable[i].r.forEach(([id, txt], k) => {
       const e = ECO[id];
       g.appendChild(el("article", { class: "rt-card", style: `animation-delay:${k * 90}ms; border-top:3px solid var(${OEC.schools[e.ecole].token})` },
-        `<header><img loading="lazy" src="${portrait(id)}" alt="" width="40" height="40"><div><a href="#eco-${id}" style="color:inherit; text-decoration:none"><b>${e.nom}</b></a><div class="mono muted" style="font-size:11px; margin-top:3px">${lifespan(e)}</div></div></header><p>${txt}</p>`));
+        `<header><img loading="lazy" src="${portrait(id)}" alt="" width="40" height="40"><div><a href="#eco-${id}" style="color:inherit; text-decoration:none"><b>${e.nom}</b></a><div class="mono muted" style="font-size:12px; margin-top:3px">${lifespan(e)}</div></div></header><p>${txt}</p>`));
     });
   }
 
@@ -527,12 +443,12 @@
       const nUp = L.up.size - 1, nDown = L.down.size - 1;
       info.innerHTML = `<header><img loading="lazy" src="${portrait(id)}" alt="" width="48" height="48"><div><h3>${e.nom}</h3><div class="mono muted" style="font-size:12px; margin-top:3px">${lifespan(e)} · ${OEC.schools[e.ecole].label}</div></div></header>
         <p style="margin:12px 0 0">${e.devise}</p>
-        <p class="muted" style="margin:8px 0 0; font-size:13.5px">Sur la carte, sa lignée remonte à <b>${nUp}</b> auteur${nUp > 1 ? "s" : ""} et se prolonge chez <b>${nDown}</b> autre${nDown > 1 ? "s" : ""}.</p>
+        <p class="muted" style="margin:8px 0 0; font-size:14px">Sur la carte, sa lignée remonte à <b>${nUp}</b> auteur${nUp > 1 ? "s" : ""} et se prolonge chez <b>${nDown}</b> autre${nDown > 1 ? "s" : ""}.</p>
         <div class="mi-cols">
-          <div><h4>Ses inspirateurs</h4><div class="mi-chips">${parents.length ? parents.map(([s, , k]) => chip(s, k === "c")).join("") : `<span class="muted" style="font-size:13.5px">Personne sur la carte : c’est un point de départ.</span>`}</div></div>
-          <div><h4>Ses héritiers et ses critiques</h4><div class="mi-chips">${kids.length ? kids.map(([, t, k]) => chip(t, k === "c")).join("") : `<span class="muted" style="font-size:13.5px">Personne sur la carte pour l’instant : ses héritiers sont encore au travail.</span>`}</div></div>
+          <div><h4>Ses inspirateurs</h4><div class="mi-chips">${parents.length ? parents.map(([s, , k]) => chip(s, k === "c")).join("") : `<span class="muted" style="font-size:14px">Personne sur la carte : c’est un point de départ.</span>`}</div></div>
+          <div><h4>Ses héritiers et ses critiques</h4><div class="mi-chips">${kids.length ? kids.map(([, t, k]) => chip(t, k === "c")).join("") : `<span class="muted" style="font-size:14px">Personne sur la carte pour l’instant : ses héritiers sont encore au travail.</span>`}</div></div>
         </div>
-        <div class="mi-actions"><button class="btn small" data-open="${id}">Lire la fiche de ${shortName(e)} →</button><button class="btn small ghost" data-clear>Effacer et relever le défi</button><span class="muted" style="font-size:12.5px">Touchez un nom ci-dessus pour suivre le fil.</span></div>`;
+        <div class="mi-actions"><button class="btn small" data-open="${id}">Lire la fiche de ${shortName(e)} →</button><button class="btn small ghost" data-clear>Effacer et relever le défi</button><span class="muted" style="font-size:13px">Touchez un nom ci-dessus pour suivre le fil.</span></div>`;
     }
     info.addEventListener("click", (ev) => {
       const b = ev.target.closest("button"); if (!b) return;
@@ -720,7 +636,7 @@
         <p class="eyebrow">Votre résultat</p>
         <div class="result"><span class="res-scene" style="background:${OEC.fondDessin(e.id)}">${OEC.dessin(e.id)}</span><div><p class="muted" style="font-size:14px">Vous pensez comme</p><h3>${e.nom}</h3><p class="pct mono">${prox}</p></div></div>
         <p style="margin-top:16px">${e.devise}</p>
-        ${e.citation ? `<p style="margin-top:12px; font:italic 500 19px/1.4 var(--f-body)">${e.type === "formule" ? e.citation : `« ${e.citation} »`}</p><p class="muted" style="font-size:13px; margin-top:4px">${e.type === "formule" ? `Formule qui résume sa pensée, d’après ${e.source}. Ce ne sont pas ses mots exacts.` : e.source}</p>` : ""}
+        ${e.citation ? `<p style="margin-top:12px; font:italic 500 18px/1.4 var(--f-body)">${e.type === "formule" ? e.citation : `« ${e.citation} »`}</p><p class="muted" style="font-size:13px; margin-top:4px">${e.type === "formule" ? `Formule qui résume sa pensée, d’après ${e.source}. Ce ne sont pas ses mots exacts.` : e.source}</p>` : ""}
         ${second ? `<p class="res-pres">${OEC.tete(second.id)}<span>Vous n’êtes pas loin non plus ${de(second.nom)}<a href="#eco-${second.id}">${second.nom}</a>.</span></p>` : ""}
         ${loin ? `<p class="q-loin">${OEC.tete(loin.id)}<b>Pour sortir de votre bulle :</b> l’auteur le plus éloigné de vos réponses est <a href="#eco-${loin.id}">${loin.nom}</a>. ${loin.devise} <a href="#eco-${loin.id}">Découvrir ${loin.nom.split(" ").slice(-1)[0]} →</a></p>` : ""}
         <div class="btn-row" style="margin-top:20px"><button class="btn small" id="qShare">Partager mon résultat</button><button class="btn small ghost" id="qOpen">Lire sa fiche</button><button class="btn small ghost" id="qAgain">Recommencer</button></div>
@@ -745,11 +661,8 @@
   function start() {
     if (window.OECPAGES) window.OECPAGES.init();
   }
-  testBlob().then(() => {
-    const go = () => {
-      start();
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (avantPolices) { avantPolices = false; rafraichirPortraits(); } });
-    };
-    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+  /* après les autres scripts de la page */
+  Promise.resolve().then(() => {
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
   });
 })();

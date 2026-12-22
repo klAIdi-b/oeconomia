@@ -455,7 +455,7 @@
         <canvas id="rain" style="position:absolute; inset:0; height:100%; pointer-events:none; z-index:0"></canvas>
         <div style="position:relative; z-index:1; display:grid; place-items:center; text-align:center; padding:20px 0 10px">
           <p class="eyebrow">Prix d’un café</p>
-          <div id="price" style="font:400 clamp(64px,11vw,120px)/1 var(--f-display); color:var(--serial)">4,00</div>
+          <div id="price" style="font:400 clamp(60px,11vw,120px)/1 var(--f-display); color:var(--serial)">4,00</div>
           <p class="mono muted" id="infl" style="margin-top:6px; background:var(--card); padding:2px 8px; border-radius:6px">inflation : 0 %</p>
         </div>
         <div id="eqn" class="mono" style="position:relative; z-index:1; background:var(--card); border-radius:8px; padding:4px 8px; display:flex; justify-content:center; flex-wrap:wrap; gap:10px; align-items:baseline; font-size:18px; margin:18px 0"></div>
