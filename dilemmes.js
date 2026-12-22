@@ -110,8 +110,80 @@
       rNon: "L’école ne changera rien à l’essentiel. Une fois à l’usine, les uns possèdent toujours les machines, et les autres n’ont que leur force de travail à vendre." }
   ];
 
-  const zone = document.getElementById("dilemme"); if (!zone) return;
   const SITE = "https://klaidi-b.github.io/oeconomia/";
+
+  /* ---------- Images à partager : outils communs à la question du jour et au test (app.js), 1080 × 1350 ---------- */
+  const TITRE = '"Geist Serif", Georgia, serif', CORPS = 'Geist, Arial, sans-serif';
+  const charger = (id) => new Promise((ok, non) => {
+    const im = new Image(); im.onload = () => ok(im); im.onerror = non;
+    im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(OEC.dessin(id).replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="608"'));
+  });
+  function lignes(x, texte, large) {
+    const l = []; let c = "";
+    texte.replace(/ ([?!:;])/g, "\u00a0$1").split(" ").forEach((m) => { const t = c ? c + " " + m : m; if (c && x.measureText(t).width > large) { l.push(c); c = m; } else c = t; });
+    return l.concat(c);
+  }
+  /* Toile, polices, nom du site et étiquette ; rend le contexte de dessin */
+  async function toile(cv, etiquette) {
+    cv.width = 1080; cv.height = 1350;
+    if (document.fonts) await Promise.all([document.fonts.load("400 74px " + TITRE), document.fonts.load("600 40px " + CORPS)].map((p) => p.catch(() => 0)));
+    const x = cv.getContext("2d");
+    x.fillStyle = "#F5F2EC"; x.fillRect(0, 0, 1080, 1350); x.textBaseline = "alphabetic";
+    x.fillStyle = "#1E5A43"; x.font = "400 58px " + TITRE; x.fillText("Œconomia", 70, 122);
+    x.font = "700 27px " + CORPS; const le = x.measureText(etiquette).width + 44;
+    x.fillStyle = "#FFD84D"; x.beginPath(); if (x.roundRect) x.roundRect(1010 - le, 78, le, 54, 10); else x.rect(1010 - le, 78, le, 54); x.fill();
+    x.fillStyle = "#111014"; x.fillText(etiquette, 1010 - le + 22, 115);
+    return x;
+  }
+  /* Bandeau noir du bas : une phrase, puis l’invitation et l’adresse du site */
+  function bandeau(x, phrase, taille) {
+    x.fillStyle = "#111014"; x.fillRect(0, 1080, 1080, 270);
+    let t = taille; do { x.font = `400 ${t}px ${TITRE}`; t -= 2; } while (x.measureText(phrase).width > 940 && t > 30);
+    x.fillStyle = "#FFFFFF"; x.fillText(phrase, 70, 1185);
+    x.font = "600 38px " + CORPS; x.fillStyle = "#FFD84D"; x.fillText("Et vous ?", 70, 1275);
+    const p = x.measureText("Et vous ?").width; x.font = "500 34px " + CORPS; x.fillStyle = "#E4DED3"; x.fillText("klaidi-b.github.io/oeconomia", 70 + p + 26, 1275);
+  }
+  /* toDataURL plutôt que toBlob, qui attend un moment de repos du navigateur et peut prendre plusieurs secondes */
+  function enPng(cv) {
+    const o = atob(cv.toDataURL("image/png").split(",")[1]), t8 = new Uint8Array(o.length);
+    for (let k = 0; k < o.length; k++) t8[k] = o.charCodeAt(k);
+    return new Blob([t8], { type: "image/png" });
+  }
+  /* Boîte de partage : l’image, puis « Partager », « Télécharger » et « Copier le lien » */
+  let boite = null;
+  async function ouvrirBoite({ titre, url, texte, nom, alt, dessiner }) {
+    if (!boite) { boite = document.createElement("dialog"); boite.className = "dil-boite"; document.body.appendChild(boite); boite.addEventListener("click", (e) => { if (e.target === boite) boite.close(); }); }
+    boite.setAttribute("aria-label", titre);
+    boite.innerHTML = `<canvas role="img" aria-label="Image à partager : ${alt}"></canvas>
+      <div class="dil-actions"><button type="button" class="btn small" data-a="partager" hidden>Partager</button><button type="button" class="btn small ghost" data-a="image" disabled>Télécharger l’image</button><button type="button" class="btn small ghost" data-a="lien">Copier le lien</button><button type="button" class="btn small ghost" data-a="fermer">Fermer</button></div>
+      <p class="dil-etat" role="status"></p><input class="dil-lien" readonly hidden aria-label="Lien à copier">`;
+    const $b = (s) => boite.querySelector(s), dire = (t) => { const p = $b(".dil-etat"); if (p) p.textContent = t; };
+    boite.showModal();
+    const aMain = () => { const f = $b(".dil-lien"); f.hidden = false; f.value = url; f.focus(); f.select(); dire("Copiez ce lien pour l’envoyer."); };
+    let image = null, fichier = null;
+    boite.querySelector(".dil-actions").addEventListener("click", async (e) => {
+      const q = e.target.closest("[data-a]"); if (!q) return;
+      if (q.dataset.a === "fermer") return boite.close();
+      if (q.dataset.a === "lien") { try { await navigator.clipboard.writeText(url); dire("Lien copié ✓"); } catch (err) { aMain(); } return; }
+      if (q.dataset.a === "partager") {
+        try { await navigator.share(fichier ? { files: [fichier], text: texte + " " + url } : { text: texte, url }); }
+        catch (err) { if (!err || err.name !== "AbortError") dire("Le partage n’est pas possible ici. Vous pouvez télécharger l’image ou copier le lien."); }
+        return;
+      }
+      let dl = null; try { dl = window.claude && claude.use ? await claude.use("downloads") : null; } catch (err) {}
+      if (dl) { try { await dl.save({ filename: nom, data: image }); dire("Image téléchargée ✓"); return; } catch (err) { if (err && err.code === "declined") return; } }
+      const a = document.createElement("a"); a.href = URL.createObjectURL(image); a.download = nom; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000); dire("Image téléchargée ✓");
+    });
+    try {
+      await dessiner($b("canvas")); image = enPng($b("canvas")); $b('[data-a="image"]').disabled = false;
+      try { const f = new File([image], nom, { type: "image/png" }); if (navigator.canShare && navigator.canShare({ files: [f] })) fichier = f; } catch (e) {}
+    } catch (e) { $b("canvas").remove(); $b('[data-a="image"]').remove(); dire("L’image n’a pas pu être dessinée ici, mais vous pouvez envoyer le lien."); }
+    if (navigator.share) $b('[data-a="partager"]').hidden = false;
+  }
+  OEC.imagePartage = { SITE, TITRE, CORPS, charger, lignes, toile, bandeau, ouvrir: ouvrirBoite };
+
+  const zone = document.getElementById("dilemme"); if (!zone) return;
   const jourDe = (d) => Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
   const PREMIER = Math.round(Date.UTC(2026, 11, 22) / 864e5);          /* jour où la liste a commencé */
   const duJour = (j) => (((j - PREMIER) % QUESTIONS.length) + QUESTIONS.length) % QUESTIONS.length;
@@ -145,26 +217,10 @@
       <p class="dil-suite"><button type="button" class="btn small" data-partage>Partager ma réponse</button>${jourMeme ? "<span>Prochaine question demain</span>" : ""}</p>`;
   }
 
-  /* ---------- Image à partager : dessinée sur l’appareil du visiteur, 1080 × 1350 ---------- */
+  /* ---------- Image de la question, dessinée sur l’appareil du visiteur ---------- */
   const lien = () => (window.OEC_HORS_CLAUDE ? location.origin + location.pathname.replace(/[^/]*$/, "") : SITE) + "?trancher=" + QUESTIONS[i].id;
-  const charger = (id) => new Promise((ok, non) => {
-    const im = new Image(); im.onload = () => ok(im); im.onerror = non;
-    im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(OEC.dessin(id).replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="608"'));
-  });
-  function lignes(x, texte, large) {
-    const l = []; let c = "";
-    texte.replace(/ ([?!:;])/g, "\u00a0$1").split(" ").forEach((m) => { const t = c ? c + " " + m : m; if (c && x.measureText(t).width > large) { l.push(c); c = m; } else c = t; });
-    return l.concat(c);
-  }
   async function dessiner(cv, d, c) {
-    cv.width = 1080; cv.height = 1350;
-    const x = cv.getContext("2d"), TITRE = '"Geist Serif", Georgia, serif', CORPS = 'Geist, Arial, sans-serif';
-    const [a, b] = await Promise.all([charger(d.oui), charger(d.non), ...(document.fonts ? [document.fonts.load("400 74px " + TITRE), document.fonts.load("600 40px " + CORPS)].map((p) => p.catch(() => 0)) : [])]);
-    x.fillStyle = "#F5F2EC"; x.fillRect(0, 0, 1080, 1350); x.textBaseline = "alphabetic";
-    x.fillStyle = "#1E5A43"; x.font = "400 58px " + TITRE; x.fillText("Œconomia", 70, 122);
-    x.font = "700 27px " + CORPS; const e = "À VOUS DE TRANCHER", le = x.measureText(e).width + 44;
-    x.fillStyle = "#FFD84D"; x.beginPath(); if (x.roundRect) x.roundRect(1010 - le, 78, le, 54, 10); else x.rect(1010 - le, 78, le, 54); x.fill();
-    x.fillStyle = "#111014"; x.fillText(e, 1010 - le + 22, 115);
+    const x = await toile(cv, "À VOUS DE TRANCHER"), [a, b] = await Promise.all([charger(d.oui), charger(d.non)]);
     /* la question, aussi grande que possible en quatre lignes au plus */
     let t = 78, l; do { x.font = `400 ${t}px ${TITRE}`; l = lignes(x, d.q, 940); t -= 4; } while (l.length > 4 && t > 44);
     t += 4; const h = t * 1.16; let y = 190 + (380 - l.length * h) / 2 + t * .82;
@@ -176,47 +232,13 @@
       if (k !== c) { x.globalAlpha = .66; x.fillStyle = "#F5F2EC"; x.fillRect(gx, 600, 540, 480); }
       x.restore();
     });
-    x.fillStyle = "#111014"; x.fillRect(0, 1080, 1080, 270);
+    bandeau(x, `${c === "oui" ? "Oui" : "Non"}, comme ${NOMS[d[c]]}.`, 66);
     x.fillStyle = "#FFD84D"; x.fillRect(c === "oui" ? 0 : 540, 1068, 540, 12);
-    x.fillStyle = "#FFFFFF"; x.font = "400 66px " + TITRE; x.fillText(`${c === "oui" ? "Oui" : "Non"}, comme ${NOMS[d[c]]}.`, 70, 1185);
-    x.font = "600 38px " + CORPS; x.fillStyle = "#FFD84D"; x.fillText("Et vous ?", 70, 1275);
-    const p = x.measureText("Et vous ?").width; x.font = "500 34px " + CORPS; x.fillStyle = "#E4DED3"; x.fillText("klaidi-b.github.io/oeconomia", 70 + p + 26, 1275);
-    /* toDataURL plutôt que toBlob, qui attend un moment de repos du navigateur et peut prendre plusieurs secondes */
-    const o = atob(cv.toDataURL("image/png").split(",")[1]), t8 = new Uint8Array(o.length);
-    for (let k = 0; k < o.length; k++) t8[k] = o.charCodeAt(k);
-    return new Blob([t8], { type: "image/png" });
   }
-  let boite = null;
-  async function partager() {
+  function partager() {
     const d = QUESTIONS[i], c = choix; if (!c) return;
-    const url = lien(), texte = `${d.q} Ma réponse : ${c}, comme ${NOMS[d[c]]}. Et vous ?`, nom = `oeconomia-${d.id}.png`;
-    if (!boite) { boite = document.createElement("dialog"); boite.className = "dil-boite"; boite.setAttribute("aria-label", "Partager ma réponse"); document.body.appendChild(boite); boite.addEventListener("click", (e) => { if (e.target === boite) boite.close(); }); }
-    boite.innerHTML = `<canvas role="img" aria-label="Image à partager : ${d.q} ${c === "oui" ? "Oui" : "Non"}, comme ${NOMS[d[c]]}."></canvas>
-      <div class="dil-actions"><button type="button" class="btn small" data-a="partager" hidden>Partager</button><button type="button" class="btn small ghost" data-a="image" disabled>Télécharger l’image</button><button type="button" class="btn small ghost" data-a="lien">Copier le lien</button><button type="button" class="btn small ghost" data-a="fermer">Fermer</button></div>
-      <p class="dil-etat" role="status"></p><input class="dil-lien" readonly hidden aria-label="Lien à copier">`;
-    const $b = (s) => boite.querySelector(s), dire = (t) => { const p = $b(".dil-etat"); if (p) p.textContent = t; };
-    boite.showModal();
-    const aMain = () => { const f = $b(".dil-lien"); f.hidden = false; f.value = url; f.focus(); f.select(); dire("Copiez ce lien pour l’envoyer."); };
-    let image = null, fichier = null;
-    boite.querySelector(".dil-actions").addEventListener("click", async (e) => {
-      const q = e.target.closest("[data-a]"); if (!q) return;
-      if (q.dataset.a === "fermer") return boite.close();
-      if (q.dataset.a === "lien") { try { await navigator.clipboard.writeText(url); dire("Lien copié ✓"); } catch (err) { aMain(); } return; }
-      if (q.dataset.a === "partager") {
-        try { await navigator.share(fichier ? { files: [fichier], text: texte + " " + url } : { text: texte, url }); }
-        catch (err) { if (!err || err.name !== "AbortError") dire("Le partage n’est pas possible ici. Vous pouvez télécharger l’image ou copier le lien."); }
-        return;
-      }
-      let dl = null; try { dl = window.claude && claude.use ? await claude.use("downloads") : null; } catch (err) {}
-      if (dl) { try { await dl.save({ filename: nom, data: image }); dire("Image téléchargée ✓"); return; } catch (err) { if (err && err.code === "declined") return; } }
-      const a = document.createElement("a"); a.href = URL.createObjectURL(image); a.download = nom; document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(a.href), 4000); dire("Image téléchargée ✓");
-    });
-    try {
-      image = await dessiner($b("canvas"), d, c); $b('[data-a="image"]').disabled = false;
-      try { const f = new File([image], nom, { type: "image/png" }); if (navigator.canShare && navigator.canShare({ files: [f] })) fichier = f; } catch (e) {}
-    } catch (e) { $b("canvas").remove(); $b('[data-a="image"]').remove(); dire("L’image n’a pas pu être dessinée ici, mais vous pouvez envoyer le lien."); }
-    if (navigator.share) $b('[data-a="partager"]').hidden = false;
+    ouvrirBoite({ titre: "Partager ma réponse", url: lien(), texte: `${d.q} Ma réponse : ${c}, comme ${NOMS[d[c]]}. Et vous ?`, nom: `oeconomia-${d.id}.png`,
+      alt: `${d.q} ${c === "oui" ? "Oui" : "Non"}, comme ${NOMS[d[c]]}.`, dessiner: (cv) => dessiner(cv, d, c) });
   }
 
   zone.addEventListener("click", (e) => {

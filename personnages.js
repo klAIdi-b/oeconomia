@@ -1,5 +1,5 @@
-/* Œconomia — les personnages dessinés (accueil « À vous de trancher », duels, suggestions de lecture).
-   Un dessin par débatteur de debates.js, au même format : 160 × 160, fond de couleur, buste, visage, regard, en aplats.
+/* Œconomia — les personnages dessinés (accueil « À vous de trancher », duels, test « Quel économiste êtes-vous ? », suggestions de lecture).
+   Un dessin par débatteur de debates.js et par auteur placé sur la carte du test, au même format : 160 × 160, fond de couleur, buste, visage, regard, en aplats.
    Dessins originaux, inspirés de l’allure de chacun. OEC.dessin(id) rend le SVG, ou une chaîne vide s’il n’y a pas de dessin. */
 (function () {
   "use strict";
@@ -118,7 +118,120 @@
       ${cou("#D99E7B")}${oreilles("#E8B08C")}<path d="M45 60c0-25 15-36 35-36s35 11 35 36v22c0 21-16 34-35 34S45 103 45 82z" fill="#F2C2A0"/>
       <path d="M43 72c-7-32 8-52 37-52s44 20 37 52c-4-8-6-16-8-22-8-9-18-12-29-12s-21 3-29 12c-2 6-4 14-8 22z" fill="#2E2622"/>${trait("M58 34q8-7 20-8M70 36q8-6 20-7", 1.8).replace(/#111014/, "#6B5B52")}
       <g fill="#fff" fill-opacity=".5" stroke="#111014" stroke-width="3.4"><circle cx="65" cy="74" r="11.5"/><circle cx="95" cy="74" r="11.5"/><path d="M76 72q4-3 8 0"/></g>
-      ${yeux(65, 95, 74)}${trait("M56 58q8-3 15 0M89 58q7-3 15 0", 3)}${trait("M80 80v9h5", 2.6)}${trait("M68 100q12 6 24 0", 3)}`
+      ${yeux(65, 95, 74)}${trait("M56 58q8-3 15 0M89 58q7-3 15 0", 3)}${trait("M80 80v9h5", 2.6)}${trait("M68 100q12 6 24 0", 3)}`,
+    quesnay: `${fond("#D7D0F0")}<path d="M46 34c-14 6-20 24-17 44 2 14 0 30-3 40 8 8 24 8 34 2V44zM114 34c14 6 20 24 17 44-2 14 0 30 3 40-8 8-24 8-34 2V44z" fill="#DAD6CE"/>${buste("#2E2A33")}<path d="M62 108q18 10 36 0l5 16-9 6 5 20-19 10-19-10 5-20-9-6z" fill="#fff"/>${trait("M70 124q10 6 20 0M70 138q10 6 20 0", 2)}
+      ${cou("#D99E7B", 96)}${visage("#F5C8A8")}
+      <g fill="#EFECE6"><circle cx="50" cy="44" r="13"/><circle cx="62" cy="31" r="14"/><circle cx="80" cy="26" r="15"/><circle cx="98" cy="31" r="14"/><circle cx="110" cy="44" r="13"/><circle cx="42" cy="60" r="11"/><circle cx="118" cy="60" r="11"/><circle cx="39" cy="77" r="11"/><circle cx="121" cy="77" r="11"/><circle cx="40" cy="94" r="10"/><circle cx="120" cy="94" r="10"/><circle cx="43" cy="109" r="9"/><circle cx="117" cy="109" r="9"/><path d="M52 34h56v12q-28-8-56 0z"/></g>
+      ${trait("M58 63q8-5 14-1M88 62q6-4 14 1", 3)}${yeux(66, 94, 73)}${trait("M80 74v13h-6", 2.6)}${trait("M69 98q11 7 22 0", 3)}`,
+    say: `${fond("#F7D58A")}${buste("#33302F")}<path d="M44 126l17-22h38l17 22-36 28z" fill="#4A4543"/><path d="M60 102q20 12 40 0l1 20q-21 14-42 0z" fill="#fff"/><path d="M80 126l-14 16 14-4 14 6z" fill="#fff"/>${trait("M62 112q18 10 36 0", 2)}
+      ${cou("#DDA581", 94)}${visage("#F2C2A0")}
+      <path d="M44 84c-8-34 4-62 38-62 30 0 42 26 34 62-5-6-7-14-8-24-4-3-7-7-9-12-9 7-26 8-38 3-4 4-7 8-9 13-1 8-3 15-8 20z" fill="#5B4031"/>${trait("M60 34q8 8 20 6M76 27q8 8 20 7", 2).replace(/#111014/, "#7A5945")}
+      ${trait("M57 63q8-4 15-1M88 62q7-3 15 1", 3.4)}${yeux(66, 94, 73)}${trait("M80 74v13h6", 2.6)}${trait("M69 99q11 4 22-1", 3)}`,
+    mill: `${fond("#A9D6C5")}${buste("#26242B")}<path d="M60 108l20 12 20-12 4 14-24 24-24-24z" fill="#fff"/><path d="M80 126l-20-9-2 19zM80 126l20-9 2 19z" fill="#111014"/><circle cx="80" cy="126" r="5.5" fill="#3A3640"/>
+      ${cou("#D99E7B")}<path d="M46 58c0-26 14-39 34-39s34 13 34 39v24c0 20-16 34-34 34S46 102 46 82z" fill="#EFBD9A"/>
+      <g fill="#8C5F3E"><circle cx="43" cy="50" r="12"/><circle cx="37" cy="63" r="11"/><circle cx="41" cy="77" r="10"/><circle cx="45" cy="90" r="8"/><circle cx="117" cy="50" r="12"/><circle cx="123" cy="63" r="11"/><circle cx="119" cy="77" r="10"/><circle cx="115" cy="90" r="8"/></g>${trait("M66 37q14-5 28 0M69 45q11-3 22 0", 1.8)}
+      ${trait("M56 62q9-4 16 1M88 63q7-5 16-1", 3.6)}${yeux(66, 94, 74)}${trait("M80 75v13h-6", 2.6)}${trait("M69 101h22", 3)}${trait("M61 90q-3 6 0 11M99 90q3 6 0 11", 1.8)}`,
+    walras: `${fond("#F2B59B")}${buste("#2C2A30")}<path d="M62 112l18 14 18-14 6 10-24 20-24-20z" fill="#fff"/>
+      ${cou("#D99E7B")}${oreilles("#E8B08C")}<path d="M45 58c0-26 15-39 35-39s35 13 35 39v24c0 20-16 35-35 35S45 102 45 82z" fill="#F2C2A0"/>
+      <path d="M43 74c-4-10-3-20 3-26 1 9 1 17 0 26zM117 74c4-10 3-20-3-26-1 9-1 17 0 26z" fill="#E9E6E0"/>
+      <path d="M46 82c0 34 12 52 34 52s34-18 34-52c-6 8-13 11-20 9-8-3-20-3-28 0-7 2-14-1-20-9z" fill="#F4F1EB"/><path d="M54 97c7-12 19-12 26-5 7-7 19-7 26 5-10 5-19 4-26-1-7 5-16 6-26 1z" fill="#D5D0C6"/>
+      ${trait("M56 63q8-5 16 0M88 63q8-5 16 0", 4).replace(/#111014/, "#A9A399")}${yeux(66, 94, 74)}${trait("M80 75v12h5", 2.6)}${trait("M75 105q5 3 10 0", 2.6)}`,
+    marshall: `${fond("#B8CBEE")}${buste("#4A4238")}${chemise()}<path d="M74 121h12l4 30-10 9-10-9z" fill="#2B3350"/>
+      <path d="M80 16c-30 0-44 18-43 42-6 8-5 20 1 28 4 6 12 6 16 2l4-40h44l4 40c4 4 12 4 16-2 6-8 7-20 1-28 1-24-13-42-43-42z" fill="#D5D0C6"/>
+      ${cou("#D99E7B")}<path d="M48 60c0-25 13-37 32-37s32 12 32 37v22c0 20-14 34-32 34S48 102 48 82z" fill="#F2C2A0"/>
+      <path d="M46 60c2-22 12-38 36-38 18 0 30 12 32 36-8-10-14-17-20-20-14 6-34 6-48 22z" fill="#EFECE6"/>
+      ${trait("M57 64q8-5 15-1M88 63q7-4 15 1", 3.4)}${yeux(66, 94, 74)}${trait("M80 75v11h-5", 2.6)}<path d="M52 104c2-14 16-19 28-11 12-8 26-3 28 11-6-3-9-4-13-3-6 1-11 0-15-3-4 3-9 4-15 3-4-1-7 0-13 3z" fill="#EFECE6"/>${trait("M75 105q5 2 10 0", 2.6)}`,
+    pareto: `${fond("#F4C2D0")}${buste("#5B6270")}<path d="M63 114h34l-17 22z" fill="#fff"/>
+      ${cou("#D99E7B")}${oreilles("#E8B08C")}${visage("#F2C2A0")}
+      <path d="M44 74c-6-34 6-54 36-54s42 20 36 54c-4-6-6-14-7-22-14 4-44 4-58 0-1 8-3 16-7 22z" fill="#1F1A1A"/>
+      <path d="M45 74c0 44 12 66 35 66s35-22 35-66c-4 12-10 18-18 17-8-5-26-5-34 0-8 1-14-5-18-17z" fill="#1F1A1A"/><path d="M58 98c4-10 15-12 22-6 7-6 18-4 22 6-8 3-15 2-22-1-7 3-14 4-22 1z" fill="#3A302E"/>
+      ${trait("M57 62q8-5 15-1M88 61q7-4 15 1", 4)}${yeux(66, 94, 72)}${trait("M80 73v12h5", 2.6)}${trait("M74 103q6 3 12 0", 2.8).replace(/#111014/, "#D98F7C")}`,
+    veblen: `${fond("#C9D8A6")}${buste("#5C5348")}${chemise()}<path d="M73 121h14l4 31-11 9-11-9z" fill="#26242B"/>
+      ${cou("#D99E7B")}${oreilles("#E8B08C")}<path d="M46 58c0-25 14-36 34-36s34 11 34 36v24c0 20-15 34-34 34S46 102 46 82z" fill="#EFBD9A"/>
+      <path d="M43 74c-7-34 8-56 37-56s44 22 37 56c-4-8-5-18-7-28-9-1-17-7-28-20-8 14-20 19-32 20-2 10-3 20-7 28z" fill="#3A2C25"/>${trait("M82 22q-3 8-9 14", 2).replace(/#111014/, "#6B5346")}
+      ${trait("M56 62q9-4 16 1M88 63q7-5 16-1", 4)}${yeux(66, 94, 74)}${trait("M80 75v11h5", 2.6)}
+      <path d="M54 99c5-11 18-13 26-6 8-7 21-5 26 6-9 3-18 2-26-1-8 3-17 4-26 1z" fill="#4A3A31"/><path d="M69 105q11 4 22 0l-3 14q-8 8-16 0z" fill="#4A3A31"/>`,
+    mises: `${fond("#F1DC9A")}${buste("#464B57")}${chemise()}<path d="M74 121h12l5 31-11 9-11-9z" fill="#23262F"/><path d="M116 136l12-5 4 9-12 4z" fill="#fff"/>
+      ${cou("#D99E7B")}${oreilles("#E8B08C")}<path d="M45 60c0-25 15-37 35-37s35 12 35 37v22c0 20-16 34-35 34S45 102 45 82z" fill="#F2C2A0"/>
+      <path d="M43 74c-6-26 4-48 24-52 12-3 36-2 45 14 6 10 8 24 5 38-3-8-4-18-7-26-12-10-46-12-58 1-4 7-5 17-9 25z" fill="#CFCBC3"/>
+      ${trait("M56 63q8-4 16-1M88 62q8-3 16 1", 3)}${yeux(66, 94, 74)}<path d="M66 96c4-5 10-5 14-2 4-3 10-3 14 2-9 4-19 4-28 0z" fill="#BDB8AE"/>${trait("M80 75v12h-6", 2.6)}${trait("M70 103q10 4 20 0", 3)}`,
+    galbraith: `${fond("#B5D3F0")}${buste("#F1EEE7")}<path d="M60 113l20 22 20-22 8 8-22 24-6-8-6 8-22-24z" fill="#fff" stroke="#CFCAC0" stroke-width="1.6"/><path d="M75 128h10l4 24-9 8-9-8z" fill="#5B2333"/>
+      ${cou("#D99E7B")}${oreilles("#E8B08C")}<path d="M48 56c0-24 13-35 32-35s32 11 32 35v26c0 21-14 37-32 37S48 103 48 82z" fill="#EFBD9A"/>
+      <path d="M45 68c-5-30 6-54 38-56 26-1 38 20 32 56-4-6-5-13-6-22-8-4-14-8-18-14-10 6-26 10-38 12-2 8-4 18-8 24z" fill="#3A2F2B"/>${trait("M58 32q14-2 26-12M62 38q16-2 28-12", 2).replace(/#111014/, "#6B5B52")}
+      ${trait("M55 62q9-5 17 0M88 62q8-5 17 0", 4)}${yeux(66, 94, 73)}${trait("M80 74v15h6", 2.6)}${trait("M69 102q11 3 22-1", 3)}${trait("M63 93q-2 5 0 9", 1.8)}`,
+    minsky: `${fond("#F3B7A8")}${buste("#4B5D52")}${chemise()}<path d="M74 121h12l5 31-11 9-11-9z" fill="#B0752B"/>
+      <g fill="#D5D0C6"><circle cx="44" cy="46" r="14"/><circle cx="56" cy="31" r="14"/><circle cx="74" cy="22" r="13"/><circle cx="94" cy="24" r="13"/><circle cx="110" cy="36" r="14"/><circle cx="118" cy="52" r="12"/><circle cx="39" cy="63" r="10"/><circle cx="121" cy="68" r="9"/></g>
+      ${cou("#D99E7B")}${oreilles("#E8B08C")}${visage("#F2C2A0")}<path d="M48 58c2-18 14-28 32-28s31 10 32 28c-8-10-14-13-22-15-6 5-20 6-26 3-6 2-11 6-16 12z" fill="#E9E6E0"/>
+      <g fill="#fff" fill-opacity=".5" stroke="#3B2A22" stroke-width="3.6"><rect x="51" y="64" width="25" height="19" rx="8"/><rect x="84" y="64" width="25" height="19" rx="8"/><path d="M76 71h8"/></g>
+      ${yeux(65, 95, 74)}${trait("M54 58q9-5 18 0M88 58q9-5 18 0", 4).replace(/#111014/, "#8D867B")}${trait("M80 80v9h5", 2.6)}${trait("M65 97q15 11 30 0", 3)}`,
+    sen: `${fond("#F8C98B")}${buste("#3B4048")}${chemise()}<path d="M74 121h12l5 31-11 9-11-9z" fill="#7B2D3B"/>
+      ${cou("#A9744F")}${oreilles("#BC855E")}<path d="M46 60c0-24 14-36 34-36s34 12 34 36v23c0 20-15 34-34 34S46 103 46 83z" fill="#C99169"/>
+      <path d="M43 74c-7-32 6-55 38-55 30 0 43 22 36 55-4-7-6-15-8-23-8-7-16-10-24-11-12 1-24 4-34 12-2 8-4 16-8 22z" fill="#D5D0C6"/>${trait("M58 34q10-8 24-8M64 39q10-7 24-7", 1.8).replace(/#111014/, "#A9A399")}
+      <g fill="#fff" fill-opacity=".45" stroke="#1D1B22" stroke-width="3.8"><rect x="52" y="66" width="24" height="17" rx="5"/><rect x="84" y="66" width="24" height="17" rx="5"/><path d="M76 72h8"/></g>
+      ${yeux(65, 95, 75)}${trait("M55 60q9-4 17-1M88 59q8-3 17 1", 3)}${trait("M80 80v10h-6", 2.6)}${trait("M66 99q14 9 28 0", 3)}${trait("M61 92l-3 6M99 92l3 6", 2)}`,
+    kahneman: `${fond("#A9DCE3")}${buste("#262A38")}<path d="M60 113l20 22 20-22 8 8-22 26-6-8-6 8-22-26z" fill="#E4ECF5"/>
+      ${cou("#D99E7B")}${oreilles("#E8B08C")}<path d="M46 58c0-26 14-39 34-39s34 13 34 39v24c0 20-16 34-34 34S46 102 46 82z" fill="#F0BE9B"/>
+      <path d="M43 80c-6-14-4-32 8-42-1 14-3 28-4 42zM117 80c6-14 4-32-8-42 1 14 3 28 4 42z" fill="#DAD6CE"/>${trait("M64 35q16-6 32 0", 2)}
+      <g fill="#fff" fill-opacity=".5" stroke="#5C626B" stroke-width="2.4"><rect x="53" y="67" width="23" height="14" rx="6"/><rect x="84" y="67" width="23" height="14" rx="6"/><path d="M76 72h8"/></g>
+      ${yeux(65, 95, 74)}${trait("M56 60q8-4 16 0M88 60q8-4 16 0", 3)}${trait("M80 79v10h5", 2.6)}${trait("M68 101q13 5 24-2", 3)}${trait("M62 93q-3 5-1 9M98 93q3 5 1 9", 1.8)}`,
+    lucas: `${fond("#D3E3B4")}${buste("#23283A")}${chemise()}<path d="M74 121h12l5 31-11 9-11-9z" fill="#8A3B2F"/><g fill="#F3D08A"><circle cx="77" cy="134" r="1.8"/><circle cx="83" cy="141" r="1.8"/><circle cx="77" cy="149" r="1.8"/></g>
+      ${cou("#D99E7B")}${oreilles("#E8B08C")}<path d="M47 60c0-24 14-35 33-35s33 11 33 35v23c0 20-15 34-33 34S47 103 47 83z" fill="#F0BE9B"/>
+      <path d="M43 78c-8-34 4-59 36-59 32 0 45 24 38 59-4-8-6-16-7-26-8-3-14-8-18-14-10 8-26 12-41 14-2 10-4 19-8 26z" fill="#8D8378"/>${trait("M60 34q12 0 24-8M64 40q13-1 24-8", 1.8).replace(/#111014/, "#5F574F")}
+      <g fill="#fff" fill-opacity=".5" stroke="#6B6F76" stroke-width="2.6"><path d="M53 66h23v9q-2 9-11 9t-12-10zM84 66h23v8q-3 10-12 10t-11-9z"/><path d="M76 70h8"/></g>
+      ${yeux(65, 95, 74)}${trait("M56 59l15-1M89 58l15 1", 3)}${trait("M80 79v10h-5", 2.6)}${trait("M69 101q11 3 22 0", 3)}`,
+    piketty: `${fond("#E9BFD6")}${buste("#2F4A6B")}<path d="M60 113l20 22 20-22 8 8-22 24-6-8-6 8-22-24z" fill="#fff"/>
+      ${cou("#DFA27C")}${oreilles("#EDB793")}<path d="M46 60c0-23 14-34 34-34s34 11 34 34v23c0 21-15 33-34 33S46 104 46 83z" fill="#F5C8A8"/>
+      <path d="M43 72c-7-32 8-53 38-53 29 0 43 20 36 53-4-6-5-12-6-19-6 0-10-3-13-8-5 5-10 6-15 4-6 5-14 6-21 4-4 6-9 7-13 7-1 5-3 9-6 12z" fill="#2E2320"/>${trait("M66 27q-4 8-10 12M88 24q0 8 6 13", 2).replace(/#111014/, "#5B463E")}
+      ${trait("M56 63q8-4 16-1M88 62q8-3 16 1", 4)}${yeux(66, 94, 74)}${trait("M80 75v11h-5", 2.6)}${trait("M68 97q12 8 24 0", 3)}`,
+    duflo: `${fond("#C5E3A9")}<path d="M80 16c-34 0-47 22-46 50 1 18-2 32-5 44 10 7 22 6 30 1h42c8 5 20 6 30-1-3-12-6-26-5-44 1-28-12-50-46-50z" fill="#4A2E22"/>
+      ${buste("#C4543C")}<path d="M57 118q23 26 46 0l-8-7H65z" fill="#F0B896"/>${cou("#E2A783")}
+      <path d="M49 62c0-22 13-31 31-31s31 9 31 31v18c0 19-14 33-31 33S49 99 49 80z" fill="#F7CBAC"/>
+      <path d="M42 90c-8-42 6-70 39-70 32 0 45 28 37 70-6-12-9-26-12-40-11-2-20-8-26-16-7 12-18 20-28 24-1 12-4 22-10 32z" fill="#5E3B2B"/>
+      ${trait("M58 64q8-4 14-1M88 63q6-3 14 1", 3)}${yeux(66, 94, 73)}${trait("M80 75v11h-4", 2.6)}${trait("M67 97q13 9 26 0", 3)}`,
+    stiglitz: `${fond("#FBD07C")}${buste("#3E5C76")}${chemise()}<path d="M74 121h12l5 31-11 9-11-9z" fill="#C0392F"/>
+      ${cou("#D99E7B")}${oreilles("#E8B08C")}<path d="M44 60c0-25 15-37 36-37s36 12 36 37v23c0 21-16 35-36 35S44 104 44 83z" fill="#F2C2A0"/>
+      <path d="M44 82c0 30 13 44 36 44s36-14 36-44c-5 9-11 12-17 11-9-5-29-5-38 0-6 1-12-2-17-11z" fill="#E4E0D8"/>
+      <path d="M41 74c-5-20-1-38 12-46 10-7 44-7 54 0 13 8 17 26 12 46-4-8-5-16-8-24-8-8-18-11-31-11s-23 3-31 11c-3 8-4 16-8 24z" fill="#DAD6CE"/>
+      ${trait("M55 63q9-5 17 0M88 63q8-5 17 0", 3.4)}${yeux(66, 94, 73)}${trait("M80 74v12h6", 2.6)}<path d="M60 97c5-7 14-8 20-3 6-5 15-4 20 3-7 2-13 2-20 0-7 2-13 2-20 0z" fill="#C2BCB1"/>${trait("M68 101q12 9 24 0z", 2.8)}<path d="M70 102q10 6 20 0z" fill="#fff"/>`,
+    kalecki: `${fond("#BFD0DB")}${buste("#4A3B3F")}${chemise()}<path d="M74 121h12l5 31-11 9-11-9z" fill="#2E5E57"/>
+      ${cou("#D99E7B")}${oreilles("#E8B08C")}<path d="M48 56c0-25 13-37 32-37s32 12 32 37v26c0 21-14 36-32 36S48 103 48 82z" fill="#F2C2A0"/>
+      <path d="M44 76c-6-20-3-36 10-46 0 8-2 14-2 20-1 10-4 18-8 26zM116 76c6-20 3-36-10-46 0 8 2 14 2 20 1 10 4 18 8 26z" fill="#33272A"/><path d="M53 33c10-19 44-19 54 0-16-8-38-8-54 0z" fill="#33272A"/>
+      ${trait("M56 61q9-4 16 1M88 62q7-5 16-1", 4)}${yeux(66, 94, 73)}${trait("M80 74v14h6", 2.6)}${trait("M69 101q11-2 22 0", 3)}${trait("M61 92q-2 5 0 9M99 92q2 5 0 9", 1.8)}`,
+    aglietta: `${fond("#E3C9A8")}${buste("#2F5D50")}<path d="M60 113l20 22 20-22 8 8-22 24-6-8-6 8-22-24z" fill="#E4ECF5"/>
+      ${cou("#D99E7B")}${oreilles("#E8B08C")}<path d="M46 60c0-25 14-37 34-37s34 12 34 37v22c0 20-15 34-34 34S46 102 46 82z" fill="#EFBD9A"/>
+      <path d="M43 76c-8-28 2-54 34-56 34-2 48 22 40 56-4-8-5-17-8-25-7-4-12-8-16-13-10 6-26 9-38 12-5 8-8 17-12 26z" fill="#E4E0D8"/>
+      <g fill="#fff" fill-opacity=".5" stroke="#26242B" stroke-width="3"><rect x="53" y="66" width="23" height="16" rx="5"/><rect x="84" y="66" width="23" height="16" rx="5"/><path d="M76 71h8"/></g>
+      ${yeux(65, 95, 74)}${trait("M56 59q8-3 15 0M89 59q7-3 15 0", 3).replace(/#111014/, "#8D867B")}${trait("M80 79v10h-5", 2.6)}${trait("M68 99q12 6 24 0", 3)}`,
+    waring: `${fond("#F0A9BE")}${buste("#3B3F63")}<path d="M58 116l22 20 22-20 8 8-22 20-8-6-8 6-22-20z" fill="#565C8C"/>${cou("#E2A783")}${oreilles("#F0B896")}
+      <path d="M46 62c0-24 14-34 34-34s34 10 34 34v20c0 20-15 33-34 33S46 102 46 82z" fill="#F7CBAC"/>
+      <path d="M44 72c-6-32 8-53 37-53 28 0 42 20 35 53-3-6-5-12-6-19-20-1-40-3-52-7-6 8-10 17-14 26z" fill="#E6CF9C"/>${trait("M66 24l-5 20M80 21l-2 25M94 24l3 24", 2).replace(/#111014/, "#C9AE74")}
+      ${trait("M57 63q8-4 15 0M88 63q7-4 15 0", 3)}${yeux(66, 94, 73)}${trait("M57 81q7 4 14 0M89 81q7 4 14 0", 1.8)}${trait("M80 75v11h4", 2.6)}${trait("M62 94q18 18 36 0z", 3)}<path d="M65 95q15 13 30 0z" fill="#fff"/>`,
+    menger: `${fond("#C9BFE6")}${buste("#2B2A2F")}<path d="M63 114h34l-17 22z" fill="#fff"/>
+      ${cou("#D99E7B")}${oreilles("#E8B08C")}<path d="M46 58c0-26 14-38 34-38s34 12 34 38v24c0 20-16 34-34 34S46 102 46 82z" fill="#F0BE9B"/>
+      <path d="M43 74c-6-22-1-42 16-50-4 10-6 20-8 28-2 8-4 16-8 22zM117 74c6-22 1-42-16-50 4 10 6 20 8 28 2 8 4 16 8 22z" fill="#6B4B38"/><path d="M57 27c12-13 34-13 46 0-14-5-32-5-46 0z" fill="#6B4B38"/>
+      <path d="M44 74c-2 46 10 74 36 74s38-28 36-74c-5 13-12 18-20 17-8-5-24-5-32 0-8 1-15-4-20-17z" fill="#7C5942"/><path d="M54 98c6-11 18-13 26-6 8-7 20-5 26 6-9 4-18 3-26-1-8 4-17 5-26 1z" fill="#5E4030"/>
+      ${trait("M57 62q8-5 15 0M88 62q7-5 15 0", 3.6)}${yeux(66, 94, 73)}${trait("M80 74v12h-5", 2.6)}${trait("M74 105q6 3 12 0", 2.6)}`,
+    fisher: `${fond("#F5D9A0")}${buste("#3A4A63")}<path d="M62 110h36l4 10-22 22-22-22z" fill="#fff"/><path d="M74 124h12l4 27-10 9-10-9z" fill="#26242B"/>
+      ${cou("#D99E7B", 96)}${oreilles("#E8B08C")}<path d="M46 58c0-25 14-37 34-37s34 12 34 37v24c0 20-15 34-34 34S46 102 46 82z" fill="#F2C2A0"/>
+      <path d="M43 74c-6-26 4-51 30-54 28-3 50 14 44 54-4-8-5-17-7-24-12 0-26-6-34-17-6 8-14 14-24 17-3 8-5 16-9 24z" fill="#DAD6CE"/>
+      <g fill="#fff" fill-opacity=".5" stroke="#8A6414" stroke-width="2.4"><circle cx="66" cy="74" r="10"/><circle cx="94" cy="74" r="10"/><path d="M76 72q4-4 8 0"/></g>
+      ${yeux(66, 94, 74)}${trait("M57 59q8-4 15 0M88 59q7-4 15 0", 3).replace(/#111014/, "#8D867B")}${trait("M80 80v7h5", 2.6)}
+      <path d="M57 98c5-9 16-11 23-5 7-6 18-4 23 5-8 3-16 2-23-1-7 3-15 4-23 1z" fill="#EFECE6"/><path d="M66 104q14 5 28 0-1 20-14 28-13-8-14-28z" fill="#EFECE6"/>${trait("M75 104q5 2 10 0", 2.4)}`,
+    coase: `${fond("#B9DDC4")}${buste("#6B5846")}${chemise()}<path d="M74 121h12l5 31-11 9-11-9z" fill="#2B3350"/>
+      ${cou("#D99E7B")}${oreilles("#E8B08C")}<path d="M46 60c0-27 14-40 34-40s34 13 34 40v22c0 21-16 35-34 35S46 103 46 82z" fill="#F4C9AC"/>
+      <path d="M42 82c-6-12-5-26 5-33 1 12 1 22 0 33zM118 82c6-12 5-26-5-33-1 12-1 22 0 33z" fill="#F1EEE8"/>${trait("M65 36q15-6 30 0M69 44q11-3 22 0", 1.8)}
+      <g fill="#fff" fill-opacity=".5" stroke="#4C5058" stroke-width="3"><path d="M52 66h24v8q-2 10-12 10t-12-10zM84 66h24v8q-2 10-12 10t-12-10z"/><path d="M76 70h8"/></g>
+      ${yeux(65, 95, 74)}${trait("M56 60q8-3 15 0M89 60q7-3 15 0", 2.6).replace(/#111014/, "#A9A399")}${trait("M80 80v9h5", 2.6)}${trait("M67 100q13 7 26 0", 3)}${trait("M61 93q-3 5-1 9M99 93q3 5 1 9", 1.8)}`,
+    arrow: `${fond("#AFC9C4")}${buste("#4F5F86")}${chemise()}<path d="M74 121h12l5 31-11 9-11-9z" fill="#B0436F"/>
+      ${cou("#D99E7B")}${oreilles("#E8B08C")}<path d="M47 58c0-26 14-39 33-39s33 13 33 39v24c0 21-15 36-33 36S47 103 47 82z" fill="#EFBD9A"/>
+      <path d="M43 80c-7-14-6-31 6-40 0 14-1 27-2 40zM117 80c7-14 6-31-6-40 0 14 1 27 2 40z" fill="#4A4441"/>${trait("M67 35q13-5 26 0", 2)}
+      <g fill="#fff" fill-opacity=".5" stroke="#111014" stroke-width="4"><rect x="51" y="65" width="25" height="18" rx="6"/><rect x="84" y="65" width="25" height="18" rx="6"/><path d="M76 71h8"/></g>
+      ${yeux(65, 95, 74)}${trait("M53 58q10-6 19 0M88 58q9-6 19 0", 5)}${trait("M80 80v10h-6", 2.6)}${trait("M66 99q14 8 28 0", 3)}`,
+    solow: `${fond("#F2BE8E")}${buste("#3D5A4C")}<path d="M60 113l20 22 20-22 8 8-22 24-6-8-6 8-22-24z" fill="#fff"/><path d="M75 128h10l4 24-9 8-9-8z" fill="#2F6DA8"/>
+      ${cou("#D99E7B")}${oreilles("#E8B08C")}<path d="M46 60c0-25 14-37 34-37s34 12 34 37v22c0 20-15 34-34 34S46 102 46 82z" fill="#F2C2A0"/>
+      <g fill="#CFCBC3"><circle cx="48" cy="50" r="10"/><circle cx="55" cy="36" r="12"/><circle cx="69" cy="27" r="12"/><circle cx="86" cy="25" r="12"/><circle cx="101" cy="32" r="12"/><circle cx="111" cy="46" r="11"/><circle cx="45" cy="64" r="7"/><circle cx="115" cy="62" r="8"/></g>
+      <g fill="#fff" fill-opacity=".5" stroke="#5B463E" stroke-width="3.2"><circle cx="65" cy="74" r="12"/><circle cx="95" cy="74" r="12"/><path d="M77 72q3-3 6 0"/></g>
+      ${yeux(65, 95, 74)}${trait("M56 57q8-4 16 0M88 57q8-4 16 0", 3)}${trait("M80 80v9h5", 2.6)}${trait("M63 97q17 14 34 0z", 3)}<path d="M66 98q14 11 28 0z" fill="#fff"/>`
   };
   OEC.dessin = (id, classe) => DESSINS[id] ? `<svg${classe ? ` class="${classe}"` : ""} viewBox="0 8 160 152" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">${DESSINS[id]}</svg>` : "";
   /* Couleur de fond du dessin, pour prolonger la scène autour du personnage */

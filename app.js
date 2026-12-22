@@ -640,7 +640,10 @@
   let qi = 0, qx = 0, qy = 0, answered = 0;
   const CS = 520, CM = 46, sc = (v) => CM + ((v + 1) / 2) * (CS - 2 * CM);
   function compass() { renderQuiz(); drawCompass(); document.addEventListener("oec-theme", () => { drawCompass(); if (qi >= OEC.quiz.length) renderQuiz(); }); }
-  function userPos() { return answered ? [Math.max(-1, Math.min(1, qx / answered)), Math.max(-1, Math.min(1, qy / answered))] : null; }
+  /* La moyenne de dix réponses reste toujours près du centre : sans élargissement, dix-huit auteurs sur quarante et un, dont Marx
+     et Hayek, ne sortaient jamais. Ces deux facteurs ont été choisis en simulant des visiteurs qui répondent comme chaque auteur. */
+  const ELARGIR = [1.5, 1.75];
+  function userPos() { return answered ? [qx, qy].map((v, k) => Math.max(-1, Math.min(1, (v / answered) * ELARGIR[k]))) : null; }
   function nearest() {
     const [x, y] = userPos();
     let best = null, bd = 9;
@@ -678,12 +681,31 @@
       svg.parentNode.appendChild(d);
     }
   }
+  const de = (nom) => (/^[aeiouéè]/i.test(nom) ? "d’" : "de ");
+  /* Image du résultat, avec les outils communs de dilemmes.js */
+  function partagerTest(e, second, loin) {
+    const P = OEC.imagePartage, n2 = shortName(second), n3 = shortName(loin);
+    P.ouvrir({
+      titre: "Partager mon résultat", nom: `oeconomia-test-${e.id}.png`, alt: `je pense comme ${e.nom}.`,
+      url: window.OEC_HORS_CLAUDE ? OEC.linkTo("boussole") : P.SITE + "boussole.html",
+      texte: `J’ai fait le test d’Œconomia : je pense comme ${e.nom}. Et vous, quel économiste êtes-vous ?`,
+      dessiner: async (cv) => {
+        const x = await P.toile(cv, "LE TEST"), im = await P.charger(e.id);
+        x.fillStyle = "#111014"; x.font = "500 44px " + P.CORPS; x.fillText("Je pense comme", 70, 235);
+        let t = 124; do { x.font = `400 ${t}px ${P.TITRE}`; t -= 4; } while (x.measureText(e.nom).width > 940 && t > 50);
+        x.fillText(e.nom, 70, 350);
+        x.fillStyle = OEC.fondDessin(e.id); x.fillRect(0, 420, 1080, 660); x.drawImage(im, 193, 420, 694, 660);
+        P.bandeau(x, `Pas loin ${de(n2)}${n2}, à l’opposé ${de(n3)}${n3}.`, 58);
+      }
+    });
+  }
   function renderQuiz() {
     const box = $("#quiz");
     if (qi < OEC.quiz.length) {
       const q = OEC.quiz[qi];
       box.innerHTML = `<div class="progress"><i style="width:${(qi / OEC.quiz.length) * 100}%"></i></div>
         <p class="eyebrow">Question ${qi + 1} sur ${OEC.quiz.length}</p>${q.ctx ? `<div class="qctx"><span>La situation</span><p>${q.ctx}</p></div>` : ""}<h3 style="margin-top:14px">${q.q}</h3><div class="opts"></div>
+        ${qi ? "" : `<div class="quiz-tetes" aria-hidden="true">${["smith", "duflo", "marx", "ostrom", "keynes", "sen", "hayek"].map(OEC.tete).join("")}<span>Lequel vous ressemble&nbsp;?</span></div>`}
         <p class="muted" style="font-size:13px; margin-top:16px">Votre point doré se déplace sur la carte à chaque réponse.</p>`;
       const opts = $(".opts", box);
       q.o.forEach(([t, dx, dy]) => opts.appendChild(el("button", { class: "opt", onclick: () => { qx += dx; qy += dy; answered++; qi++; renderQuiz(); drawCompass(); } }, t)));
@@ -696,23 +718,15 @@
       const loin = OEC.economists.filter((o) => o.x != null).sort((p, q) => Math.hypot(q.x - ux, q.y - uy) - Math.hypot(p.x - ux, p.y - uy))[0];
       box.innerHTML = `<div class="progress"><i style="width:100%"></i></div>
         <p class="eyebrow">Votre résultat</p>
-        <div class="result" style="margin-top:16px"><img loading="lazy" src="${portrait(e.id)}" alt="" width="110" height="110"><div><p class="muted" style="font-size:14px">Vous pensez comme</p><h3 style="font-size:40px; margin:4px 0 0">${e.nom}</h3><p class="pct mono" style="font-size:20px; margin-top:6px">${prox}</p></div></div>
+        <div class="result"><span class="res-scene" style="background:${OEC.fondDessin(e.id)}">${OEC.dessin(e.id)}</span><div><p class="muted" style="font-size:14px">Vous pensez comme</p><h3>${e.nom}</h3><p class="pct mono">${prox}</p></div></div>
         <p style="margin-top:16px">${e.devise}</p>
         ${e.citation ? `<p style="margin-top:12px; font:italic 500 19px/1.4 var(--f-body)">${e.type === "formule" ? e.citation : `« ${e.citation} »`}</p><p class="muted" style="font-size:13px; margin-top:4px">${e.type === "formule" ? `Formule qui résume sa pensée, d’après ${e.source}. Ce ne sont pas ses mots exacts.` : e.source}</p>` : ""}
-        ${second ? `<p class="muted" style="margin-top:12px; font-size:14px">Vous n’êtes pas loin non plus de <a href="#eco-${second.id}" style="font-weight:700">${second.nom}</a>.</p>` : ""}
-        ${loin ? `<p class="q-loin"><b>Pour sortir de votre bulle :</b> l’auteur le plus éloigné de vos réponses est <a href="#eco-${loin.id}">${loin.nom}</a>. ${loin.devise} <a href="#eco-${loin.id}">Découvrir ${loin.nom.split(" ").slice(-1)[0]} →</a></p>` : ""}
-        <div class="btn-row" style="margin-top:20px"><button class="btn small" id="qOpen">Lire sa fiche</button><button class="btn small" id="qShare">Partager mon résultat</button><button class="btn small ghost" id="qAgain">Recommencer</button></div>
-        <div class="share-box" id="qShareBox" hidden><p class="muted" style="font-size:13px; margin:0 0 6px">Copiez ce message et envoyez-le à qui vous voulez :</p><textarea readonly rows="3" aria-label="Message à partager"></textarea></div>
-        <details class="qhow"><summary>Comment fonctionne ce test ?</summary><p>Chaque réponse déplace votre point sur deux axes. L’axe horizontal va du marché à l’État : il mesure une préférence de politique économique. L’axe vertical va de la théorie et des modèles au terrain, à l’histoire et aux institutions : il mesure une manière de faire de l’économie. Le résultat désigne l’auteur placé le plus près de votre point.</p><p>Les positions des auteurs sont des approximations choisies par le site : un auteur ne se résume pas à un point, et deux axes ne rendent pas justice au travail statistique et expérimental, très présent dans l’économie d’aujourd’hui. Dix questions ne permettent pas une mesure précise : c’est pourquoi le résultat est donné en mots, pas en pourcentage. Ce test n’est ni un diagnostic politique ni une mesure scientifique. C’est une porte d’entrée vers des auteurs, y compris ceux qui pensent autrement que vous.</p></details>`;
+        ${second ? `<p class="res-pres">${OEC.tete(second.id)}<span>Vous n’êtes pas loin non plus ${de(second.nom)}<a href="#eco-${second.id}">${second.nom}</a>.</span></p>` : ""}
+        ${loin ? `<p class="q-loin">${OEC.tete(loin.id)}<b>Pour sortir de votre bulle :</b> l’auteur le plus éloigné de vos réponses est <a href="#eco-${loin.id}">${loin.nom}</a>. ${loin.devise} <a href="#eco-${loin.id}">Découvrir ${loin.nom.split(" ").slice(-1)[0]} →</a></p>` : ""}
+        <div class="btn-row" style="margin-top:20px"><button class="btn small" id="qShare">Partager mon résultat</button><button class="btn small ghost" id="qOpen">Lire sa fiche</button><button class="btn small ghost" id="qAgain">Recommencer</button></div>
+        <details class="qhow"><summary>Comment fonctionne ce test ?</summary><p>Chaque réponse déplace votre point sur deux axes. Votre position est la moyenne de vos réponses, élargie pour occuper toute la carte. L’axe horizontal va du marché à l’État : il mesure une préférence de politique économique. L’axe vertical va de la théorie et des modèles au terrain, à l’histoire et aux institutions : il mesure une manière de faire de l’économie. Le résultat désigne l’auteur placé le plus près de votre point.</p><p>Les positions des auteurs sont des approximations choisies par le site : un auteur ne se résume pas à un point, et deux axes ne rendent pas justice au travail statistique et expérimental, très présent dans l’économie d’aujourd’hui. Dix questions ne permettent pas une mesure précise : c’est pourquoi le résultat est donné en mots, pas en pourcentage. Ce test n’est ni un diagnostic politique ni une mesure scientifique. C’est une porte d’entrée vers des auteurs, y compris ceux qui pensent autrement que vous.</p></details>`;
       try { localStorage.setItem("oec-boussole", JSON.stringify({ id: e.id, prox, at: Date.now() })); } catch (err) {}
-      $("#qShare").onclick = async (ev) => {
-        const url = OEC.linkTo ? OEC.linkTo("boussole") : location.href;
-        const text = `J’ai fait le test d’Œconomia : je pense comme ${e.nom} (${prox.toLowerCase()})${second ? `, pas loin de ${second.nom}` : ""}. Et vous, quel économiste êtes-vous ?`;
-        const btn = ev.currentTarget, ok = (t) => { const o = btn.textContent; btn.textContent = t; setTimeout(() => (btn.textContent = o), 2000); };
-        const manual = () => { const bx = $("#qShareBox"), ta = bx.querySelector("textarea"); bx.hidden = false; ta.value = text + " " + url; ta.focus(); ta.select(); };
-        try { if (navigator.share) { await navigator.share({ title: "Quel économiste êtes-vous ?", text, url }); return; } } catch (err) { if (err && err.name === "AbortError") return; }
-        try { await navigator.clipboard.writeText(text + " " + url); ok("Message copié ✓"); } catch (err) { manual(); }
-      };
+      $("#qShare").onclick = () => partagerTest(e, second, loin);
       $("#qOpen").onclick = () => openEco(e.id);
       $("#qAgain").onclick = () => { qi = qx = qy = answered = 0; renderQuiz(); drawCompass(); };
     }
