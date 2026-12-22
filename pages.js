@@ -429,7 +429,7 @@
     : `<p class="muted" style="font-size:13px">Aucun auteur de ce panthéon.</p>`;
   const conceptChips = (ids) => ids.filter((id) => CONCEPT[id]).length
     ? `<div class="cchips">${ids.filter((id) => CONCEPT[id]).map((id) => `<a href="#c-${id}">${CONCEPT[id].nom}</a>`).join("")}</div>` : "";
-  const debateCard = (d) => `<a class="next-card" href="#controverse-${d.id}" data-debat="${d.id}"><img loading="lazy" src="${A.portrait(d.a)}" alt="" width="34" height="34"><span><small>Controverse · ${d.annee}</small>${debateTitle(d)} : ${d.titre}</span></a>`;
+  const debateCard = (d) => `<a class="next-card" href="#controverse-${d.id}" data-debat="${d.id}"><span class="suite-tetes">${OEC.tete(d.a)}${OEC.tete(d.b)}</span><span><small>Controverse · ${d.annee}</small>${debateTitle(d)} : ${d.titre}</span></a>`;
   const labCard = (i) => `<a class="next-card" href="#simulateur-${OEC.labIds[i]}" data-lab="${i}"><span class="ico">${ICONE("simulateurs")}</span><span><small>Simulateur</small>${OEC.labNames[i]}</span></a>`;
   const crisisCard = (c) => `<a class="next-card" href="#crise-${c.id}" data-crisis="${c.id}"><span class="ico" style="background:color-mix(in srgb, var(--serial) 14%, transparent); color:var(--serial)">${ICONE("crises")}</span><span><small>Crise · ${c.annee}</small>${c.nom}</span></a>`;
   /* Dossiers liés à une série de la page « Les chiffres » */
@@ -441,7 +441,7 @@
   const tlCard = (ev, i) => `<a class="next-card" href="#histoire" data-tl="${i}"><span class="ico">${ev.y < 0 ? "−" + Math.abs(ev.y) : ev.y}</span><span><small>Sur la frise</small>${ev.t}</span></a>`;
   /* « À lire ensuite » : une seule proposition en fin d’article, la première que le visiteur n’a pas encore lue.
      Les autres liens restent dans la colonne « Pour continuer », quatre visibles et le reste replié. */
-  const visages = (...ids) => `<span class="suite-tetes">${ids.map((x) => `<img loading="lazy" src="${A.portrait(x)}" alt="" width="62" height="62">`).join("")}</span>`;
+  const visages = (...ids) => `<span class="suite-tetes">${ids.map((x) => OEC.tete(x) || `<img loading="lazy" src="${A.portrait(x)}" alt="" width="62" height="62">`).join("")}</span>`;
   const SUITE = {
     debat: (d, id) => { const autre = d.a === id ? d.b : d.b === id ? d.a : null;
       return { href: "#controverse-" + d.id, attr: ` data-debat="${d.id}"`, genre: "Controverse", titre: autre ? `Et si ${ECO[autre].nom} avait raison ?` : d.titre,
@@ -541,7 +541,7 @@
   function duelDuMoment() {
     const z = $("#homeDuel"); if (!z || !OEC.debates.length) return;
     const d = OEC.debates[Math.floor(Date.now() / 6048e5) % OEC.debates.length];
-    z.innerHTML = `<a class="duel-home" href="#controverse-${d.id}"><span class="eyebrow">Controverse du moment</span><b>${debateTitle(d)}</b><p>${d.titre}. ${String(d.contexte).replace(/<[^>]+>/g, "")}</p><span class="go">Voir le duel →</span></a>`;
+    z.innerHTML = `<a class="duel-home" href="#controverse-${d.id}"><span class="eyebrow">Controverse du moment</span>${OEC.sceneDuel(d.a, d.b)}<b>${debateTitle(d)}</b><p>${d.titre}. ${String(d.contexte).replace(/<[^>]+>/g, "")}</p><span class="go">Voir le duel →</span></a>`;
   }
   /* Des questions de tous les jours pour commencer ; en dessous, la notion que la page fait découvrir */
   const DEPART = [

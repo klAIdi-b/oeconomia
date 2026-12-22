@@ -18,7 +18,7 @@ const COEUR = [
   "epoques.js", "portraits.js", "questions-dossiers-a.js", "questions-dossiers-b.js", "questions-dossiers-c.js",
   "questions3.js", "questions4.js", "questions5.js", "questions6.js", "questions7.js", "questions8.js", "questions-quiz.js",
   "actualites.js", "exercices.js", "methode.js", "impression.js", "progression.js", "parcours.js", "synonymes.js",
-  "outils-lecture.js", "confort.js", "editeur.js", "app.js", "pages.js", "retour.js", "dilemmes.js", "defis.js", "application.js"
+  "outils-lecture.js", "confort.js", "editeur.js", "app.js", "pages.js", "retour.js", "dilemmes.js", "personnages.js", "defis.js", "application.js"
 ];
 
 /* Tout le site, enregistré en arrière-plan après la première visite pour une consultation complète hors ligne. */
@@ -27,7 +27,7 @@ const FICHIERS = [
   "actualite-chine-excedent-2026.js", "actualite-fed-taux-2026.js", "actualites.js", "app.js", "application.js", "approfondissements.js",
   "carte-donnees.js", "carte.js", "chargement.js", "chiffres.js", "chronique.js", "concepts.js",
   "confort.js", "crises-1929.js", "crises-2008.js", "crises-zone-euro.js", "data.js", "debates.js",
-  "defis.js", "dilemmes.js", "economists.js", "editeur.js", "enseigner.js", "epoques.js",
+  "defis.js", "dilemmes.js", "personnages.js", "economists.js", "editeur.js", "enseigner.js", "epoques.js",
   "examens-1.js", "examens-2.js", "examens-3.js", "examens-reserves.js", "examens.js", "exercices-commerce.js",
   "exercices-croissance.js", "exercices-emploi.js", "exercices-etat.js", "exercices-finance.js", "exercices-inegalites.js", "exercices-jeux.js",
   "exercices-marche.js", "exercices-monnaie.js", "exercices-visions.js", "exercices.js", "fiches-enseignants.js", "images/favicon.svg",

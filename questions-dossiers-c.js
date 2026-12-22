@@ -13,6 +13,7 @@
   }).join("");
   const table = (rows) => `<div class="tablewrap"><table class="positions"><thead><tr><th>Courant</th><th>Réponse</th><th>Auteurs</th></tr></thead><tbody>${rows.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</tbody></table></div>`;
   const suisse = (titre, html) => `<div class="suisse"><span>Le cas suisse</span><h4>${titre}</h4>${html}</div>`;
+  const src = (url, txt) => `<a href="${url}" target="_blank" rel="noopener">${txt}</a>`;
   const essentiel = (pts) => `<div class="essentiel"><span>L’essentiel</span><ul>${pts.map((p) => `<li>${p}</li>`).join("")}</ul></div>`;
   const retenir = (pts, liens) => `<div class="essentiel retenir"><span>À retenir</span><ul>${pts.map((p) => `<li>${p}</li>`).join("")}</ul><p class="plusloin"><b>Pour aller plus loin :</b> ${liens}</p></div>`;
 
@@ -93,6 +94,21 @@ ${suisse("Un pays riche sans ressources naturelles", `
 <p>Au début du XIXe siècle, la Suisse est un pays pauvre et montagneux, d’où beaucoup émigrent. Sans charbon ni accès à la mer, elle s’industrialise pourtant tôt, grâce au textile, à l’horlogerie, puis aux machines, à la chimie et à la pharmacie, souvent nées de l’industrie textile bâloise. Le tunnel ferroviaire du Gothard, ouvert en 1882, l’arrime aux grands axes européens, et l’énergie hydraulique, puis hydroélectrique, compense l’absence de charbon. Deux siècles plus tard, elle compte parmi les pays au revenu par habitant le plus élevé du monde.</p>
 <p>Les théories de la croissance aident à comprendre ce succès. On y retrouve un capital humain élevé, avec la formation professionnelle duale et des écoles polytechniques comme l’EPFZ (1855) et l’EPFL, et une forte capacité d’innovation. La Suisse figure d’ailleurs chaque année en tête de l’indice mondial de l’innovation de l’Organisation mondiale de la propriété intellectuelle, basée à Genève. S’y ajoutent des institutions stables et l’ouverture aux échanges comme aux travailleurs étrangers.</p>
 <p>Le tableau a pourtant une ombre. Depuis les années 1990, la croissance du PIB par habitant est modeste, et une part importante de la croissance totale vient de l’augmentation de la population, ce qui alimente un débat politique récurrent sur l’immigration et la densité.</p>`)}
+<h3>Sources</h3>
+<ul class="sources-dossier">
+<li>Thomas Robert Malthus, An Essay on the Principle of Population, 1798 (${src("https://www.gutenberg.org/ebooks/4239", "lire")}) ; Adam Smith, An Inquiry into the Nature and Causes of the Wealth of Nations, 1776 (${src("https://www.gutenberg.org/ebooks/3300", "lire")}).</li>
+<li>Angus Maddison, The World Economy: A Millennial Perspective, 2001 ; université de Groningue, Maddison Project Database 2023 (${src("https://www.rug.nl/ggdc/historicaldevelopment/maddison/releases/maddison-project-database-2023", "données")}).</li>
+<li>Robert Allen, The British Industrial Revolution in Global Perspective, 2009 ; Kenneth Pomeranz, The Great Divergence, 2000 ; Joel Mokyr, A Culture of Growth, 2016.</li>
+<li>Robert Solow, « A Contribution to the Theory of Economic Growth », The Quarterly Journal of Economics, 1956 (${src("https://doi.org/10.2307/1884513", "lire")}), et « Technical Change and the Aggregate Production Function », The Review of Economics and Statistics, 1957 (${src("https://doi.org/10.2307/1926047", "lire")}).</li>
+<li>Robert Lucas, « On the mechanics of economic development », Journal of Monetary Economics, 1988 (${src("https://doi.org/10.1016/0304-3932(88)90168-7", "lire")}) ; Paul Romer, « Endogenous Technological Change », Journal of Political Economy, 1990 (${src("https://doi.org/10.1086/261725", "lire")}).</li>
+<li>Philippe Aghion et Peter Howitt, « A Model of Growth Through Creative Destruction », Econometrica, 1992 (${src("https://doi.org/10.2307/2951599", "lire")}) ; Fondation Nobel, communiqué du prix d’économie 2025 (${src("https://www.nobelprize.org/prizes/economic-sciences/2025/press-release/", "lire")}).</li>
+<li>Daron Acemoglu, Simon Johnson et James Robinson, « The Colonial Origins of Comparative Development », American Economic Review, 2001 (${src("https://doi.org/10.1257/aer.91.5.1369", "lire")}).</li>
+<li>Banque mondiale, PIB par habitant de la Corée du Sud en prix constants (${src("https://data.worldbank.org/indicator/NY.GDP.PCAP.KD?locations=KR", "données")}).</li>
+<li>Joseph Stiglitz, Amartya Sen et Jean-Paul Fitoussi, rapport de la Commission sur la mesure des performances économiques et du progrès social, 2009.</li>
+<li>Robert Gordon, « Is U.S. Economic Growth Over? », NBER, 2012 (${src("https://doi.org/10.3386/w18315", "lire")}) ; Club de Rome, The Limits to Growth, 1972 (${src("https://www.clubofrome.org/publication/the-limits-to-growth/", "présentation")}).</li>
+<li>Organisation mondiale de la propriété intellectuelle, indice mondial de l’innovation (${src("https://www.wipo.int/en/web/global-innovation-index", "lire")}).</li>
+</ul>
+
 ${retenir([
   "Pendant des siècles, le niveau de vie a stagné ; il a décollé avec la révolution industrielle.",
   "Le capital seul ne suffit pas. À long terme, la croissance dépend du progrès technique.",
@@ -171,6 +187,20 @@ ${suisse("Un chômage parmi les plus bas d’Europe", `
 <p>La Suisse a longtemps presque ignoré le chômage. Jusqu’à la fin des années 1980, il touchait moins de 1 % de la population active, en partie parce que de nombreux travailleurs étrangers, au statut précaire, devaient quitter le pays lorsqu’ils perdaient leur emploi. L’assurance chômage n’est d’ailleurs devenue obligatoire qu’en 1977, et sa loi actuelle date de 1982. Avec la crise des années 1990, le chômage dépasse 5 % en 1997, un choc pour un pays qui n’en avait pas l’habitude.</p>
 <p>Depuis, il reste généralement bas, entre 2 % et 3,5 % selon les chiffres du Secrétariat d’État à l’économie, qui comptent les personnes inscrites dans les offices régionaux de placement. Selon la définition internationale, qui inclut les non-inscrits, il est un peu plus élevé, autour de 4 % à 5 %.</p>
 <p>Plusieurs facteurs expliquent ce niveau. La formation professionnelle duale facilite l’entrée des jeunes sur le marché du travail, qui est par ailleurs assez flexible. S’y ajoute la réduction de l’horaire de travail, qui permet aux entreprises de réduire temporairement le temps de travail plutôt que de licencier. Pendant la pandémie de 2020, elle a protégé des centaines de milliers d’emplois.</p>`)}
+<h3>Sources</h3>
+<ul class="sources-dossier">
+<li>William Beveridge, Unemployment: A Problem of Industry, 1909 ; Arthur Cecil Pigou, The Theory of Unemployment, 1933.</li>
+<li>John Maynard Keynes, The General Theory of Employment, Interest and Money, 1936 ; Joan Robinson, The Economics of Imperfect Competition, 1933.</li>
+<li>Alban William Phillips, article de 1958 sur le chômage et les salaires au Royaume-Uni, Economica (${src("https://doi.org/10.1111/j.1468-0335.1958.tb00003.x", "lire")}) ; Paul Samuelson et Robert Solow, « Analytical Aspects of Anti-Inflation Policy », American Economic Review, 1960.</li>
+<li>Edmund Phelps, « Phillips Curves, Expectations of Inflation and Optimal Unemployment over Time », Economica, 1967 (${src("https://doi.org/10.2307/2552025", "lire")}) ; Milton Friedman, « The Role of Monetary Policy », American Economic Review, 1968.</li>
+<li>Richard Layard, Stephen Nickell et Richard Jackman, Unemployment, 1991 ; Olivier Blanchard et Lawrence Summers, « Hysteresis and the European Unemployment Problem », NBER, 1986 (${src("https://doi.org/10.3386/w1950", "lire")}).</li>
+<li>Daniel Raff et Lawrence Summers, « Did Henry Ford Pay Efficiency Wages? », NBER, 1986 (${src("https://doi.org/10.3386/w2101", "lire")}).</li>
+<li>David Card et Alan Krueger, « Minimum Wages and Employment », NBER, 1993, publié dans l’American Economic Review en 1994 (${src("https://doi.org/10.3386/w4509", "lire")}).</li>
+<li>Fondation Nobel, communiqués des prix d’économie ${src("https://www.nobelprize.org/prizes/economic-sciences/2010/press-release/", "2010")} (Diamond, Mortensen, Pissarides) et ${src("https://www.nobelprize.org/prizes/economic-sciences/2021/press-release/", "2021")} (Card, Angrist, Imbens).</li>
+<li>Dictionnaire historique de la Suisse, « Assurance chômage » (${src("https://hls-dhs-dss.ch/fr/articles/016613/2002-11-26/", "lire")}) et « Chômage » (${src("https://hls-dhs-dss.ch/fr/articles/013924/2013-12-09/", "lire")}).</li>
+<li>Office fédéral de la statistique, « Chômage, sous-emploi » (${src("https://statistik.admin.ch/fr/themes/travail-remuneration/chomage-emploi", "lire")}) ; portail de l’assurance-chômage et du service public de l’emploi (${src("https://www.arbeit.swiss/fr", "lire")}).</li>
+</ul>
+
 ${retenir([
   "Le chômage est apparu comme problème avec le salariat de masse. On le mesure aujourd’hui selon la définition du Bureau international du travail.",
   "Plusieurs explications coexistent : coût du travail, manque de demande, institutions, temps de recherche.",
@@ -245,6 +275,21 @@ ${suisse("Une place financière au cœur de l’économie", `
 <p>La finance représente environ un dixième de la valeur ajoutée de la Suisse. Longtemps première place mondiale de la gestion de fortune transfrontalière, c’est-à-dire de fortunes placées en Suisse par des clients étrangers, le pays a été dépassé de peu par Hong Kong en 2025, selon le Boston Consulting Group. Son succès s’est appuyé pendant des décennies sur le secret bancaire, inscrit dans la loi en 1934. Mais la médaille a son revers, car ce secret a aussi permis l’évasion fiscale à grande échelle. Sous la pression des États-Unis et de l’Union européenne, la Suisse y a renoncé pour les clients étrangers, en adoptant en 2017 l’échange automatique de renseignements fiscaux.</p>
 <p>Le pays a aussi connu les dérives de la finance. La crise d’UBS en 2008, puis la disparition de Credit Suisse en 2023, ont montré le risque que représente une banque trop grande par rapport à l’économie nationale. Or, après la reprise de Credit Suisse, le bilan d’UBS dépasse le double du PIB suisse. Le Conseil fédéral a proposé de durcir les exigences de fonds propres, ce que la banque conteste.</p>
 <p>La finance ne concerne d’ailleurs pas que les banquiers. Les caisses de pension du deuxième pilier gèrent plus de mille milliards de francs, ce qui fait des Suisses, souvent sans le savoir, de grands investisseurs sur les marchés financiers.</p>`)}
+<h3>Sources</h3>
+<ul class="sources-dossier">
+<li>John Maynard Keynes, The General Theory of Employment, Interest and Money, chapitre 12, 1936.</li>
+<li>Louis Bachelier, « Théorie de la spéculation », Annales scientifiques de l’École normale supérieure, 1900 (${src("https://www.numdam.org/item/ASENS_1900_3_17__21_0/", "lire")}).</li>
+<li>Eugene Fama, « Efficient Capital Markets: A Review of Theory and Empirical Work », The Journal of Finance, 1970 (${src("https://doi.org/10.2307/2325486", "lire")}).</li>
+<li>Robert Shiller, « Do Stock Prices Move Too Much to be Justified by Subsequent Changes in Dividends? », NBER, 1980, publié dans l’American Economic Review en 1981 (${src("https://doi.org/10.3386/w0456", "lire")}) ; Fondation Nobel, communiqué du prix d’économie 2013 (${src("https://www.nobelprize.org/prizes/economic-sciences/2013/press-release/", "lire")}).</li>
+<li>Daniel Kahneman et Amos Tversky, « Prospect Theory: An Analysis of Decision under Risk », Econometrica, 1979 (${src("https://doi.org/10.2307/1914185", "lire")}) ; Andrei Shleifer et Robert Vishny, « The Limits of Arbitrage », The Journal of Finance, 1997 (${src("https://doi.org/10.1111/j.1540-6261.1997.tb03807.x", "lire")}).</li>
+<li>Hyman Minsky, « The Financial Instability Hypothesis », Levy Economics Institute, 1992 (${src("https://www.levyinstitute.org/publications/the-financial-instability-hypothesis/", "lire")}) ; John Kenneth Galbraith, A Short History of Financial Euphoria, 1990.</li>
+<li>Robert King et Ross Levine, « Finance and Growth: Schumpeter Might Be Right », The Quarterly Journal of Economics, 1993 (${src("https://doi.org/10.2307/2118406", "lire")}) ; Jean-Louis Arcand, Enrico Berkes et Ugo Panizza, « Too much finance? », Journal of Economic Growth, 2015 (${src("https://doi.org/10.1007/s10887-015-9115-2", "lire")}).</li>
+<li>Robin Greenwood et David Scharfstein, « The Growth of Finance », Journal of Economic Perspectives, 2013 (${src("https://doi.org/10.1257/jep.27.2.3", "lire")}).</li>
+<li>Federal Reserve History, « Banking Act of 1933 (Glass-Steagall) » (${src("https://www.federalreservehistory.org/essays/glass-steagall-act", "lire")}) ; Comité de Bâle sur le contrôle bancaire, « Basel III: Finalising post-crisis reforms », 2017 (${src("https://www.bis.org/bcbs/publ/d424.htm", "lire")}).</li>
+<li>Anat Admati et Martin Hellwig, The Bankers’ New Clothes, 2013.</li>
+<li>Boston Consulting Group, communiqué du 27 mai 2026 sur les places de gestion de fortune transfrontalière (${src("https://www.bcg.com/press/27may2026-hong-kong-surpasses-switzerland-largest-cross-border-wealth-hub", "lire")}) ; Conseil fédéral, communiqué d’avril 2026 sur les fonds propres des grandes banques (${src("https://www.admin.ch/fr/newnsb/_9e8qd5sXEzLww7dK3H_9", "lire")}) ; FINMA, rapport sur la crise de Credit Suisse, décembre 2023 (${src("https://www.finma.ch/fr/news/2023/12/20231219-mm-cs-bericht/", "lire")}).</li>
+</ul>
+
 ${retenir([
   "La finance transforme l’épargne en investissement, partage les risques et finance l’innovation.",
   "Pour Fama, les marchés sont efficients ; pour Keynes, Shiller et Minsky, ils sont sujets aux bulles et aux crises.",

@@ -8,6 +8,7 @@
   const box3 = (x, y, w, h, [a, b, c], col) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" style="fill:var(--card); stroke:${col}; stroke-width:2"/><text x="${x + w / 2}" y="${y + 24}" text-anchor="middle" style="fill:${col}; font:700 12px Geist, sans-serif">${a}</text><text x="${x + w / 2}" y="${y + 44}" text-anchor="middle" style="fill:var(--ink-soft); font:11px Geist, sans-serif">${b}</text><text x="${x + w / 2}" y="${y + 60}" text-anchor="middle" style="fill:var(--ink-soft); font:11px Geist, sans-serif">${c}</text>`;
   const table = (rows) => `<div class="tablewrap"><table class="positions"><thead><tr><th>Courant</th><th>Réponse</th><th>Auteurs</th></tr></thead><tbody>${rows.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</tbody></table></div>`;
   const suisse = (titre, html) => `<div class="suisse"><span>Le cas suisse</span><h4>${titre}</h4>${html}</div>`;
+  const src = (url, txt) => `<a href="${url}" target="_blank" rel="noopener">${txt}</a>`;
   const essentiel = (pts) => `<div class="essentiel"><span>L’essentiel</span><ul>${pts.map((p) => `<li>${p}</li>`).join("")}</ul></div>`;
   const retenir = (pts, liens) => `<div class="essentiel retenir"><span>À retenir</span><ul>${pts.map((p) => `<li>${p}</li>`).join("")}</ul><p class="plusloin"><b>Pour aller plus loin :</b> ${liens}</p></div>`;
 
@@ -85,6 +86,21 @@ ${suisse("Pourquoi une montre mécanique vaut-elle plus qu’une montre à quart
 <p>Dans les années 1970, les montres à quartz japonaises, plus précises et moins chères, plongent l’horlogerie suisse dans une crise profonde. Le nombre d’emplois du secteur passe d’environ 90 000 en 1970 à environ 30 000 au milieu des années 1980. Ce sont deux emplois sur trois qui disparaissent. L’industrie se relève pourtant, et de deux façons : par la Swatch, lancée en 1983, une montre à quartz bon marché et à la mode, et surtout par la montre mécanique de luxe.</p>
 <p>Le paradoxe rappelle celui de l’eau et du diamant. Une montre mécanique haut de gamme, moins précise qu’une montre à quartz à quelques francs, peut coûter des dizaines de milliers de francs. La valeur-travail l’explique en partie, par les centaines d’heures de travail qualifié, et l’utilité marginale aussi, par la rareté de certains modèles.</p>
 <p>Mais c’est Veblen qui apporte la pièce manquante, car la montre de luxe vaut aussi par le prestige qu’elle confère et par la marque « Swiss made », protégée par la loi. Toutes les théories de la valeur ont ici leur part de vérité.</p>`)}
+<h3>Sources</h3>
+<ul class="sources-dossier">
+<li>Aristote, Politique, livre I, et Éthique à Nicomaque, livre V.</li>
+<li>Adam Smith, An Inquiry into the Nature and Causes of the Wealth of Nations, 1776 (${src("https://www.gutenberg.org/ebooks/3300", "lire")}).</li>
+<li>Daniel Bernoulli, mémoire de 1738 sur la mesure du risque, traduit en anglais dans Econometrica, 1954 (${src("https://doi.org/10.2307/1909829", "lire")}) ; Ferdinando Galiani, Della moneta, 1751.</li>
+<li>David Ricardo, On the Principles of Political Economy and Taxation, 1817 (${src("https://www.econlib.org/library/Ricardo/ricP.html", "lire")}).</li>
+<li>Karl Marx, Le Capital, livre I, 1867 (${src("https://www.marxists.org/francais/marx/works/1867/Capital-I/index.htm", "lire")}), et livre III, 1894.</li>
+<li>William Stanley Jevons, The Theory of Political Economy, 1871 ; Carl Menger, Grundsätze der Volkswirtschaftslehre, 1871 ; Léon Walras, Éléments d’économie politique pure, 1874.</li>
+<li>Alfred Marshall, Principles of Economics, 1890 (${src("https://www.econlib.org/library/Marshall/marP.html", "lire")}).</li>
+<li>Thorstein Veblen, The Theory of the Leisure Class, 1899 (${src("https://www.gutenberg.org/ebooks/833", "lire")}).</li>
+<li>Piero Sraffa, Production of Commodities by Means of Commodities, 1960 ; Mariana Mazzucato, The Value of Everything, 2018.</li>
+<li>Daniel Kahneman, Jack Knetsch et Richard Thaler, « Experimental Tests of the Endowment Effect and the Coase Theorem », Journal of Political Economy, 1990 (${src("https://doi.org/10.1086/261737", "lire")}).</li>
+<li>Swissinfo, « Comment la “menace étrangère” a façonné l’industrie horlogère suisse » (${src("https://www.swissinfo.ch/fre/economie/comment-la-menace-%c3%a9trang%c3%a8re-a-fa%c3%a7onn%c3%a9-l-industrie-horlog%c3%a8re-suisse/46637548", "lire")}) ; Dictionnaire historique de la Suisse, « Horlogerie » (${src("https://hls-dhs-dss.ch/fr/articles/013976/", "lire")}).</li>
+</ul>
+
 ${retenir([
   "La valeur d’usage, c’est-à-dire l’utilité d’un bien, et la valeur d’échange, son prix, ne coïncident pas. C’est le paradoxe de l’eau et du diamant.",
   "Les classiques cherchent la valeur dans le travail, et Marx en tire la théorie de la plus-value ; les marginalistes, eux, la placent dans l’utilité de la dernière unité.",
@@ -163,6 +179,21 @@ ${suisse("Le franc, l’or et les votations monétaires", `
 <p>Le franc suisse naît en 1850, deux ans après la création de l’État fédéral, en remplacement de dizaines de monnaies cantonales. La Banque nationale suisse (BNS) commence ses activités en 1907 et reçoit le monopole des billets. Pendant près d’un siècle, le franc reste lié à l’or, et il faut attendre la nouvelle Constitution de 1999 et une loi entrée en vigueur en 2000 pour que ce lien soit supprimé.</p>
 <p>En Suisse, la monnaie passe aussi par les urnes. En 2014, l’initiative « Sauvez l’or de la Suisse », qui voulait obliger la BNS à détenir au moins 20 % de ses actifs en or, est rejetée par environ 77 % des votants. Quatre ans plus tard, en 2018, l’initiative « Monnaie pleine », qui voulait retirer aux banques commerciales le pouvoir de créer de la monnaie par le crédit, l’est par environ 76 %.</p>
 <p>La BNS doit aussi compter avec un franc recherché comme valeur refuge. Pour en freiner la hausse, elle impose entre 2011 et 2015 un cours plancher de 1,20 franc pour un euro, en créant des francs pour acheter des devises. Une autre monnaie circule d’ailleurs à côté du franc. Fondée en 1934 pendant la crise, la banque WIR gère une monnaie complémentaire entre petites et moyennes entreprises, toujours utilisée aujourd’hui.</p>`)}
+<h3>Sources</h3>
+<ul class="sources-dossier">
+<li>David Hume, Essays, Moral, Political, and Literary, dont les essais de 1752 sur la monnaie et la balance du commerce (${src("https://www.econlib.org/library/LFBooks/Hume/hmMPL.html", "lire")}).</li>
+<li>Walter Bagehot, Lombard Street, 1873 (${src("https://www.gutenberg.org/ebooks/4359", "lire")}).</li>
+<li>Georg Friedrich Knapp, Staatliche Theorie des Geldes, 1905 ; John Maynard Keynes, The General Theory of Employment, Interest and Money, 1936.</li>
+<li>Michael McLeay, Amar Radia et Ryland Thomas, « Money creation in the modern economy », Banque d’Angleterre, Quarterly Bulletin, 2014 (${src("https://www.bankofengland.co.uk/quarterly-bulletin/2014/q1/money-creation-in-the-modern-economy", "lire")}).</li>
+<li>Milton Friedman et Anna Schwartz, A Monetary History of the United States, 1867-1960, 1963 (${src("https://www.nber.org/books-and-chapters/monetary-history-united-states-1867-1960", "présentation")}).</li>
+<li>Robert Lucas, « Expectations and the neutrality of money », Journal of Economic Theory, 1972 (${src("https://doi.org/10.1016/0022-0531(72)90142-1", "lire")}).</li>
+<li>Federal Reserve History, « Volcker’s Announcement of Anti-Inflation Measures » (${src("https://www.federalreservehistory.org/essays/anti-inflation-measures", "lire")}).</li>
+<li>Friedrich Hayek, Denationalisation of Money, 1976 ; Satoshi Nakamoto, « Bitcoin: A Peer-to-Peer Electronic Cash System », 2008 (${src("https://bitcoin.org/bitcoin.pdf", "lire")}).</li>
+<li>Banque nationale suisse, communiqués du 6 septembre 2011 (${src("https://www.snb.ch/fr/publications/communication/press-releases/2011/pre_20110906", "introduction du cours plancher")}) et du 15 janvier 2015 (${src("https://www.snb.ch/fr/publications/communication/press-releases/2015/pre_20150115", "abandon")}).</li>
+<li>Dictionnaire historique de la Suisse, « Monnaie » (${src("https://hls-dhs-dss.ch/fr/articles/047970/2014-02-18/", "lire")}) et « Politique monétaire » (${src("https://hls-dhs-dss.ch/fr/articles/013748/2010-08-26/", "lire")}).</li>
+<li>Swissvotes, votations du 30 novembre 2014 sur l’or de la Banque nationale (${src("https://swissvotes.ch/vote/589.00", "résultats, en allemand")}) et du 10 juin 2018 sur la monnaie pleine (${src("https://swissvotes.ch/vote/618.00", "résultats, en allemand")}).</li>
+</ul>
+
 ${retenir([
   "La monnaie est passée du métal précieux à la confiance dans les institutions. Les banques en créent la plus grande partie, quand elles accordent des crédits.",
   "La théorie quantitative lie l’excès de monnaie à l’inflation ; Keynes, lui, montre que la monnaie peut aussi influencer l’emploi.",
@@ -242,6 +273,21 @@ ${suisse("Des années 1990 à Credit Suisse", `
 <p>La Suisse a connu sa propre crise immobilière au début des années 1990. Après une forte hausse des prix à la fin des années 1980, alimentée par le crédit, la remontée des taux d’intérêt provoque l’effondrement du marché. En 1991, la Spar- und Leihkasse de Thoune est la première banque fermée par les autorités depuis des décennies, et de nombreuses banques régionales disparaissent. L’économie stagne pendant plusieurs années. Quant au chômage, presque inexistant auparavant, il dépasse 5 % en 1997.</p>
 <p>En octobre 2008, c’est au tour d’UBS, exposée aux subprimes américains, d’être sauvée par la Confédération et la BNS. La Confédération apporte 6 milliards de francs, tandis que la BNS reprend des actifs toxiques dans un fonds spécial. Trois ans plus tard, la loi « too big to fail » de 2011 impose davantage de fonds propres aux grandes banques.</p>
 <p>Et pourtant, en mars 2023, Credit Suisse, fragilisée par des scandales et des retraits massifs, doit être reprise par UBS en un week-end, avec des garanties de la Confédération et des liquidités massives de la BNS. L’épisode relance le débat sur l’aléa moral, et sur la taille de la seule grande banque suisse qui reste.</p>`)}
+<h3>Sources</h3>
+<ul class="sources-dossier">
+<li>Jean-Charles Simonde de Sismondi, Nouveaux principes d’économie politique, 1819 ; Clément Juglar, Des crises commerciales et de leur retour périodique, 1862.</li>
+<li>Irving Fisher, « The Debt-Deflation Theory of Great Depressions », Econometrica, 1933 (${src("https://doi.org/10.2307/1907327", "lire")}).</li>
+<li>Milton Friedman et Anna Schwartz, A Monetary History of the United States, 1867-1960, 1963 (${src("https://www.nber.org/books-and-chapters/monetary-history-united-states-1867-1960", "présentation")}).</li>
+<li>Ben Bernanke, « Non-Monetary Effects of the Financial Crisis in the Propagation of the Great Depression », NBER, 1983 (${src("https://doi.org/10.3386/w1054", "lire")}), et discours du 8 novembre 2002 pour les 90 ans de Milton Friedman (${src("https://www.federalreserve.gov/boarddocs/speeches/2002/20021108/", "lire")}).</li>
+<li>Finn Kydland et Edward Prescott, « Time to Build and Aggregate Fluctuations », Econometrica, 1982 (${src("https://doi.org/10.2307/1913386", "lire")}) ; Robert Lucas, « Macroeconomic Priorities », American Economic Review, 2003 (${src("https://doi.org/10.1257/000282803321455133", "lire")}).</li>
+<li>Hyman Minsky, « The Financial Instability Hypothesis », Levy Economics Institute, 1992 (${src("https://www.levyinstitute.org/publications/the-financial-instability-hypothesis/", "lire")}) ; Charles Kindleberger, Manias, Panics, and Crashes, 1978.</li>
+<li>Carmen Reinhart et Kenneth Rogoff, This Time Is Different, 2009, et document de travail du NBER, 2008 (${src("https://doi.org/10.3386/w13882", "lire")}).</li>
+<li>Paul Krugman, « How Did Economists Get It So Wrong? », The New York Times Magazine, 2009 ; London School of Economics, hommage à la reine Élisabeth II, avec le rappel de sa question de 2008 (${src("https://www.lse.ac.uk/news/latest-news-from-lse/i-september-22/her-majesty-queen-elizabeth-ii", "lire")}).</li>
+<li>Fondation Nobel, communiqué du prix d’économie 2022, Bernanke, Diamond et Dybvig (${src("https://www.nobelprize.org/prizes/economic-sciences/2022/press-release/", "lire")}).</li>
+<li>Comité de Bâle sur le contrôle bancaire, « Basel III: Finalising post-crisis reforms », 2017 (${src("https://www.bis.org/bcbs/publ/d424.htm", "lire")}).</li>
+<li>FINMA, rapport sur la crise de Credit Suisse, décembre 2023 (${src("https://www.finma.ch/fr/news/2023/12/20231219-mm-cs-bericht/", "lire")}).</li>
+</ul>
+
 ${retenir([
   "Les classiques jugeaient une surproduction générale impossible ; Malthus, Sismondi et Marx pensaient le contraire.",
   "La Grande Dépression a suscité plusieurs explications rivales, qui inspirent encore des politiques différentes face aux crises.",

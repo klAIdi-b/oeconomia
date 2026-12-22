@@ -2,6 +2,7 @@
    Dossier complet. Les notices liées (dilemme du prisonnier, jeux répétés, coordination, menace crédible, enchères, ultimatum) sont dans notices-lot11*.js. */
 (function () {
   const { T, S, M, fig } = OEC.pfx;
+  const src = (url, txt) => `<a href="${url}" target="_blank" rel="noopener">${txt}</a>`;
   const essentiel = (pts) => `<div class="essentiel"><span>L’essentiel</span><ul>${pts.map((p) => `<li>${p}</li>`).join("")}</ul></div>`;
   const retenir = (pts, liens) => `<div class="essentiel retenir"><span>À retenir</span><ul>${pts.map((p) => `<li>${p}</li>`).join("")}</ul><p class="plusloin"><b>Pour aller plus loin :</b> ${liens}</p></div>`;
   const table = (head, rows) => `<div class="tablewrap"><table class="positions"><thead><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
@@ -170,6 +171,21 @@ ${table(["Jeu", "Ce que prévoit la théorie, avec des joueurs purement intéres
 <h3>Les limites de la théorie</h3>
 <p>La théorie des jeux éclaire beaucoup, mais elle ne prédit pas tout. Elle suppose souvent des joueurs très rationnels, capables de calculs que personne ne fait vraiment. Herbert Simon parlait de « rationalité limitée » pour décrire des décideurs qui cherchent une solution satisfaisante plutôt que la meilleure. Beaucoup de jeux ont aussi plusieurs équilibres, et la théorie seule ne dit pas lequel sera atteint. Ce sont alors l’histoire, la culture ou le hasard qui tranchent.</p>
 <p>Les résultats dépendent enfin beaucoup de la manière de poser le problème, car changer légèrement les gains, l’information disponible ou la possibilité de communiquer peut transformer l’issue. C’est une force, puisque cela montre où agir pour favoriser la coopération ; c’est aussi une limite, car le modèle n’est jamais qu’une simplification. Les économistes s’en servent comme d’une loupe, pour isoler un mécanisme, plutôt que comme d’une boule de cristal.</p>
+
+<h3>Sources</h3>
+<ul class="sources-dossier">
+<li>John von Neumann et Oskar Morgenstern, Theory of Games and Economic Behavior, 1944 ; Antoine Augustin Cournot, Recherches sur les principes mathématiques de la théorie des richesses, 1838.</li>
+<li>John Nash, « Equilibrium points in n-person games », Proceedings of the National Academy of Sciences, 1950 (${src("https://doi.org/10.1073/pnas.36.1.48", "lire")}).</li>
+<li>Thomas Schelling, The Strategy of Conflict, 1960 ; Jean-Jacques Rousseau, Discours sur l’origine et les fondements de l’inégalité parmi les hommes, 1755.</li>
+<li>Robert Axelrod, The Evolution of Cooperation, 1984 ; Robert Axelrod et William Hamilton, article du même titre, Science, 1981 (${src("https://doi.org/10.1126/science.7466396", "lire")}).</li>
+<li>Finn Kydland et Edward Prescott, « Rules Rather than Discretion: The Inconsistency of Optimal Plans », Journal of Political Economy, 1977 (${src("https://doi.org/10.1086/260580", "lire")}).</li>
+<li>Michael Spence, « Job Market Signaling », The Quarterly Journal of Economics, 1973 (${src("https://doi.org/10.2307/1882010", "lire")}).</li>
+<li>Werner Güth, Rolf Schmittberger et Bernd Schwarze, « An experimental analysis of ultimatum bargaining », Journal of Economic Behavior and Organization, 1982 (${src("https://doi.org/10.1016/0167-2681(82)90011-7", "lire")}).</li>
+<li>Joseph Henrich et coauteurs, « In Search of Homo Economicus: Behavioral Experiments in 15 Small-Scale Societies », American Economic Review, 2001 (${src("https://doi.org/10.1257/aer.91.2.73", "lire")}).</li>
+<li>Ernst Fehr et Simon Gächter, « Cooperation and Punishment in Public Goods Experiments », American Economic Review, 2000 (${src("https://doi.org/10.1257/aer.90.4.980", "lire")}) ; Benedikt Herrmann, Christian Thöni et Simon Gächter, « Antisocial Punishment Across Societies », Science, 2008 (${src("https://doi.org/10.1126/science.1153808", "lire")}).</li>
+<li>Fondation Nobel, communiqués des prix d’économie ${src("https://www.nobelprize.org/prizes/economic-sciences/1994/press-release/", "1994")} (Nash, Harsanyi, Selten), ${src("https://www.nobelprize.org/prizes/economic-sciences/2004/press-release/", "2004")} (Kydland, Prescott) et ${src("https://www.nobelprize.org/prizes/economic-sciences/2005/press-release/", "2005")} (Aumann, Schelling).</li>
+<li>Département d’État des États-Unis, Office of the Historian, « The Cuban Missile Crisis, October 1962 » (${src("https://history.state.gov/milestones/1961-1968/cuban-missile-crisis", "lire")}).</li>
+</ul>
 
 ${retenir([
   "La théorie des jeux étudie les situations où le résultat de chacun dépend des choix des autres. Un équilibre de Nash est une situation où personne ne gagne à changer seul de stratégie.",

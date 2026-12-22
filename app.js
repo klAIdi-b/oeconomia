@@ -274,7 +274,7 @@
     const box = $("#bouts");
     OEC.debates.forEach((d) => {
       const b = el("button", { class: "bout", "data-id": d.id, onclick: () => { selectDebate(d.id); if (window.OECAPP.sousAdresse) window.OECAPP.sousAdresse("controverse-" + d.id); } },
-        `<span class="vs">${shortName(ECO[d.a]).toUpperCase()}<em>vs</em>${shortName(ECO[d.b]).toUpperCase()}</span><small>${d.titre}</small><small class="mono">${d.lieu} · ${d.annee}</small>`);
+        `<span class="bout-tetes">${OEC.tete(d.a)}${OEC.tete(d.b)}</span><span class="vs">${shortName(ECO[d.a]).toUpperCase()} <em>vs</em> ${shortName(ECO[d.b]).toUpperCase()}</span><small>${d.titre}</small><small class="mono">${d.lieu} · ${d.annee}</small>`);
       box.appendChild(b);
     });
     $("#playBtn").onclick = () => { if (!started || finished) startDebate(); else nextReply(); };
@@ -290,11 +290,12 @@
   function renderArenaHead() {
     if (!debate) return;
     const A = ECO[debate.a], B = ECO[debate.b];
-    $("#arenaHead").innerHTML = `
-      <div class="fighter"><img loading="lazy" src="${portrait(A.id)}" alt="" width="62" height="62"><div><a href="#eco-${A.id}" style="color:inherit; text-decoration:none"><b>${A.nom}</b></a><small>${lifespan(A)}</small></div></div>
-      <div class="vs-badge">VS</div>
-      <div class="fighter r"><img loading="lazy" src="${portrait(B.id)}" alt="" width="62" height="62"><div>${B.idees ? `<a href="#eco-${B.id}" style="color:inherit; text-decoration:none"><b>${B.nom}</b></a>` : `<b>${B.nom}</b>`}<small>${lifespan(B)}</small></div></div>`;
+    const camp = (e, c) => `<div class="fighter ${c}" data-camp="${c}"><span class="fighter-scene" style="background:${OEC.fondDessin(e.id)}">${OEC.dessin(e.id)}</span>
+      <div class="fighter-nom">${e.idees ? `<a href="#eco-${e.id}"><b>${e.nom}</b></a>` : `<b>${e.nom}</b>`}<small>${lifespan(e)}</small></div></div>`;
+    $("#arenaHead").innerHTML = `${camp(A, "a")}<div class="vs-badge">VS</div>${camp(B, "b")}`;
   }
+  /* Le personnage qui parle est mis en avant, l’autre s’efface un peu */
+  function parole(side) { $$("#arenaHead .fighter").forEach((f) => { f.classList.toggle("parle", f.dataset.camp === side); f.classList.toggle("ecoute", !!side && f.dataset.camp !== side); }); }
   function selectDebate(id) {
     playToken++; clearTimeout(autoTimer);
     debate = OEC.debates.find((d) => d.id === id);
@@ -316,7 +317,7 @@
   function addMsg(i) {
     const [side, txt, src] = debate.rounds[i];
     const who = ECO[debate[side]];
-    const m = el("div", { class: "msg " + side }, `<span class="who">${who.nom}</span><div class="bubble">${txt}</div>`);
+    const m = el("div", { class: "msg " + side }, `${OEC.tete(who.id)}<span class="who">${who.nom}</span><div class="bubble">${txt}</div>`);
     const foot = el("div", { class: "msg-foot" });
     const clap = el("button", { class: "clap" }, "Convaincant");
     clap.onclick = () => { if (clap.classList.contains("done")) return; clap.classList.add("done"); clap.textContent = "Point marqué"; scores[side]++; updateMeter(); };
@@ -354,7 +355,7 @@
     clearTimeout(autoTimer); barre(0);
     const my = playToken, chat = $("#chat");
     busy = true; $("#playBtn").disabled = true;
-    const side = debate.rounds[shown][0];
+    const side = debate.rounds[shown][0]; parole(side);
     const typing = el("div", { class: "typing " + side }, "<i></i><i></i><i></i>");
     chat.appendChild(typing); chat.scrollTop = chat.scrollHeight;
     setTimeout(() => {
@@ -366,7 +367,7 @@
     }, reduced ? 50 : 750);
   }
   function finish() {
-    finished = true; clearTimeout(autoTimer); barre(0);
+    finished = true; clearTimeout(autoTimer); barre(0); parole("");
     $$(".typing").forEach((t) => t.remove());
     $("#skipBtn").hidden = true; $("#playBtn").disabled = false; $("#playBtn").textContent = "Rejouer"; $("#stepCount").textContent = `${shown} / ${debate.rounds.length}`;
     const A = ECO[debate.a], B = ECO[debate.b];

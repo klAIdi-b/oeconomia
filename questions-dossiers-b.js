@@ -13,6 +13,7 @@
   }).join("");
   const table = (rows) => `<div class="tablewrap"><table class="positions"><thead><tr><th>Courant</th><th>Réponse</th><th>Auteurs</th></tr></thead><tbody>${rows.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</tbody></table></div>`;
   const suisse = (titre, html) => `<div class="suisse"><span>Le cas suisse</span><h4>${titre}</h4>${html}</div>`;
+  const src = (url, txt) => `<a href="${url}" target="_blank" rel="noopener">${txt}</a>`;
   const essentiel = (pts) => `<div class="essentiel"><span>L’essentiel</span><ul>${pts.map((p) => `<li>${p}</li>`).join("")}</ul></div>`;
   const retenir = (pts, liens) => `<div class="essentiel retenir"><span>À retenir</span><ul>${pts.map((p) => `<li>${p}</li>`).join("")}</ul><p class="plusloin"><b>Pour aller plus loin :</b> ${liens}</p></div>`;
 
@@ -84,6 +85,20 @@ ${suisse("Une petite économie très ouverte", `
 <p>La Suisse vit largement de ses échanges, puisque ses exportations de biens et de services représentent plus des deux tiers de son produit intérieur brut. Elle est liée à l’Union européenne, son premier partenaire, par un accord de libre-échange de 1972 et par les accords bilatéraux conclus à partir de 1999. En 2014, elle devient l’un des premiers pays européens à appliquer un accord de libre-échange avec la Chine. Depuis le 1er janvier 2024, elle a même supprimé unilatéralement ses droits de douane sur les produits industriels.</p>
 <p>Elle n’est pourtant pas libre-échangiste en tout. Son agriculture est l’une des plus protégées du monde, par des droits de douane élevés et des subventions, au nom de la sécurité alimentaire, de l’entretien des paysages et du soutien aux régions de montagne.</p>
 <p>L’année 2025 lui rappelle aussi sa fragilité. En août, les États-Unis imposent des droits de douane de 39 % sur de nombreux produits suisses, l’un des taux les plus élevés appliqués à un pays développé, ce qui frappe notamment l’horlogerie et les machines. Une déclaration d’intention de novembre 2025 les ramène à 15 %. En février 2026, la Cour suprême américaine juge que la loi invoquée n’autorisait pas ces droits. Ils sont remplacés par une surtaxe temporaire de 10 %, puis, depuis juillet 2026, par des droits qui portent la charge totale à 12,5 % au plus (état en décembre 2026). Une petite économie ouverte dépend ainsi de règles du commerce mondial qu’elle ne peut pas fixer seule.</p>`)}
+<h3>Sources</h3>
+<ul class="sources-dossier">
+<li>Thomas Mun, England’s Treasure by Forraign Trade, 1664 ; David Hume, « Of the Balance of Trade », 1752 (${src("https://www.econlib.org/library/LFBooks/Hume/hmMPL.html", "lire")}).</li>
+<li>Adam Smith, An Inquiry into the Nature and Causes of the Wealth of Nations, 1776 (${src("https://www.gutenberg.org/ebooks/3300", "lire")}) ; David Ricardo, On the Principles of Political Economy and Taxation, 1817 (${src("https://www.econlib.org/library/Ricardo/ricP.html", "lire")}).</li>
+<li>Alexander Hamilton, Report on the Subject of Manufactures, 1791 ; Friedrich List, Das nationale System der politischen Ökonomie, 1841.</li>
+<li>Département d’État des États-Unis, Office of the Historian, page sur le protectionnisme de l’entre-deux-guerres (${src("https://history.state.gov/milestones/1921-1936/protectionism", "lire")}) ; John Maynard Keynes, « National Self-Sufficiency », The Yale Review, 1933.</li>
+<li>Organisation mondiale du commerce, « Les années GATT : de La Havane à Marrakech » (${src("https://www.wto.org/french/thewto_f/whatis_f/tif_f/fact4_f.htm", "lire")}) et fiche sur la Chine, membre depuis 2001 (${src("https://www.wto.org/french/thewto_f/countries_f/china_f.htm", "lire")}).</li>
+<li>Wolfgang Stolper et Paul Samuelson, « Protection and Real Wages », The Review of Economic Studies, 1941 (${src("https://doi.org/10.2307/2967638", "lire")}).</li>
+<li>Paul Krugman, « Increasing returns, monopolistic competition, and international trade », Journal of International Economics, 1979 (${src("https://doi.org/10.1016/0022-1996(79)90017-5", "lire")}).</li>
+<li>David Autor, David Dorn et Gordon Hanson, « The China Syndrome », American Economic Review, 2013 (${src("https://doi.org/10.1257/aer.103.6.2121", "lire")}), et « The China Shock », Annual Review of Economics, 2016 (${src("https://doi.org/10.1146/annurev-economics-080315-015041", "lire")}).</li>
+<li>Secrétariat d’État à l’économie, « Suppression des droits de douane sur les produits industriels » (${src("https://www.seco.admin.ch/fr/suppression-droits-de-douane-produits-industriels", "lire")}).</li>
+<li>Secrétariat d’État à l’économie, page sur les relations commerciales entre la Suisse et les États-Unis (${src("https://www.seco.admin.ch/fr/relations-commerciales-usa-ch", "lire")}) ; Conseil fédéral, communiqué sur l’abaissement des droits de douane américains à 15 % (${src("https://www.admin.ch/fr/newnsb/L6leIAwrwS1PWKnVDYNOY", "lire")}).</li>
+</ul>
+
 ${retenir([
   "Pour les mercantilistes, le commerce est une rivalité ; pour Smith et Ricardo, il enrichit tous les partenaires.",
   "L’avantage comparatif montre qu’un pays moins productif en tout gagne quand même à échanger.",
@@ -171,6 +186,21 @@ ${suisse("Peu d’inégalités de revenus, beaucoup d’inégalités de patrimoi
 <p>Mesurées par le coefficient de Gini du revenu disponible, les inégalités de revenus en Suisse sont proches de la moyenne européenne, autour de 0,30, et ont relativement peu varié depuis plusieurs décennies, selon les travaux de Reto Föllmi et Isabel Martínez. Le tableau change pour le patrimoine, qui y est l’un des plus concentrés d’Europe, notamment à cause des héritages et des grandes fortunes familiales.</p>
 <p>Les Suisses ont souvent eu leur mot à dire sur ces questions, dans les urnes. En 2013, l’initiative « 1:12 », qui voulait limiter le salaire le plus élevé d’une entreprise à douze fois le plus bas, est rejetée par environ 65 % des votants. En 2014, un salaire minimum national de 4 000 francs par mois l’est par environ 76 %.</p>
 <p>D’autres mesures passent pourtant. Plusieurs cantons ont adopté leur propre salaire minimum, Neuchâtel en premier en 2017, puis Genève en 2020, avec l’un des montants les plus élevés du monde. En 2024, les votants acceptent une 13e rente de l’AVS, contre l’avis du Conseil fédéral. Ces votes montrent une préférence pour des mesures ciblées plutôt que pour des plafonds généraux.</p>`)}
+<h3>Sources</h3>
+<ul class="sources-dossier">
+<li>David Ricardo, On the Principles of Political Economy and Taxation, 1817 (${src("https://www.econlib.org/library/Ricardo/ricP.html", "lire")}) ; John Stuart Mill, Principles of Political Economy, 1848 (${src("https://www.gutenberg.org/ebooks/30107", "lire")}).</li>
+<li>Simon Kuznets, « Economic Growth and Income Inequality », American Economic Review, 1955 ; Arthur Okun, Equality and Efficiency: The Big Tradeoff, 1975.</li>
+<li>John Rawls, A Theory of Justice, 1971 (${src("https://plato.stanford.edu/entries/rawls/", "présentation dans la Stanford Encyclopedia of Philosophy")}) ; Robert Nozick, Anarchy, State, and Utopia, 1974 ; Friedrich Hayek, The Mirage of Social Justice, 1976.</li>
+<li>Amartya Sen, « Equality of What? », conférence Tanner, 1979.</li>
+<li>Thomas Piketty et Emmanuel Saez, « Income Inequality in the United States, 1913-1998 », The Quarterly Journal of Economics, 2003 (${src("https://doi.org/10.1162/00335530360535135", "lire")}) ; Thomas Piketty, Le Capital au XXIe siècle, 2013.</li>
+<li>Christoph Lakner et Branko Milanović, « Global Income Distribution: From the Fall of the Berlin Wall to the Great Recession », The World Bank Economic Review, 2015 (${src("https://doi.org/10.1093/wber/lhv039", "lire")}).</li>
+<li>Miles Corak, « Income Inequality, Equality of Opportunity, and Intergenerational Mobility », Journal of Economic Perspectives, 2013 (${src("https://doi.org/10.1257/jep.27.3.79", "lire")}) ; Alan Krueger, discours de janvier 2012 (${src("https://obamawhitehouse.archives.gov/sites/default/files/krueger_cap_speech_final_remarks.pdf", "lire")}).</li>
+<li>Jonathan Ostry, Andrew Berg et Charalambos Tsangarides, « Redistribution, Inequality, and Growth », Fonds monétaire international, 2014 (${src("https://doi.org/10.5089/9781484352076.006", "lire")}).</li>
+<li>Daron Acemoglu et James Robinson, « The Rise and Decline of General Laws of Capitalism », Journal of Economic Perspectives, 2015 (${src("https://doi.org/10.1257/jep.29.1.3", "lire")}) ; Matthew Rognlie, « Deciphering the Fall and Rise in the Net Capital Share », Brookings Papers on Economic Activity (${src("https://doi.org/10.1353/eca.2016.0002", "lire")}).</li>
+<li>Reto Föllmi et Isabel Martínez, « Volatile Top Income Shares in Switzerland? », The Review of Economics and Statistics, 2017 (${src("https://doi.org/10.1162/rest_a_00644", "lire")}) ; World Inequality Database, page sur la Suisse (${src("https://wid.world/country/switzerland/", "lire")}).</li>
+<li>Swissvotes, votations du 24 novembre 2013 sur l’initiative 1:12 (${src("https://swissvotes.ch/vote/575.00", "résultats, en allemand")}), du 18 mai 2014 sur le salaire minimum (${src("https://swissvotes.ch/vote/583.00", "résultats, en allemand")}) et du 3 mars 2024 sur la 13e rente (${src("https://swissvotes.ch/vote/665.00", "résultats, en allemand")}).</li>
+</ul>
+
 ${retenir([
   "Pour les classiques, la répartition est le problème central de l’économie ; elle a pourtant été longtemps négligée ensuite.",
   "On mesure les inégalités avec la courbe de Lorenz, le coefficient de Gini ou la part des plus riches, en prenant soin de distinguer revenus et patrimoines.",
@@ -245,6 +275,20 @@ ${suisse("Un État plus léger, partagé et contrôlé par les citoyens", `
 <p>Les dépenses publiques de la Suisse, Confédération, cantons, communes et assurances sociales comprises, représentent environ un tiers du PIB, nettement moins que la moyenne de l’Union européenne. Comment l’expliquer ? Par le fédéralisme d’abord, qui répartit les tâches entre la Confédération, vingt-six cantons et plus de deux mille communes, lesquels fixent une grande partie de leurs impôts et se font concurrence. Par la démocratie directe ensuite, qui permet aux citoyens de refuser des dépenses ou des impôts nouveaux par référendum.</p>
 <p>En 2001, 85 % des votants acceptent le « frein à l’endettement », qui oblige la Confédération à équilibrer son budget sur l’ensemble du cycle conjoncturel, en clair à compenser les déficits des mauvaises années par les excédents des bonnes. Appliqué depuis 2003, il a accompagné une forte baisse de la dette fédérale jusqu’à la pandémie de 2020.</p>
 <p>Certaines tâches sociales sont aussi confiées à des acteurs privés, sous contrainte légale. L’assurance maladie, obligatoire depuis 1996, est gérée par des caisses privées, et la prévoyance professionnelle, le deuxième pilier, par des caisses de pension. La Suisse illustre ainsi une voie intermédiaire, avec un État moins dépensier, mais des obligations légales fortes et un contrôle citoyen étroit.</p>`)}
+<h3>Sources</h3>
+<ul class="sources-dossier">
+<li>Adam Smith, An Inquiry into the Nature and Causes of the Wealth of Nations, livre V, 1776 (${src("https://www.gutenberg.org/ebooks/3300", "lire")}) ; John Stuart Mill, Principles of Political Economy, livre V, 1848 (${src("https://www.gutenberg.org/ebooks/30107", "lire")}).</li>
+<li>Arthur Cecil Pigou, The Economics of Welfare, 1920 ; William Beveridge, Social Insurance and Allied Services, 1942 ; John Kenneth Galbraith, The Affluent Society, 1958.</li>
+<li>Paul Samuelson, « The Pure Theory of Public Expenditure », The Review of Economics and Statistics, 1954 (${src("https://doi.org/10.2307/1925895", "lire")}).</li>
+<li>Kenneth Arrow, « Uncertainty and the Welfare Economics of Medical Care », American Economic Review, 1963 ; George Akerlof, « The Market for “Lemons” », The Quarterly Journal of Economics, 1970 (${src("https://doi.org/10.2307/1879431", "lire")}).</li>
+<li>Friedrich Hayek, The Road to Serfdom, 1944 ; Milton Friedman, Capitalism and Freedom, 1962.</li>
+<li>George Stigler, « The Theory of Economic Regulation », The Bell Journal of Economics and Management Science, 1971 (${src("https://doi.org/10.2307/3003160", "lire")}) ; Fondation Nobel, communiqué du prix d’économie 1986, James Buchanan (${src("https://www.nobelprize.org/prizes/economic-sciences/1986/press-release/", "lire")}).</li>
+<li>Garrett Hardin, « The Tragedy of the Commons », Science, 1968 (${src("https://doi.org/10.1126/science.162.3859.1243", "lire")}) ; Elinor Ostrom, Governing the Commons, 1990, et conférence Nobel, 2009 (${src("https://www.nobelprize.org/prizes/economic-sciences/2009/ostrom/lecture/", "lire")}).</li>
+<li>Daron Acemoglu et James Robinson, The Narrow Corridor, 2019 ; Mariana Mazzucato, The Entrepreneurial State, 2013.</li>
+<li>Administration fédérale des finances, Compte d’État 2025, tome 1A (${src("https://www.efv.admin.ch/dam/fr/sd-web/0mttV95c1rEl/SR%20-%20Band%20Ia%20Message%20FR.pdf", "lire")}) ; Our World in Data, « Government Spending » (${src("https://ourworldindata.org/government-spending", "lire")}).</li>
+<li>Assemblée fédérale, « Instruments de gestion budgétaire », dont le frein à l’endettement (${src("https://www.parlament.ch/fr/%C3%BCber-das-parlament/portrait-du-parlement/attributions-assemblee-federale/finances/instruments-de-gestion-budg%C3%A9taire", "lire")}) ; Swissvotes, votation du 2 décembre 2001 (${src("https://swissvotes.ch/vote/480.00", "résultats, en allemand")}).</li>
+</ul>
+
 ${retenir([
   "Depuis Smith, l’État a des fonctions reconnues. Le débat porte sur leur étendue.",
   "Les défaillances du marché justifient l’intervention publique ; les défaillances de l’État en montrent les limites.",
