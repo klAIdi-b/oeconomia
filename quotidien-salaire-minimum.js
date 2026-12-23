@@ -36,7 +36,7 @@
   OEC.tournants = OEC.tournants || {};
   OEC.tournants["salaire-minimum"] = {
     auteurs: ["robinson"],
-    notions: ["offre-demande", "concurrence-imparfaite", "elasticite"],
+    notions: ["chomage", "offre-demande", "concurrence-imparfaite", "elasticite"],
     liens: { questions: ["chomage", "inegalites"], situations: ["temps-partiel", "pourboire"] },
     quiz: { theme: "emploi", quiz: [
       { q: "Selon le modèle de base de l’offre et de la demande, quel est le risque d’un salaire minimum élevé ?", o: ["Moins d’embauches de travailleurs peu qualifiés", "Une baisse des salaires des cadres", "Une baisse des prix des logements", "Une hausse des exportations des entreprises"], c: 0,

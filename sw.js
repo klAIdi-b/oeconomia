@@ -39,7 +39,7 @@ const FICHIERS = [
   "images/portraits/sen.jpg", "images/portraits/smith.jpg", "images/portraits/stiglitz.jpg", "images/portraits/summers.jpg", "images/portraits/veblen.jpg", "images/portraits/walras.jpg",
   "images/portraits/waring.jpg", "impression.js", "index.html", "jeux.js", "labs.js", "manifest.webmanifest",
   "methode.js", "notices-lot10a.js", "notices-lot10b.js", "notices-lot10c.js", "notices-lot10d.js", "notices-lot10e.js",
-  "notices-lot11a.js", "notices-lot11b.js", "notices-lot12a.js", "notices-lot1a.js", "notices-lot1b.js", "notices-lot2a.js", "notices-lot2b.js",
+  "notices-lot11a.js", "notices-lot11b.js", "notices-lot12a.js", "notices-lot12b.js", "notices-lot1a.js", "notices-lot1b.js", "notices-lot2a.js", "notices-lot2b.js",
   "notices-lot2c.js", "notices-lot3a.js", "notices-lot3b.js", "notices-lot3c.js", "notices-lot4a.js", "notices-lot4b.js",
   "notices-lot4c.js", "notices-lot5a.js", "notices-lot5b.js", "notices-lot5c.js", "notices-lot6a.js", "notices-lot6b.js",
   "notices-lot6c.js", "notices-lot7a.js", "notices-lot7b.js", "notices-lot7c.js", "notices-lot8a.js", "notices-lot8b.js",

@@ -59,6 +59,7 @@
       intro: "Pourquoi y a-t-il du chômage, même quand l’économie va bien ? L’État peut-il le faire baisser en dépensant davantage ? Ce parcours suit le débat ouvert par Keynes dans les années 1930, jusqu’aux leçons des années 1970.",
       objectifs: ["Distinguer les grandes explications du chômage", "Calculer l’effet d’une relance avec le multiplicateur", "Comprendre pourquoi les années 1970 ont changé la donne"],
       etapes: [
+        ["c:chomage", "Qui est au chômage, comment on calcule le taux, et pourquoi il monte pendant les crises."],
         ["q:chomage", "Le dossier, pour faire le tour des grandes explications du chômage."],
         ["c:demande-effective", "L’intuition de Keynes, pour qui les entreprises produisent ce qu’elles pensent pouvoir vendre."],
         ["c:multiplicateur", "Comment une dépense en entraîne d’autres, et pourquoi l’effet s’épuise."],

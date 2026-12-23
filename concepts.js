@@ -82,7 +82,7 @@ OEC.concepts = [
     court: "Chez Keynes, le niveau de demande anticipé par les entreprises, qui détermine la production et l’emploi.",
     texte: "Adam Smith parle déjà en 1776 de « demande effective » pour désigner une demande accompagnée des moyens de payer. Malthus s’en sert en 1820 pour soutenir qu’elle peut faire défaut. Keynes en fait en 1936 le pivot de sa théorie. Les entrepreneurs embauchent en fonction des ventes qu’ils anticipent, et ces ventes dépendent de la consommation des ménages et de l’investissement des entreprises. Rien ne garantit qu’elle corresponde au plein emploi. Une économie peut ainsi se fixer dans un équilibre de sous-emploi, où les chômeurs voudraient travailler au salaire courant sans trouver d’embauche. Contre la loi de Say, Keynes soutient que la production ne crée pas automatiquement sa propre demande, car une partie des revenus est épargnée et l’investissement dépend d’anticipations fragiles.",
     exemple: "Au premier semestre 2009, les usines automobiles américaines tournent à moins de 40 % de leurs capacités. Les machines et les travailleurs sont là, ce sont les acheteurs qui manquent.",
-    auteurs: ["keynes", "malthus"], questions: ["crises"], voir: ["loi-debouches", "multiplicateur", "paradoxe-epargne"] },
+    auteurs: ["keynes", "malthus"], questions: ["crises"], voir: ["chomage", "loi-debouches", "multiplicateur", "paradoxe-epargne"] },
 
   { id: "loi-debouches", nom: "Loi des débouchés", cat: "macro",
     court: "Chez Say, l’idée que toute production crée les revenus nécessaires à son achat, rendant impossible une surproduction générale.",
@@ -102,23 +102,29 @@ OEC.concepts = [
     exemple: "Entre 2010 et 2013, plusieurs pays de la zone euro, comme la Grèce, l’Espagne ou le Portugal, réduisent leurs dépenses publiques au moment où ménages et entreprises se désendettent. La demande recule, et le ratio de la dette publique au PIB augmente au lieu de baisser.",
     auteurs: ["keynes", "malthus"], questions: ["crises"], voir: ["demande-effective", "multiplicateur"] },
 
+  { id: "chomage", nom: "Chômage", cat: "macro",
+    court: "Situation d’une personne qui n’a pas d’emploi, qui en cherche un et qui peut commencer rapidement.",
+    texte: "Une personne est au chômage si elle n’a pas d’emploi, qu’elle en cherche un et qu’elle peut commencer rapidement. Un retraité ou une étudiante qui ne cherche pas de travail est inactif, et non chômeur. Le taux de chômage compare le nombre de chômeurs à la population active, c’est-à-dire aux personnes qui ont un emploi ou qui en cherchent un. Il y a du chômage même quand l’économie va bien, car il faut du temps pour trouver un poste, et les candidats n’ont pas toujours les compétences demandées. Pendant une crise, il augmente fortement, parce que les entreprises vendent moins et suppriment des emplois. Les économistes discutent du poids de chaque cause, et donc des solutions. On peut soutenir les dépenses, former les candidats, mieux les mettre en relation avec les employeurs ou réduire le coût du travail. Le chiffre a aussi ses limites. Une personne découragée qui ne cherche plus d’emploi n’est plus comptée.",
+    exemple: "Dans un village, 570 personnes ont un emploi et 30 en cherchent un. La population active compte 600 personnes, et le taux de chômage est de 30 ÷ 600, soit 5 %.",
+    auteurs: ["keynes", "friedman", "marx", "sen"], questions: ["chomage", "crises"], voir: ["taux-naturel", "hysterese", "demande-effective", "courbe-phillips", "travail-non-remunere"] },
+
   { id: "courbe-phillips", nom: "Courbe de Phillips", cat: "macro",
     court: "Relation inverse observée entre taux de chômage et taux d’inflation.",
     texte: "En 1958, A. W. Phillips trouve sur près d’un siècle de données britanniques une relation stable. Quand le chômage est faible, les salaires montent vite. Samuelson et Solow la transposent aux prix en 1960 et y voient une sorte de menu offert aux gouvernants, qui pourraient choisir un peu plus d’inflation contre un peu moins de chômage. Friedman et Phelps objectent en 1967-1968 que la relation dépend des anticipations. Dès que l’inflation devient attendue, la courbe se déplace, et à long terme elle est verticale au niveau du chômage naturel. La stagflation des années 1970 semble leur donner raison. Depuis les années 1990, la courbe paraît très « plate », l’inflation réagissant peu au chômage. Elle a pourtant semblé se redresser lors de la remontée des prix de 2021-2022, à la surprise de beaucoup.",
     exemple: "En 2019, le chômage américain tombe à 3,5 % sans que l’inflation dépasse 2 %, signe d’une courbe de Phillips aplatie.",
-    auteurs: ["samuelson", "friedman", "lucas", "solow"], questions: ["monnaie", "crises"], voir: ["inflation", "taux-naturel", "anticipations-rationnelles", "stagflation"] },
+    auteurs: ["samuelson", "friedman", "lucas", "solow"], questions: ["monnaie", "crises"], voir: ["chomage", "inflation", "taux-naturel", "anticipations-rationnelles", "stagflation"] },
 
   { id: "taux-naturel", nom: "Taux de chômage naturel", cat: "macro",
     court: "Le taux de chômage compatible avec une inflation stable, déterminé par les structures du marché du travail.",
     texte: "Friedman introduit la notion en 1967. Même en l’absence de chocs, un certain chômage subsiste, qui tient aux changements d’emploi, à l’inadéquation des qualifications et aux institutions du marché du travail. Selon lui, vouloir le maintenir artificiellement plus bas exige une inflation toujours plus forte. On parle aussi de NAIRU (taux de chômage n’accélérant pas l’inflation). Ce taux n’est pas « naturel » au sens d’immuable, puisqu’il dépend des allocations chômage, du salaire minimum, de la formation, de la mobilité géographique. Blanchard et Summers ont avancé en 1986 qu’il peut lui-même augmenter après une longue récession, un phénomène appelé hystérèse. Les estimations sont imprécises, ce qui rend son usage délicat pour les banques centrales.",
     exemple: "Dans les années 1990, la Fed d’Alan Greenspan laisse le chômage descendre sous les estimations du NAIRU, en pariant sur des gains de productivité. L’inflation reste contenue.",
-    auteurs: ["friedman", "summers"], questions: ["monnaie"], voir: ["courbe-phillips", "hysterese"] },
+    auteurs: ["friedman", "summers"], questions: ["monnaie"], voir: ["chomage", "courbe-phillips", "hysterese"] },
 
   { id: "stagflation", nom: "Stagflation", cat: "macro",
     court: "Combinaison d’une croissance faible, d’un chômage élevé et d’une forte inflation.",
     texte: "Le terme apparaît au Royaume-Uni en 1965. Il désigne une situation que la courbe de Phillips des années 1960 faisait paraître improbable, celle où l’inflation et le chômage montent ensemble. Les années 1970 en offrent l’exemple type, avec les chocs pétroliers de 1973 et 1979, l’indexation des salaires sur les prix et des anticipations d’inflation désancrées. Les remèdes keynésiens se heurtent alors à un dilemme. Relancer aggrave l’inflation, freiner aggrave le chômage. La stagflation a ouvert la voie au tournant monétariste et à la priorité donnée à la stabilité des prix. Le risque a été évoqué à nouveau en 2022, après la flambée de l’énergie consécutive à l’invasion de l’Ukraine.",
     exemple: "En 1974-1975, les États-Unis connaissent à la fois une inflation supérieure à 10 % et un chômage qui atteint 9 %.",
-    auteurs: ["friedman", "keynes"], questions: ["monnaie", "crises"], voir: ["inflation", "courbe-phillips", "taux-naturel"] },
+    auteurs: ["friedman", "keynes"], questions: ["monnaie", "crises"], voir: ["chomage", "inflation", "courbe-phillips", "taux-naturel"] },
 
   { id: "anticipations-rationnelles", nom: "Anticipations rationnelles", cat: "macro",
     court: "Hypothèse selon laquelle les agents utilisent toute l’information disponible et ne se trompent pas systématiquement.",
@@ -130,7 +136,7 @@ OEC.concepts = [
     court: "Phénomène par lequel un chômage élevé et durable augmente le chômage d’équilibre lui-même.",
     texte: "Le terme vient de la physique, où il désigne un système qui garde la trace des chocs passés. Blanchard et Summers l’appliquent en 1986 à l’Europe, où le chômage, monté après les chocs pétroliers, ne redescend pas. Plusieurs mécanismes y contribuent. Les chômeurs de longue durée perdent leurs compétences et leurs réseaux, les employeurs s’en méfient, et les salariés en place négocient des salaires sans tenir compte des exclus. Une récession peut donc avoir des effets permanents sur l’emploi et la production. L’argument plaide pour des relances énergiques, afin d’empêcher le chômage de s’installer, et il a pesé dans les réponses budgétaires massives à la pandémie de 2020.",
     exemple: "En Espagne, après 2008, une grande partie des chômeurs de longue durée n’a pas retrouvé d’emploi stable même lors de la reprise.",
-    auteurs: ["summers"], questions: ["crises", "ia-emploi"], voir: ["taux-naturel", "stagnation-seculaire"] },
+    auteurs: ["summers"], questions: ["crises", "ia-emploi"], voir: ["chomage", "taux-naturel", "stagnation-seculaire"] },
 
   { id: "stagnation-seculaire", nom: "Stagnation séculaire", cat: "macro",
     court: "Insuffisance chronique de la demande due à un excès d’épargne sur l’investissement, avec des taux d’intérêt durablement bas.",
