@@ -49,53 +49,34 @@
     ] },
     html: `
 <h3>Vous avez une assurance, et vous devez quand même payer</h3>
-<p>Vous aviez mal au dos depuis des semaines. Il a fallu une radiographie et plusieurs séances de physiothérapie. La facture s’élève à 1200 francs. Comme vous payez votre assurance tous les mois, vous pensez être tranquille.</p>
-<p>Mais votre caisse ne rembourse pas tout. Avec une franchise de 300 francs, vous payez d’abord ces 300 francs. Il reste 900 francs, et vous en payez encore 10 %, soit 90 francs. Au total, cela vous coûte 390 francs, si vous n’avez pas eu d’autres frais cette année.</p>
-<p>Avec un accident, c’est souvent différent. La plupart des salariés ont une assurance-accidents par leur employeur, et il n’y a pas de franchise.</p>
-<p>Pourquoi une assurance vous laisse-t-elle une partie de la facture ? Les économistes donnent deux raisons.</p>
+<p>Après des semaines de mal de dos, il a fallu une radiographie et plusieurs séances de physiothérapie, et la facture s’élève à 1200 francs. Comme vous payez votre assurance tous les mois, vous pensiez être tranquille. Pourtant, votre caisse n’en rembourse qu’une partie. Avec une franchise de 300 francs, vous payez d’abord cette somme, puis 10 % des 900 francs restants, soit 90 francs. Au total, cela vous coûte 390 francs, si vous n’avez pas eu d’autres frais cette année.</p>
+<p>Avec un accident, c’est souvent différent, car la plupart des salariés ont une assurance-accidents par leur employeur, sans franchise. Mais pour une maladie, tout le monde passe par là, et les économistes y voient deux bonnes raisons.</p>
 
-<h3>Comment fonctionne une assurance ?</h3>
-<p>Vous ne savez pas si vous tomberez malade cette année. Votre voisin non plus. Mais sur des millions de personnes, on peut prévoir à peu près combien coûteront les soins. Chacun paie donc une somme tous les mois, et cet argent sert à soigner les personnes malades.</p>
-<p>Une année, vous payez pour les autres. Une autre année, ce sont les autres qui paient pour vous.</p>
-<p>En Suisse, toutes les personnes qui habitent le pays doivent avoir une assurance de base. La loi sur l’assurance-maladie, la LAMal, fixe les règles depuis 1996. En 2026, un adulte paie en moyenne 465,30 francs par mois. En 2027, ce sera 487,60 francs.</p>
+<h3>Le principe d’une assurance</h3>
+<p>Personne ne sait s’il tombera malade cette année. Sur des millions de personnes, en revanche, on peut prévoir à peu près combien coûteront les soins. Chacun paie donc une somme tous les mois, et cet argent sert à soigner les malades. Une année, on paie pour les autres, et une autre année, ce sont les autres qui paient pour nous.</p>
+<p>En Suisse, toutes les personnes qui habitent le pays doivent avoir une assurance de base, dont la loi sur l’assurance-maladie, la LAMal, fixe les règles depuis 1996. Un adulte paie en moyenne 465,30 francs par mois en 2026, et ce sera 487,60 francs en 2027.</p>
 
-<h3>Première raison : nous faisons moins attention quand quelqu’un d’autre paie</h3>
-<p>Imaginez un restaurant où tout serait gratuit. Vous prendriez peut-être un dessert de plus. Avec la santé, c’est un peu pareil. Si les soins ne coûtent rien, on peut aller chez le médecin pour un simple rhume ou demander un examen dont on n’a pas vraiment besoin.</p>
-<p>Les économistes appellent cela l’<a href="#c-alea-moral">aléa moral</a>. Le mot vient des assureurs du XIXe siècle. En 1963, <a href="#eco-arrow">Kenneth Arrow</a> l’a utilisé pour étudier la santé.</p>
-<p>C’est pour cela que vous payez une partie de vos frais.</p>
-<ul>
-<li><b>La franchise.</b> Vous payez vous-même les premiers francs de l’année. Pour un adulte, le minimum est de 300 francs.</li>
-<li><b>La quote-part.</b> Vous payez ensuite 10 % des frais, mais jamais plus de 700 francs par an en général. Certains médicaments font exception.</li>
-</ul>
-<p>Avec la franchise la plus basse, vous payez donc au maximum 1000 francs par an, en plus de vos primes. Un séjour à l’hôpital coûte encore 15 francs par jour. Les enfants n’ont pas de franchise, et leur quote-part ne dépasse pas 350 francs.</p>
+<h3>Quand quelqu’un d’autre paie, on fait moins attention</h3>
+<p>Dans un restaurant où tout serait gratuit, on prendrait facilement un dessert de plus. Avec la santé, c’est un peu pareil. Si les soins ne coûtent rien, on peut aller chez le médecin pour un simple rhume ou demander un examen dont on n’a pas vraiment besoin. Les économistes appellent cela l’<a href="#c-alea-moral">aléa moral</a>, un mot qui vient des assureurs du XIXe siècle et que <a href="#eco-arrow">Kenneth Arrow</a> a utilisé en 1963 pour étudier la santé.</p>
+<p>C’est la raison pour laquelle on vous laisse une partie des frais. La <b>franchise</b> correspond aux premiers francs de l’année, que l’on paie soi-même, avec un minimum de 300 francs pour un adulte. La <b>quote-part</b> représente ensuite 10 % des frais, en général jusqu’à 700 francs par an, même si certains médicaments font exception. Avec la franchise la plus basse, on paie donc au maximum 1000 francs par an, en plus des primes. Un séjour à l’hôpital coûte encore 15 francs par jour. Les enfants n’ont pas de franchise, et leur quote-part ne dépasse pas 350 francs.</p>
 
 <h3>Faut-il augmenter la franchise ?</h3>
-<p>Le minimum de 300 francs n’a pas changé depuis 2004. Le 4 décembre 2026, le Conseil fédéral a proposé de le faire passer à 400 francs. Le Parlement doit encore en discuter.</p>
-<p>Ses partisans pensent que nous ferions plus attention, et que les primes monteraient moins vite. Ses adversaires craignent surtout pour les malades chroniques et les personnes qui ont peu d’argent. Elles pourraient renoncer à une visite utile. Et une maladie que l’on soigne trop tard coûte parfois plus cher.</p>
+<p>Le minimum de 300 francs n’a pas changé depuis 2004. Le 4 décembre 2026, le Conseil fédéral a proposé de le faire passer à 400 francs, et le Parlement doit encore en discuter. Les partisans de cette hausse pensent que nous ferions plus attention, et que les primes monteraient moins vite. Ses adversaires s’inquiètent pour les malades chroniques et pour les personnes qui ont peu d’argent, car elles pourraient renoncer à une visite utile. Or une maladie soignée trop tard coûte parfois plus cher.</p>
 
-<h3>Seconde raison : les personnes en bonne santé pourraient partir</h3>
-<p>Imaginons que l’assurance ne soit pas obligatoire, et que tout le monde paie le même prix. Vous avez 25 ans et vous n’êtes jamais malade. Vous trouvez cela trop cher, et vous partez. D’autres font comme vous. Il reste surtout des personnes malades, et l’assurance doit augmenter ses prix. De nouvelles personnes partent alors, et cela recommence.</p>
-<p>Le problème vient du fait que vous connaissez votre santé mieux que votre assureur (voir <a href="#c-asymetrie-information">l’asymétrie d’information</a>). En 1970, George Akerlof a montré que ce mécanisme peut faire disparaître un marché. En 1976, Michael Rothschild et <a href="#eco-stiglitz">Joseph Stiglitz</a> l’ont étudié pour les assurances. Même les personnes qui ont peu de risques finissent souvent mal assurées.</p>
-<p>La loi suisse évite cela avec quatre règles.</p>
-<ul>
-<li>Tout le monde doit s’assurer.</li>
-<li>Une caisse ne peut refuser personne.</li>
-<li>Votre prime ne dépend pas de votre santé. Elle dépend de la caisse, de l’endroit où vous habitez, de votre âge, du modèle et de la franchise que vous choisissez. Elle est aussi un peu plus basse si votre employeur vous assure déjà contre les accidents.</li>
-<li>Les caisses qui ont beaucoup d’assurés en bonne santé versent de l’argent à celles qui ont beaucoup de malades. C’est la <b>compensation des risques</b>. Sans elle, chaque caisse chercherait surtout à attirer des jeunes en bonne santé.</li>
-</ul>
-<p>Pour une assurance complémentaire, par exemple une chambre privée à l’hôpital, ces règles ne s’appliquent pas. La caisse peut vous poser des questions sur votre santé et vous refuser.</p>
+<h3>Pourquoi tout le monde doit s’assurer</h3>
+<p>Imaginons une assurance facultative, au même prix pour tous. À 25 ans, quand on n’est jamais malade, on la trouve trop chère et l’on s’en va. D’autres font de même, il reste surtout des personnes malades, et l’assurance doit augmenter ses prix, ce qui fait partir encore plus de monde.</p>
+<p>Le problème vient du fait que chacun connaît sa santé mieux que son assureur (voir <a href="#c-asymetrie-information">l’asymétrie d’information</a>). En 1970, George Akerlof a montré que ce mécanisme peut faire disparaître un marché. En 1976, Michael Rothschild et <a href="#eco-stiglitz">Joseph Stiglitz</a> l’ont étudié pour les assurances, et ont constaté que même les personnes peu risquées finissent souvent mal assurées.</p>
+<p>La loi suisse l’évite en obligeant tout le monde à s’assurer et en interdisant aux caisses de refuser quelqu’un. La prime ne dépend pas de la santé, mais de la caisse, du lieu où l’on habite, de l’âge, du modèle et de la franchise. Elle est aussi un peu plus basse quand l’employeur assure déjà contre les accidents. Enfin, les caisses qui ont beaucoup d’assurés en bonne santé versent de l’argent à celles qui ont beaucoup de malades. Sans cette <b>compensation des risques</b>, chacune chercherait surtout à attirer des jeunes en bonne santé.</p>
+<p>Ces règles ne valent pas pour une assurance complémentaire, par exemple pour une chambre privée à l’hôpital. La caisse peut alors poser des questions sur votre santé et vous refuser.</p>
 
 <h3>Quelle franchise coûte le moins cher ?</h3>
-<p>Un adulte peut choisir une franchise de 300, 500, 1000, 1500, 2000 ou 2500 francs. Plus elle est élevée, moins vous payez de primes. En échange, vous prenez plus de risques.</p>
-<p>La loi limite toutefois le rabais. Si vous passez de 300 à 2500 francs, vous risquez de payer 2200 francs de plus. Votre rabais ne peut pas dépasser 70 % de cette somme, soit 1540 francs par an.</p>
-<p>Voici un calcul avec une prime imaginaire de 450 francs par mois et le rabais le plus élevé possible.</p>
+<p>Un adulte peut choisir une franchise de 300, 500, 1000, 1500, 2000 ou 2500 francs. Plus elle est élevée, plus la prime baisse, mais plus on prend de risques. La loi limite toutefois ce rabais. En passant de 300 à 2500 francs, on risque de payer 2200 francs de plus, et le rabais ne peut pas dépasser 70 % de cette somme, soit 1540 francs par an. Voici un calcul avec une prime imaginaire de 450 francs par mois et le rabais le plus élevé possible.</p>
 <div class="vq-calc" data-calc="franchise"><p>Le calculateur demande JavaScript. Total de l’année = primes + frais jusqu’à la franchise + 10 % des frais au-delà, plafonnés à 700 francs.</p></div>
-<p>Dans cet exemple, la franchise de 2500 francs coûte moins cher si vos frais restent sous 2000 francs environ. Au-dessus, celle de 300 francs est meilleure. Dans la réalité, les rabais sont souvent plus petits, et la limite est donc souvent plus basse. Les franchises du milieu sont rarement les plus avantageuses.</p>
-<p>Mais vous ne connaissez pas vos frais à l’avance. Avec une franchise élevée, il faut pouvoir payer 2500 francs, plus la quote-part, si un problème arrive. En 2025, 45 % des adultes ont gardé la franchise la plus basse. Les personnes en bonne santé choisissent plus souvent la plus haute. C’est aussi pour cela que la loi limite le rabais. Sinon, il ne resterait pas assez d’argent pour soigner les autres.</p>
+<p>Dans cet exemple, la franchise de 2500 francs coûte moins cher tant que les frais restent sous 2000 francs environ. Au-dessus, celle de 300 francs est meilleure, et les franchises du milieu sont rarement les plus avantageuses. Dans la réalité, les rabais sont souvent plus petits, ce qui abaisse encore cette limite.</p>
+<p>Mais personne ne connaît ses frais à l’avance, et avec une franchise élevée, il faut pouvoir sortir 2500 francs, plus la quote-part, si un problème arrive. En 2025, 45 % des adultes ont gardé la franchise la plus basse. Les personnes en bonne santé choisissent plus souvent la plus haute, et c’est aussi pour cela que la loi limite le rabais. Sinon, il ne resterait pas assez d’argent pour soigner les autres.</p>
 
 <h3>Comment font les autres pays ?</h3>
-<p>Aux Pays-Bas, le système ressemble au nôtre. L’assurance est obligatoire, et il y a une franchise. Au Royaume-Uni, la santé est payée par les impôts. Vous ne payez pas quand vous allez chez le médecin, mais il faut souvent attendre longtemps. Aux États-Unis, beaucoup de gens sont assurés par leur employeur.</p>
-<p>Chaque pays cherche une réponse à la même question. Comment soigner tout le monde, sans que les dépenses augmentent trop vite ?</p>
+<p>Aux Pays-Bas, le système ressemble au nôtre, avec une assurance obligatoire et une franchise. Au Royaume-Uni, la santé est payée par les impôts. On ne paie pas en allant chez le médecin, mais il faut souvent attendre longtemps. Aux États-Unis, beaucoup de gens sont assurés par leur employeur. Chaque pays cherche à sa façon à soigner tout le monde sans que les dépenses augmentent trop vite.</p>
 
 <h3>Sources</h3>
 <ul>

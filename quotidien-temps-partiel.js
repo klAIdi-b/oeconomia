@@ -60,45 +60,35 @@
     ] },
     html: `
 <h3>De 100 % à 60 %</h3>
-<p>Sophie vient d’avoir un enfant. Elle travaille dans un bureau et décide de passer de 100 % à 60 %. Son salaire baisse de 90 000 à 54 000 francs par an. Au bout de quelques mois, elle est plutôt soulagée. La famille s’en sort mieux que prévu.</p>
-<p>Mais elle a oublié de regarder une chose, sa future retraite. Beaucoup de gens font comme elle.</p>
-<p>En Suisse, plus d’un tiers des personnes actives travaillent à temps partiel. Chez les femmes, c’est presque six sur dix. Peu de pays d’Europe ont des chiffres aussi élevés.</p>
+<p>Après la naissance de son enfant, Sophie, qui travaille dans un bureau, décide de passer de 100 % à 60 %. Son salaire baisse de 90 000 à 54 000 francs par an. Au bout de quelques mois, elle est plutôt soulagée, car la famille s’en sort mieux que prévu. Mais comme beaucoup de gens, elle a oublié de regarder ce que deviendra sa retraite.</p>
+<p>Son choix est très courant. En Suisse, plus d’un tiers des personnes actives travaillent à temps partiel, et presque six femmes sur dix. Peu de pays d’Europe ont des chiffres aussi élevés.</p>
 
-<h3>Pourquoi le budget baisse-t-il moins que le salaire ?</h3>
-<p>Le salaire de Sophie baisse de 40 %. L’argent qu’il lui reste à la fin du mois baisse moins. Il y a deux raisons.</p>
-<p>La première vient des impôts. Plus on gagne, plus les derniers francs sont imposés. Ce sont justement ces francs que Sophie ne gagne plus. Ses impôts baissent donc plus que son salaire, en proportion (voir <a href="#vq-impots">payer ses impôts</a>). La seconde vient de la crèche. Elle coûte souvent cher en Suisse, et Sophie en a moins besoin.</p>
-<p>Cela marche aussi dans l’autre sens. Si Sophie veut un jour travailler davantage, elle paiera plus d’impôts et plus de crèche. Il ne lui restera parfois presque rien du salaire supplémentaire.</p>
-<p>C’est l’un des arguments en faveur de l’imposition individuelle des couples. Le 8 mars 2026, 54 % des votants l’ont acceptée. Ses opposants trouvaient qu’elle coûterait cher et qu’elle désavantagerait les couples où une seule personne travaille. Il faudra encore attendre quelques années avant qu’elle s’applique.</p>
+<h3>Un budget qui baisse moins que le salaire</h3>
+<p>Le salaire de Sophie a diminué de 40 %, mais l’argent qu’il lui reste à la fin du mois a baissé moins que cela. Une partie de l’explication vient des impôts. Plus on gagne, plus les derniers francs sont imposés, et ce sont justement ces francs-là que Sophie ne gagne plus. En proportion, ses impôts baissent donc plus que son salaire (voir <a href="#vq-impots">payer ses impôts</a>). Elle a aussi moins besoin de la crèche, qui coûte souvent cher en Suisse.</p>
+<p>Le même mécanisme joue dans l’autre sens. Si Sophie veut un jour travailler davantage, elle paiera plus d’impôts et plus de crèche, et il ne lui restera parfois presque rien du salaire supplémentaire. C’est l’un des arguments en faveur de l’imposition individuelle des couples, que 54 % des votants ont acceptée le 8 mars 2026. Ses opposants trouvaient qu’elle coûterait cher et qu’elle désavantagerait les couples où une seule personne travaille. Il faudra encore attendre quelques années avant qu’elle s’applique.</p>
 
-<h3>Que devient sa rente AVS ?</h3>
-<p>L’<b>AVS</b> est le premier pilier. La rente dépend du revenu moyen et du nombre d’années où l’on a cotisé. Si l’on n’a manqué aucune année, elle se situe entre 1280 et 2560 francs par mois dès 2027. On la reçoit treize fois par an depuis décembre 2026.</p>
-<p>Sophie aura peut-être une rente un peu plus petite. Mais la différence reste limitée, puisqu’il y a un minimum et un maximum. L’AVS aide aussi les parents de deux manières.</p>
-<ul>
-<li>Tant que l’enfant a moins de 16 ans, elle fait comme si le parent avait gagné davantage. On appelle cela une <b>bonification pour tâches éducatives</b>.</li>
-<li>Pour les couples mariés, elle additionne les revenus gagnés pendant le mariage et en attribue la moitié à chacun. C’est le <b>splitting</b>.</li>
-</ul>
+<h3>Une rente AVS un peu plus petite</h3>
+<p>La rente de l’<b>AVS</b>, le premier pilier, dépend du revenu moyen et du nombre d’années où l’on a cotisé. Quand il n’en manque aucune, elle se situe entre 1280 et 2560 francs par mois dès 2027, et on la reçoit treize fois par an depuis décembre 2026. Avec un revenu plus faible, Sophie aura peut-être une rente un peu plus petite, mais ce minimum et ce maximum limitent la différence.</p>
+<p>L’AVS aide aussi les parents. Tant que l’enfant a moins de 16 ans, elle fait comme si le parent avait gagné davantage, grâce à une <b>bonification pour tâches éducatives</b>. Pour les couples mariés, elle additionne les revenus gagnés pendant le mariage et en attribue la moitié à chacun, ce que l’on appelle le <b>splitting</b>.</p>
 
-<h3>Et sa caisse de pension ?</h3>
-<p>C’est là que Sophie risque d’avoir une mauvaise surprise. Dans le <b>deuxième pilier</b>, on n’épargne pas sur tout le salaire. On retire d’abord 26 880 francs, parce que l’AVS couvre déjà cette partie. Ce montant s’appelle la <b>déduction de coordination</b>. L’épargne pour la retraite se calcule sur ce qui reste, le salaire assuré.</p>
-<p>La loi ne demande pas d’adapter cette déduction au temps de travail. On retire donc la même somme à Sophie, qu’elle travaille à 100 % ou à 60 %.</p>
+<h3>La mauvaise surprise de la caisse de pension</h3>
+<p>C’est dans le <b>deuxième pilier</b> que la différence est la plus forte. On n’y épargne pas sur tout le salaire. On retire d’abord 26 880 francs, parce que l’AVS couvre déjà cette partie, et l’épargne se calcule sur ce qui reste, le salaire assuré. Ce montant s’appelle la <b>déduction de coordination</b>. Or la loi ne demande pas de l’adapter au temps de travail, si bien que l’on retire la même somme à Sophie, qu’elle travaille à 100 % ou à 60 %.</p>
 ${table(["", "Plein temps", "60 %"], [["Salaire annuel", "90 000 fr.", "54 000 fr."], ["Déduction de coordination", "26 880 fr.", "26 880 fr."], ["Salaire assuré au 2e pilier", "63 120 fr.", "27 120 fr."], ["Par rapport au plein temps", "100 %", "43 %"]])}
-<p>Son salaire a baissé de 40 %. Mais son salaire assuré a baissé de 57 %, et son épargne pour la retraite baisse donc beaucoup plus que son salaire.</p>
-<p>Heureusement, beaucoup de caisses font mieux que la loi. Certaines réduisent la déduction quand on travaille à temps partiel. Si vous êtes dans cette situation, regardez votre certificat de prévoyance ou posez la question à votre caisse.</p>
+<p>Son salaire a baissé de 40 %, mais son salaire assuré de 57 %. Son épargne pour la retraite diminue donc beaucoup plus que son salaire.</p>
+<p>Heureusement, beaucoup de caisses font mieux que la loi, et certaines réduisent la déduction quand on travaille à temps partiel. Dans cette situation, il vaut la peine de regarder son certificat de prévoyance ou de poser la question à sa caisse.</p>
 <div class="vq-calc" data-calc="tempspartiel"><p>Le calculateur demande JavaScript. Salaire assuré = salaire annuel − 26 880 francs, avec un minimum de 3 840 francs. En dessous d’un salaire de 23 040 francs, la prévoyance professionnelle n’est pas obligatoire.</p></div>
 
-<h3>Et si vous avez plusieurs petits emplois ?</h3>
-<p>Le deuxième pilier n’est obligatoire que si vous gagnez au moins 23 040 francs par an chez le même employeur. Prenons une personne qui fait des ménages le matin et de la vente l’après-midi. Elle gagne 15 000 francs dans chaque emploi, soit 30 000 francs en tout. Aucun de ses patrons n’est obligé de l’assurer.</p>
-<p>Une réforme devait baisser ce seuil et la déduction de coordination. Elle a été refusée en votation le 22 septembre 2024.</p>
+<h3>Avec plusieurs petits emplois, c’est plus délicat encore</h3>
+<p>Le deuxième pilier n’est obligatoire qu’à partir de 23 040 francs par an chez le même employeur. Prenons une personne qui fait des ménages le matin et de la vente l’après-midi, et qui gagne 15 000 francs dans chaque emploi. Avec 30 000 francs en tout, elle dépasse cette somme, mais aucun de ses patrons n’est obligé de l’assurer. Une réforme devait baisser ce seuil et la déduction de coordination. Elle a été refusée en votation le 22 septembre 2024.</p>
 <p>Ces règles expliquent en partie pourquoi les femmes ont de plus petites rentes. En 2020, elles recevaient environ un tiers de moins que les hommes, surtout à cause du deuxième pilier.</p>
 
 <h3>Pourquoi est-ce souvent la mère qui réduit son temps de travail ?</h3>
-<p>En 1981, l’économiste Gary Becker a proposé une explication. Dans un couple, chacun fait ce qu’il fait relativement le mieux, et tout le monde y gagne (voir <a href="#c-division-travail">la division du travail</a> et <a href="#c-avantage-comparatif">l’avantage comparatif</a>).</p>
-<p>Ses critiques répondent que le choix n’est pas si libre. Les habitudes, la différence de salaire et le prix de la crèche poussent souvent dans la même direction. Et en cas de séparation, la personne qui a réduit son travail se retrouve avec un petit salaire et une petite retraite.</p>
-<p>Sophie ne se repose pas pendant ses deux jours sans bureau. Elle s’occupe de son enfant, fait les courses et prépare les repas. Ce <a href="#c-travail-non-remunere">travail non rémunéré</a> ne compte pas dans le PIB. En 1988, <a href="#eco-waring">Marilyn Waring</a> a écrit un livre pour le critiquer. En Suisse, il représente pourtant plus d’heures que le travail payé.</p>
+<p>En 1981, l’économiste Gary Becker a proposé une explication. Dans un couple, chacun ferait ce qu’il fait relativement le mieux, et tout le monde y gagnerait (voir <a href="#c-division-travail">la division du travail</a> et <a href="#c-avantage-comparatif">l’avantage comparatif</a>). Ses critiques répondent que le choix n’est pas si libre, car les habitudes, la différence de salaire et le prix de la crèche poussent souvent dans la même direction. Et en cas de séparation, la personne qui a réduit son travail se retrouve avec un petit salaire et une petite retraite.</p>
+<p>Sophie ne se repose d’ailleurs pas pendant ses deux jours sans bureau. Elle s’occupe de son enfant, fait les courses et prépare les repas. Ce <a href="#c-travail-non-remunere">travail non rémunéré</a> n’est pas compté dans le PIB, ce que <a href="#eco-waring">Marilyn Waring</a> a critiqué dans un livre paru en 1988. En Suisse, il représente pourtant plus d’heures que le travail payé.</p>
 
-<h3>Ce que l’on ne voit pas sur la fiche de salaire</h3>
-<p>Dans certains métiers, les personnes toujours disponibles sont beaucoup mieux payées. Celles qui travaillent deux fois plus gagnent plus de deux fois plus. Claudia Goldin, prix Nobel en 2023, l’a montré dans ses recherches. En passant à temps partiel, on peut donc aussi perdre des chances de promotion (voir <a href="#c-cout-opportunite">le coût d’opportunité</a>).</p>
-<p>Le temps passé avec son enfant a aussi une valeur, et aucun calcul ne peut décider à la place de Sophie. Mais elle peut choisir en sachant ce qu’elle gagne et ce qu’elle perd. Pour votre propre situation, demandez un calcul à votre caisse de pension et à l’AVS.</p>
+<h3>Ce que la fiche de salaire ne montre pas</h3>
+<p>Dans certains métiers, les personnes toujours disponibles sont beaucoup mieux payées, au point que travailler deux fois plus rapporte plus du double. Claudia Goldin, prix Nobel en 2023, l’a montré dans ses recherches. En passant à temps partiel, on peut donc aussi perdre des chances de promotion (voir <a href="#c-cout-opportunite">le coût d’opportunité</a>).</p>
+<p>Le temps passé avec son enfant a lui aussi une valeur, et aucun calcul ne peut décider à la place de Sophie. Elle peut en revanche choisir en sachant ce qu’elle gagne et ce qu’elle perd. Pour une situation personnelle, le mieux est de demander un calcul à sa caisse de pension et à l’AVS.</p>
 
 <h3>Sources</h3>
 <ul>

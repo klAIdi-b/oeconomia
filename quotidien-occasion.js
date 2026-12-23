@@ -56,36 +56,33 @@
     ] },
     html: `
 <h3>Une affaire trop belle</h3>
-<p>Vous cherchez une voiture d’occasion. Une annonce attire votre attention. La voiture a huit ans, peu de kilomètres, elle n’a « jamais eu d’accident », et elle coûte bien moins cher que les autres. Est-ce une bonne affaire ou un piège ?</p>
-<p>Vous ne pouvez pas savoir si le moteur a été bien entretenu, ni si la boîte de vitesses va casser dans six mois. Le vendeur, lui, le sait probablement. Cette situation très ordinaire a inspiré un article célèbre, qui a valu à George Akerlof une part du prix Nobel d’économie.</p>
+<p>En cherchant une voiture d’occasion, vous tombez sur une annonce qui attire l’œil. La voiture a huit ans, peu de kilomètres, elle n’a « jamais eu d’accident », et elle coûte bien moins cher que les autres. Il peut s’agir d’une bonne affaire comme d’un piège, et vous n’avez aucun moyen de savoir si le moteur a été bien entretenu ou si la boîte de vitesses cassera dans six mois. Le vendeur, lui, le sait probablement.</p>
+<p>Cette situation très ordinaire a inspiré un article célèbre, qui a valu à George Akerlof une part du prix Nobel d’économie.</p>
 
 <h3>Pourquoi les bonnes voitures disparaissent-elles ?</h3>
 <p>En 1970, Akerlof écrit « Le marché des citrons ». Aux États-Unis, on appelle « citron » une voiture qui a l’air bien, mais qui n’arrête pas de tomber en panne.</p>
-<p>Mettez-vous à la place de l’acheteur. Vous savez qu’il y a des citrons parmi les annonces, mais vous ne pouvez pas les reconnaître. Vous proposez donc un prix moyen, pour ne pas trop perdre si vous tombez mal. Mettez-vous maintenant à la place d’une personne qui vend une très bonne voiture. Votre prix moyen ne lui suffit pas, et elle préfère la garder.</p>
-<p>Il reste alors plus de citrons parmi les annonces. Les acheteurs s’en rendent compte et proposent encore moins. D’autres bons vendeurs s’en vont. À la fin, il peut ne rester que des citrons, alors que beaucoup de gens auraient aimé acheter ou vendre une bonne voiture. Le problème vient de ce que le vendeur en sait plus que l’acheteur. Les économistes parlent d’<a href="#c-asymetrie-information">asymétrie d’information</a>.</p>
+<p>Un acheteur sait qu’il y a des citrons parmi les annonces, sans pouvoir les reconnaître. Il propose donc un prix moyen, pour ne pas trop perdre s’il tombe mal. Mais ce prix ne suffit pas à la personne qui vend une très bonne voiture, et qui préfère alors la garder. Il reste ainsi plus de citrons parmi les annonces, les acheteurs s’en rendent compte et proposent encore moins, ce qui fait partir d’autres bons vendeurs. À la fin, il peut ne rester que des citrons, alors que beaucoup de gens auraient aimé acheter ou vendre une bonne voiture.</p>
+<p>Tout vient du fait que le vendeur en sait plus que l’acheteur, ce que les économistes appellent une <a href="#c-asymetrie-information">asymétrie d’information</a>.</p>
 
 <h3>Un exemple avec des chiffres</h3>
-<p>Pour vous, une bonne voiture vaut 12 000 francs. Son propriétaire ne la vend pas à moins de 10 000 francs. Un citron ne vaut que 5000 francs pour vous, et son vendeur accepte 4000 francs.</p>
+<p>Admettons qu’une bonne voiture vaille pour vous 12 000 francs, et que son propriétaire ne la vende pas à moins de 10 000 francs. Un citron, lui, ne vaut que 5000 francs à vos yeux, et son vendeur en accepte 4000.</p>
 ${table(["", "Valeur pour l’acheteur", "Prix minimum du vendeur"], [["Bonne voiture", "12 000 fr.", "10 000 fr."], ["Citron", "5 000 fr.", "4 000 fr."]])}
-<p>Supposons qu’une voiture sur cinq soit un citron. En moyenne, une voiture vaut pour vous 0,2 × 5000 + 0,8 × 12 000, soit 10 600 francs. Vous acceptez de payer cette somme. Elle suffit aux bons vendeurs, et tout se passe bien.</p>
-<p>S’il y a plus de citrons, la moyenne baisse. Quand ils dépassent environ 28,6 % des annonces, elle tombe sous 10 000 francs. Les bons vendeurs retirent alors leurs voitures, et il ne reste que les citrons. Une petite différence a suffi pour tout changer.</p>
+<p>Si une voiture sur cinq est un citron, une voiture prise au hasard vaut pour vous 0,2 × 5000 + 0,8 × 12 000, soit 10 600 francs. Ce prix convient aux bons vendeurs, et tout se passe bien. Mais plus il y a de citrons, plus cette moyenne baisse, et quand ils dépassent environ 28,6 % des annonces, elle tombe sous 10 000 francs. Les bons vendeurs retirent alors leurs voitures, et il ne reste que les citrons. Une petite différence a suffi pour tout changer.</p>
 <div class="vq-calc" data-calc="citrons"><p>Le calculateur demande JavaScript. Prix accepté = part de citrons × 5 000 + part de bonnes voitures × 12 000. Si ce prix est inférieur à 10 000 francs, les bonnes voitures quittent le marché.</p></div>
 
-<h3>Comment éviter une mauvaise surprise ?</h3>
-<p>Heureusement, on vend encore beaucoup de bonnes voitures d’occasion. C’est parce que les acheteurs et les vendeurs ont trouvé des solutions.</p>
-<ul>
-<li><b>Le contrôle par un expert.</b> Un garagiste indépendant ou un club automobile peut examiner la voiture avant l’achat. En Suisse, les véhicules passent aussi un contrôle régulier au service cantonal des automobiles. Demandez la date du dernier.</li>
-<li><b>La garantie.</b> Un vendeur qui la propose montre qu’il croit en sa voiture. S’il vendait un citron, elle lui coûterait trop cher. En 1973, Michael Spence a étudié ce genre de <b>signaux</b> avec l’exemple des diplômes. Il a partagé le prix Nobel 2001 avec Akerlof et <a href="#eco-stiglitz">Joseph Stiglitz</a>.</li>
-<li><b>La réputation.</b> Un garage installé depuis vingt ans a besoin que ses clients reviennent et parlent de lui en bien. Il a donc beaucoup à perdre s’il vous trompe (voir <a href="#c-jeux-repetes">les jeux répétés</a>). Les notes et les avis en ligne jouent le même rôle.</li>
-</ul>
+<h3>Ce qui rétablit la confiance</h3>
+<p>Heureusement, on vend encore beaucoup de bonnes voitures d’occasion, parce que les acheteurs et les vendeurs ont trouvé des parades.</p>
+<p>La plus directe est le <b>contrôle par un expert</b>. Un garagiste indépendant ou un club automobile peut examiner la voiture avant l’achat. En Suisse, les véhicules passent aussi un contrôle régulier au service cantonal des automobiles, et il est utile de demander la date du dernier.</p>
+<p>La <b>garantie</b> joue un rôle un peu différent. Un vendeur qui la propose montre qu’il croit en sa voiture, car s’il vendait un citron, elle lui coûterait trop cher. En 1973, Michael Spence a étudié ce genre de <b>signaux</b> avec l’exemple des diplômes. Il a partagé le prix Nobel 2001 avec Akerlof et <a href="#eco-stiglitz">Joseph Stiglitz</a>.</p>
+<p>Reste enfin la <b>réputation</b>. Un garage installé depuis vingt ans a besoin que ses clients reviennent et parlent de lui en bien, si bien qu’il aurait beaucoup à perdre en les trompant (voir <a href="#c-jeux-repetes">les jeux répétés</a>). Les notes et les avis en ligne remplissent la même fonction.</p>
 
 <h3>Et si la voiture tombe en panne après l’achat ?</h3>
-<p>En Suisse, la loi protège l’acheteur quand la chose achetée a un défaut. Mais entre particuliers, le contrat précise souvent que la voiture est vendue « en l’état ». Cela veut dire qu’il n’y a pas de garantie. Si la voiture tombe en panne le mois suivant, vous payez la réparation.</p>
-<p>Il existe une exception importante. Si le vendeur connaissait le défaut et vous l’a caché volontairement, cette phrase ne le protège pas. Lisez donc le contrat avant de signer, et posez vos questions par écrit.</p>
+<p>En Suisse, la loi protège l’acheteur quand la chose achetée a un défaut. Mais entre particuliers, le contrat précise souvent que la voiture est vendue « en l’état », c’est-à-dire sans garantie. Si elle tombe en panne le mois suivant, c’est donc à l’acheteur de payer la réparation.</p>
+<p>Il existe une exception importante, car cette phrase ne protège pas un vendeur qui connaissait le défaut et l’a caché volontairement. Mieux vaut donc lire le contrat avant de signer et poser ses questions par écrit.</p>
 
-<h3>Le même problème existe ailleurs</h3>
-<p>Quand vous prenez une assurance, vous connaissez votre santé mieux que l’assureur (voir <a href="#vq-assurance">l’assurance maladie</a>). Quand vous demandez un crédit, vous savez mieux que la banque si vous pourrez le rembourser (voir <a href="#vq-credit">le crédit</a>). Quand vous cherchez un emploi, le patron ne sait pas encore ce que vous valez, et il regarde donc vos diplômes et vos références.</p>
-<p>Un autre problème peut apparaître une fois le contrat signé. Une personne bien assurée fait parfois moins attention, par exemple. Les économistes parlent d’<a href="#c-alea-moral">aléa moral</a>.</p>
+<h3>Le même problème se pose ailleurs</h3>
+<p>Une personne qui prend une assurance connaît sa santé mieux que l’assureur (voir <a href="#vq-assurance">l’assurance maladie</a>). Quand elle demande un crédit, elle sait mieux que la banque si elle pourra le rembourser (voir <a href="#vq-credit">le crédit</a>). Et quand elle cherche un emploi, le patron ne sait pas encore ce qu’elle vaut, ce qui explique l’importance des diplômes et des références.</p>
+<p>Un autre problème peut apparaître une fois le contrat signé. Une personne bien assurée fait par exemple parfois moins attention, ce que les économistes appellent l’<a href="#c-alea-moral">aléa moral</a>.</p>
 
 <h3>Sources</h3>
 <ul>

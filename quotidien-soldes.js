@@ -59,37 +59,28 @@
     ] },
     html: `
 <h3>Moins 40 %, vraiment ?</h3>
-<p>Début janvier, vous passez devant une vitrine couverte d’affiches rouges. Une veste vous plaît. Le prix de 200 francs est barré, et on vous la propose à 120 francs. Vous avez l’impression de gagner 80 francs.</p>
-<p>Deux questions méritent pourtant d’être posées. Pourquoi le magasin vend-il la même veste à un prix si différent selon le moment ? Et gagnez-vous vraiment 80 francs ?</p>
+<p>Début janvier, dans une vitrine couverte d’affiches rouges, une veste vous plaît. Le prix de 200 francs est barré et remplacé par 120 francs, ce qui donne l’impression de gagner 80 francs. Avant de passer à la caisse, on peut tout de même se demander si ce gain est bien réel. Et pourquoi le magasin vend-il la même veste à un prix si différent selon le moment ?</p>
 
-<h3>Pourquoi les magasins font-ils des soldes ?</h3>
-<p>La première raison est simple. Les vêtements passent de mode. En février, plus personne ne veut acheter un manteau d’hiver au prix fort, et il faut de la place pour la collection de printemps. Le magasin préfère donc vendre moins cher plutôt que de garder ses invendus.</p>
-<p>La seconde raison est plus maligne. Imaginez deux clients qui regardent la même veste. Le premier la veut tout de suite, et il accepterait de la payer 200 francs. Le second la trouve jolie, mais il ne mettrait pas plus de 110 francs. Quel prix choisir ?</p>
-<p>À 150 francs, seul le client pressé achète. À 110 francs, les deux achètent, mais le client pressé paie bien moins que ce qu’il aurait accepté. Avec les soldes, le magasin peut demander 200 francs en octobre, puis 100 francs en janvier.</p>
+<h3>Pourquoi les magasins baissent-ils leurs prix ?</h3>
+<p>La première raison est toute simple. Les vêtements passent de mode, et plus personne ne veut d’un manteau d’hiver au prix fort en février, alors qu’il faut faire de la place pour la collection de printemps. Le magasin préfère donc gagner moins plutôt que de garder ses invendus.</p>
+<p>L’autre raison est plus maligne. Imaginons deux clients devant la même veste. Le premier la veut tout de suite et accepterait de la payer 200 francs, tandis que le second la trouve jolie, mais ne mettrait pas plus de 110 francs. À 150 francs, seul le client pressé achète. À 110 francs, les deux achètent, mais le client pressé paie bien moins que ce qu’il aurait accepté. Grâce aux soldes, le magasin peut demander 200 francs en octobre, puis 100 francs en janvier.</p>
 ${table(["", "Prix maximal accepté", "Sans soldes (prix unique de 150 fr.)", "Avec soldes"], [["Client pressé", "200 fr.", "achète à 150 fr.", "achète à 200 fr. en début de saison"], ["Client patient", "110 fr.", "n’achète pas", "achète à 100 fr. en soldes"]])}
-<p>Dans cet exemple imaginaire, le magasin encaisse 300 francs grâce aux soldes. Avec un prix unique, il aurait encaissé 150 francs à 150 francs la veste, ou 220 francs à 110 francs la veste.</p>
-<p>Qui y gagne ? Le magasin, bien sûr, mais aussi le client patient, qui repart avec une veste qu’il n’aurait pas achetée. Le client pressé, lui, paie plus cher. Il perd l’écart entre ce qu’il était prêt à payer et ce qu’il paie vraiment. Les économistes appellent cet écart le <a href="#c-surplus">surplus</a>.</p>
-<p>Cette méthode porte le nom de <b>discrimination par les prix</b>. Le mot est trompeur, car il ne veut pas dire ici que l’on traite quelqu’un de manière injuste. Il signifie que le même produit est vendu à des prix différents selon les clients. Vous en profitez peut-être quand vous achetez un billet de train à l’avance ou une entrée au tarif étudiant.</p>
-<p>Pour que cela marche, il faut que le vendeur puisse choisir son prix. Ce n’est pas possible si des dizaines de concurrents vendent exactement la même chose (voir <a href="#c-concurrence-imparfaite">la concurrence imparfaite</a>). Il faut aussi que certains clients soient plus sensibles au prix que d’autres (voir <a href="#c-elasticite">l’élasticité</a>).</p>
+<p>Dans cet exemple imaginaire, les soldes lui rapportent 300 francs. Avec un prix unique, il en aurait encaissé 150 en vendant la veste 150 francs, ou 220 en la vendant 110 francs à chacun.</p>
+<p>Le magasin y gagne, bien sûr, mais le client patient aussi, puisqu’il repart avec une veste qu’il n’aurait pas achetée. C’est le client pressé qui y perd, car il paie plus cher et voit disparaître l’écart entre ce qu’il était prêt à payer et ce qu’il paie vraiment. Cet écart porte un nom, le <a href="#c-surplus">surplus</a>.</p>
+<p>Les économistes appellent cette méthode la <b>discrimination par les prix</b>. Le mot est trompeur, car il ne signifie pas que l’on traite quelqu’un injustement, mais que le même produit est vendu à des prix différents selon les clients. On en profite d’ailleurs soi-même en achetant un billet de train à l’avance ou une entrée au tarif étudiant. Il faut toutefois que le vendeur puisse choisir son prix, ce qui devient impossible quand des dizaines de concurrents proposent la même chose (voir <a href="#c-concurrence-imparfaite">la concurrence imparfaite</a>). Il faut aussi que certains clients regardent davantage le prix que d’autres (voir <a href="#c-elasticite">l’élasticité</a>).</p>
 
-<h3>Pourquoi un prix barré donne-t-il envie d’acheter ?</h3>
-<p>Revenons à votre veste. Si vous aviez vu une étiquette avec seulement « 120 francs », vous vous seriez demandé si elle les vaut. En voyant 200 francs barrés, vous vous dites plutôt que 120 francs, ce n’est pas cher.</p>
-<p>Le premier chiffre que l’on voit nous sert de point de comparaison, même quand il n’a pas beaucoup de sens. Les psychologues <a href="#eco-kahneman">Daniel Kahneman</a> et Amos Tversky l’ont montré en 1974. Ils ont appelé cela l’<b>effet d’ancrage</b>.</p>
-<p>Un vendeur peut donc être tenté d’afficher un ancien prix très élevé. Supposons que la veste se vendait déjà 140 francs en décembre. Vous ne gagnez alors que 20 francs. Le vrai rabais est d’environ 14 %, et non de 40 %.</p>
+<h3>L’effet du prix barré</h3>
+<p>Si l’étiquette avait simplement indiqué 120 francs, vous vous seriez demandé si la veste les vaut. En voyant 200 francs barrés, on pense plutôt que 120 francs, ce n’est pas cher. Le premier chiffre que l’on voit nous sert de point de comparaison, même quand il n’a pas beaucoup de sens. Les psychologues <a href="#eco-kahneman">Daniel Kahneman</a> et Amos Tversky l’ont montré en 1974 et ont appelé cela l’<b>effet d’ancrage</b>.</p>
+<p>Un vendeur peut donc être tenté d’afficher un ancien prix très élevé. Supposons que la veste se vendait déjà 140 francs en décembre. Le gain n’est alors que de 20 francs, et le vrai rabais tombe à environ 14 %, bien loin des 40 % annoncés.</p>
 <div class="vq-calc" data-calc="soldes"><p>Le calculateur demande JavaScript. Rabais affiché = 1 − prix soldé ÷ prix barré. Rabais réel = 1 − prix soldé ÷ prix pratiqué juste avant les soldes.</p></div>
 
-<h3>Un magasin peut-il barrer n’importe quel prix ?</h3>
-<p>Non. En Suisse, il doit avoir réellement vendu l’article au prix qu’il barre. Depuis le 1er janvier 2025, il y a deux possibilités.</p>
-<ul>
-<li>Si l’ancien prix a été utilisé juste avant la baisse, le magasin peut l’afficher pendant la moitié de cette durée, et au maximum pendant deux mois. Une veste vendue 200 francs pendant quatre semaines peut donc porter ce prix barré pendant deux semaines.</li>
-<li>Si l’ancien prix a été utilisé pendant au moins 30 jours de suite, le magasin peut l’afficher sans limite de durée.</li>
-</ul>
-<p>Les cantons vérifient que ces règles sont respectées. Le Secrétariat d’État à l’économie (SECO) les explique sur son site.</p>
-<p>Dans l’Union européenne, le magasin doit indiquer le prix le plus bas des 30 derniers jours, avec quelques exceptions. Il ne peut donc pas augmenter un prix le lundi pour le « solder » le vendredi. Aux États-Unis, l’ancien prix doit avoir été pratiqué pendant une durée raisonnable, mais les recommandations nationales ne disent pas combien de temps.</p>
+<h3>On ne peut pas barrer n’importe quel prix</h3>
+<p>En Suisse, un magasin doit avoir réellement vendu l’article au prix qu’il barre. Depuis le 1er janvier 2025, il a deux possibilités. Si l’ancien prix a été pratiqué juste avant la baisse, il peut l’afficher pendant la moitié de cette durée, et au maximum pendant deux mois. Une veste vendue 200 francs pendant quatre semaines peut ainsi porter ce prix barré pendant deux semaines. Si l’ancien prix a été pratiqué au moins 30 jours de suite, il n’y a en revanche plus de limite de durée. Ce sont les cantons qui contrôlent, et le Secrétariat d’État à l’économie (SECO) explique ces règles sur son site.</p>
+<p>Dans l’Union européenne, le magasin doit indiquer le prix le plus bas des 30 derniers jours, avec quelques exceptions, ce qui l’empêche d’augmenter un prix le lundi pour le « solder » le vendredi. Aux États-Unis, l’ancien prix doit avoir été pratiqué pendant une durée raisonnable, mais les recommandations nationales ne précisent pas laquelle.</p>
 
 <h3>Et le Black Friday ?</h3>
-<p>Des associations de consommateurs ont suivi les prix de nombreux produits pendant plusieurs mois. Elles ont souvent découvert que le même article était vendu au même prix, ou même moins cher, avant ou après le Black Friday.</p>
-<p>Si vous voulez savoir si vous faites une bonne affaire, ne regardez donc pas seulement le prix barré. Cherchez combien le produit coûtait il y a quelques semaines, et combien il coûte ailleurs. Demandez-vous aussi si vous l’auriez acheté à 120 francs sans l’étiquette rouge.</p>
+<p>Des associations de consommateurs ont suivi les prix de nombreux produits pendant plusieurs mois. Bien souvent, elles ont découvert que le même article était vendu au même prix, ou même moins cher, avant ou après le Black Friday.</p>
+<p>Pour savoir si l’on fait une bonne affaire, il vaut donc mieux oublier le prix barré et chercher combien le produit coûtait il y a quelques semaines, ou combien il coûte ailleurs. Une autre question peut aider devant la vitrine, celle de savoir si l’on aurait acheté cette veste à 120 francs sans l’étiquette rouge.</p>
 
 <h3>Sources</h3>
 <ul>

@@ -55,52 +55,39 @@
     ] },
     html: `
 <h3>La déclaration du printemps</h3>
-<p>Chaque printemps, vous rassemblez vos papiers et vous remplissez votre déclaration d’impôt. Quelques mois plus tard, la facture arrive, et elle est parfois plus élevée que prévu.</p>
-<p>Dans beaucoup de pays, l’impôt est retiré du salaire avant même que vous le receviez. En Suisse, la plupart des habitants reçoivent leur salaire et paient ensuite. On retient seulement l’impôt de certains travailleurs étrangers à la source.</p>
-<p>Votre facture dépend de votre revenu et de votre famille, mais aussi de l’endroit où vous habitez. Voyons où va cet argent, et comment on le calcule.</p>
+<p>Chaque printemps, il faut rassembler ses papiers et remplir sa déclaration d’impôt. Quelques mois plus tard, la facture arrive, parfois plus élevée que prévu. Dans beaucoup de pays, l’impôt est retiré du salaire avant même qu’on le reçoive. En Suisse, la plupart des habitants touchent leur salaire et paient ensuite, à l’exception de certains travailleurs étrangers imposés à la source.</p>
+<p>Le montant dépend du revenu et de la famille, mais aussi de l’endroit où l’on habite. Avant de voir comment on le calcule, il vaut la peine de regarder où va cet argent.</p>
 
-<h3>À quoi servent vos impôts ?</h3>
-<p>Imaginez que l’éclairage de votre rue soit payé par des dons. Vous profiteriez de la lumière, même sans rien donner. Vos voisins aussi. Beaucoup attendraient que les autres paient, et la rue resterait dans le noir. C’est pour cela que l’on rend la contribution obligatoire. Les économistes parlent de <a href="#c-bien-public">biens publics</a>.</p>
-<p>Les impôts paient aussi une grande partie des écoles, des hôpitaux et de la recherche. Ils servent encore à deux choses. Ils permettent de <b>redistribuer</b> une partie des revenus, des plus riches vers les plus pauvres. Ils peuvent aussi changer nos habitudes. Une taxe sur le CO<sub>2</sub>, par exemple, fait payer une pollution qui touche tout le monde (voir <a href="#c-externalite">les externalités</a>).</p>
-<p>En 1776 déjà, <a href="#eco-smith">Adam Smith</a> se demandait ce qu’est un bon impôt. Pour lui, chacun doit payer selon ses moyens. On doit savoir à l’avance combien on paiera. On doit pouvoir payer au moment le plus pratique. Et il ne faut pas dépenser trop d’argent pour récolter l’impôt.</p>
+<h3>À quoi servent les impôts ?</h3>
+<p>Imaginons que l’éclairage de votre rue soit payé par des dons. Tout le monde profiterait de la lumière, même sans rien donner, si bien que beaucoup attendraient que les autres paient, et la rue resterait dans le noir. C’est pour cette raison que l’on rend la contribution obligatoire quand il s’agit de <a href="#c-bien-public">biens publics</a>.</p>
+<p>Les impôts financent aussi une grande partie des écoles, des hôpitaux et de la recherche. Ils permettent en outre de <b>redistribuer</b> une partie des revenus, des plus riches vers les plus pauvres, et parfois de changer nos habitudes. Une taxe sur le CO2, par exemple, fait payer une pollution qui touche tout le monde (voir <a href="#c-externalite">les externalités</a>).</p>
+<p>En 1776 déjà, <a href="#eco-smith">Adam Smith</a> se demandait ce qu’est un bon impôt. Pour lui, chacun doit payer selon ses moyens, savoir à l’avance combien il paiera et pouvoir le faire au moment le plus pratique. Il ne faut pas non plus dépenser trop d’argent pour récolter l’impôt.</p>
 
 <h3>Pourquoi paie-t-on moins dans la commune d’à côté ?</h3>
-<p>En Suisse, trois autorités reçoivent une partie de votre impôt.</p>
-<ul>
-<li><b>La Confédération.</b> L’impôt fédéral direct est le même dans tout le pays. Même pour les très hauts revenus, il ne peut pas dépasser 11,5 %. C’est écrit dans la Constitution.</li>
-<li><b>Le canton.</b> Il y en a 26, et chacun a ses propres règles.</li>
-<li><b>La commune.</b> Elle ajoute sa part, souvent calculée à partir de l’impôt du canton.</li>
-</ul>
-<p>Avec le même revenu, vous pouvez donc payer deux fois plus dans une commune que dans une autre, et parfois davantage.</p>
-<p>Est-ce une bonne chose ? Certains pensent que oui. En 1956, l’économiste Charles Tiebout a expliqué que les habitants choisissent leur commune selon les impôts et les services. Ils votent avec leurs pieds, et les communes doivent bien utiliser l’argent. D’autres répondent que ce sont surtout les personnes aisées qui déménagent pour payer moins. Les cantons baissent alors leurs impôts pour les attirer, et il reste moins d’argent pour les services.</p>
-<p>Pour réduire ces différences, la Confédération et les cantons riches aident les cantons plus pauvres. C’est la <b>péréquation financière</b>. Les économistes qui étudient les <a href="#c-choix-public">choix publics</a> cherchent à comprendre comment les électeurs et les élus prennent ce genre de décisions.</p>
+<p>En Suisse, l’impôt sur le revenu est partagé entre trois autorités. La <b>Confédération</b> prélève l’impôt fédéral direct, qui est le même dans tout le pays et qui ne peut pas dépasser 11,5 %, même pour les très hauts revenus, car c’est écrit dans la Constitution. Chacun des 26 <b>cantons</b> a ensuite ses propres règles, et la <b>commune</b> ajoute sa part, souvent calculée à partir de l’impôt du canton. Avec le même revenu, on peut donc payer deux fois plus dans une commune que dans une autre, et parfois davantage.</p>
+<p>Cette concurrence a ses défenseurs. En 1956, l’économiste Charles Tiebout a expliqué que les habitants choisissent leur commune selon les impôts et les services, un peu comme s’ils votaient avec leurs pieds, ce qui oblige les communes à bien utiliser l’argent. D’autres répondent que ce sont surtout les personnes aisées qui déménagent pour payer moins. Les cantons baissent alors leurs impôts pour les attirer, et il reste moins d’argent pour les services.</p>
+<p>Pour réduire ces différences, la Confédération et les cantons riches aident les cantons plus pauvres, un mécanisme que l’on appelle la <b>péréquation financière</b>. Les économistes qui étudient les <a href="#c-choix-public">choix publics</a> cherchent justement à comprendre comment les électeurs et les élus prennent ce genre de décisions.</p>
 
-<h3>Si vous gagnez plus, pouvez-vous perdre de l’argent ?</h3>
-<p>On vous propose une augmentation, et un collègue vous met en garde. « Attention, tu vas passer dans la tranche supérieure, et il te restera moins qu’avant. » Beaucoup de gens le croient. Avec un barème par tranches, c’est faux.</p>
-<p>L’impôt sur le revenu est <b>progressif</b>. On découpe votre revenu en tranches, un peu comme une série de seaux que l’on remplit l’un après l’autre. Chaque seau a son propre taux. Quand vous passez au seau suivant, le taux des premiers ne change pas.</p>
-<p>Voici un barème imaginaire, qui réunit la Confédération, le canton et la commune. On l’applique au <b>revenu imposable</b>, c’est-à-dire à ce qui reste après les déductions, comme certains frais professionnels.</p>
+<h3>Peut-on perdre de l’argent en gagnant plus ?</h3>
+<p>On vous propose une augmentation, et un collègue vous met en garde. « Attention, tu vas passer dans la tranche supérieure, et il te restera moins qu’avant. » Beaucoup de gens le croient, mais avec un barème par tranches, c’est faux.</p>
+<p>L’impôt sur le revenu est <b>progressif</b>. On découpe le revenu en tranches, un peu comme une série de seaux que l’on remplit l’un après l’autre, et chaque seau a son propre taux. Quand on passe au suivant, le taux des premiers ne change pas.</p>
+<p>Voici un barème imaginaire, qui réunit la Confédération, le canton et la commune. Il s’applique au <b>revenu imposable</b>, c’est-à-dire à ce qui reste après les déductions, comme certains frais professionnels.</p>
 ${table(["Tranche de revenu imposable", "Taux de la tranche"], [["Jusqu’à 20 000 fr.", "0 %"], ["De 20 000 à 50 000 fr.", "8 %"], ["De 50 000 à 90 000 fr.", "16 %"], ["De 90 000 à 150 000 fr.", "24 %"], ["Au-delà de 150 000 fr.", "30 %"]])}
-<p>Supposons que votre revenu imposable soit de 80 000 francs.</p>
-<ul>
-<li>Sur les premiers 20 000 francs, vous ne payez rien.</li>
-<li>Sur les 30 000 francs suivants, vous payez 8 %, soit 2400 francs.</li>
-<li>Sur les derniers 30 000 francs, vous payez 16 %, soit 4800 francs.</li>
-</ul>
-<p>En tout, vous payez 7200 francs. C’est 9 % de votre revenu. On appelle ce chiffre le <b>taux moyen</b>. Mais si vous gagnez 100 francs de plus, vous en donnez 16. C’est votre <b>taux marginal</b>.</p>
+<p>Supposons un revenu imposable de 80 000 francs. Sur les premiers 20 000 francs, on ne paie rien. Sur les 30 000 francs suivants, on paie 8 %, soit 2400 francs, et sur les derniers 30 000 francs, 16 %, soit 4800 francs. Cela fait 7200 francs en tout, c’est-à-dire 9 % du revenu, et ce chiffre s’appelle le <b>taux moyen</b>. Mais sur 100 francs gagnés en plus, il faudrait en donner 16. C’est le <b>taux marginal</b>.</p>
 <div class="vq-calc" data-calc="impots"><p>Le calculateur demande JavaScript. L’impôt est la somme, pour chaque tranche, de la part du revenu comprise dans la tranche multipliée par son taux.</p></div>
-<p>Votre collègue a tout de même raison sur un point. Quand on gagne plus, on perd parfois une aide, par exemple un subside pour la caisse maladie. Dans ce cas, une petite augmentation peut vraiment vous coûter de l’argent. Mais cela ne vient pas des tranches.</p>
+<p>Votre collègue a tout de même raison sur un point. Quand on gagne plus, on perd parfois une aide, par exemple un subside pour la caisse maladie, et une petite augmentation peut alors vraiment coûter de l’argent. Mais cela ne vient pas des tranches.</p>
 
-<h3>Les impôts nous découragent-ils de travailler ?</h3>
-<p>Imaginez que l’on vous propose des heures supplémentaires. Pour décider, vous ne regardez pas votre taux moyen. Vous vous demandez combien il vous restera sur ces heures en plus. C’est le taux marginal qui compte.</p>
-<p>S’il est très élevé, vous préférerez peut-être rentrer chez vous. Mais dans quelle mesure ? Les économistes en discutent (voir <a href="#c-elasticite">l’élasticité</a>). Selon <a href="#eco-piketty">Thomas Piketty</a>, des taux élevés sur les très hauts revenus changent peu l’activité. Martin Feldstein pensait au contraire que les gens déclarent nettement moins de revenus quand les taux montent. Certains travaillent moins, et d’autres trouvent un moyen de payer moins d’impôts.</p>
+<h3>Les impôts découragent-ils de travailler ?</h3>
+<p>Une personne à qui l’on propose des heures supplémentaires ne regarde pas son taux moyen. Elle se demande combien il lui restera sur ces heures en plus, et c’est donc le taux marginal qui compte. S’il est très élevé, elle préférera peut-être rentrer chez elle.</p>
+<p>Les économistes discutent de l’importance de cet effet (voir <a href="#c-elasticite">l’élasticité</a>). Selon <a href="#eco-piketty">Thomas Piketty</a>, des taux élevés sur les très hauts revenus changent peu l’activité. Martin Feldstein pensait au contraire que les gens déclarent nettement moins de revenus quand les taux montent, parce que certains travaillent moins et que d’autres trouvent un moyen de payer moins d’impôts.</p>
 
-<h3>Votre salaire suit les prix, et vous payez plus d’impôts</h3>
-<p>Supposons que tous les prix augmentent de 3 %, et votre salaire aussi. Vous ne pouvez pas acheter plus de choses qu’avant. Pourtant, vous montez un peu dans les tranches, et vous payez une plus grande part d’impôt. Vous êtes donc un peu plus pauvre, sans que personne ait voté une hausse.</p>
-<p>On appelle cela la <b>progression à froid</b>. Pour l’éviter, la Confédération relève chaque année les tranches de l’impôt fédéral direct. Beaucoup de cantons font la même chose. En France, le Parlement le fait aussi presque chaque année.</p>
+<h3>Quand le salaire suit les prix, on paie plus d’impôts</h3>
+<p>Supposons que tous les prix augmentent de 3 %, et votre salaire aussi. Vous ne pouvez pas acheter plus de choses qu’avant, et pourtant, vous montez un peu dans les tranches et payez une plus grande part d’impôt. Vous voilà donc un peu plus pauvre, sans que personne ait voté une hausse.</p>
+<p>On appelle cela la <b>progression à froid</b>. Pour l’éviter, la Confédération relève chaque année les tranches de l’impôt fédéral direct, et beaucoup de cantons font la même chose. En France, le Parlement le fait aussi presque chaque année.</p>
 
-<h3>Et les impôts que vous ne voyez pas ?</h3>
-<p>Quand vous achetez une chaise, vous payez aussi un impôt, la TVA. Elle est comprise dans le prix. Son taux normal est de 8,1 % depuis 2024. Le Parlement veut le faire passer à 8,5 % pour payer la 13e rente AVS. Le peuple doit encore voter, et le changement n’arriverait pas avant 2028.</p>
-<p>Les cantons prélèvent aussi un impôt sur la fortune, c’est-à-dire sur ce que l’on possède. Peu de pays en ont encore un.</p>
+<h3>Les impôts que l’on ne voit pas</h3>
+<p>En achetant une chaise, on paie aussi un impôt, la TVA, qui est comprise dans le prix. Son taux normal est de 8,1 % depuis 2024. Le Parlement veut le faire passer à 8,5 % pour payer la 13e rente AVS, mais le peuple doit encore voter, et le changement n’arriverait pas avant 2028.</p>
+<p>Les cantons prélèvent également un impôt sur la fortune, c’est-à-dire sur ce que l’on possède. Peu de pays en ont encore un.</p>
 
 <h3>Sources</h3>
 <ul>

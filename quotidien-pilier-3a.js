@@ -52,39 +52,32 @@
     ] },
     html: `
 <h3>« Plus que quelques jours pour verser »</h3>
-<p>Nous sommes en décembre, et votre banque vous envoie un message. Si vous versez de l’argent sur votre pilier 3a avant le 31 décembre, vous paierez moins d’impôts. L’année dernière, elle vous avait écrit la même chose.</p>
-<p>En 2026, un salarié qui a une caisse de pension peut verser jusqu’à 7258 francs. Est-ce une bonne idée ? Cela dépend de votre situation. Voyons comment cela fonctionne.</p>
+<p>En décembre, les banques envoient toutes le même message. En versant de l’argent sur son pilier 3a avant le 31 décembre, on paiera moins d’impôts. En 2026, un salarié qui a une caisse de pension peut ainsi mettre de côté jusqu’à 7258 francs. L’idée peut être bonne, mais tout dépend de sa situation, et il vaut mieux comprendre comment cela fonctionne avant de se décider.</p>
 
 <h3>Qu’est-ce que le pilier 3a ?</h3>
-<p>En Suisse, la retraite repose sur trois piliers (voir <a href="#vq-epargner">épargner</a>). Le premier est l’AVS, qui verse une rente de base. Le deuxième est la caisse de pension, obligatoire pour la plupart des salariés. Le troisième, c’est l’argent que vous mettez vous-même de côté, si vous le voulez et si vous le pouvez.</p>
-<p>Ce troisième pilier a deux formes. Le <b>3b</b> est une épargne libre. Le <b>3a</b> vous fait économiser des impôts, mais il a des règles strictes.</p>
-<ul>
-<li>Si vous avez une caisse de pension, vous pouvez verser au maximum 7258 francs en 2026, puis 7373 francs dès 2027.</li>
-<li>Si vous n’en avez pas, par exemple parce que vous êtes à votre compte, vous pouvez verser 20 % de votre revenu. La limite est de 36 288 francs en 2026 et de 36 864 francs dès 2027.</li>
-</ul>
-<p>Vous avez oublié de verser une année ? Depuis 2026, vous pouvez rattraper les années manquées à partir de 2025, pendant dix ans et sous certaines conditions. Les années plus anciennes sont perdues.</p>
+<p>En Suisse, la retraite repose sur trois piliers (voir <a href="#vq-epargner">épargner</a>). Le premier est l’AVS, qui verse une rente de base. Le deuxième est la caisse de pension, obligatoire pour la plupart des salariés. Le troisième correspond à l’argent que l’on met soi-même de côté, si on le veut et si on le peut. Il a deux formes. Le <b>3b</b> est une épargne libre, tandis que le <b>3a</b> fait économiser des impôts en échange de règles strictes.</p>
+<p>Avec une caisse de pension, on peut verser au maximum 7258 francs en 2026, puis 7373 francs dès 2027. Les personnes qui n’en ont pas, par exemple parce qu’elles sont à leur compte, peuvent verser 20 % de leur revenu, dans une limite de 36 288 francs en 2026 et de 36 864 francs dès 2027.</p>
+<p>Si l’on a oublié de verser une année, il est possible depuis 2026 de rattraper les années manquées à partir de 2025, pendant dix ans et sous certaines conditions. Les années plus anciennes sont perdues.</p>
 
-<h3>Combien d’impôts économisez-vous ?</h3>
-<p>Supposons que vous versiez 7000 francs. Vous pouvez les retirer de votre revenu quand vous remplissez votre déclaration. Vous payez donc des impôts comme si vous aviez gagné 7000 francs de moins.</p>
-<p>Ce que vous économisez dépend de votre <b>taux marginal</b>, c’est-à-dire de la part d’impôt que vous payez sur vos derniers francs (voir <a href="#vq-impots">payer ses impôts</a>). S’il est de 10 %, vous économisez 700 francs. S’il est de 30 %, vous économisez 2100 francs. Deux personnes versent la même somme, mais celle qui gagne le plus reçoit le plus grand cadeau.</p>
+<h3>Combien d’impôts économise-t-on ?</h3>
+<p>En versant 7000 francs, on peut les retirer de son revenu au moment de remplir sa déclaration. On paie donc des impôts comme si l’on avait gagné 7000 francs de moins.</p>
+<p>L’économie dépend du <b>taux marginal</b>, c’est-à-dire de la part d’impôt payée sur les derniers francs gagnés (voir <a href="#vq-impots">payer ses impôts</a>). S’il est de 10 %, on économise 700 francs. S’il est de 30 %, on en économise 2100. Deux personnes peuvent donc verser la même somme, mais celle qui gagne le plus reçoit le plus grand cadeau.</p>
 <div class="vq-calc" data-calc="pilier3a"><p>Le calculateur demande JavaScript. Économie d’impôt = versement × taux marginal. Capital = somme des versements capitalisés au rendement annuel. Impôt au retrait calculé ici à un taux fictif de 6 % du capital.</p></div>
-<p>Attention, vous paierez quand même un impôt plus tard. Quand vous reprendrez votre argent, l’État en prendra une partie. Mais le taux est plus bas que sur un salaire. Pour l’impôt fédéral, il est cinq fois plus petit. Chaque canton a aussi ses propres règles. À la fin, on paie souvent moins que ce que l’on a économisé.</p>
-<p>Le Conseil fédéral voulait augmenter cet impôt, mais le Parlement a refusé en mars 2026.</p>
+<p>L’impôt n’a pas disparu pour autant. Quand on reprend son argent, l’État en prélève une partie, mais à un taux plus bas que sur un salaire. Pour l’impôt fédéral, il est cinq fois plus petit, et chaque canton a ses propres règles. À la fin, on paie souvent moins que ce que l’on a économisé. Le Conseil fédéral voulait augmenter cet impôt, mais le Parlement a refusé en mars 2026.</p>
 
-<h3>Quand pouvez-vous reprendre votre argent ?</h3>
-<p>En principe, il faut attendre les cinq dernières années avant l’âge de la retraite. Il y a quelques exceptions. Vous pouvez par exemple reprendre votre argent pour acheter le logement où vous habitez, pour vous mettre à votre compte ou si vous quittez définitivement la Suisse.</p>
-<p>Cette règle a un prix. Si votre voiture tombe en panne ou si vous voulez suivre une formation, vous ne pourrez pas utiliser cet argent. C’est encore plus gênant si vous avez un petit crédit à 9 %. Il vaut parfois mieux le rembourser d’abord (voir <a href="#c-cout-opportunite">le coût d’opportunité</a>).</p>
-<p>Elle a aussi un avantage. Beaucoup de gens voudraient épargner davantage, mais ils finissent par dépenser l’argent. S’ils ne peuvent pas y toucher, le problème est réglé. Les économistes parlent de <b>dispositif d’engagement</b>. Richard Thaler et Shlomo Benartzi ont utilisé une idée proche. Ils ont proposé à des salariés de promettre une partie de leurs prochaines augmentations à leur épargne, et cela a très bien marché.</p>
+<h3>Un argent que l’on ne peut plus toucher</h3>
+<p>En principe, il faut attendre les cinq dernières années avant l’âge de la retraite pour reprendre son argent. Il existe quelques exceptions, par exemple pour acheter le logement où l’on habite, se mettre à son compte ou quitter définitivement la Suisse.</p>
+<p>Cette règle a un prix, car si la voiture tombe en panne ou si l’on veut suivre une formation, cet argent ne sera pas disponible. C’est encore plus gênant quand on a un petit crédit à 9 %, qu’il vaut parfois mieux rembourser d’abord (voir <a href="#c-cout-opportunite">le coût d’opportunité</a>).</p>
+<p>Elle a aussi un avantage. Beaucoup de gens voudraient épargner davantage, mais finissent par dépenser l’argent. S’ils ne peuvent pas y toucher, le problème est réglé, et les économistes parlent de <b>dispositif d’engagement</b>. Richard Thaler et Shlomo Benartzi ont utilisé une idée proche, en proposant à des salariés de promettre une partie de leurs prochaines augmentations à leur épargne. Cela a très bien marché.</p>
 
-<h3>Un compte ou des actions ?</h3>
-<p>Vous pouvez laisser votre 3a sur un compte. Il rapporte peu, mais la somme ne baisse pas. Vous pouvez aussi acheter des parts d’un fonds, qui place votre argent dans des entreprises et des obligations. Dans le passé, les fonds ont rapporté plus sur de longues périodes. Rien ne garantit que cela continuera, et leur valeur peut beaucoup baisser pendant plusieurs années.</p>
-<p>Beaucoup de gens choisissent le compte. <a href="#eco-kahneman">Daniel Kahneman</a> et Amos Tversky ont montré que perdre 100 francs nous fait environ deux fois plus d’effet qu’en gagner 100. Voir son épargne baisser est donc très désagréable, même pour quelques mois (voir <a href="#c-aversion-pertes">l’aversion aux pertes</a>).</p>
-<p>Le bon choix dépend du temps qu’il vous reste, des frais et du risque que vous supportez. Cette page ne vous donne pas de conseil personnel.</p>
+<h3>Un compte ou des titres ?</h3>
+<p>Le 3a peut rester sur un compte, qui rapporte peu, mais dont la somme ne baisse pas. Il peut aussi servir à acheter des parts d’un fonds, qui place l’argent dans des entreprises et des obligations. Dans le passé, les fonds ont rapporté plus sur de longues périodes. Rien ne garantit que cela continuera, et leur valeur peut beaucoup baisser pendant plusieurs années.</p>
+<p>Beaucoup de gens choisissent le compte. <a href="#eco-kahneman">Daniel Kahneman</a> et Amos Tversky ont montré que perdre 100 francs nous fait environ deux fois plus d’effet qu’en gagner 100, et voir son épargne baisser est donc très désagréable, même pour quelques mois (voir <a href="#c-aversion-pertes">l’aversion aux pertes</a>). Le bon choix dépend du temps qu’il reste, des frais et du risque que l’on supporte. Cette page ne donne pas de conseil personnel.</p>
 
 <h3>Est-ce juste ?</h3>
 <p>Pour profiter du 3a, il faut avoir de l’argent à mettre de côté. Selon une étude de l’Administration fédérale des contributions, qui porte sur l’année 2021, environ un tiers des personnes qui travaillent et ont un petit revenu versent au 3a. Vers 200 000 francs de revenu imposable, elles sont près de deux tiers.</p>
-<p>Ses défenseurs pensent qu’il est utile d’encourager les gens à préparer leur retraite. Ils auront ainsi moins besoin d’aide plus tard. Ses adversaires y voient surtout un cadeau aux personnes aisées. L’État reçoit moins d’impôts, et les autres doivent compenser. Le sujet revient donc souvent au Parlement (voir <a href="#c-choix-public">les choix publics</a>).</p>
-<p>D’autres pays ont des systèmes semblables, comme les comptes 401(k) et IRA aux États-Unis ou le plan d’épargne retraite en France. Le Royaume-Uni a choisi une autre méthode. Les salariés sont inscrits automatiquement à une caisse de pension, et ils peuvent en sortir s’ils le souhaitent. Comme il ne faut rien faire pour épargner, beaucoup de gens y restent.</p>
+<p>Ses défenseurs pensent qu’il est utile d’encourager les gens à préparer leur retraite, car ils auront moins besoin d’aide plus tard. Ses adversaires y voient surtout un cadeau aux personnes aisées, que les autres doivent compenser puisque l’État reçoit moins d’impôts. Le sujet revient donc souvent au Parlement (voir <a href="#c-choix-public">les choix publics</a>).</p>
+<p>D’autres pays ont des systèmes semblables, comme les comptes 401(k) et IRA aux États-Unis ou le plan d’épargne retraite en France. Le Royaume-Uni a choisi une autre méthode, en inscrivant automatiquement les salariés à une caisse de pension, dont ils peuvent sortir s’ils le souhaitent. Comme il ne faut rien faire pour épargner, beaucoup de gens y restent.</p>
 
 <h3>Sources</h3>
 <ul>

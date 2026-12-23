@@ -49,34 +49,26 @@
         e: "Avec les terminaux de paiement à écran, un pourboire est désormais proposé dans des cafés, des boulangeries ou des kiosques où il n’était pas d’usage, souvent avec des montants suggérés de 18 à 25 %. Beaucoup de clients s’en agacent, mais cliquent quand même, sous le regard du vendeur." }
     ] },
     html: `
-<h3>Combien laissez-vous sur la table ?</h3>
-<p>À Genève ou à Zurich, vous arrondissez l’addition ou vous laissez quelques francs. À New York, l’écran de paiement vous propose tout de suite 18, 20 ou 25 %. Laisser moins de 15 % est souvent mal vu. À Tokyo, votre pourboire peut au contraire mettre le serveur mal à l’aise.</p>
-<p>Pourtant, le travail est le même. Quelqu’un vous apporte votre repas. Pourquoi les habitudes changent-elles autant d’un pays à l’autre ?</p>
+<h3>Combien laisser sur la table ?</h3>
+<p>À Genève ou à Zurich, on arrondit l’addition ou on laisse quelques francs. À New York, l’écran de paiement propose tout de suite 18, 20 ou 25 %, et laisser moins de 15 % est souvent mal vu. À Tokyo, un pourboire peut au contraire mettre le serveur mal à l’aise. Partout, pourtant, quelqu’un vous a simplement apporté votre repas. Alors d’où viennent de telles différences ?</p>
 
 <h3>Qui paie le serveur ?</h3>
-<p>En Suisse, le service est compris dans le prix depuis 1974. Le menu affiche un prix qui contient déjà la TVA et le salaire du personnel. Une convention entre les patrons et les syndicats fixe des salaires minimaux, et le pourboire n’est pas compté dedans. Vous pouvez donc laisser quelque chose si le service vous a plu, mais rien ne vous y oblige. C’est à peu près la même chose dans beaucoup de pays européens.</p>
-<p>Aux États-Unis, le prix du menu ne comprend ni la taxe ni le service. Selon la loi fédérale, un patron peut payer ses serveurs seulement 2,13 dollars de l’heure, si les pourboires leur permettent d’atteindre le salaire minimum normal. Sinon, il doit compléter. Certains États, comme la Californie, obligent tout de même les patrons à payer le salaire minimum complet.</p>
-<p>Là-bas, le pourboire est donc une partie du salaire. Pour un plat à 40 dollars, vous payez souvent plus de 50 dollars à la fin.</p>
+<p>En Suisse, le service est compris dans le prix depuis 1974. Le menu affiche un montant qui contient déjà la TVA et le salaire du personnel. Une convention entre les patrons et les syndicats fixe des salaires minimaux, dans lesquels le pourboire n’est pas compté. Vous pouvez donc laisser quelque chose si le service vous a plu, mais rien ne vous y oblige. Il en va à peu près de même dans beaucoup de pays européens.</p>
+<p>Aux États-Unis, le prix du menu ne comprend ni la taxe ni le service. Selon la loi fédérale, un patron peut payer ses serveurs seulement 2,13 dollars de l’heure, si les pourboires leur permettent d’atteindre le salaire minimum normal, et il doit compléter dans le cas contraire. Certains États, comme la Californie, imposent tout de même le salaire minimum complet. Dans ce pays, le pourboire fait donc partie du salaire, et un plat à 40 dollars en coûte souvent plus de 50 à la fin.</p>
 <div class="vq-calc" data-calc="pourboire"><p>Le calculateur demande JavaScript. Montant payé = prix affiché × (1 + taxe de vente + pourboire). Exemple, 40 × (1 + 0,08 + 0,18) = 50,40.</p></div>
 
 <h3>Le pourboire améliore-t-il le service ?</h3>
-<p>L’idée semble bonne. Le patron ne peut pas surveiller chaque table, mais vous voyez très bien si le serveur est aimable. Si une partie de son salaire dépend de vous, il a une raison de faire des efforts. Quand on ne peut pas contrôler le travail de quelqu’un, les économistes parlent d’<a href="#c-alea-moral">aléa moral</a>, et le pourboire est une manière d’y répondre.</p>
-<p>En pratique, cela marche mal. Le psychologue Michael Lynn a étudié la question pendant des années. La qualité du service n’explique qu’une petite partie du pourboire. Le montant de l’addition, votre humeur ou un simple sourire comptent beaucoup.</p>
-<p>Si vous mangez chaque semaine au même endroit, vous êtes peut-être plus généreux. Vous reviendrez, et vous voulez que l’on vous serve bien la prochaine fois (voir <a href="#c-jeux-repetes">les jeux répétés</a>).</p>
+<p>Sur le papier, l’idée est bonne. Le patron ne peut pas surveiller chaque table, alors que le client voit très bien si le serveur est aimable. Si une partie du salaire dépend de lui, le serveur a une raison de faire des efforts. Les économistes parlent d’<a href="#c-alea-moral">aléa moral</a> quand on ne peut pas contrôler le travail de quelqu’un, et le pourboire serait une manière d’y répondre.</p>
+<p>En pratique, cela marche mal. Le psychologue Michael Lynn, qui a étudié la question pendant des années, a constaté que la qualité du service n’explique qu’une petite partie du pourboire. Le montant de l’addition, l’humeur du client ou un simple sourire comptent beaucoup. Les habitués se montrent parfois plus généreux, car ils reviendront et espèrent être bien servis la prochaine fois (voir <a href="#c-jeux-repetes">les jeux répétés</a>).</p>
 
-<h3>Pourquoi laisse-t-on un pourboire quand on ne reviendra jamais ?</h3>
-<p>Imaginez que vous soyez en vacances à New York. Vous avez fini de manger, et vous ne reverrez jamais ce serveur. Vous pourriez partir sans rien laisser. Pourtant, comme la plupart des gens, vous laissez quelque chose.</p>
-<p>Vous n’y gagnez rien. Mais vous savez que cela se fait, vous trouvez cela juste, ou vous n’avez pas envie de croiser un regard fâché. Nos décisions ne dépendent donc pas seulement de notre intérêt. L’économiste et anthropologue <a href="#eco-polanyi">Karl Polanyi</a> disait que l’économie est <a href="#c-encastrement">encastrée</a> dans la société, c’est-à-dire qu’elle dépend de nos habitudes et de nos relations. En 1985, le sociologue Mark Granovetter a montré que c’est encore vrai aujourd’hui.</p>
+<h3>Pourquoi payer quand on ne reviendra jamais ?</h3>
+<p>Un touriste qui a fini de manger à New York ne reverra jamais son serveur. Il pourrait partir sans rien laisser, et pourtant, comme la plupart des gens, il laisse quelque chose. Il n’y gagne rien, mais il sait que cela se fait, il trouve cela juste ou il n’a pas envie de croiser un regard fâché.</p>
+<p>Nos décisions ne dépendent donc pas seulement de notre intérêt. L’économiste et anthropologue <a href="#eco-polanyi">Karl Polanyi</a> disait que l’économie est <a href="#c-encastrement">encastrée</a> dans la société, c’est-à-dire qu’elle dépend de nos habitudes et de nos relations. En 1985, le sociologue Mark Granovetter a montré que cela reste vrai dans nos économies modernes.</p>
 
 <h3>Faut-il supprimer le pourboire ?</h3>
-<p>Ses défenseurs y voient une façon simple de dire merci. Il donne aussi une certaine souplesse aux restaurants. Ses adversaires ont trois critiques.</p>
-<ul>
-<li>Le serveur ne sait jamais combien il va gagner, car cela dépend de l’humeur des clients.</li>
-<li>Selon des études américaines, les pourboires changent aussi avec l’apparence, l’âge ou l’origine du serveur. Deux personnes qui font le même travail ne gagnent donc pas la même chose.</li>
-<li>Les personnes qui travaillent en cuisine reçoivent peu de pourboires, alors qu’elles ont préparé votre plat.</li>
-</ul>
-<p>Depuis quelques années, les écrans de paiement proposent aussi un pourboire dans des cafés et des boulangeries, où ce n’était pas l’habitude. Les Américains appellent cela « tip creep », la dérive du pourboire.</p>
-<p>Des restaurants ont essayé de le supprimer et d’augmenter leurs prix. Certains ont dû revenir en arrière. Les clients trouvaient le menu trop cher, même s’ils payaient à peu près la même somme à la fin. Des serveurs sont aussi partis, parce qu’ils gagnaient moins. Un prix de 50 dollars tout compris vous paraît-il plus cher qu’un prix de 40 dollars auquel il faut ajouter 10 dollars ?</p>
+<p>Ses défenseurs y voient une façon simple de dire merci, qui donne aussi une certaine souplesse aux restaurants. Ses adversaires répondent que le serveur ne sait jamais combien il va gagner, puisque cela dépend de l’humeur des clients. Selon des études américaines, le montant change en plus avec l’apparence, l’âge ou l’origine du serveur, si bien que deux personnes qui font le même travail ne gagnent pas la même chose. Quant à celles qui travaillent en cuisine, elles reçoivent peu de pourboires, alors qu’elles ont préparé le plat.</p>
+<p>Depuis quelques années, les écrans de paiement réclament aussi un pourboire dans des cafés et des boulangeries où ce n’était pas l’habitude. Les Américains appellent cela « tip creep », la dérive du pourboire.</p>
+<p>Des restaurants ont essayé de s’en passer en augmentant leurs prix, et certains ont dû revenir en arrière. Les clients trouvaient le menu trop cher, même s’ils payaient à peu près la même somme à la fin, et des serveurs sont partis parce qu’ils gagnaient moins. Il faut croire qu’un prix de 50 dollars tout compris nous paraît plus élevé que 40 dollars, auxquels il faudra pourtant en ajouter 10.</p>
 
 <h3>Sources</h3>
 <ul>

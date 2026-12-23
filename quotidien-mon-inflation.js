@@ -47,42 +47,34 @@
     ] },
     html: `
 <h3>« Tout augmente »</h3>
-<p>À la radio, vous entendez que les prix n’ont augmenté que de 0,2 % en 2025. Vous n’y croyez pas. Votre loyer vient de monter, votre prime d’assurance maladie aussi, et votre café du matin coûte 20 centimes de plus.</p>
-<p>Le chiffre officiel est-il faux ? En général, non. Mais il ne parle pas de vous. Il décrit un ménage moyen, et ce ménage n’existe pas.</p>
+<p>À la radio, on annonce que les prix n’ont augmenté que de 0,2 % en 2025. Difficile à croire quand le loyer vient de monter, que la prime d’assurance maladie a suivi et que le café du matin coûte 20 centimes de plus. Le chiffre officiel n’est pourtant pas faux, en général. Seulement, il ne parle pas de vous. Il décrit un ménage moyen, et ce ménage n’existe pas.</p>
 
 <h3>Comment mesure-t-on la hausse des prix ?</h3>
-<p>Imaginez un très grand chariot de courses. On y met plus d’un millier de choses, comme du lait, un loyer, un billet de train ou une coupe de cheveux. Chaque mois, les statisticiens regardent combien coûte ce chariot. Ils l’appellent le <b>panier-type</b>.</p>
-<p>Tout n’a pas la même importance dans ce panier. Nous dépensons bien plus pour nous loger que pour aller chez le coiffeur. L’Office fédéral de la statistique demande donc à des ménages combien ils dépensent pour chaque chose, et il donne plus de poids aux grosses dépenses. Si les loyers montent de 3 %, le résultat change beaucoup. Si les coupes de cheveux montent de 3 %, il ne bouge presque pas.</p>
-<p>Le chiffre obtenu s’appelle l’indice des prix à la consommation, ou IPC. La fiche <a href="#methode-indices">sur les indices</a> explique le calcul.</p>
+<p>On peut imaginer un très grand chariot de courses, dans lequel on aurait mis plus d’un millier de choses, du lait, un loyer, un billet de train ou une coupe de cheveux. Chaque mois, les statisticiens regardent combien coûte ce chariot, qu’ils appellent le <b>panier-type</b>.</p>
+<p>Tout n’y a pas la même importance, car nous dépensons bien plus pour nous loger que pour aller chez le coiffeur. L’Office fédéral de la statistique interroge donc des ménages sur leur budget et donne plus de poids aux grosses dépenses. Une hausse de 3 % des loyers change ainsi beaucoup le résultat, alors que la même hausse chez le coiffeur se remarque à peine. Le chiffre obtenu s’appelle l’indice des prix à la consommation, ou IPC, et la fiche <a href="#methode-indices">sur les indices</a> en explique le calcul.</p>
 ${table(["Poste du panier suisse", "Poids en 2026"], [["Logement et énergie", "25,6 %"], ["Santé", "17,4 %"], ["Transports", "10,7 %"], ["Alimentation et boissons sans alcool", "10,3 %"], ["Loisirs, sport et culture", "7,5 %"], ["Autres postes", "28,5 %"]])}
-<p>Ces poids changent chaque année, parce que nos habitudes changent. En 2026, la santé compte davantage qu’avant (17,4 % contre 15,6 %). Cela vient surtout du fait que l’on compte maintenant aussi les longs séjours en établissement médico-social. Le logement compte un peu moins (25,6 % contre 27,0 %). La zone euro et presque tous les pays du monde calculent un indice semblable.</p>
+<p>Ces poids sont revus chaque année, parce que nos habitudes changent. En 2026, la santé compte davantage qu’avant (17,4 % contre 15,6 %), surtout parce que l’on inclut maintenant les longs séjours en établissement médico-social, tandis que le logement recule un peu (25,6 % contre 27,0 %). La zone euro et presque tous les pays du monde calculent un indice semblable.</p>
 
-<h3>Et vous, qu’y a-t-il dans votre panier ?</h3>
-<p>Une étudiante sans voiture, une famille qui possède sa maison à la campagne et un retraité qui voyage beaucoup n’achètent pas les mêmes choses. Ils ne ressentent donc pas les mêmes hausses.</p>
-<p>Prenons une année imaginaire. Les loyers montent de 3 %, les transports baissent de 4 %, et le reste ne bouge pas.</p>
-<ul>
-<li>Vous êtes locataire et vous n’avez pas de voiture. Le logement prend 35 % de votre budget et les transports 3 %. Votre inflation est de 35 % × 3 % − 3 % × 4 %, soit environ 0,9 %.</li>
-<li>Votre voisine roule beaucoup. Le logement prend 20 % de son budget et les transports 18 %. Son inflation est de 20 % × 3 % − 18 % × 4 %, soit environ −0,1 %.</li>
-</ul>
-<p>La même année, dans le même immeuble, la vie devient plus chère pour vous et un peu moins chère pour elle. Vous pouvez faire le calcul avec votre budget.</p>
+<h3>Et dans votre panier ?</h3>
+<p>Une étudiante sans voiture, une famille qui possède sa maison à la campagne et un retraité qui voyage beaucoup n’achètent pas les mêmes choses, et ne ressentent donc pas les mêmes hausses.</p>
+<p>Prenons une année imaginaire où les loyers montent de 3 %, où les transports baissent de 4 % et où le reste ne bouge pas. Un locataire sans voiture consacre 35 % de son budget au logement et 3 % aux transports. Son inflation est de 35 % × 3 % − 3 % × 4 %, soit environ 0,9 %. Sa voisine, qui roule beaucoup, consacre 20 % au logement et 18 % aux transports, ce qui donne 20 % × 3 % − 18 % × 4 %, soit environ −0,1 %. La même année, dans le même immeuble, la vie devient donc plus chère pour l’un et un peu moins chère pour l’autre. Le calculateur permet de refaire le compte avec votre propre budget.</p>
 <div class="vq-calc" data-calc="panier"><p>Le calculateur demande JavaScript. Inflation personnelle = somme des (part du budget × hausse des prix du poste).</p></div>
 
-<h3>Pourquoi les primes d’assurance maladie ne sont-elles pas dans l’indice ?</h3>
-<p>Cela surprend beaucoup de gens en Suisse. L’indice suit le <b>prix</b> des soins, par exemple celui d’une consultation, d’un médicament ou d’une journée d’hôpital. Or votre prime monte surtout parce que nous utilisons davantage de soins. Pour les statisticiens, consommer plus n’est pas la même chose que payer plus cher.</p>
-<p>Pour votre portefeuille, le résultat est pourtant le même. L’Office fédéral de la statistique publie donc un indice des primes à part. Il a augmenté de 3,3 % en 2026, et de 4,3 % pour la seule assurance de base.</p>
+<h3>Pourquoi les primes d’assurance maladie n’y figurent-elles pas ?</h3>
+<p>Beaucoup de gens s’en étonnent en Suisse. L’indice suit le <b>prix</b> des soins, celui d’une consultation, d’un médicament ou d’une journée d’hôpital. Or les primes montent surtout parce que nous utilisons davantage de soins, et pour les statisticiens, consommer plus n’est pas la même chose que payer plus cher.</p>
+<p>À la fin du mois, le résultat est pourtant le même. L’Office fédéral de la statistique publie donc un indice des primes à part, qui a augmenté de 3,3 % en 2026, et de 4,3 % pour la seule assurance de base.</p>
 
-<h3>Deux autres différences avec votre ticket de caisse</h3>
-<p>La première concerne la <b>qualité</b>. Votre nouveau téléphone coûte le même prix que l’ancien, mais il fait beaucoup plus de choses. Les statisticiens considèrent alors que son prix a baissé. C’est logique, mais vous avez payé la même somme à la caisse.</p>
-<p>La seconde concerne nos choix. Si le bœuf devient trop cher, vous achetez peut-être du poulet. Un panier qui contiendrait toujours autant de bœuf exagérerait donc la hausse de vos dépenses. Les économistes parlent d’<b>effet de substitution</b>. C’est aussi pour cela que l’on met les poids à jour chaque année.</p>
+<h3>Ce qui sépare encore l’indice de votre ticket de caisse</h3>
+<p>Il y a d’abord la <b>qualité</b>. Si votre nouveau téléphone coûte le même prix que l’ancien mais fait beaucoup plus de choses, les statisticiens considèrent que son prix a baissé. C’est logique, même si vous avez payé la même somme à la caisse.</p>
+<p>Il y a ensuite nos changements d’habitudes. Quand le bœuf devient trop cher, beaucoup de gens achètent du poulet, et un panier qui contiendrait toujours autant de bœuf exagérerait la hausse de leurs dépenses. Les économistes parlent d’<b>effet de substitution</b>, et c’est aussi pour en tenir compte que l’on met les poids à jour chaque année.</p>
 
-<h3>Pourquoi avons-nous l’impression que tout augmente ?</h3>
-<p>Vous achetez du pain ou de l’essence chaque semaine, et vous remarquez tout de suite quand le prix monte. Vous achetez un ordinateur tous les cinq ans, et vous oubliez vite qu’il coûte moins cher que l’ancien. Dans beaucoup de pays, les gens pensent donc que les prix montent plus vite que ne le dit le chiffre officiel.</p>
-<p>Nous réagissons aussi plus fortement aux mauvaises nouvelles. <a href="#eco-kahneman">Daniel Kahneman</a> et Amos Tversky ont montré qu’une perte nous touche plus qu’un gain de même taille (voir <a href="#c-aversion-pertes">l’aversion aux pertes</a>). Un café plus cher de 20 centimes nous énerve plus qu’un café moins cher de 20 centimes ne nous réjouit.</p>
+<h3>Pourquoi a-t-on l’impression que tout augmente ?</h3>
+<p>Nous achetons du pain ou de l’essence chaque semaine, si bien que la moindre hausse se remarque. Un ordinateur, au contraire, ne se change que tous les cinq ans, et l’on oublie vite qu’il coûte moins cher que le précédent. Dans beaucoup de pays, les gens pensent donc que les prix montent plus vite que ne le dit le chiffre officiel.</p>
+<p>Nous réagissons aussi plus fortement aux mauvaises nouvelles. <a href="#eco-kahneman">Daniel Kahneman</a> et Amos Tversky ont montré qu’une perte nous touche plus qu’un gain de même taille (voir <a href="#c-aversion-pertes">l’aversion aux pertes</a>). Un café plus cher de 20 centimes nous agace plus qu’un café moins cher de 20 centimes ne nous réjouit.</p>
 
 <h3>Alors, à quoi sert le chiffre officiel ?</h3>
-<p>Il ne raconte pas votre vie, mais tout le monde peut l’utiliser. La Banque nationale veut que les prix montent de 0 à 2 % par an, et elle prend ses décisions en regardant cet indice (voir <a href="#c-politique-monetaire">la politique monétaire</a>). Il sert aussi à adapter les rentes AVS, avec l’évolution des salaires. On le retrouve dans les discussions sur les salaires et dans certains contrats de bail.</p>
-<p>Vous pouvez aussi vous en servir pour savoir si votre salaire augmente vraiment, ou combien vous coûte <a href="#vq-credit">un crédit</a> une fois la hausse des prix retirée.</p>
-<p>Votre inflation dépend donc de ce que vous achetez. Mais pourquoi les prix montent-ils parfois tous en même temps ? Les économistes en discutent encore (voir <a href="#c-inflation">l’inflation</a>, <a href="#c-theorie-quantitative">la théorie quantitative de la monnaie</a> et le parcours <a href="#parcours-inflation">Comprendre l’inflation</a>). Vous trouverez les chiffres de la Suisse et d’autres pays dans la page <a href="#chiffres">des chiffres</a>.</p>
+<p>Il ne raconte la vie de personne en particulier, mais tout le monde peut s’y référer. La Banque nationale veut que les prix montent de 0 à 2 % par an et prend ses décisions en regardant cet indice (voir <a href="#c-politique-monetaire">la politique monétaire</a>). Il sert aussi à adapter les rentes AVS, avec l’évolution des salaires, et on le retrouve dans les discussions salariales ou dans certains contrats de bail. À titre personnel, il permet de savoir si un salaire augmente vraiment, ou ce que coûte <a href="#vq-credit">un crédit</a> une fois la hausse des prix retirée.</p>
+<p>Votre inflation dépend donc de ce que vous achetez. Quant à savoir pourquoi les prix montent parfois tous en même temps, les économistes en discutent encore (voir <a href="#c-inflation">l’inflation</a>, <a href="#c-theorie-quantitative">la théorie quantitative de la monnaie</a> et le parcours <a href="#parcours-inflation">Comprendre l’inflation</a>). Les chiffres de la Suisse et d’autres pays se trouvent dans la page <a href="#chiffres">des chiffres</a>.</p>
 
 <h3>Sources</h3>
 <ul>

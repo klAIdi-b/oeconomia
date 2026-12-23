@@ -55,37 +55,28 @@
     ] },
     html: `
 <h3>La bonne résolution de janvier</h3>
-<p>En janvier, vous décidez de vous remettre au sport. La salle du quartier propose un abonnement à 70 francs par mois, ou des entrées à 15 francs. Vous comptez venir dix fois par mois. Le calcul est vite fait. Avec l’abonnement, chaque séance ne coûte que 7 francs.</p>
-<p>En mars, il fait froid, le courage vous manque, et vous n’y allez plus que quatre fois par mois. Chaque séance vous revient maintenant à 17,50 francs. Vous auriez payé moins cher en achetant des entrées. Pourtant, les 70 francs continuent de quitter votre compte tous les mois.</p>
-<p>Cela arrive à tant de monde que des économistes l’ont étudié.</p>
+<p>En janvier, vous décidez de vous remettre au sport. La salle du quartier propose un abonnement à 70 francs par mois ou des entrées à 15 francs, et comme vous comptez venir dix fois par mois, le calcul est vite fait. Avec l’abonnement, la séance ne coûte que 7 francs.</p>
+<p>Mais en mars, il fait froid, le courage manque et les séances tombent à quatre par mois. Chacune revient alors à 17,50 francs, plus cher qu’une simple entrée. L’abonnement, lui, continue de quitter votre compte tous les mois. L’histoire est si courante que des économistes ont voulu l’étudier.</p>
 
 <h3>Payer pour ne pas y aller</h3>
-<p>En 2006, Stefano DellaVigna et Ulrike Malmendier publient une étude sur trois clubs de sport américains. Son titre est déjà tout un programme, « Payer pour ne pas aller à la salle de sport ». Ils ont suivi des milliers de membres.</p>
-<p>Les abonnés payaient plus de 70 dollars par mois et venaient en moyenne un peu plus de quatre fois. Chaque visite leur coûtait donc plus de 17 dollars. Avec un carnet de dix entrées, ils n’auraient payé que 10 dollars par visite. Beaucoup ont même continué à payer pendant plusieurs mois après leur dernière visite.</p>
-<p>Ces gens savaient compter. Ils se sont surtout trompés sur eux-mêmes. En janvier, on s’imagine facilement en train de courir trois fois par semaine. Mais le soir venu, le canapé est plus confortable. Nous donnons beaucoup d’importance à l’effort d’aujourd’hui, et nous croyons toujours que celui de demain sera plus facile. Les économistes appellent cela le <b>biais pour le présent</b>.</p>
-<p>Il existe aussi des personnes qui se connaissent bien. Elles savent qu’elles risquent d’abandonner, et elles prennent un abonnement justement pour s’obliger à venir.</p>
-<p>Et vous, à partir de combien de visites votre abonnement vaut-il la peine ?</p>
+<p>En 2006, Stefano DellaVigna et Ulrike Malmendier publient une étude au titre moqueur, « Payer pour ne pas aller à la salle de sport ». Ils y suivent des milliers de membres de trois clubs américains. Les abonnés payaient plus de 70 dollars par mois et venaient en moyenne un peu plus de quatre fois, si bien que chaque visite leur coûtait plus de 17 dollars. Avec un carnet de dix entrées, elle leur en aurait coûté 10. Beaucoup ont même continué à payer pendant plusieurs mois après leur dernière visite.</p>
+<p>Ces gens savaient compter, mais ils se sont trompés sur eux-mêmes. En janvier, on s’imagine facilement courir trois fois par semaine, alors que le soir venu, le canapé l’emporte. Nous donnons beaucoup d’importance à l’effort d’aujourd’hui et nous croyons que celui de demain sera plus facile, ce que les économistes appellent le <b>biais pour le présent</b>. D’autres personnes, qui se connaissent mieux, prennent au contraire un abonnement pour s’obliger à venir.</p>
+<p>Le calculateur vous dira à partir de combien de visites le vôtre vaut la peine.</p>
 <div class="vq-calc" data-calc="abonnement"><p>Le calculateur demande JavaScript. Prix par visite = abonnement mensuel ÷ nombre de visites. On le compare au prix d’une entrée à l’unité.</p></div>
 
-<h3>Comment les entreprises en profitent-elles ?</h3>
-<p>Une entreprise aime les abonnements, parce qu’elle sait à peu près combien elle va encaisser chaque mois. Elle gagne aussi de l’argent avec les clients qui paient sans venir. Plusieurs méthodes l’aident à garder ses clients.</p>
-<ul>
-<li><b>L’essai gratuit.</b> Le premier mois ne coûte rien, puis vous payez automatiquement. Il faut penser à annuler à temps, et beaucoup de gens oublient.</li>
-<li><b>Le renouvellement automatique.</b> Vous avez dit oui une fois, et vous payez jusqu’à ce que vous disiez non. Une petite somme se remarque à peine sur un relevé de compte.</li>
-<li><b>La résiliation compliquée.</b> Il faut envoyer une lettre, téléphoner ou chercher un bouton bien caché. Certains clients abandonnent en route, même quand ils ont trouvé moins cher ailleurs. Ces efforts s’appellent des <b>coûts de changement</b>. Ils affaiblissent la concurrence (voir <a href="#c-concurrence-imparfaite">la concurrence imparfaite</a>).</li>
-<li><b>Le cadeau de dernière minute.</b> Au moment où vous voulez partir, on vous propose soudain un rabais. Vous découvrez alors que l’entreprise pouvait vous demander moins.</li>
-</ul>
+<h3>Ce que l’entreprise y gagne</h3>
+<p>Pour une entreprise, un abonnement présente un double avantage. Elle sait à peu près combien elle va encaisser chaque mois, et elle gagne aussi de l’argent avec les clients qui paient sans venir. Elle a donc intérêt à ce que l’on s’inscrive facilement et que l’on parte difficilement.</p>
+<p>Tout commence souvent par un <b>essai gratuit</b>, qui devient payant si l’on oublie de l’annuler à temps. Ensuite, le <b>renouvellement automatique</b> fait le reste, car une petite somme se remarque à peine sur un relevé de compte. Le jour où l’on veut partir, il faut écrire une lettre, téléphoner ou chercher un bouton bien caché, et certains abandonnent en route, même quand ils ont trouvé moins cher ailleurs. Ces efforts s’appellent des <b>coûts de changement</b>, et ils affaiblissent la concurrence (voir <a href="#c-concurrence-imparfaite">la concurrence imparfaite</a>). Il arrive enfin que l’on vous propose un rabais au moment de partir, preuve que l’entreprise pouvait vous demander moins depuis le début.</p>
 
 <h3>« J’ai déjà payé, autant continuer »</h3>
-<p>Vous avez peut-être déjà pensé cela. Vous n’allez plus à la salle, mais vous gardez l’abonnement, car vous ne voulez pas avoir payé pour rien. Or l’argent des mois passés ne reviendra pas, que vous résiliiez ou non. Les économistes parlent de <b>coûts irrécupérables</b>.</p>
-<p>Si nous avons du mal à l’accepter, c’est que nous détestons perdre. <a href="#eco-kahneman">Daniel Kahneman</a> et Amos Tversky ont montré qu’une perte nous touche plus qu’un gain du même montant (voir <a href="#c-aversion-pertes">l’aversion aux pertes</a>).</p>
-<p>Il vaut mieux penser aux mois qui viennent. Que pourriez-vous faire d’autre avec 70 francs par mois ? En un an, cela représente 840 francs. C’est ce que les économistes appellent le <a href="#c-cout-opportunite">coût d’opportunité</a>.</p>
+<p>Beaucoup de gens gardent un abonnement inutile parce qu’ils ne veulent pas avoir payé pour rien. Or l’argent des mois passés ne reviendra pas, qu’ils résilient ou non. Les économistes parlent de <b>coûts irrécupérables</b>. Si nous avons du mal à l’accepter, c’est que nous détestons perdre. <a href="#eco-kahneman">Daniel Kahneman</a> et Amos Tversky ont montré qu’une perte nous touche plus qu’un gain du même montant (voir <a href="#c-aversion-pertes">l’aversion aux pertes</a>).</p>
+<p>Il vaut donc mieux penser aux mois qui viennent et se demander ce que l’on pourrait faire d’autre avec 70 francs, soit 840 francs par an. C’est tout le sens du <a href="#c-cout-opportunite">coût d’opportunité</a>.</p>
 
-<h3>Pouvez-vous changer d’avis après avoir signé ?</h3>
-<p>En Suisse, beaucoup de gens croient qu’ils ont toujours quatorze jours pour annuler un achat en ligne. C’est faux. La loi donne ce droit seulement pour certains contrats, par exemple ceux que vous signez chez vous, dans la rue ou par téléphone. Il permet d’annuler un contrat que vous venez de signer, et non d’arrêter un abonnement en cours.</p>
-<p>Pour un abonnement, il faut donc lire le contrat. C’est lui qui fixe la durée, le renouvellement et le délai pour résilier. La loi protège tout de même les consommateurs contre les conditions générales très déséquilibrées et contraires à la bonne foi.</p>
-<p>Certains pays aident davantage les clients. Depuis 2022, les sites allemands qui vendent des contrats en ligne doivent afficher un bouton pour résilier. Le délai de résiliation est aussi limité après la première période. Dans l’Union européenne, un autre bouton est obligatoire depuis le 19 juin 2026. Il permet d’annuler un contrat en ligne pendant les quatorze premiers jours, mais pas de résilier un abonnement plus ancien. Plusieurs pays ont adapté leur loi avec du retard.</p>
-<p>Le plus simple reste de noter la date de fin dans votre agenda le jour où vous vous abonnez.</p>
+<h3>Peut-on changer d’avis après avoir signé ?</h3>
+<p>Beaucoup de gens croient qu’ils ont toujours quatorze jours pour annuler un achat en ligne. En Suisse, c’est faux. La loi ne donne ce droit que pour certains contrats, par exemple ceux que l’on signe chez soi, dans la rue ou par téléphone. Il sert en outre à annuler un contrat tout récent, et non à arrêter un abonnement en cours.</p>
+<p>Pour un abonnement, tout dépend donc du contrat, qui fixe la durée, le renouvellement et le délai pour résilier. La loi protège tout de même les consommateurs contre les conditions générales très déséquilibrées et contraires à la bonne foi.</p>
+<p>D’autres pays aident davantage les clients. Depuis 2022, les sites allemands qui vendent des contrats en ligne doivent afficher un bouton pour résilier, et le délai de résiliation est limité après la première période. Dans l’Union européenne, un autre bouton est obligatoire depuis le 19 juin 2026, même si plusieurs pays ont adapté leur loi avec du retard. Il permet d’annuler un contrat en ligne pendant les quatorze premiers jours, mais pas de résilier un abonnement plus ancien.</p>
+<p>Le plus simple reste encore de noter la date de fin dans son agenda le jour où l’on s’abonne.</p>
 
 <h3>Sources</h3>
 <ul>

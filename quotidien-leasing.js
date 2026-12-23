@@ -53,44 +53,27 @@
     ] },
     html: `
 <h3>« Dès 299 francs par mois »</h3>
-<p>Vous voyez une publicité pour une belle voiture neuve. Le prix n’est pas écrit en grand. On vous dit plutôt qu’elle est à vous « dès 299 francs par mois ». Il s’agit le plus souvent d’un leasing. En Suisse, une part importante des voitures neuves est payée de cette façon.</p>
-<p>Vous n’avez pas besoin d’avoir beaucoup d’argent de côté, et vous roulez dans une voiture neuve. Mais que payez-vous vraiment ?</p>
+<p>Dans les publicités pour les voitures neuves, le prix est rarement écrit en grand. On préfère vous annoncer que la voiture est à vous « dès 299 francs par mois », ce qui paraît tout de suite plus abordable. Derrière cette formule se cache le plus souvent un leasing, une solution très répandue en Suisse. Elle permet de rouler dans une voiture neuve sans avoir beaucoup d’argent de côté. Reste à savoir ce que l’on paie vraiment.</p>
 
-<h3>La voiture est-elle à vous ?</h3>
-<p>Non. Une société de leasing achète la voiture et vous la prête pendant trois ou quatre ans. Vous lui versez une somme chaque mois. À la fin, vous rendez la voiture. Vous pouvez aussi l’acheter, en général à un prix fixé dès le départ. On l’appelle la <b>valeur résiduelle</b>.</p>
-<p>Vos mensualités paient deux choses. La première est la valeur que la voiture perd pendant que vous l’utilisez. La seconde, ce sont les intérêts sur l’argent que la société a avancé.</p>
-<p>Prenons un exemple imaginaire. La voiture coûte 40 000 francs. Dans quatre ans, elle n’en vaudra plus que 16 000. Avec un taux de 4 %, vous payez environ 595 francs par mois, soit 28 571 francs en tout. Et vous n’avez plus de voiture à la fin.</p>
+<h3>La voiture n’est pas à vous</h3>
+<p>C’est la première chose à comprendre. La voiture appartient à une société de leasing, qui vous la laisse pendant trois ou quatre ans en échange d’une somme payée chaque mois. À la fin du contrat, vous rendez les clés. Si vous voulez la garder, il faut encore l’acheter, en général à un prix fixé dès le départ, que l’on appelle la <b>valeur résiduelle</b>.</p>
+<p>Prenons une voiture qui coûte 40 000 francs et qui n’en vaudra plus que 16 000 dans quatre ans. Pendant que vous l’utilisez, elle perd donc 24 000 francs, et c’est surtout cette perte que vous remboursez mois après mois. Il s’y ajoute des intérêts, puisque la société a avancé l’argent à votre place. Avec un taux de 4 %, cela donne environ 595 francs par mois, soit 28 571 francs en quatre ans.</p>
 ${table(["", "Montant"], [["Prix de la voiture neuve", "40 000 fr."], ["Valeur résiduelle après 4 ans (40 %)", "16 000 fr."], ["Perte de valeur financée", "24 000 fr."], ["Intérêts (taux de 4 %)", "4 571 fr."], ["Total des mensualités (48 × 595 fr.)", "28 571 fr."]])}
-<p>Ce n’est pas tout. La société vous demande presque toujours une assurance casco complète. Vous payez aussi l’entretien et les pneus. Si vous rendez la voiture abîmée ou si vous avez trop roulé, il y a encore des frais.</p>
+<p>À cela, il faut ajouter l’assurance casco complète, presque toujours exigée, ainsi que l’entretien et les pneus. Et si vous rendez la voiture abîmée, ou avec plus de kilomètres que prévu, vous recevrez encore une facture.</p>
 <div class="vq-calc" data-calc="leasing"><p>Le calculateur demande JavaScript. Mensualité = (prix − valeur résiduelle actualisée) × taux mensuel ÷ (1 − (1 + taux mensuel) puissance −durée).</p></div>
 
 <h3>Aurait-il mieux valu l’acheter ?</h3>
-<p>Une voiture neuve perd de la valeur très vite, et vous ne pouvez pas y échapper. Dans notre exemple, elle perd 24 000 francs en quatre ans, soit 500 francs par mois. C’est la plus grosse dépense, que vous choisissiez un leasing ou non.</p>
-<ul>
-<li><b>Si vous payez comptant,</b> vous n’avez pas d’intérêts. Mais vos 40 000 francs ne sont plus sur un compte où ils pourraient rapporter un peu (voir <a href="#c-cout-opportunite">le coût d’opportunité</a>). Quand l’épargne rapporte peu, cela coûte moins cher que des intérêts.</li>
-<li><b>Si vous prenez un crédit,</b> vous payez des intérêts sur toute la somme. Mais la voiture est à vous, et vous pouvez la revendre (voir <a href="#vq-credit">le crédit</a>).</li>
-<li><b>Si vous prenez un leasing,</b> vous roulez dans une voiture récente, encore sous garantie, et vous savez combien vous payez chaque mois. Cela peut convenir aux personnes qui changent souvent de voiture.</li>
-</ul>
-<p>Attention tout de même si vous signez un nouveau leasing tous les quatre ans. Une voiture perd le plus de valeur pendant ses premières années, et vous payez chaque fois cette période. Il coûte moins cher de garder la même voiture dix ans.</p>
-<p>Une voiture d’occasion a déjà perdu une grande partie de sa valeur. Elle revient souvent bien moins cher, mais elle peut cacher des défauts (voir <a href="#vq-occasion">la voiture d’occasion</a>).</p>
+<p>Pas forcément, car une voiture neuve perd de la valeur, quelle que soit la façon de la payer. Dans notre exemple, cela représente 500 francs par mois, bien plus que les intérêts.</p>
+<p>En payant comptant, vous évitez ces intérêts, mais vos 40 000 francs ne peuvent plus rien rapporter ailleurs. C’est ce que les économistes appellent le <a href="#c-cout-opportunite">coût d’opportunité</a>. Avec un <a href="#vq-credit">crédit</a>, vous payez des intérêts sur toute la somme, mais la voiture est à vous et vous pourrez la revendre. Le leasing, lui, convient plutôt aux personnes qui aiment changer souvent de voiture et savoir à l’avance ce qu’elles paieront.</p>
+<p>Il devient cher quand on en signe un nouveau tous les quatre ans. C’est en effet pendant ses premières années qu’une voiture perd le plus de valeur, et vous payez alors toujours cette période-là. Garder la même voiture dix ans revient moins cher. <a href="#vq-occasion">Une occasion</a> aussi, le plus souvent, à condition de ne pas tomber sur un défaut caché.</p>
 
-<h3>« Pour seulement 50 francs de plus par mois »</h3>
-<p>Si le vendeur vous parle de 40 000 francs, vous réfléchissez longtemps. S’il vous parle de 600 francs par mois, vous vous demandez seulement si vous pouvez les payer. Il ajoute alors que le modèle avec toit ouvrant et sièges chauffants ne coûte que 50 francs de plus par mois. Sur quatre ans, cela fait pourtant 2400 francs.</p>
-<p>La mensualité nous fait oublier le prix, et nous choisissons plus facilement une voiture plus grande et plus chère.</p>
-<p>Il faut dire qu’une voiture ne sert pas seulement à se déplacer. Elle montre aussi aux autres qui nous sommes, ou qui nous aimerions être. En 1899 déjà, <a href="#eco-veblen">Thorstein Veblen</a> parlait de <a href="#c-consommation-ostentatoire">consommation ostentatoire</a> pour les achats que l’on fait pour être vu. Avec un leasing, vous pouvez conduire une voiture que vous n’auriez pas pu acheter.</p>
+<h3>Pourquoi se laisse-t-on tenter ?</h3>
+<p>Si un vendeur vous parle de 40 000 francs, vous prenez le temps de réfléchir. S’il vous parle de 600 francs par mois, vous vous demandez surtout si votre budget peut le supporter. Il peut alors vous proposer un modèle mieux équipé « pour seulement 50 francs de plus », sans préciser que cela fait 2400 francs sur quatre ans. C’est ainsi que l’on repart avec une voiture plus grande et plus chère que prévu.</p>
+<p>Il faut dire qu’une voiture ne sert pas seulement à se déplacer. En 1899 déjà, l’économiste <a href="#eco-veblen">Thorstein Veblen</a> parlait de <a href="#c-consommation-ostentatoire">consommation ostentatoire</a> pour ces achats que l’on fait aussi pour être vu. Avec un leasing, on peut conduire une voiture que l’on n’aurait pas pu s’offrir.</p>
 
-<h3>Comment comparer deux offres ?</h3>
-<p>C’est difficile. Il faut regarder la valeur résiduelle, le nombre de kilomètres, l’assurance et l’état de la voiture au retour. Le vendeur connaît tout cela mieux que vous (voir <a href="#c-asymetrie-information">l’asymétrie d’information</a>).</p>
-<p>Le contrat doit indiquer un chiffre qui peut vous aider, le taux annuel effectif global. Il réunit les coûts du financement. Entre deux offres pour la même voiture, comparez aussi le total de toutes les mensualités, et pas seulement la première ligne de la publicité.</p>
-
-<h3>Quels sont vos droits en Suisse ?</h3>
-<p>Si vous signez un leasing pour votre usage privé, la loi sur le crédit à la consommation vous protège en général. Elle ne s’applique pas aux contrats de plus de 80 000 francs.</p>
-<ul>
-<li>La société doit vérifier que vous pouvez payer en gardant assez d’argent pour vivre.</li>
-<li>Le taux ne peut pas dépasser 10 % en 2026.</li>
-<li>Vous avez quatorze jours pour changer d’avis.</li>
-<li>Vous pouvez arrêter le contrat avant la fin, mais vous devez alors payer une indemnité. Regardez comment elle est calculée avant de signer.</li>
-</ul>
+<h3>Avant de signer</h3>
+<p>Comparer deux offres n’est pas facile, d’autant que le vendeur connaît ces contrats bien mieux que vous (voir <a href="#c-asymetrie-information">l’asymétrie d’information</a>). Le plus simple est de regarder le taux annuel effectif global, qui doit figurer dans le contrat, puis de calculer le total des mensualités.</p>
+<p>En Suisse, la loi sur le crédit à la consommation protège en général les particuliers, sauf pour les contrats de plus de 80 000 francs. La société doit vérifier que vous pourrez payer tout en gardant de quoi vivre, et le taux ne peut pas dépasser 10 % en 2026. Vous avez aussi quatorze jours pour changer d’avis. Ensuite, vous pouvez toujours arrêter le contrat avant la fin, mais il faudra payer une indemnité, et mieux vaut savoir comment elle est calculée.</p>
 <p>Cette page explique comment fonctionne un leasing. Elle ne remplace pas un conseil personnel.</p>
 
 <h3>Sources</h3>

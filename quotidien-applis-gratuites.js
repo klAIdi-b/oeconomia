@@ -51,41 +51,31 @@
     ] },
     html: `
 <h3>Gratuit, vraiment ?</h3>
-<p>Ce matin, vous avez peut-être envoyé un message, regardé une vidéo, cherché une adresse et consulté un réseau social. Vous n’avez rien payé. Pourtant, les entreprises qui vous offrent ces services comptent parmi les plus riches du monde.</p>
-<p>On entend souvent cette phrase, « si c’est gratuit, c’est que le produit, c’est vous ». Qu’est-ce que cela veut dire ?</p>
+<p>Ce matin, vous avez peut-être envoyé un message, regardé une vidéo, cherché une adresse et consulté un réseau social sans rien payer. Les entreprises qui offrent ces services comptent pourtant parmi les plus riches du monde. On entend souvent dire que « si c’est gratuit, c’est que le produit, c’est vous », et il y a du vrai là-dedans.</p>
 
 <h3>Qui paie à votre place ?</h3>
-<p>Un réseau social a deux sortes de clients. Il y a vous, qui ne payez rien. Et il y a les entreprises qui paient pour vous montrer leurs publicités. Elles viennent parce que vous êtes là, avec des millions d’autres personnes. Le réseau a donc intérêt à vous laisser entrer gratuitement. Les économistes parlent de <b>marché biface</b>, car il a deux faces, les utilisateurs et les annonceurs.</p>
-<p>Et cela rapporte beaucoup. En 2024, Meta, qui possède Facebook, Instagram et WhatsApp, a gagné près de 98 % de son argent grâce à la publicité.</p>
-<p>Les journaux gratuits et les chaînes de télévision privées vivent aussi de la publicité. Mais ils montrent la même à tout le monde. Une appli connaît votre âge, votre ville, vos goûts et ce que vous avez cherché hier. Si vous avez regardé des chaussures de randonnée, vous en verrez sans doute dans vos publicités. Un vendeur de chaussures est prêt à payer plus cher pour cela.</p>
+<p>Un réseau social a deux sortes de clients. Il y a les utilisateurs, qui ne paient rien, et les entreprises, qui paient pour leur montrer des publicités. Comme ces entreprises viennent justement parce que des millions de personnes sont là, le réseau a tout intérêt à laisser entrer les utilisateurs gratuitement. Les économistes parlent de <b>marché biface</b>, parce qu’il a deux faces, les utilisateurs et les annonceurs.</p>
+<p>Le système rapporte beaucoup. En 2024, Meta, qui possède Facebook, Instagram et WhatsApp, a gagné près de 98 % de son argent grâce à la publicité.</p>
+<p>Les journaux gratuits et les chaînes de télévision privées vivent eux aussi de la publicité, mais ils montrent la même à tout le monde. Une appli, elle, connaît votre âge, votre ville, vos goûts et ce que vous avez cherché hier. Après avoir regardé des chaussures de randonnée, on en retrouve donc partout, et un vendeur de chaussures est prêt à payer plus cher pour cela.</p>
 <div class="vq-calc" data-calc="applis"><p>Le calculateur demande JavaScript. Recettes par an = minutes par jour ÷ 10 × publicités toutes les 10 minutes × 365 × prix pour 1000 affichages ÷ 1000.</p></div>
 
-<h3>Que donnez-vous en échange ?</h3>
-<p>Vous donnez du <b>temps</b>, de l’<b>attention</b> et des <b>données</b>.</p>
-<p>Plus vous restez, plus vous voyez de publicités, et plus l’appli gagne d’argent. Elle est donc faite pour vous garder. Une notification vous rappelle qu’il y a du nouveau. La page n’a pas de fin. Une vidéo commence dès que la précédente est terminée. Vous vouliez regarder une seule chose, et une demi-heure a passé.</p>
-<p>Pour les données, il est difficile de savoir ce que vous donnez. L’entreprise sait très bien ce qu’elle garde et à quoi cela lui sert. De votre côté, vous avez sans doute accepté les conditions sans les lire, comme presque tout le monde.</p>
+<h3>Ce que vous donnez en échange</h3>
+<p>Vous ne donnez pas d’argent, mais du <b>temps</b>, de l’<b>attention</b> et des <b>données</b>. Plus vous restez, plus vous voyez de publicités, et l’appli est donc conçue pour vous garder. Une notification rappelle qu’il y a du nouveau, la page n’a pas de fin, et une vidéo commence dès que la précédente est terminée. On voulait regarder une seule chose, et une demi-heure a passé.</p>
+<p>Pour les données, il est difficile de savoir ce que l’on donne. L’entreprise sait très bien ce qu’elle garde et à quoi cela lui sert, alors que nous avons presque tous accepté les conditions sans les lire.</p>
 
-<h3>La publicité nous fait-elle acheter des choses inutiles ?</h3>
-<p>On se posait la question bien avant les applis. En 1958, <a href="#eco-galbraith">John Kenneth Galbraith</a> disait que les entreprises ne répondent pas seulement à nos envies. Elles en créent aussi, grâce à la publicité.</p>
-<p><a href="#eco-hayek">Friedrich Hayek</a> lui a répondu que nous apprenons presque toutes nos envies des autres. Personne ne naît avec le goût de la musique classique ou du café. Nos envies n’en sont pas moins réelles.</p>
+<h3>La publicité crée-t-elle nos envies ?</h3>
+<p>La question est bien plus ancienne que les applis. En 1958, <a href="#eco-galbraith">John Kenneth Galbraith</a> disait que les entreprises ne répondent pas seulement à nos envies, mais qu’elles en créent aussi, grâce à la publicité. <a href="#eco-hayek">Friedrich Hayek</a> lui a répondu que nous apprenons presque toutes nos envies des autres. Personne ne naît avec le goût de la musique classique ou du café, et ce goût n’en est pas moins réel.</p>
 <p>Il ne faut pas oublier non plus que ces services nous sont utiles. Des études montrent que les utilisateurs leur donnent une grande valeur, même s’ils ne paient rien.</p>
 
 <h3>Pourquoi utilisons-nous tous les mêmes applis ?</h3>
-<p>Imaginez qu’un ami vous propose une nouvelle messagerie, plus jolie et plus respectueuse de vos données. Vous l’installez, mais aucun de vos proches n’y est. Vous revenez donc à l’ancienne.</p>
-<p>Une messagerie est utile quand les autres l’utilisent aussi. Chaque nouvelle personne la rend plus intéressante pour toutes les autres. C’est l’<b>effet de réseau</b>. Les économistes y voient une <a href="#c-externalite">externalité</a> positive, parce que cette personne vous rend service sans être payée.</p>
-<p>Une autre raison vient des coûts. Il est cher de créer une appli, mais accueillir un utilisateur de plus ne coûte presque rien. Plus l’entreprise est grande, moins chaque utilisateur lui coûte (voir <a href="#c-rendements-croissants">les rendements croissants</a>).</p>
-<p>À la fin, il ne reste souvent qu’une ou deux grandes entreprises (voir <a href="#c-concurrence-imparfaite">la concurrence imparfaite</a>). Elles peuvent alors ajouter des publicités ou changer leurs conditions. Vous râlez peut-être, mais vous restez, parce que tous vos contacts sont là.</p>
+<p>Imaginons qu’un ami vous propose une nouvelle messagerie, plus jolie et plus respectueuse de vos données. Vous l’installez, mais aucun de vos proches n’y est, et vous revenez donc à l’ancienne. Une messagerie n’est utile que si les autres l’utilisent aussi, et chaque nouvelle personne la rend plus intéressante pour tout le monde. C’est l’<b>effet de réseau</b>. Les économistes y voient une <a href="#c-externalite">externalité</a> positive, parce que cette personne rend service aux autres sans être payée.</p>
+<p>Les coûts jouent également un rôle. Il est cher de créer une appli, mais accueillir un utilisateur de plus ne coûte presque rien, si bien que les plus grandes entreprises sont aussi celles à qui chaque utilisateur coûte le moins (voir <a href="#c-rendements-croissants">les rendements croissants</a>).</p>
+<p>À la fin, il n’en reste souvent qu’une ou deux (voir <a href="#c-concurrence-imparfaite">la concurrence imparfaite</a>). Elles peuvent alors ajouter des publicités ou changer leurs conditions. On râle un peu, mais on reste, parce que tous nos contacts sont là.</p>
 
-<h3>Peut-on faire autrement ?</h3>
-<p>Certaines applis gagnent leur vie d’une autre manière.</p>
-<ul>
-<li><b>Une version de base gratuite</b> et des fonctions payantes. On appelle cela le « freemium ».</li>
-<li><b>Des achats dans l’appli,</b> comme dans beaucoup de jeux.</li>
-<li><b>Des dons,</b> comme pour Wikipédia.</li>
-<li><b>Un abonnement sans publicité.</b> Vous découvrez alors combien vaut votre attention, puisque l’appli vous demande de la remplacer par de l’argent.</li>
-</ul>
-<p>Les États ont aussi fixé des règles. Dans l’Union européenne, une loi protège les données personnelles depuis 2018. Une autre impose des obligations aux très grandes plateformes depuis 2024. En Suisse, la nouvelle loi sur la protection des données s’applique depuis le 1er septembre 2023. Les entreprises doivent notamment vous dire clairement ce qu’elles font de vos données.</p>
-<p>Accepteriez-vous de payer 10 francs par mois pour vos applis préférées, si elles arrêtaient la publicité ?</p>
+<h3>D’autres façons de gagner de l’argent</h3>
+<p>Toutes les applis ne vivent pas de la publicité. Certaines offrent une version de base et font payer les fonctions supplémentaires, ce que l’on appelle le « freemium ». D’autres vendent des objets à l’intérieur d’un jeu, ou vivent de dons, comme Wikipédia. D’autres encore proposent un <b>abonnement sans publicité</b>, et l’on découvre alors combien vaut notre attention, puisqu’il s’agit de la remplacer par de l’argent.</p>
+<p>Les États ont aussi fixé des règles. Dans l’Union européenne, une loi protège les données personnelles depuis 2018, et une autre impose des obligations aux très grandes plateformes depuis 2024. En Suisse, la nouvelle loi sur la protection des données s’applique depuis le 1er septembre 2023. Les entreprises doivent notamment dire clairement ce qu’elles font de nos données.</p>
+<p>Reste une question que chacun peut se poser. Accepteriez-vous de payer 10 francs par mois pour vos applis préférées, si elles arrêtaient la publicité ?</p>
 
 <h3>Sources</h3>
 <ul>
