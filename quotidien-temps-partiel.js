@@ -30,12 +30,12 @@
       q("#vqpR1").textContent = chf(sal); q("#vqpR2").textContent = chf(a);
       q("#vqpR3").textContent = a100 ? Math.round(a / a100 * 100) + " %" : "sans objet";
       q("#vqpMsg").textContent = a === 0
-        ? `Ce salaire est inférieur au seuil de ${chf(SEUIL)}. La prévoyance professionnelle n’est donc pas obligatoire, et rien n’est épargné au 2e pilier, sauf si l’employeur ou la caisse prévoient mieux.`
+        ? `Avec moins de ${chf(SEUIL)} par an, le 2e pilier n’est pas obligatoire. Vous n’épargnez rien, sauf si votre employeur ou votre caisse font mieux que la loi.`
         : t === 1
-          ? "À plein temps, le salaire assuré est le salaire moins la déduction de coordination. En réduisant le taux d’activité, on voit l’effet de cette déduction."
+          ? "À plein temps, le salaire assuré est le salaire moins la déduction de coordination. Réduisez le temps de travail pour voir ce qui change."
           : !ad
-          ? `Le salaire baisse à ${Math.round(t * 100)} %, mais le salaire assuré tombe à ${Math.round(a / a100 * 100)} % de celui du plein temps, parce que la même déduction est retirée d’un salaire plus petit.`
-          : "Quand la caisse adapte la déduction au taux d’activité, le salaire assuré suit mieux le salaire. Beaucoup de caisses le font, mais la loi ne l’impose pas.";
+          ? `Le salaire baisse à ${Math.round(t * 100)} %, mais le salaire assuré tombe à ${Math.round(a / a100 * 100)} % de celui du plein temps, parce que l’on retire la même somme d’un salaire plus petit.`
+          : "Ici, la caisse réduit la déduction quand vous travaillez moins. Votre salaire assuré baisse donc comme votre salaire. Beaucoup de caisses le font, mais la loi ne les y oblige pas.";
     };
     [S, T].forEach((x) => x.addEventListener("input", maj)); C.addEventListener("change", maj);
     maj();
@@ -48,41 +48,57 @@
     liens: { questions: ["inegalites"], situations: ["impots", "epargner"] },
     quiz: { theme: "emploi", quiz: [
       { q: "Une personne passe de 100 % à 60 % avec un salaire de 90 000 francs à plein temps. Pourquoi son salaire assuré au 2e pilier baisse-t-il davantage que son salaire ?", o: ["Parce que la caisse de pension applique un taux d’intérêt plus bas", "Parce que la loi réduit de moitié les cotisations à temps partiel", "Parce que la même déduction de coordination est retirée d’un salaire plus petit", "Parce que l’employeur cesse de cotiser en dessous de 80 %"], c: 2,
-        e: "Le salaire assuré correspond au salaire moins une déduction de coordination de 26 880 francs. À plein temps, il reste 63 120 francs. À 60 %, il ne reste que 27 120 francs, soit 43 % du montant à plein temps. Le salaire assuré a donc perdu 57 %, alors que le salaire, lui, n’a baissé que de 40 %. Beaucoup de caisses adaptent cette déduction au taux d’activité, mais la loi ne l’impose pas." },
+        e: "Le salaire assuré correspond au salaire moins une déduction de coordination de 26 880 francs. À plein temps, il reste 63 120 francs. À 60 %, il ne reste que 27 120 francs, soit 43 % du montant à plein temps. Le salaire assuré a donc baissé de 57 %, alors que le salaire n’a baissé que de 40 %. Beaucoup de caisses adaptent cette déduction au taux d’activité, mais la loi ne l’impose pas." },
       { q: "Une personne cumule deux emplois à temps partiel de 15 000 francs par an chacun. Que prévoit la loi pour son 2e pilier ?", o: ["Aucune affiliation obligatoire, chaque salaire étant sous le seuil", "Une affiliation obligatoire, car le total dépasse le seuil", "Une rente AVS augmentée pour compenser l’absence de 2e pilier", "Une affiliation obligatoire auprès de la caisse de pension du canton"], c: 0,
-        e: "Le seuil d’accès de 23 040 francs s’apprécie pour chaque employeur séparément. Deux salaires de 15 000 francs restent chacun sous le seuil, même si leur total le dépasse. La personne peut s’assurer de façon facultative, mais n’est pas assurée d’office." },
+        e: "Il faut gagner au moins 23 040 francs chez le même employeur. Ici, chaque salaire est trop petit, même si le total dépasse cette somme. La personne peut demander à s’assurer, mais elle ne l’est pas automatiquement." },
       { q: "Comment l’AVS tient-elle compte des années consacrées à élever des enfants ?", o: ["Elle verse une rente complète aux parents dès leurs 50 ans", "Elle dispense les parents de toute cotisation", "Elle double les cotisations versées par l’autre parent du couple", "Elle ajoute des bonifications au revenu pris en compte"], c: 3,
         e: "Pour chaque année où un parent a un enfant de moins de 16 ans, l’AVS ajoute une bonification pour tâches éducatives au revenu qui sert au calcul de la rente. Pour les couples mariés, les revenus et les bonifications sont en outre partagés à parts égales, c’est le splitting." },
       { q: "Que soulignait Marilyn Waring dans son livre de 1988 sur la comptabilité nationale ?", o: ["Que le PIB compte deux fois le travail à temps partiel", "Que le travail domestique et de soin non payé n’entre pas dans le PIB", "Que le PIB surestime les salaires des femmes", "Que le travail domestique est taxé plus lourdement que le travail salarié"], c: 1,
         e: "Le PIB compte surtout les activités payées ou fournies par l’État. Les services rendus dans le ménage sans être payés, comme les soins aux enfants ou aux proches, n’y apparaissent pas. En Suisse, l’Office fédéral de la statistique estime pourtant que le travail non rémunéré représente plus d’heures que le travail payé." },
       { q: "Pourquoi le revenu disponible d’un ménage baisse-t-il souvent moins que le salaire quand une personne réduit son taux d’activité ?", o: ["Parce que les cotisations au 2e pilier augmentent quand le taux baisse", "Parce que l’employeur verse une compensation fixée par la loi", "Parce que l’impôt progressif baisse, en proportion, plus que le revenu", "Parce que les cotisations AVS deviennent facultatives"], c: 2,
-        e: "Avec un barème progressif, les derniers francs gagnés sont les plus imposés. Quand le revenu baisse, l’impôt baisse donc, en proportion, plus que le revenu. D’autres frais peuvent aussi diminuer, comme la garde des enfants. La perte immédiate est donc plus faible que la baisse du salaire, mais la retraite, elle, en garde la trace." }
+        e: "Les derniers francs gagnés sont les plus imposés. Quand le revenu baisse, l’impôt baisse donc plus fortement, en proportion. On paie souvent aussi moins de crèche. Le budget baisse donc moins que le salaire, mais la retraite sera plus petite." }
     ] },
     html: `
-<h3>Un choix courant</h3>
-<p>Après la naissance d’un enfant, Sophie, employée de bureau, réduit son temps de travail de 100 % à 60 %. Son salaire annuel passe de 90 000 à 54 000 francs. Bonne surprise, le budget du ménage baisse moins qu’elle ne le craignait. Un calcul, pourtant, passe souvent à la trappe, celui de sa future retraite.</p>
-<p>Sophie est loin d’être un cas isolé. La Suisse est l’un des pays d’Europe où le temps partiel est le plus répandu. Selon l’Office fédéral de la statistique, plus d’un tiers des personnes actives travaillent à temps partiel, et près de six femmes actives sur dix. Comprendre ce que ce choix change aide à le faire en connaissance de cause.</p>
+<h3>De 100 % à 60 %</h3>
+<p>Sophie vient d’avoir un enfant. Elle travaille dans un bureau et décide de passer de 100 % à 60 %. Son salaire baisse de 90 000 à 54 000 francs par an. Au bout de quelques mois, elle est plutôt soulagée. La famille s’en sort mieux que prévu.</p>
+<p>Mais elle a oublié de regarder une chose, sa future retraite. Beaucoup de gens font comme elle.</p>
+<p>En Suisse, plus d’un tiers des personnes actives travaillent à temps partiel. Chez les femmes, c’est presque six sur dix. Peu de pays d’Europe ont des chiffres aussi élevés.</p>
 
-<h3>Aujourd’hui, une perte moins forte qu’il n’y paraît</h3>
-<p>Le salaire de Sophie baisse de 40 %. Son revenu disponible, ce qui reste après impôts et cotisations, baisse moins. Pourquoi ? Avec un barème progressif, les francs qui disparaissent du salaire sont ceux qui étaient le plus imposés. L’impôt baisse donc, en proportion, plus que le salaire (voir la situation <a href="#vq-impots">sur les impôts</a>). À cela s’ajoutent les frais de garde d’enfants, souvent élevés en Suisse, qui diminuent aussi.</p>
-<p>Le même raisonnement, à l’envers, explique pourquoi reprendre un emploi à un taux plus élevé rapporte parfois peu. Quand l’impôt supplémentaire et les frais de garde avalent une grande part du salaire en plus, le gain net devient mince. Les économistes parlent d’un taux marginal effectif élevé.</p>
-<p>C’est l’un des arguments avancés en faveur de l’imposition individuelle des couples, acceptée en votation le 8 mars 2026 par 54 % des votants. Ses opposants mettaient en avant son coût et la charge plus lourde pour les couples à un seul revenu. La réforme n’entrera en vigueur que dans quelques années.</p>
+<h3>Pourquoi le budget baisse-t-il moins que le salaire ?</h3>
+<p>Le salaire de Sophie baisse de 40 %. L’argent qu’il lui reste à la fin du mois baisse moins. Il y a deux raisons.</p>
+<p>La première vient des impôts. Plus on gagne, plus les derniers francs sont imposés. Ce sont justement ces francs que Sophie ne gagne plus. Ses impôts baissent donc plus que son salaire, en proportion (voir <a href="#vq-impots">payer ses impôts</a>). La seconde vient de la crèche. Elle coûte souvent cher en Suisse, et Sophie en a moins besoin.</p>
+<p>Cela marche aussi dans l’autre sens. Si Sophie veut un jour travailler davantage, elle paiera plus d’impôts et plus de crèche. Il ne lui restera parfois presque rien du salaire supplémentaire.</p>
+<p>C’est l’un des arguments en faveur de l’imposition individuelle des couples. Le 8 mars 2026, 54 % des votants l’ont acceptée. Ses opposants trouvaient qu’elle coûterait cher et qu’elle désavantagerait les couples où une seule personne travaille. Il faudra encore attendre quelques années avant qu’elle s’applique.</p>
 
-<h3>Demain, une retraite plus petite</h3>
-<p>Le premier pilier, l’<b>AVS</b>, verse une rente qui dépend du revenu moyen et du nombre d’années de cotisation. Dès 2027, la rente individuelle complète, versée à qui a cotisé toutes les années requises, va de 1 280 à 2 560 francs par mois, le maximum valant donc le double du minimum. Un revenu plus faible conduit à une rente plus faible, mais l’écart reste limité par ce plancher et ce plafond. Depuis décembre 2026, la rente est en outre versée treize fois par an.</p>
-<p>L’AVS protège aussi les parents. Pour chaque année où ils ont un enfant de moins de 16 ans, elle ajoute à leur revenu une <b>bonification pour tâches éducatives</b>. Pour les couples mariés, les revenus réalisés pendant le mariage sont en outre partagés à parts égales, c’est le <b>splitting</b>.</p>
-<p>Le deuxième pilier, la <b>prévoyance professionnelle</b>, est plus sensible au temps partiel. Il n’est obligatoire qu’à partir d’un salaire annuel de 23 040 francs chez un même employeur. Au-delà, seule une partie du salaire est assurée, car on en retire une <b>déduction de coordination</b> de 26 880 francs, censée correspondre à la part déjà couverte par l’AVS. Les cotisations de retraite, et donc l’épargne accumulée, sont calculées sur ce salaire assuré.</p>
-<p>Or la loi ne prévoit pas d’adapter cette déduction au taux d’activité. À 60 % comme à plein temps, on retire le même montant, et l’effet sur un salaire plus petit est d’autant plus fort.</p>
+<h3>Que devient sa rente AVS ?</h3>
+<p>L’<b>AVS</b> est le premier pilier. La rente dépend du revenu moyen et du nombre d’années où l’on a cotisé. Si l’on n’a manqué aucune année, elle se situe entre 1280 et 2560 francs par mois dès 2027. On la reçoit treize fois par an depuis décembre 2026.</p>
+<p>Sophie aura peut-être une rente un peu plus petite. Mais la différence reste limitée, puisqu’il y a un minimum et un maximum. L’AVS aide aussi les parents de deux manières.</p>
+<ul>
+<li>Tant que l’enfant a moins de 16 ans, elle fait comme si le parent avait gagné davantage. On appelle cela une <b>bonification pour tâches éducatives</b>.</li>
+<li>Pour les couples mariés, elle additionne les revenus gagnés pendant le mariage et en attribue la moitié à chacun. C’est le <b>splitting</b>.</li>
+</ul>
+
+<h3>Et sa caisse de pension ?</h3>
+<p>C’est là que Sophie risque d’avoir une mauvaise surprise. Dans le <b>deuxième pilier</b>, on n’épargne pas sur tout le salaire. On retire d’abord 26 880 francs, parce que l’AVS couvre déjà cette partie. Ce montant s’appelle la <b>déduction de coordination</b>. L’épargne pour la retraite se calcule sur ce qui reste, le salaire assuré.</p>
+<p>La loi ne demande pas d’adapter cette déduction au temps de travail. On retire donc la même somme à Sophie, qu’elle travaille à 100 % ou à 60 %.</p>
 ${table(["", "Plein temps", "60 %"], [["Salaire annuel", "90 000 fr.", "54 000 fr."], ["Déduction de coordination", "26 880 fr.", "26 880 fr."], ["Salaire assuré au 2e pilier", "63 120 fr.", "27 120 fr."], ["Par rapport au plein temps", "100 %", "43 %"]])}
-<p>Le salaire de Sophie a baissé de 40 %, mais son salaire assuré a fondu de 57 %. Son épargne pour la retraite baisse donc encore plus que son salaire. Beaucoup de caisses de pension adaptent toutefois la déduction au taux d’activité, ou assurent davantage que le minimum légal. Le règlement de la caisse et le certificat de prévoyance indiquent ce qu’il en est.</p>
+<p>Son salaire a baissé de 40 %. Mais son salaire assuré a baissé de 57 %, et son épargne pour la retraite baisse donc beaucoup plus que son salaire.</p>
+<p>Heureusement, beaucoup de caisses font mieux que la loi. Certaines réduisent la déduction quand on travaille à temps partiel. Si vous êtes dans cette situation, regardez votre certificat de prévoyance ou posez la question à votre caisse.</p>
 <div class="vq-calc" data-calc="tempspartiel"><p>Le calculateur demande JavaScript. Salaire assuré = salaire annuel − 26 880 francs, avec un minimum de 3 840 francs. En dessous d’un salaire de 23 040 francs, la prévoyance professionnelle n’est pas obligatoire.</p></div>
-<p>La situation est plus délicate encore pour les personnes qui cumulent plusieurs petits emplois, car le seuil s’apprécie chez chaque employeur séparément. Deux emplois de 15 000 francs par an ne donnent ainsi droit à aucune affiliation obligatoire, même si leur total, 30 000 francs, dépasse le seuil. Une réforme qui abaissait le seuil et la déduction de coordination a été refusée en votation le 22 septembre 2024.</p>
-<p>Ces règles expliquent en partie l’écart de rentes entre femmes et hommes. Selon l’Office fédéral des assurances sociales, les femmes touchaient en 2020 des rentes de vieillesse inférieures d’environ un tiers à celles des hommes, et cet écart venait surtout du 2e pilier.</p>
 
-<h3>Ce que les économistes en disent</h3>
-<p>Le temps partiel est souvent le résultat d’une répartition des tâches au sein du ménage. L’économiste Gary Becker l’a analysée en 1981 comme une <a href="#c-division-travail">division du travail</a>, où chacun se spécialise là où il a un <a href="#c-avantage-comparatif">avantage comparatif</a>. Ses critiques répondent que cette spécialisation dépend aussi des normes sociales, des écarts de salaire et du coût de la garde. Ils ajoutent qu’elle rend vulnérable la personne qui réduit son activité, par exemple en cas de séparation.</p>
-<p>Le temps libéré n’a rien d’un temps oisif. Il sert souvent au ménage et aux soins, un <a href="#c-travail-non-remunere">travail non rémunéré</a> que le PIB ignore, comme <a href="#eco-waring">Marilyn Waring</a> l’a montré en 1988 dans un livre critique de la comptabilité nationale. En Suisse, l’Office fédéral de la statistique mesure ce travail à part du PIB, et il y représente plus d’heures que le travail payé.</p>
-<p>Enfin, réduire son temps de travail a un <a href="#c-cout-opportunite">coût d’opportunité</a> qui dépasse le salaire du moment. Claudia Goldin, prix Nobel 2023, a montré que dans beaucoup de métiers, les heures longues et disponibles sont payées plus que proportionnellement. Autrement dit, deux fois plus d’heures y rapportent plus du double. Une personne qui travaille moins ne perd alors pas seulement une part de salaire, mais aussi des chances de promotion. Cette fiche décrit des mécanismes et ne remplace pas un calcul personnel auprès de sa caisse de pension ou de l’AVS.</p>
+<h3>Et si vous avez plusieurs petits emplois ?</h3>
+<p>Le deuxième pilier n’est obligatoire que si vous gagnez au moins 23 040 francs par an chez le même employeur. Prenons une personne qui fait des ménages le matin et de la vente l’après-midi. Elle gagne 15 000 francs dans chaque emploi, soit 30 000 francs en tout. Aucun de ses patrons n’est obligé de l’assurer.</p>
+<p>Une réforme devait baisser ce seuil et la déduction de coordination. Elle a été refusée en votation le 22 septembre 2024.</p>
+<p>Ces règles expliquent en partie pourquoi les femmes ont de plus petites rentes. En 2020, elles recevaient environ un tiers de moins que les hommes, surtout à cause du deuxième pilier.</p>
+
+<h3>Pourquoi est-ce souvent la mère qui réduit son temps de travail ?</h3>
+<p>En 1981, l’économiste Gary Becker a proposé une explication. Dans un couple, chacun fait ce qu’il fait relativement le mieux, et tout le monde y gagne (voir <a href="#c-division-travail">la division du travail</a> et <a href="#c-avantage-comparatif">l’avantage comparatif</a>).</p>
+<p>Ses critiques répondent que le choix n’est pas si libre. Les habitudes, la différence de salaire et le prix de la crèche poussent souvent dans la même direction. Et en cas de séparation, la personne qui a réduit son travail se retrouve avec un petit salaire et une petite retraite.</p>
+<p>Sophie ne se repose pas pendant ses deux jours sans bureau. Elle s’occupe de son enfant, fait les courses et prépare les repas. Ce <a href="#c-travail-non-remunere">travail non rémunéré</a> ne compte pas dans le PIB. En 1988, <a href="#eco-waring">Marilyn Waring</a> a écrit un livre pour le critiquer. En Suisse, il représente pourtant plus d’heures que le travail payé.</p>
+
+<h3>Ce que l’on ne voit pas sur la fiche de salaire</h3>
+<p>Dans certains métiers, les personnes toujours disponibles sont beaucoup mieux payées. Celles qui travaillent deux fois plus gagnent plus de deux fois plus. Claudia Goldin, prix Nobel en 2023, l’a montré dans ses recherches. En passant à temps partiel, on peut donc aussi perdre des chances de promotion (voir <a href="#c-cout-opportunite">le coût d’opportunité</a>).</p>
+<p>Le temps passé avec son enfant a aussi une valeur, et aucun calcul ne peut décider à la place de Sophie. Mais elle peut choisir en sachant ce qu’elle gagne et ce qu’elle perd. Pour votre propre situation, demandez un calcul à votre caisse de pension et à l’AVS.</p>
 
 <h3>Sources</h3>
 <ul>
@@ -96,11 +112,11 @@ ${table(["", "Plein temps", "60 %"], [["Salaire annuel", "90 000 fr.", "54 000 f
 </ul>
 
 ${retenir([
-  "Réduire son taux d’activité fait baisser le revenu disponible moins que le salaire, grâce surtout à l’impôt progressif.",
-  "La rente AVS dépend du revenu moyen, mais elle est limitée par un plancher et un plafond. Les bonifications pour tâches éducatives et le splitting protègent les parents.",
-  "Au 2e pilier, la déduction de coordination fait baisser le salaire assuré plus vite que le salaire. Beaucoup de caisses l’adaptent, mais pas toutes.",
-  "Sous 23 040 francs de salaire chez un même employeur, le 2e pilier n’est pas obligatoire, même pour qui cumule plusieurs emplois.",
-  "Le temps libéré sert souvent à un travail non rémunéré que le PIB ignore."
+  "Quand on travaille moins, l’argent disponible baisse moins que le salaire, car on paie moins d’impôts et souvent moins de crèche.",
+  "La rente AVS baisse peu, car il y a un minimum et un maximum. Les parents reçoivent aussi une bonification.",
+  "Au deuxième pilier, l’épargne peut baisser beaucoup plus que le salaire. Certaines caisses corrigent cet effet, mais pas toutes.",
+  "Avec plusieurs petits emplois, on peut n’avoir aucun deuxième pilier. Il faut gagner 23 040 francs chez le même employeur.",
+  "S’occuper d’un enfant ou de la maison est un travail, même s’il n’est pas payé et ne compte pas dans le PIB."
 ], `les notions <a href="#c-travail-non-remunere">travail non rémunéré</a>, <a href="#c-division-travail">division du travail</a> et <a href="#c-cout-opportunite">coût d’opportunité</a>, et les situations <a href="#vq-impots">sur les impôts</a> et <a href="#vq-epargner">sur l’épargne</a>.`)}
 `
   };

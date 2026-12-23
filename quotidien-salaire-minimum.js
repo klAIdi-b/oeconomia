@@ -24,10 +24,10 @@
       q("#vqsH-o").textContent = Math.round(h * 100) + " %"; q("#vqsE-o").textContent = (e === 0 ? "0" : "−" + (-e).toLocaleString("fr-CH")) + " %";
       q("#vqsR1").textContent = Math.round(1000 * emp).toLocaleString("fr-CH"); q("#vqsR2").textContent = pc((emp - 1) * 100); q("#vqsR3").textContent = pc(tot * 100);
       q("#vqsMsg").textContent = h === 0
-        ? "Sans hausse, rien ne change. En déplaçant les curseurs, on voit comment le résultat dépend de la réaction de l’emploi, que les économistes mesurent et discutent."
+        ? "Sans hausse, rien ne change. Déplacez les curseurs pour voir combien le résultat dépend de la réaction des patrons."
         : tot >= 0
-          ? `L’emploi ${emp < 1 ? "baisse de " + Math.round(1000 * (1 - emp)) + " postes" : "ne baisse pas"}, mais le total des salaires versés augmente. Les salariés restés en poste gagnent plus. ${emp < 1 ? "Ceux qui perdent leur emploi, ou ne sont pas embauchés, y perdent." : ""}`
-          : `L’emploi baisse au point que le total des salaires versés diminue. Avec une réaction aussi forte, la hausse nuirait à l’ensemble des travailleurs peu payés. Les études récentes trouvent le plus souvent des réactions bien plus faibles pour des hausses modérées.`;
+          ? `L’emploi ${emp < 1 ? "baisse de " + Math.round(1000 * (1 - emp)) + " postes" : "ne baisse pas"}, mais on verse plus de salaires au total. Les personnes qui gardent leur emploi gagnent plus. ${emp < 1 ? "Celles qui le perdent, ou que l’on n’embauche pas, y perdent." : ""}`
+          : `Tant d’emplois disparaissent que l’on verse moins de salaires au total. La hausse ferait alors plus de mal que de bien. Les études récentes trouvent en général des effets bien plus faibles quand la hausse est modérée.`;
     };
     [H, E].forEach((x) => x.addEventListener("input", maj));
     maj();
@@ -40,39 +40,44 @@
     liens: { questions: ["chomage", "inegalites"], situations: ["temps-partiel", "pourboire"] },
     quiz: { theme: "emploi", quiz: [
       { q: "Selon le modèle de base de l’offre et de la demande, quel est le risque d’un salaire minimum élevé ?", o: ["Moins d’embauches de travailleurs peu qualifiés", "Une baisse des salaires des cadres", "Une baisse des prix des logements", "Une hausse des exportations des entreprises"], c: 0,
-        e: "Dans le modèle de base, le salaire est le prix du travail. S’il est fixé au-dessus du niveau du marché, les employeurs demandent moins de travail et davantage de personnes en cherchent. Une partie des travailleurs peu qualifiés risque alors de ne pas trouver d’emploi." },
+        e: "Selon ce raisonnement, un patron embauche si la personne rapporte plus qu’elle ne coûte. Quand le salaire est fixé trop haut, il embauche moins, alors que plus de gens cherchent un emploi. Les personnes peu qualifiées risquent alors de ne rien trouver." },
       { q: "Qu’ont trouvé David Card et Alan Krueger en 1994 en comparant les fast-foods du New Jersey et de Pennsylvanie ?", o: ["Une forte baisse de l’emploi au New Jersey", "Une hausse des prix de 30 % au New Jersey", "Aucune baisse de l’emploi au New Jersey", "La fermeture de la moitié des restaurants du New Jersey"], c: 2,
         e: "En 1992, le New Jersey a relevé son salaire minimum, mais pas la Pennsylvanie voisine. Card et Krueger ont comparé l’emploi dans les fast-foods des deux côtés de la frontière et n’ont pas trouvé la baisse attendue. Cette étude a lancé un long débat. Card a reçu en 2021 le prix de la Banque de Suède en sciences économiques, en partie pour ces travaux." },
       { q: "Qu’est-ce qu’un monopsone sur le marché du travail ?", o: ["Un syndicat unique qui représente tous les salariés", "Un employeur dominant qui peut payer des salaires plus bas", "Un salaire fixé par l’État pour toute une branche", "Un travailleur qui cumule plusieurs emplois"], c: 1,
-        e: "Quand un employeur domine le marché du travail d’une région, les travailleurs ont peu d’autres choix, et il peut payer moins que ce que vaut leur travail. Un salaire minimum peut alors augmenter les salaires sans réduire l’emploi, et parfois même l’accroître. Le mot, proposé par le latiniste Bertrand Hallward, a été introduit en économie par Joan Robinson en 1933." },
+        e: "Quand il y a un seul grand employeur dans une région, les gens ont peu de choix, et il peut les payer moins que ce que leur travail rapporte. Un salaire minimum peut alors augmenter les salaires sans supprimer d’emplois. Il peut même attirer de nouvelles personnes. Le mot, proposé par le latiniste Bertrand Hallward, a été introduit en économie par Joan Robinson en 1933." },
       { q: "En Suisse, quel niveau de l’État a introduit des salaires minimaux légaux ?", o: ["La Confédération, pour tout le pays", "Les communes, pour leurs employés", "Les partenaires sociaux, pour tout le pays", "Certains cantons, comme Genève"], c: 3,
         e: "En 2014, le peuple suisse a refusé une initiative pour un salaire minimum national de 22 francs de l’heure. Plusieurs cantons ont ensuite adopté leur propre salaire minimum, dont Neuchâtel, le Jura, le Tessin, Genève et Bâle-Ville. Dans beaucoup de branches, des conventions collectives fixent aussi des salaires minimaux." },
       { q: "Pourquoi les effets d’un salaire minimum dépendent-ils beaucoup de son niveau ?", o: ["Parce qu’un salaire minimum bas est illégal en Europe", "Parce qu’un minimum élevé touche plus d’emplois", "Parce que le salaire minimum ne s’applique qu’aux cadres", "Parce que les entreprises ignorent les minimums élevés"], c: 1,
-        e: "Un minimum fixé bien au-dessous des salaires courants change peu de choses. Plus il se rapproche du salaire médian, plus il concerne d’emplois et plus le risque de pertes d’emplois augmente. Les économistes comparent souvent le minimum au salaire médian du pays pour juger de son ambition." }
+        e: "Si le minimum est très bas, presque tout le monde gagne déjà plus, et il ne change rien. S’il est proche du salaire médian, il concerne beaucoup d’emplois, et le risque d’en perdre augmente." }
     ] },
     html: `
-<h3>Vivre de son travail</h3>
-<p>À Genève, le salaire minimum cantonal, introduit en 2020 à 23 francs de l’heure, atteint 24,59 francs en 2026. Aux États-Unis, à l’inverse, le salaire minimum fédéral n’a plus bougé depuis 2009 et reste bloqué à 7,25 dollars de l’heure, même si la plupart des États et de nombreuses villes imposent un minimum plus élevé. La plupart des pays riches ont un salaire minimum légal, mais à des niveaux très différents. Protège-t-il les travailleurs peu payés, ou leur coûte-t-il des emplois ? La question divise les économistes depuis des décennies.</p>
+<h3>Combien vaut une heure de votre travail ?</h3>
+<p>Imaginez que vous travailliez dans un café à Genève. En 2026, votre patron doit vous payer au moins 24,59 francs de l’heure. Quand la règle est arrivée en 2020, le minimum était de 23 francs. Dans la plupart des cantons suisses, la loi n’en fixe aucun.</p>
+<p>Aux États-Unis, le minimum national est de 7,25 dollars, et il n’a pas changé depuis 2009. La plupart des États et beaucoup de villes demandent davantage.</p>
+<p>La plupart des pays riches ont un salaire minimum. Mais les économistes se disputent à ce sujet depuis des dizaines d’années. Certains pensent qu’il protège les personnes mal payées. D’autres craignent qu’elles perdent leur emploi.</p>
 
-<h3>Le modèle de base</h3>
-<p>Le point de départ est le modèle le plus simple, celui de l’<a href="#c-offre-demande">offre et de la demande</a>. Le salaire y est le prix du travail, et les entreprises embauchent tant qu’un travailleur rapporte plus qu’il ne coûte. Si la loi fixe un salaire au-dessus du niveau du marché, certaines embauches cessent d’être rentables. Les employeurs demandent alors moins de travail, au moment même où davantage de personnes en cherchent. Selon ce modèle, un salaire minimum trop élevé crée donc du chômage, surtout chez les jeunes et les travailleurs peu qualifiés.</p>
-<p>Tout dépend alors de la force de cette réaction, que les économistes appellent l’<a href="#c-elasticite">élasticité</a>. Si l’emploi baisse peu, la hausse augmente le revenu de la plupart des travailleurs concernés. Si l’emploi baisse beaucoup, elle peut nuire à ceux qu’elle veut protéger. Prenons 1000 emplois payés au minimum et une hausse de 10 %. Si chaque hausse de 1 % fait disparaître 0,2 % des emplois, 20 postes sont perdus, mais le total des salaires versés progresse encore d’environ 8 %.</p>
+<h3>Pourquoi pourrait-il supprimer des emplois ?</h3>
+<p>Prenons le patron du café. Il hésite à engager une personne de plus pour servir en terrasse. Il pense qu’elle lui rapporterait 22 francs de l’heure. Si elle lui coûte 20 francs, il l’engage. Si la loi l’oblige à payer 24 francs, il y renonce.</p>
+<p>C’est le raisonnement le plus simple de l’<a href="#c-offre-demande">offre et de la demande</a>. Quand le salaire est fixé trop haut, les entreprises embauchent moins, alors que plus de gens cherchent un emploi. Le <a href="#c-chomage">chômage</a> augmente, surtout pour les jeunes et les personnes peu qualifiées.</p>
+<p>Mais de combien ? Tout dépend de la réaction des patrons, que les économistes appellent l’<a href="#c-elasticite">élasticité</a>. Prenons 1000 emplois payés au minimum, et augmentons le salaire de 10 %. Supposons que chaque hausse de 1 % supprime 0,2 % des emplois. Il y a alors 20 emplois en moins, mais 980 personnes gagnent 10 % de plus. Au total, on verse environ 8 % de salaires en plus.</p>
+<p>Est-ce une bonne chose ? Pour les 980 personnes, oui. Pour les 20 autres, non.</p>
 <div class="vq-calc" data-calc="salairemin"><p>Le calculateur demande JavaScript. Variation de l’emploi = réaction pour 1 % × hausse. Variation du total des salaires = (1 + hausse) × (1 + variation de l’emploi) − 1.</p></div>
 
-<h3>L’expérience du New Jersey</h3>
-<p>En 1992, le New Jersey a relevé son salaire minimum, mais pas la Pennsylvanie voisine, ce qui offrait aux chercheurs une sorte d’expérience grandeur nature. Les économistes David Card et Alan Krueger ont comparé l’emploi dans les fast-foods des deux côtés de la frontière, et n’ont pas trouvé la baisse prévue par le modèle de base. Leur étude, publiée en 1994, a déclenché un long débat et une vague de recherches. Card a reçu en 2021 le prix de la Banque de Suède en sciences économiques, en partie pour ces travaux.</p>
-<p>Depuis, des centaines d’études ont suivi, sans clore le débat. Beaucoup trouvent des effets faibles sur l’emploi pour des hausses modérées. D’autres, comme celles de David Neumark et William Wascher, concluent à des pertes d’emplois plus nettes, notamment chez les jeunes.</p>
-<p>Le résultat semble surtout dépendre du niveau du minimum. Le repère utile est le salaire médian du pays, celui qui partage les salariés en deux moitiés égales. Un minimum qui s’en approche touche beaucoup plus d’emplois qu’un minimum modeste.</p>
+<h3>Que s’est-il passé au New Jersey ?</h3>
+<p>En 1992, le New Jersey augmente son salaire minimum. La Pennsylvanie, juste à côté, ne change rien. Deux économistes, David Card et Alan Krueger, y voient une occasion rare. Ils comparent les fast-foods des deux côtés de la frontière.</p>
+<p>Selon la théorie, le New Jersey aurait dû perdre des emplois. Ils n’ont pas trouvé cette baisse. Leur étude, publiée en 1994, a lancé un débat qui dure encore. En 2021, Card a reçu le prix Nobel d’économie, en partie pour ce travail.</p>
+<p>Depuis, il y a eu des centaines d’études. Beaucoup trouvent peu d’effet sur l’emploi quand la hausse est modérée. D’autres, comme celles de David Neumark et William Wascher, trouvent plus de pertes, surtout chez les jeunes.</p>
+<p>Le niveau du minimum compte beaucoup. On le compare souvent au salaire médian. La moitié des salariés gagnent plus que ce montant, et l’autre moitié gagne moins. Si le minimum est très bas, il ne concerne presque personne. S’il est proche du salaire médian, il concerne beaucoup d’emplois, et le risque augmente.</p>
 
-<h3>Quand l’employeur fixe le salaire</h3>
-<p>Comment expliquer des effets si faibles ? Une piste vient de l’économiste <a href="#eco-robinson">Joan Robinson</a>. En 1933, elle a fait entrer en économie le mot <b>monopsone</b>, proposé par un latiniste de Cambridge, pour désigner la situation où un employeur domine le marché du travail. Le monopole désigne un vendeur unique, le monopsone un acheteur unique, ici l’acheteur de travail.</p>
-<p>Quand les travailleurs ont peu d’autres choix, parce qu’ils ne peuvent pas déménager ou que l’employeur est le seul de la région, celui-ci peut les payer moins que ce que vaut leur travail. C’est une forme de <a href="#c-concurrence-imparfaite">concurrence imparfaite</a>. Dans ce cas, un salaire minimum peut augmenter les salaires sans réduire l’emploi, et parfois même attirer de nouveaux travailleurs.</p>
-<p>Les entreprises peuvent aussi s’adapter autrement qu’en licenciant. Elles relèvent un peu leurs prix, rognent sur leurs marges ou organisent mieux le travail. Elles voient aussi moins de salariés partir, ce qui réduit les coûts d’embauche et de formation.</p>
+<h3>Pourquoi les patrons ne licencient-ils pas toujours ?</h3>
+<p>Imaginez un village avec un seul grand hôtel. Si vous voulez travailler près de chez vous, vous n’avez pas le choix. Le patron le sait, et il peut vous payer moins que ce que votre travail lui rapporte. Si la loi l’oblige à payer un peu plus, il gagne moins d’argent, mais il a encore intérêt à vous garder. Des personnes qui refusaient ce travail peuvent même l’accepter.</p>
+<p>En 1933, <a href="#eco-robinson">Joan Robinson</a> a donné un nom à cette situation, le <b>monopsone</b>. Un monopole, c’est un seul vendeur. Un monopsone, c’est un seul acheteur, ici un seul employeur (voir <a href="#c-concurrence-imparfaite">la concurrence imparfaite</a>).</p>
+<p>Les patrons ont aussi d’autres solutions. Ils peuvent augmenter un peu le prix du café, accepter de gagner moins ou mieux organiser le travail. Et quand les employés sont mieux payés, ils partent moins souvent. Le patron dépense alors moins pour chercher et former de nouvelles personnes.</p>
 
-<h3>La situation en Suisse</h3>
-<p>La Suisse n’a pas de salaire minimum national. En 2014, 76 % des votants, soit plus de trois sur quatre, ont refusé une initiative qui demandait 22 francs de l’heure. Plusieurs cantons ont ensuite pris le relais, Neuchâtel en 2017, puis le Jura, le Tessin, Genève et Bâle-Ville. Leurs montants, compris entre environ 20 et 24 francs de l’heure, sont adaptés au coût de la vie et indexés.</p>
-<p>À ces minimums cantonaux s’ajoute un second étage. Dans beaucoup de branches, des conventions collectives de travail fixent aussi des salaires minimaux, négociés entre syndicats et employeurs. Reste à savoir lequel l’emporte quand les deux diffèrent. En juin 2026, le Parlement fédéral a décidé que les salaires minimaux des conventions collectives étendues, c’est-à-dire rendues obligatoires pour toute une branche, primeraient sur les minimums cantonaux, avec des garanties pour Genève et Neuchâtel. Les syndicats ont lancé un référendum contre cette loi.</p>
-<p>Ailleurs, les pays ont fait des choix très différents. L’Allemagne a introduit un salaire minimum national en 2015, le Royaume-Uni en 1999. Dans l’Union européenne, une directive de 2022 invite les États à juger si leur minimum est adéquat, notamment en le comparant à 60 % du salaire médian brut.</p>
+<h3>Et en Suisse ?</h3>
+<p>Il n’y a pas de salaire minimum pour tout le pays. En 2014, on a demandé aux Suisses s’ils voulaient un minimum de 22 francs de l’heure, et 76 % ont dit non. Certains cantons ont ensuite décidé d’en avoir un, d’abord Neuchâtel en 2017, puis le Jura, le Tessin, Genève et Bâle-Ville. Il se situe entre environ 20 et 24 francs, et il suit le coût de la vie.</p>
+<p>Dans beaucoup de métiers, les syndicats et les patrons négocient aussi des salaires minimaux dans une convention collective. Mais que faire si elle prévoit moins que le canton ? En juin 2026, le Parlement a donné la priorité à la convention, quand elle est obligatoire pour toute la branche. Il a prévu des garanties pour Genève et Neuchâtel. Les syndicats ne sont pas d’accord et ont lancé un référendum.</p>
+<p>D’autres pays ont choisi un minimum national. Le Royaume-Uni l’a fait en 1999 et l’Allemagne en 2015. Depuis 2022, une directive européenne demande aux États de vérifier que leur minimum est suffisant. Ils peuvent par exemple le comparer à 60 % du salaire médian.</p>
 
 <h3>Sources</h3>
 <ul>
@@ -84,11 +89,11 @@
 </ul>
 
 ${retenir([
-  "Selon le modèle de base, un salaire minimum au-dessus du niveau du marché réduit l’emploi des travailleurs peu qualifiés.",
-  "Card et Krueger n’ont pas trouvé de baisse de l’emploi au New Jersey en 1992. De nombreuses études trouvent des effets faibles pour des hausses modérées.",
-  "Quand un employeur domine le marché du travail, un monopsone, un salaire minimum peut augmenter les salaires sans réduire l’emploi.",
-  "L’effet dépend beaucoup du niveau du minimum par rapport au salaire médian.",
-  "La Suisse n’a pas de salaire minimum national, mais plusieurs cantons en ont introduit un, et des conventions collectives fixent des minimums par branche."
+  "Selon la théorie la plus simple, un salaire minimum trop élevé supprime des emplois, surtout pour les personnes peu qualifiées.",
+  "Au New Jersey, en 1992, Card et Krueger n’ont pas trouvé cette baisse. Beaucoup d’études trouvent peu d’effet quand la hausse est modérée.",
+  "Quand il y a un seul grand employeur, il peut payer trop peu. Un minimum peut alors augmenter les salaires sans supprimer d’emplois.",
+  "Plus le minimum est proche du salaire médian, plus il concerne d’emplois, et plus le risque augmente.",
+  "La Suisse n’a pas de salaire minimum national, mais plusieurs cantons en ont un."
 ], `les notions <a href="#c-offre-demande">offre et demande</a>, <a href="#c-concurrence-imparfaite">concurrence imparfaite</a> et <a href="#c-elasticite">élasticité</a>, et les situations <a href="#vq-temps-partiel">sur le temps partiel</a> et <a href="#vq-pourboire">sur le pourboire</a>.`)}
 `
   };

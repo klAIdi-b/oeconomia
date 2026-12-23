@@ -24,8 +24,8 @@
       q("#vqeN-o").textContent = n.toLocaleString("fr-CH"); q("#vqeV-o").textContent = v + " fr.";
       q("#vqeR1").textContent = dec(t) + " min"; q("#vqeR2").textContent = dec(ext) + " min"; q("#vqeR3").textContent = cout.toLocaleString("fr-CH", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " fr.";
       q("#vqeMsg").textContent = ext < 1
-        ? "La route est peu chargée. Une voiture de plus ne ralentit presque personne, et un péage n’aurait guère de raison d’être."
-        : `Le conducteur supplémentaire met ${dec(t)} minutes, mais il fait perdre en tout ${dec(ext)} minutes aux autres, sans avoir à en tenir compte. Un péage de ${cout.toLocaleString("fr-CH", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} fr. à cette heure lui ferait payer ce coût.`;
+        ? "Il y a peu de voitures. Une de plus ne ralentit presque personne, et un péage ne servirait à rien."
+        : `Si vous prenez la route maintenant, vous mettez ${dec(t)} minutes. Mais vous faites aussi perdre ${dec(ext)} minutes en tout aux autres. Un péage de ${cout.toLocaleString("fr-CH", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} fr. à cette heure vous ferait payer ce temps perdu.`;
     };
     [N, V].forEach((x) => x.addEventListener("input", maj));
     maj();
@@ -38,38 +38,44 @@
     liens: { questions: ["etat"], situations: ["essence", "leasing"] },
     quiz: { theme: "etat", quiz: [
       { q: "Pourquoi dit-on qu’un automobiliste qui entre dans un bouchon crée une externalité ?", o: ["Parce qu’il paie une taxe sur l’essence", "Parce qu’il roule souvent à l’extérieur de la ville", "Parce qu’il choisit son heure de départ", "Parce qu’il ralentit les autres sans payer"], c: 3,
-        e: "Chaque voiture de plus sur une route chargée ralentit un peu toutes les autres. Le conducteur tient compte de son propre temps de trajet, mais pas des minutes qu’il fait perdre aux autres. Ce coût imposé à des tiers sans compensation est une externalité négative." },
+        e: "Chaque voiture de plus sur une route chargée ralentit un peu toutes les autres. Le conducteur pense à la durée de son trajet, mais pas au temps qu’il fait perdre aux autres. Il leur cause un coût sans le payer. C’est une externalité négative." },
       { q: "Que se passe-t-il, après quelques années, quand on élargit une autoroute encombrée ?", o: ["Les bouchons disparaissent pour au moins vingt ans", "Le trafic augmente à peu près autant que la capacité ajoutée", "Les accidents doublent sur les routes élargies", "Les automobilistes préfèrent les petites routes"], c: 1,
         e: "En étudiant les villes américaines, Gilles Duranton et Matthew Turner ont trouvé en 2011 que le nombre de kilomètres parcourus augmente à peu près dans la même proportion que les routes. Une route plus large attire de nouveaux trajets, si bien que les bouchons reviennent. C’est le trafic induit." },
       { q: "Quel est le but d’un péage urbain comme ceux de Londres, Stockholm ou Singapour ?", o: ["Faire payer la route aux heures chargées", "Interdire les voitures dans le centre-ville", "Financer les transports publics de la région", "Remplacer les impôts sur le revenu des habitants"], c: 0,
-        e: "Le péage donne un prix à la route aux heures chargées. Certains conducteurs changent d’heure, de trajet ou de moyen de transport, et ceux qui restent roulent plus vite. À Stockholm, le trafic vers le centre a baissé d’environ 20 % après l’introduction du péage en 2007." },
+        e: "Avec un péage, il coûte plus cher de rouler aux heures de pointe. Certaines personnes partent plus tôt, changent de route ou prennent le train, et celles qui restent roulent plus vite. À Stockholm, le trafic vers le centre a baissé d’environ 20 % après l’introduction du péage en 2007." },
       { q: "Pourquoi une route encombrée n’est-elle plus vraiment un bien public au sens des économistes ?", o: ["Parce qu’elle appartient à une entreprise privée", "Parce qu’on ne peut pas y rouler la nuit sans éclairage", "Parce que chaque voiture de plus gêne les autres", "Parce qu’elle coûte trop cher à construire"], c: 2,
-        e: "Un bien public pur, comme l’éclairage d’une rue, est non rival, car l’usage par l’un ne réduit pas celui des autres. Une route vide l’est presque. Mais quand elle est saturée, chaque usager de plus réduit la vitesse de tous. Elle ressemble alors à une ressource commune, que chacun a tendance à surutiliser." },
+        e: "Un bien public pur, comme l’éclairage d’une rue, est non rival, car l’usage par l’un ne réduit pas celui des autres. Une route vide l’est presque. Mais quand elle est pleine, chaque voiture de plus ralentit les autres. Elle ressemble alors à un pré partagé, que tout le monde utilise trop." },
       { q: "Qu’ont décidé les Suisses lors de la votation du 24 novembre 2024 sur les autoroutes ?", o: ["Ils ont accepté un péage sur les autoroutes", "Ils ont supprimé la vignette autoroutière", "Ils ont limité la vitesse à 100 km/h", "Ils ont refusé d’élargir plusieurs autoroutes"], c: 3,
         e: "Le 24 novembre 2024, 52,7 % des votants ont refusé l’arrêté fédéral sur l’étape d’aménagement 2023 des routes nationales, qui prévoyait d’élargir plusieurs tronçons. Les opposants mettaient en avant le trafic induit et l’environnement, les partisans la lutte contre les bouchons." }
     ] },
     html: `
 <h3>Tout le monde au même moment</h3>
-<p>Chaque matin, sur les autoroutes autour de Zurich, Genève ou Lausanne, des milliers de conducteurs avancent au pas. En Suisse, les routes nationales ont connu plus de 68 000 heures d’embouteillages en 2025, un record. Mis bout à bout, ces bouchons dureraient près de huit ans sans interruption. La plupart des conducteurs savent qu’ils seront bloqués, et partent pourtant à la même heure. Pourquoi les bouchons sont-ils si difficiles à faire disparaître ?</p>
+<p>Il est 7 h 30, et vous avancez au pas sur l’autoroute. Devant vous, des centaines de voitures. Vous saviez que ce serait bouché. Les autres aussi. Pourtant, vous êtes tous là.</p>
+<p>En 2025, il y a eu plus de 68 000 heures de bouchons sur les routes nationales suisses. C’est un record. Mises bout à bout, ces heures feraient presque huit ans. Pourquoi est-il si difficile de s’en débarrasser ?</p>
 
-<h3>Un coût que l’on fait payer aux autres</h3>
-<p>Sur une route vide, une voiture de plus ne gêne personne. Sur une route chargée, en revanche, elle ralentit un peu toutes les autres. Or le conducteur tient compte de son propre temps de trajet, mais pas des minutes qu’il fait perdre aux autres. Ce coût imposé à des tiers sans compensation est une <a href="#c-externalite">externalité</a> négative. Et comme personne ne la paie, il y a trop de voitures aux heures de pointe.</p>
-<p>Tout se joue près de la capacité de la route. Tant qu’elle n’est pas pleine, le trafic s’écoule. Mais quand elle approche de sa limite, quelques voitures de plus suffisent à faire exploser les temps de trajet.</p>
+<h3>Une voiture de plus, et tout le monde ralentit</h3>
+<p>Le dimanche à 6 heures du matin, vous ne gênez personne. Le lundi à 7 h 30, c’est différent. En entrant sur l’autoroute, vous obligez un peu la voiture de derrière à freiner, puis celle d’après, et ainsi de suite. Chacun perd quelques secondes. Avec des milliers de voitures, cela fait beaucoup de temps.</p>
+<p>Avant de partir, vous avez pensé à la durée de votre trajet. Vous n’avez sans doute pas pensé au temps que vous alliez faire perdre aux autres. C’est normal, personne ne vous le demande. Les économistes parlent d’<a href="#c-externalite">externalité</a> négative quand nous causons un coût à d’autres sans le payer. Comme chacun fait la même chose, il y a trop de voitures aux heures de pointe.</p>
+<p>Tant que la route n’est pas pleine, tout va bien. Mais quand elle l’est presque, il suffit de quelques voitures de plus pour que tout se bloque.</p>
 <div class="vq-calc" data-calc="bouchons"><p>Le calculateur demande JavaScript. Durée = 20 min × (1 + 0,15 × (voitures ÷ capacité) puissance 4), formule de congestion couramment utilisée par les ingénieurs du trafic.</p></div>
 
-<h3>Une route gratuite et saturée</h3>
-<p>On présente souvent la route comme un bien public, accessible à tous. Chez les économistes, le terme a pourtant un sens plus précis. <a href="#eco-samuelson">Paul Samuelson</a> a défini en 1954 le bien public comme un bien dont l’usage par l’un ne réduit pas celui des autres. Une route vide s’en approche, une route saturée, non. Personne n’en est exclu, mais chaque voiture de plus ralentit tout le monde. La route ressemble alors à une ressource commune que chacun a tendance à surutiliser, comme un pâturage partagé (voir la notion <a href="#c-biens-communs">biens communs</a>).</p>
-<p>Le problème tient aussi au prix. Au moment où l’on roule, l’usage de la route ne coûte rien de plus, puisque la vignette autoroutière, une taxe annuelle forfaitaire, et les impôts sont payés d’avance. Or quand un bien gratuit est très demandé, l’<a href="#c-offre-demande">offre et la demande</a> ne s’ajustent pas par le prix, mais par la file d’attente, comme devant un magasin qui distribuerait gratuitement sa marchandise. Le bouchon n’est rien d’autre que cette file d’attente.</p>
+<h3>Pourquoi la route est-elle toujours pleine ?</h3>
+<p>Imaginez un magasin qui donnerait son pain gratuitement. Il y aurait vite une longue file devant la porte. Avec la route, c’est un peu pareil. Vous avez déjà payé la vignette et vos impôts. Rouler à 7 h 30 plutôt qu’à 10 heures ne vous coûte rien de plus. Vous ne payez pas avec de l’argent, vous payez avec votre temps. Le bouchon, c’est la file d’attente (voir <a href="#c-offre-demande">l’offre et la demande</a>).</p>
+<p>On dit parfois que la route est un bien public. En 1954, <a href="#eco-samuelson">Paul Samuelson</a> a donné un sens précis à ce mot. Quand une personne utilise un bien public, il en reste autant pour les autres. C’est le cas d’une route vide, mais pas d’une route pleine. Elle ressemble plutôt à un pré où chacun amène ses vaches. Au bout d’un moment, il n’y a plus assez d’herbe (voir <a href="#c-biens-communs">les biens communs</a>).</p>
 
-<h3>Construire plus de routes</h3>
-<p>La réponse qui vient spontanément consiste à élargir les routes. Elle soulage le trafic pendant quelque temps, puis les bouchons reviennent. Pourquoi ? Parce qu’une route plus fluide change les habitudes. Des trajets jusque-là évités deviennent intéressants, des conducteurs quittent les transports publics, des ménages s’installent plus loin.</p>
-<p>En 2011, les économistes Gilles Duranton et Matthew Turner ont montré, sur les villes américaines, que le trafic augmente à peu près autant que la capacité ajoutée. C’est le <b>trafic induit</b>. Ces nouveaux trajets ne sont pas forcément du gaspillage, car ils répondent à des besoins réels. Mais l’élargissement seul ne règle pas les bouchons tant que la route reste gratuite aux heures de pointe.</p>
-<p>En Suisse, ce débat s’est invité dans les urnes. Le 24 novembre 2024, 52,7 % des votants ont refusé le crédit pour élargir plusieurs tronçons d’autoroute. Les opposants invoquaient le trafic induit et l’environnement, les partisans la sécurité et le temps perdu dans les bouchons.</p>
+<h3>Et si l’on construisait des routes plus larges ?</h3>
+<p>C’est la première idée qui vient. Les premières années, on roule mieux. Mais ensuite, les habitudes changent. Une personne qui prenait le train reprend sa voiture. Une famille s’installe plus loin de la ville, puisque le trajet est devenu rapide. Vous faites vous-même un déplacement que vous évitiez avant. Et les bouchons reviennent.</p>
+<p>En 2011, Gilles Duranton et Matthew Turner ont étudié les villes américaines. Quand on ajoute des routes, le trafic augmente à peu près autant. On parle de <b>trafic induit</b>. Ces nouveaux trajets sont souvent utiles à ceux qui les font. Mais si l’on se contente d’élargir la route, les bouchons ne disparaissent pas.</p>
+<p>Les Suisses ont voté sur cette question le 24 novembre 2024. On leur demandait s’il fallait élargir plusieurs autoroutes, et 52,7 % ont dit non. Les opposants parlaient du trafic induit et de l’environnement. Les partisans parlaient de la sécurité et du temps perdu dans les bouchons.</p>
 
-<h3>Faire payer la route aux heures de pointe</h3>
-<p>Beaucoup d’économistes préfèrent agir sur le prix, en faisant payer la route quand elle est saturée. L’idée remonte à l’économiste Arthur Pigou, en 1920, et William Vickrey, futur prix Nobel, l’a développée dans les années 1950 et 1960 en proposant des péages qui varient selon l’heure. Un tel péage fait payer au conducteur le coût qu’il impose aux autres. Certains partent alors plus tôt, changent de trajet, prennent le train ou renoncent à un déplacement peu utile, et ceux qui restent roulent plus vite.</p>
-<p>L’idée a fait son chemin. Singapour a introduit un péage urbain dès 1975, Londres en 2003, Stockholm en 2007, New York en janvier 2025. À Stockholm, le trafic vers le centre a baissé d’environ 20 %, et le péage, d’abord impopulaire, a été approuvé de justesse par les habitants de la ville en votation, après un essai en 2006. À Londres, en revanche, l’effet sur la vitesse s’est atténué avec les années.</p>
-<p>Reste la question de l’équité. Les critiques font valoir qu’un péage pèse davantage sur les petits revenus et sur ceux qui n’ont pas d’autre choix que la voiture. Pour en tenir compte, une partie des recettes peut financer les transports publics ou être reversée aux habitants. En Suisse, la tarification de la mobilité fait l’objet de discussions et d’études.</p>
+<h3>Et si la route coûtait plus cher aux heures de pointe ?</h3>
+<p>Beaucoup d’économistes préfèrent cette solution. Arthur Pigou y pensait déjà en 1920. Dans les années 1950 et 1960, William Vickrey, qui a reçu plus tard le prix Nobel, a proposé des péages dont le prix change selon l’heure.</p>
+<p>Supposons que votre trajet coûte 5 francs à 7 h 30 et rien à 9 heures. Vous partirez peut-être plus tard, si votre travail le permet. Une autre personne prendra le train. Une troisième fera ses courses un autre jour. Celles qui restent sur la route paient, mais elles roulent mieux.</p>
+<p>Plusieurs villes ont essayé, comme Singapour dès 1975, Londres en 2003, Stockholm en 2007 et New York en janvier 2025. À Stockholm, les habitants étaient d’abord contre. Après un essai en 2006, ils ont accepté le péage de justesse. Le trafic vers le centre a baissé d’environ 20 %. À Londres, on a d’abord roulé plus vite, mais l’effet est devenu plus faible avec les années.</p>
+
+<h3>Est-ce juste ?</h3>
+<p>Pour une personne qui gagne bien sa vie, 5 francs ne changent pas grand-chose. Pour une personne qui commence à 7 heures dans un hôpital mal desservi, c’est différent. Elle ne choisit ni son horaire, ni son moyen de transport.</p>
+<p>On peut utiliser l’argent du péage pour améliorer les bus et les trains, ou le rendre aux habitants. La Suisse étudie la question et en discute encore. Et vous, à partir de quel prix changeriez-vous l’heure de votre départ ?</p>
 
 <h3>Sources</h3>
 <ul>
@@ -81,11 +87,11 @@
 </ul>
 
 ${retenir([
-  "Sur une route chargée, chaque voiture de plus ralentit les autres sans payer pour ce temps perdu. C’est une externalité négative.",
-  "Une route gratuite et saturée se rationne par la file d’attente, c’est-à-dire par le bouchon.",
-  "Élargir les routes attire de nouveaux trajets. Le trafic augmente à peu près autant que la capacité ajoutée.",
-  "Un péage aux heures de pointe fait payer le coût imposé aux autres. Il a réduit le trafic à Londres, Stockholm et Singapour.",
-  "Le péage pose une question d’équité, car il pèse davantage sur les petits revenus."
+  "Sur une route chargée, chaque voiture de plus ralentit les autres. Le conducteur ne paie pas pour ce temps perdu.",
+  "Rouler aux heures de pointe ne coûte pas plus cher. Nous payons donc avec notre temps, dans la file d’attente.",
+  "Une route plus large attire de nouvelles voitures, et les bouchons reviennent.",
+  "Un péage aux heures de pointe a réduit le trafic à Londres, à Stockholm et à Singapour.",
+  "Un péage pèse davantage sur les petits revenus. On peut utiliser l’argent pour améliorer les transports publics."
 ], `les notions <a href="#c-externalite">externalité</a>, <a href="#c-biens-communs">biens communs</a> et <a href="#c-offre-demande">offre et demande</a>, et les situations <a href="#vq-essence">sur le prix de l’essence</a> et <a href="#vq-leasing">sur le leasing</a>.`)}
 `
   };
