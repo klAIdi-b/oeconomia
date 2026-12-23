@@ -215,7 +215,7 @@ ${vieFisher}
 <p><a href="#c-theorie-quantitative">Pour aller plus loin, la notice « Théorie quantitative de la monnaie » →</a></p>
 <h4>2. Taux nominal et taux réel</h4>
 <p><b>La question.</b> Un prêt à 5 % rapporte-t-il vraiment 5 % ?</p>
-<p><b>Son raisonnement.</b> Si les prix montent de 3 % pendant l’année, l’argent remboursé achète moins qu’au départ. Le prêteur ne gagne réellement qu’environ 2 %. Fisher distingue donc le taux d’intérêt nominal, celui du contrat, et le taux d’intérêt réel, qui est à peu près égal au taux nominal moins l’inflation attendue. Il en tire une prévision, appelée depuis l’effet Fisher. Quand l’inflation attendue augmente, les prêteurs exigent des taux nominaux plus élevés.</p>
+<p><b>Son raisonnement.</b> Si les prix montent de 3 % pendant l’année, on peut acheter moins de choses avec l’argent remboursé qu’avec l’argent prêté. Le prêteur ne gagne réellement qu’environ 2 %. Fisher distingue donc le taux d’intérêt nominal, celui du contrat, et le taux d’intérêt réel, qui est à peu près égal au taux nominal moins l’inflation attendue. Il en tire une prévision, appelée depuis l’effet Fisher. Quand l’inflation attendue augmente, les prêteurs exigent des taux nominaux plus élevés.</p>
 <p><b>Un exemple.</b> En octobre 2022, l’inflation dépasse 10 % dans la zone euro, alors que de nombreux comptes d’épargne rapportent moins de 1 %. Le taux réel de ces placements est fortement négatif, et l’épargne perd une partie de son pouvoir d’achat.</p>
 <p><a href="#methode-reel">Pour aller plus loin, la fiche de méthode sur les valeurs nominales et réelles →</a></p>
 <h4>3. L’intérêt, prix de l’impatience</h4>

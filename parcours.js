@@ -25,7 +25,7 @@
       objectifs: ["Distinguer les fonctions de la monnaie", "Expliquer les causes de l’inflation", "Passer d’une hausse nominale à une hausse réelle"],
       etapes: [
         ["c:fonctions-monnaie", "Avant l’inflation, un détour par la monnaie, à quoi elle sert et qui la crée."],
-        ["c:inflation", "Ce que l’on appelle inflation, d’où elle vient, pourquoi elle dure et qui elle fait gagner ou perdre."],
+        ["c:inflation", "Ce qu’est l’inflation, pourquoi les prix augmentent, et qui y gagne ou y perd."],
         ["c:theorie-quantitative", "Trop de monnaie pour trop peu de biens, la plus ancienne des explications."],
         ["lab:5", "Faites tourner la planche à billets et observez ce qui arrive aux prix."],
         ["eco:friedman", "L’économiste pour qui l’inflation est d’abord une affaire de monnaie."],

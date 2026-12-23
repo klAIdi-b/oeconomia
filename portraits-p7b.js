@@ -81,7 +81,7 @@ ${centre}
 <h4>6. La trappe à liquidité</h4>
 <p><b>La question.</b> Que faire quand les taux d’intérêt sont déjà à zéro ?</p>
 <p><b>Son raisonnement.</b> En 1998, Krugman soutient que le Japon est tombé dans une trappe à liquidité. Les taux d’intérêt sont à zéro, et la banque centrale ne peut plus les baisser. Une issue demeure pourtant, qui tient à une distinction simple. Le coût réel d’un emprunt, c’est le taux affiché moins l’inflation. Si la banque centrale promet de façon crédible de laisser monter l’inflation, ce coût réel baisse, et emprunter pour investir devient plus attrayant. Après 2008, il applique cette analyse aux États-Unis et à l’Europe, et plaide pour une relance budgétaire.</p>
-<p><b>Un exemple.</b> Supposons que les prix baissent de 1 % par an. Un prêt à 0 % coûte alors en réalité 1 % par an, car l’argent remboursé achète plus que l’argent emprunté. Avec 2 % d’inflation, le même prêt coûte en réalité −2 % par an. C’est l’une des raisons pour lesquelles la Banque du Japon adopte en 2013 un objectif d’inflation de 2 %.</p>
+<p><b>Un exemple.</b> Supposons que les prix baissent de 1 % par an. Un prêt à 0 % coûte alors en réalité 1 % par an, car on pourrait acheter plus de choses avec l’argent remboursé qu’avec l’argent emprunté. Avec 2 % d’inflation, le même prêt coûte en réalité −2 % par an. C’est l’une des raisons pour lesquelles la Banque du Japon adopte en 2013 un objectif d’inflation de 2 %.</p>
 <p><a href="#c-trappe-liquidite">Pour aller plus loin, la notice « Trappe à liquidité » →</a></p>
 <p><a href="#methode-reel">Pour aller plus loin, la fiche de méthode « Passer du nominal au réel » →</a></p>
 <h4>7. La productivité et le refus de la « compétitivité »</h4>
