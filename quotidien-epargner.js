@@ -40,7 +40,7 @@
   OEC.tournants = OEC.tournants || {};
   OEC.tournants["epargner"] = {
     auteurs: ["keynes", "friedman"],
-    notions: ["cout-opportunite", "paradoxe-epargne", "aversion-pertes"],
+    notions: ["taux-interet", "cout-opportunite", "paradoxe-epargne", "aversion-pertes"],
     liens: { questions: ["finance"], situations: ["credit", "mon-inflation", "impots"] },
     quiz: { theme: "monnaie", quiz: [
       { q: "Léa épargne 200 francs par mois pendant 40 ans, Marc 300 francs par mois pendant 30 ans, au même rendement de 3 %. Pourquoi Léa finit-elle avec davantage ?", o: ["Parce qu’elle a versé plus d’argent que Marc au total", "Parce que ses intérêts ont eu plus longtemps pour rapporter", "Parce que les petits versements reçoivent un taux d’intérêt plus élevé", "Parce que l’inflation touche moins l’épargne commencée tôt"], c: 1,

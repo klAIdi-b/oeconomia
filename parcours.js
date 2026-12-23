@@ -27,6 +27,7 @@
         ["c:fonctions-monnaie", "Avant l’inflation, un détour par la monnaie, à quoi elle sert et qui la crée."],
         ["c:inflation", "Ce qu’est l’inflation, pourquoi les prix augmentent, et qui y gagne ou y perd."],
         ["c:theorie-quantitative", "Trop de monnaie pour trop peu de biens, la plus ancienne des explications."],
+        ["c:taux-interet", "Pourquoi emprunter coûte de l’argent, et comment une hausse des taux calme les prix."],
         ["lab:5", "Faites tourner la planche à billets et observez ce qui arrive aux prix."],
         ["eco:friedman", "L’économiste pour qui l’inflation est d’abord une affaire de monnaie."],
         ["debat:summers-krugman", "En 2021, deux grands économistes s’opposent. L’inflation sera-t-elle passagère ? Ce que les faits ont montré ensuite, et ce qui reste discuté."],

@@ -40,7 +40,7 @@
   OEC.tournants = OEC.tournants || {};
   OEC.tournants["acheter-louer"] = {
     auteurs: ["ricardo"],
-    notions: ["cout-opportunite", "rente", "politique-monetaire"],
+    notions: ["taux-interet", "cout-opportunite", "rente", "politique-monetaire"],
     liens: { questions: ["logement"], situations: ["loyer", "epargner", "impots"] },
     quiz: { theme: "finance", quiz: [
       { q: "Pourquoi les banques suisses calculent-elles la capacité financière avec un taux théorique de 5 % alors que les taux réels sont plus bas ?", o: ["Pour s’assurer que l’acheteur pourra payer si les taux remontent", "Parce que la loi fixe le taux hypothécaire à 5 %", "Pour augmenter le montant que l’acheteur peut emprunter", "Parce que les taux du marché ont été de 5 % en moyenne depuis 2000"], c: 0,

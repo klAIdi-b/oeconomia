@@ -15,7 +15,7 @@
   /* Notions du site liées à chaque série (liens seulement, sans commentaire) */
   const NOTIONS = { inflation: ["inflation", "theorie-quantitative", "stagflation", "politique-monetaire"], croissance: ["pib", "cycles", "modele-solow"],
     chomage: ["chomage", "courbe-phillips", "hysterese", "taux-naturel"], pibhab: ["pib", "modele-solow", "capabilites"], dette: ["equivalence-ricardienne", "stagnation-seculaire"],
-    taux: ["politique-monetaire", "trappe-liquidite", "preference-liquidite"] };
+    taux: ["taux-interet", "politique-monetaire", "trappe-liquidite", "preference-liquidite"] };
   /* Repères chronologiques, affichés seulement sur demande */
   const REPERES = [[1914, 1918, "Première Guerre mondiale"], [1929, 1933, "Grande Dépression"], [1939, 1945, "Seconde Guerre mondiale"],
     [1973, 1974, "Premier choc pétrolier"], [1979, 1980, "Second choc pétrolier"], [1999, 1999, "Naissance de l’euro"],

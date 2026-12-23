@@ -40,7 +40,7 @@
   OEC.tournants = OEC.tournants || {};
   OEC.tournants["credit"] = {
     auteurs: ["stiglitz"],
-    notions: ["cout-opportunite", "asymetrie-information", "alea-moral", "politique-monetaire"],
+    notions: ["taux-interet", "cout-opportunite", "asymetrie-information", "alea-moral", "politique-monetaire"],
     liens: { situations: ["epargner", "mon-inflation"] },
     quiz: { theme: "monnaie", quiz: [
       { q: "Pour un même montant et un même taux, que se passe-t-il quand on allonge la durée du crédit ?", o: ["La mensualité et le coût total baissent tous les deux", "La mensualité baisse, mais le coût total des intérêts augmente", "La mensualité augmente, mais le coût total des intérêts baisse", "La mensualité et le coût total restent inchangés"], c: 1,

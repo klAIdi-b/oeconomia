@@ -142,7 +142,7 @@ OEC.concepts = [
     court: "Insuffisance chronique de la demande due à un excès d’épargne sur l’investissement, avec des taux d’intérêt durablement bas.",
     texte: "Alvin Hansen, disciple américain de Keynes, forge l’expression en 1938. Il craint que le ralentissement démographique et la fin de la conquête des terres étouffent l’investissement. La reprise d’après-guerre fait vite oublier l’idée, jusqu’à ce que Larry Summers la relance en 2013, face à une reprise qui traîne après la crise de 2008. Vieillissement, inégalités, faible besoin en capital des entreprises numériques et épargne des pays émergents auraient fait chuter le taux d’intérêt d’équilibre, peut-être sous zéro. La politique monétaire est alors impuissante, et l’économie oscille entre demande insuffisante et bulles. La remontée de l’inflation et des taux après 2021 a relancé le débat sur la persistance de ce phénomène.",
     exemple: "À plusieurs reprises entre 2015 et 2021, les taux d’intérêt à dix ans sont négatifs en Allemagne, en Suisse et au Japon.",
-    auteurs: ["summers", "keynes", "krugman"], questions: ["crises"], voir: ["trappe-liquidite", "demande-effective"] },
+    auteurs: ["summers", "keynes", "krugman"], questions: ["crises"], voir: ["taux-interet", "trappe-liquidite", "demande-effective"] },
 
   { id: "cycles", nom: "Cycles économiques", cat: "macro",
     court: "Alternance récurrente de phases d’expansion et de contraction de l’activité.",
@@ -179,7 +179,7 @@ OEC.concepts = [
     court: "La plupart des prix augmentent, et cette hausse dure. Avec la même somme, on peut acheter moins de choses.",
     texte: "On parle d’inflation quand la plupart des prix augmentent et que cette hausse dure. Si un seul produit devient plus cher, ce n’est pas de l’inflation. Pour la mesurer, on calcule chaque mois ce que coûte une liste de produits et de services achetés couramment. Les prix peuvent augmenter parce que les gens veulent acheter plus que ce qui est produit, parce que la production coûte plus cher, par exemple à cause de l’énergie, ou parce qu’il y a trop de monnaie. Les économistes discutent encore du poids de chaque cause. La hausse continue surtout quand tout le monde s’y attend. Les salariés demandent alors des augmentations, et les entreprises relèvent leurs prix pour les payer. Les personnes dont le salaire n’augmente pas perdent du pouvoir d’achat, et l’argent mis de côté perd de sa valeur. En revanche, une dette à taux fixe devient plus facile à rembourser si le salaire suit les prix. Beaucoup de banques centrales visent environ 2 % d’inflation par an, pour éviter aussi une baisse générale des prix.",
     exemple: "Un salaire de 3000 euros augmente de 3 % et passe à 3090 euros. Si les prix augmentent de 5 %, il faudrait 3150 euros pour vivre comme avant.",
-    auteurs: ["friedman", "keynes", "fisher", "lucas"], questions: ["monnaie", "crises"], voir: ["theorie-quantitative", "politique-monetaire", "courbe-phillips", "stagflation", "anticipations-rationnelles"] },
+    auteurs: ["friedman", "keynes", "fisher", "lucas"], questions: ["monnaie", "crises"], voir: ["taux-interet", "theorie-quantitative", "politique-monetaire", "courbe-phillips", "stagflation", "anticipations-rationnelles"] },
 
   { id: "theorie-quantitative", nom: "Théorie quantitative de la monnaie", cat: "monnaie",
     court: "Théorie selon laquelle le niveau général des prix varie proportionnellement à la quantité de monnaie.",
@@ -187,23 +187,29 @@ OEC.concepts = [
     exemple: "Entre 2008 et 2014, la base monétaire américaine est multipliée par plus de quatre sans provoquer d’inflation, car les banques conservent ces liquidités.",
     auteurs: ["friedman", "ricardo", "keynes", "fisher"], questions: ["monnaie"], voir: ["inflation", "politique-monetaire", "fonctions-monnaie", "trappe-liquidite"], lab: 5 },
 
+  { id: "taux-interet", nom: "Taux d’intérêt", cat: "monnaie",
+    court: "Ce qu’il faut payer en plus de la somme empruntée, exprimé en pourcentage et le plus souvent par an.",
+    texte: "Une personne qui emprunte 10 000 francs pendant un an à 5 % doit rendre 10 500 francs. Le prêteur demande cet intérêt parce qu’il ne peut pas utiliser son argent pendant ce temps, parce qu’il risque de ne pas être remboursé et parce que les prix peuvent augmenter. Plus le risque est grand, plus le taux est élevé. C’est pourquoi un crédit pour des vacances coûte plus cher qu’un crédit pour une maison, que la banque peut faire vendre. Si l’on ne rembourse pas, les intérêts s’ajoutent à la dette et rapportent à leur tour des intérêts. La banque centrale fixe un taux de référence qui influence les autres. Quand elle l’augmente, les ménages et les entreprises empruntent et dépensent moins. Pour savoir ce que l’on gagne vraiment, il faut retirer la hausse des prix. On parle alors de taux réel.",
+    exemple: "Un compte rapporte 3 % et les prix augmentent de 5 %. Le taux réel vaut environ −2 %. Il y a plus d’argent sur le compte, mais il permet d’acheter moins de choses qu’avant.",
+    auteurs: ["fisher", "keynes", "hayek", "marx", "summers"], questions: ["monnaie", "dette"], voir: ["politique-monetaire", "inflation", "preference-liquidite", "trappe-liquidite", "cout-opportunite", "stagnation-seculaire"] },
+
   { id: "politique-monetaire", nom: "Politique monétaire", cat: "monnaie",
     court: "L’action de la banque centrale sur le coût de l’argent, d’abord pour garder des prix stables.",
     texte: "La banque centrale fixe un taux directeur, qui se répercute sur les taux des crédits, des hypothèques et de l’épargne. Quand l’inflation monte, elle le relève. Le crédit devient plus cher, la demande ralentit, la monnaie s’apprécie, et la hausse des prix se calme, avec un délai d’un à deux ans. Quand l’économie faiblit, elle le baisse. La crédibilité compte autant que le taux. Si chacun croit à des prix stables, salaires et prix s’ajustent en conséquence. Depuis 2008, les banques centrales recourent aussi à des instruments exceptionnels, comme les taux négatifs, les achats massifs de titres et, en Suisse, les interventions sur le marché des changes. Leur indépendance et l’étendue de leur mandat restent débattues.",
     exemple: "Face à une inflation de plus de 9 % en 2022, la Réserve fédérale américaine a relevé son taux directeur de près de zéro à plus de 5 % en un peu plus d’un an.",
-    auteurs: ["friedman", "keynes", "lucas", "kelton"], questions: ["monnaie", "crises", "dette"], voir: ["inflation", "taux-de-change", "theorie-quantitative", "monnaie-endogene", "trappe-liquidite", "anticipations-rationnelles", "preteur-dernier-ressort", "courbe-phillips"] },
+    auteurs: ["friedman", "keynes", "lucas", "kelton"], questions: ["monnaie", "crises", "dette"], voir: ["taux-interet", "inflation", "taux-de-change", "theorie-quantitative", "monnaie-endogene", "trappe-liquidite", "anticipations-rationnelles", "preteur-dernier-ressort", "courbe-phillips"] },
 
   { id: "preference-liquidite", nom: "Préférence pour la liquidité", cat: "monnaie",
     court: "Chez Keynes, le désir de détenir de la monnaie plutôt que des titres, qui détermine le taux d’intérêt.",
     texte: "Pourquoi garder de la monnaie qui ne rapporte rien plutôt que des obligations qui rapportent un intérêt ? Keynes distingue trois motifs. On garde de la monnaie pour régler les dépenses courantes (motif de transaction), pour faire face aux imprévus (précaution), ou parce qu’on anticipe une baisse du prix des titres (spéculation). Le taux d’intérêt est alors le prix de la renonciation à la liquidité, et non la récompense de l’épargne comme chez les classiques. En période d’incertitude, la préférence pour la liquidité augmente. Chacun veut de la monnaie, si bien que le taux d’intérêt reste élevé ou que la monnaie supplémentaire est thésaurisée, et l’investissement ne repart pas. C’est l’une des principales ruptures de la Théorie générale avec la tradition classique.",
     exemple: "En mars 2020, au début de la pandémie, même les bons du Trésor américain sont vendus en masse. Les investisseurs veulent de la liquidité pure, et la Fed doit intervenir massivement.",
-    auteurs: ["keynes", "minsky"], questions: ["monnaie", "crises"], voir: ["trappe-liquidite", "fonctions-monnaie", "loi-debouches"] },
+    auteurs: ["keynes", "minsky"], questions: ["monnaie", "crises"], voir: ["taux-interet", "trappe-liquidite", "fonctions-monnaie", "loi-debouches"] },
 
   { id: "trappe-liquidite", nom: "Trappe à liquidité", cat: "monnaie",
     court: "Situation où les taux d’intérêt sont si bas que la création monétaire ne stimule plus la dépense.",
     texte: "Évoquée par Keynes, nommée par Dennis Robertson, la trappe à liquidité est longtemps restée une curiosité théorique. Le Japon des années 1990 lui redonne chair. Les taux tombent à zéro, la banque centrale crée de la monnaie, mais les prix stagnent et la croissance ne repart pas. Krugman l’analyse en 1998 et propose que la banque centrale s’engage de façon crédible à laisser l’inflation monter, pour rendre les taux réels négatifs. Après 2008, c’est au tour des grandes banques centrales de s’y trouver prises. Elles recourent à des instruments non conventionnels, comme les achats massifs de titres (assouplissement quantitatif), les engagements sur les taux futurs et les taux négatifs. Beaucoup d’économistes, comme Krugman ou Summers, plaident alors pour la relance budgétaire. Les partisans de l’équivalence ricardienne et de la rigueur en doutent.",
     exemple: "Entre 2015 et 2022, la Banque nationale suisse applique un taux directeur de −0,75 %, l’un des plus bas du monde.",
-    auteurs: ["keynes", "krugman", "summers"], questions: ["monnaie", "crises"], voir: ["politique-monetaire", "preference-liquidite", "stagnation-seculaire"] },
+    auteurs: ["keynes", "krugman", "summers"], questions: ["monnaie", "crises"], voir: ["taux-interet", "politique-monetaire", "preference-liquidite", "stagnation-seculaire"] },
 
   { id: "instabilite-financiere", nom: "Hypothèse d’instabilité financière", cat: "monnaie",
     court: "Chez Minsky, l’idée que les périodes de stabilité poussent à un endettement croissant qui rend le système fragile.",

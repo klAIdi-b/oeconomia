@@ -8,7 +8,7 @@ Un site francophone d’histoire de la pensée économique, pour le grand public
 ## Contenu
 
 - 39 portraits d’économistes, d’Aristote à Esther Duflo, en version courte et complète
-- 64 notions expliquées, chacune avec une notice longue : raisonnement, preuves, cas, objections, texte source et quiz
+- 65 notions expliquées, chacune avec une notice longue : raisonnement, preuves, cas, objections, texte source et quiz
 - 15 dossiers sur les grandes questions, 10 controverses, 10 parcours guidés
 - 3 grands dossiers de crise (krach de 1929, subprimes, dette de la zone euro) et neuf crises racontées phase par phase
 - 360 exercices corrigés sur trois niveaux (douze par thème et par niveau), 12 fiches de méthode, 6 simulateurs
