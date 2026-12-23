@@ -4,11 +4,11 @@ Identité validée le 10.12.2026. Les valeurs exactes sont dans les variables CS
 
 ## L'idée
 
-Un billet de banque déplié. Du papier, de l'encre, des rosaces, et la typographie d'une belle revue. Œconomia est le membre éditorial d'une famille de trois sites, avec TaCompta et Espace cours.
+Un billet de banque déplié. Du papier, de l'encre, des rosaces, et la typographie d'une belle revue.
 
-## Le socle commun aux trois sites
+## Le socle
 
-Papier clair (#F5F2EC), encre (#111014), police Geist, thème clair par défaut quel que soit l'appareil, sombre au choix du lecteur. Un changement de ce socle se décide pour les trois sites.
+Papier clair (#F5F2EC), encre (#111014), police Geist, thème clair par défaut quel que soit l'appareil, sombre au choix du lecteur. Un changement de ce socle se décide avec l'auteur.
 
 ## Ce qui est propre à Œconomia
 

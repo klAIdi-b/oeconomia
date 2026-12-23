@@ -8,7 +8,7 @@ Pour tout texte visible sur le site (notices, portraits, dossiers, exercices, ac
 
 ## Principes
 
-À lire avant de concevoir ou de modifier une page : `docs/PRODUCT.md` (pour qui, comment trancher), `docs/DESIGN.md` (identité et famille de sites), `docs/SECURITY.md` (ce qu'on protège, risques acceptés).
+À lire avant de concevoir ou de modifier une page : `docs/PRODUCT.md` (pour qui, comment trancher), `docs/DESIGN.md` (identité visuelle), `docs/SECURITY.md` (ce qu'on protège, risques acceptés).
 
 ## Vérification
 

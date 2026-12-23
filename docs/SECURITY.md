@@ -14,7 +14,7 @@ Ce que nous protégeons, contre quoi, et ce que nous acceptons.
 - Aucun compte, aucun traceur, aucune mesure d'audience. Une page ne contacte aucun autre site à l'ouverture. Les sources sont de simples liens que le lecteur choisit d'ouvrir.
 - Les progrès restent dans le navigateur. Une clé d'enregistrement (`oec-…`) ne se renomme pas sans migration.
 - ŒconoChat, qui fait appel à Claude, ne fonctionne que dans la version claude.ai, avec le compte du lecteur. Aucune clé d'accès à un service n'entre dans le site ni dans le dépôt.
-- La charte de style détaillée, les brouillons et tout ce qui identifie l'auteur comme enseignant restent hors du dépôt, qui est public.
+- La charte de style détaillée, les brouillons et toute information personnelle sur l'auteur restent hors du dépôt, qui est public.
 - Textes et images respectent leur licence. Une citation reste courte et attribuée.
 
 ## Risques connus et acceptés
