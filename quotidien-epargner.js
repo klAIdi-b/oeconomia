@@ -30,8 +30,8 @@
       const verse = m * n, cap = r === 0 ? verse : m * (Math.pow(1 + r, n) - 1) / r, reel = cap / Math.pow(1 + inf, a);
       q("#vqeR1").textContent = chf(verse); q("#vqeR2").textContent = chf(cap); q("#vqeR3").textContent = chf(cap - verse); q("#vqeR4").textContent = chf(reel);
       q("#vqeMsg").textContent = t <= inf
-        ? "Quand le rendement ne dépasse pas l’inflation, l’épargne ne gagne rien en pouvoir d’achat, et elle peut même en perdre."
-        : `Les intérêts représentent ${Math.round((cap - verse) / cap * 100)} % du capital final. Plus la durée est longue, plus leur part grandit, car les intérêts produisent eux-mêmes des intérêts. En francs d’aujourd’hui, ce capital vaut moins, car les prix auront monté entre-temps.`;
+        ? "Les prix montent au moins aussi vite que votre épargne. Vous avez plus de francs, mais vous ne pouvez pas acheter plus de choses."
+        : `À la fin, ${Math.round((cap - verse) / cap * 100)} % de votre argent vient des intérêts. Plus vous attendez, plus cette part grandit. En francs d’aujourd’hui, la somme est plus petite, car les prix auront monté entre-temps.`;
     };
     [M, T, A, I].forEach((x) => x.addEventListener("input", maj));
     maj();
@@ -44,45 +44,62 @@
     liens: { questions: ["finance"], situations: ["credit", "mon-inflation", "impots"] },
     quiz: { theme: "monnaie", quiz: [
       { q: "Léa épargne 200 francs par mois pendant 40 ans, Marc 300 francs par mois pendant 30 ans, au même rendement de 3 %. Pourquoi Léa finit-elle avec davantage ?", o: ["Parce qu’elle a versé plus d’argent que Marc au total", "Parce que ses intérêts ont eu plus longtemps pour rapporter", "Parce que les petits versements reçoivent un taux d’intérêt plus élevé", "Parce que l’inflation touche moins l’épargne commencée tôt"], c: 1,
-        e: "Léa a versé 96 000 francs, Marc 108 000 francs. Elle a donc versé moins, mais plus tôt. Avec les intérêts composés, les intérêts d’une année rapportent à leur tour des intérêts les années suivantes. Ces dix années de plus suffisent à compenser des versements plus faibles." },
+        e: "Léa a versé 96 000 francs et Marc 108 000. Mais elle a commencé dix ans plus tôt. Les intérêts qu’elle a reçus ont eux-mêmes rapporté des intérêts pendant plus longtemps, et cela a suffi pour dépasser Marc." },
       { q: "Un compte rapporte 0,5 % par an et l’inflation atteint 1,5 %. Que devient le pouvoir d’achat de l’argent placé ?", o: ["Il augmente de 0,5 % par an", "Il reste stable, car le capital ne baisse pas", "Il augmente de 2 % par an", "Il baisse d’environ 1 % par an"], c: 3,
         e: "Le rendement réel est à peu près égal au rendement nominal moins l’inflation, ici 0,5 − 1,5 = −1 %. Le nombre de francs sur le compte augmente, mais on peut acheter un peu moins de choses avec eux chaque année." },
       { q: "Selon la théorie du revenu permanent de Milton Friedman, comment un ménage réagit-il à une prime exceptionnelle versée une seule fois ?", o: ["Il en épargne une grande partie", "Il la dépense en entier dans le mois", "Il réduit son temps de travail l’année suivante", "Il emprunte davantage pour consommer encore plus"], c: 0,
-        e: "Pour Friedman, la consommation dépend du revenu attendu sur une longue période, pas du revenu d’un mois. Une prime unique change peu ce revenu permanent. Le ménage en épargne donc une grande partie et la dépense peu à peu." },
+        e: "Pour Friedman, nous réglons nos dépenses sur ce que nous pensons gagner pendant de longues années. Une prime reçue une seule fois n’y change presque rien. Le ménage en met donc une grande partie de côté et la dépense peu à peu." },
       { q: "Pourquoi l’inscription automatique à un plan d’épargne, avec possibilité d’en sortir, augmente-t-elle fortement le nombre d’épargnants ?", o: ["Parce que la loi interdit d’en sortir la première année", "Parce que l’épargne y rapporte un taux garanti plus élevé", "Parce que beaucoup de gens gardent l’option choisie par défaut", "Parce que les salariés ne savent pas que le plan existe"], c: 2,
-        e: "Les gens ont tendance à garder l’option par défaut, par inertie ou parce qu’ils la prennent pour une recommandation. Une étude de Brigitte Madrian et Dennis Shea, publiée en 2001, l’a mesuré sur un plan d’épargne d’entreprise. Avec l’inscription automatique, la participation des nouveaux salariés est passée d’un peu plus d’un tiers à plus de 85 %." },
+        e: "Beaucoup de gens gardent ce qui a été choisi pour eux, parce que c’est plus simple ou parce qu’ils y voient un conseil. Une étude de Brigitte Madrian et Dennis Shea, publiée en 2001, l’a mesuré sur un plan d’épargne d’entreprise. Avec l’inscription automatique, la participation des nouveaux salariés est passée d’un peu plus d’un tiers à plus de 85 %." },
       { q: "Que décrit le paradoxe de l’épargne de Keynes ?", o: ["Épargner rapporte moins quand les taux d’intérêt montent fortement", "Si tous épargnent plus en même temps, l’épargne totale peut ne pas augmenter", "Les ménages pauvres épargnent une plus grande part de leur revenu que les riches", "L’épargne d’un ménage diminue quand son revenu augmente avec l’âge"], c: 1,
-        e: "Ce qui est sage pour un ménage ne l’est pas forcément pour toute l’économie. Si tous réduisent leurs dépenses en même temps, les entreprises vendent moins, produisent moins et versent moins de revenus. Les revenus baissent, et l’épargne totale peut finir par ne pas augmenter." }
+        e: "Une bonne décision pour une famille peut poser problème quand tout le monde la prend en même temps. Si personne ne dépense plus, les entreprises vendent moins et versent moins de salaires. Les gens gagnent moins, et ils ne peuvent plus épargner autant." }
     ] },
     html: `
 <h3>Dix ans d’avance</h3>
-<p>À 25 ans, Léa commence à mettre 200 francs de côté chaque mois. Marc, lui, attend ses 35 ans, mais verse 300 francs par mois. Tous deux s’arrêtent à 65 ans, et leur argent rapporte le même 3 % par an. Au total, Marc a versé davantage, 108 000 francs contre 96 000. Pourtant, à l’arrivée, Léa dispose d’environ 185 000 francs, et Marc d’environ 175 000. Ce n’est pas le montant qui fait la différence, c’est le temps.</p>
+<p>Léa a 25 ans et met 200 francs de côté chaque mois. Son collègue Marc se dit qu’il a le temps. Il commence à 35 ans, mais il verse 300 francs par mois. Tous les deux s’arrêtent à 65 ans, et leur argent rapporte 3 % par an.</p>
+<p>Marc a versé 108 000 francs et Léa seulement 96 000. Vous pensez sans doute que Marc a plus d’argent à la fin. C’est pourtant Léa qui gagne, avec environ 185 000 francs contre 175 000.</p>
 ${table(["", "Versement mensuel", "Durée", "Total versé", "Capital à 65 ans"], [["Léa", "200 fr.", "40 ans", "96 000 fr.", "environ 185 000 fr."], ["Marc", "300 fr.", "30 ans", "108 000 fr.", "environ 175 000 fr."]])}
-<p>Exemple fictif, rendement constant de 3 % par an, intérêts ajoutés chaque mois, sans frais ni impôts.</p>
+<p>Exemple imaginaire, avec 3 % par an pendant toute la durée, des intérêts ajoutés chaque mois, sans frais ni impôts.</p>
 
-<h3>Les intérêts composés</h3>
-<p>Quand l’argent placé rapporte des intérêts et que ces intérêts restent placés, ils rapportent à leur tour des intérêts l’année suivante. Ce sont les <b>intérêts composés</b>, qui font grossir l’épargne comme une boule de neige qui roule. La première année, l’effet est minime. Au bout de plusieurs décennies, il devient considérable. Dans l’exemple, près de la moitié du capital de Léa vient des intérêts, et non de ses versements.</p>
-<p>Une règle simple donne un ordre de grandeur. En divisant 72 par le taux de rendement annuel, on obtient à peu près le nombre d’années qu’il faut pour doubler un capital. À 3 %, il faut environ 24 ans, et à 6 %, environ 12 ans. Doubler le rendement divise donc à peu près par deux le temps d’attente.</p>
+<h3>Pourquoi Léa a-t-elle plus d’argent que Marc ?</h3>
+<p>Son argent a eu dix ans de plus pour grandir. La première année, Léa reçoit quelques francs d’intérêts et les laisse sur son compte. L’année suivante, ces quelques francs rapportent eux aussi des intérêts. On parle d’<b>intérêts composés</b>.</p>
+<p>Au début, on ne voit presque pas la différence. Après plusieurs dizaines d’années, elle devient énorme. Près de la moitié de l’argent de Léa vient des intérêts, et non de ses versements.</p>
+<p>Il existe un petit truc pour savoir en combien de temps votre argent double. Divisez 72 par le taux. Avec 3 % par an, il faut environ 24 ans. Avec 6 %, il en faut environ 12.</p>
 <div class="vq-calc" data-calc="epargne"><p>Le calculateur demande JavaScript. Capital final = versement mensuel × ((1 + taux mensuel) puissance nombre de mois − 1) ÷ taux mensuel. Pour le ramener en francs d’aujourd’hui, on le divise par (1 + inflation) puissance nombre d’années.</p></div>
 
-<h3>Le rendement réel</h3>
-<p>Un rendement de 3 % n’enrichit pas de 3 % si les prix montent en même temps. Ce qui compte, c’est le <b>rendement réel</b>, à peu près égal au rendement affiché, dit nominal, moins l’inflation. Un compte qui rapporte 0,5 % quand les prix montent de 1,5 % fait ainsi perdre environ 1 % de pouvoir d’achat par an. Le solde augmente, mais on peut acheter un peu moins de choses avec cet argent chaque année (voir la situation <a href="#vq-mon-inflation">sur l’inflation</a>).</p>
-<p>Les placements qui promettent davantage comportent en général plus de risque. Une action peut rapporter beaucoup sur une longue période, mais aussi perdre une grande partie de sa valeur en quelques mois. Un placement réunit rarement à la fois la sécurité, le rendement et la disponibilité de l’argent, et l’arbitrage entre les trois dépend de la situation de chacun. Cette fiche décrit des mécanismes et ne donne pas de conseil de placement.</p>
+<h3>Que se passe-t-il quand les prix montent ?</h3>
+<p>Supposons que votre compte rapporte 0,5 % par an et que les prix augmentent de 1,5 %. Vous voyez un peu plus de francs sur votre relevé chaque année. Pourtant, vous pouvez acheter un peu moins de choses avec cet argent. Vous perdez environ 1 % par an.</p>
+<p>Pour savoir ce que vous gagnez vraiment, il faut donc prendre le <a href="#c-taux-interet">taux d’intérêt</a> et retirer l’inflation. On obtient le <b>rendement réel</b> (voir <a href="#vq-mon-inflation">mon inflation à moi</a>).</p>
 
-<h3>Pourquoi épargner, et pourquoi c’est difficile</h3>
-<p>Épargner, c’est renoncer à consommer aujourd’hui pour consommer plus tard. Ce renoncement a un prix, le <a href="#c-cout-opportunite">coût d’opportunité</a> de ce qu’on aurait pu acheter. Pourquoi l’accepter ? Les économistes avancent deux grandes raisons.</p>
-<p>La première est de <b>lisser sa consommation</b> au fil de la vie. Selon la théorie du revenu permanent de <a href="#eco-friedman">Milton Friedman</a> (1957), les ménages règlent leurs dépenses sur le revenu qu’ils attendent à long terme plutôt que sur celui du mois. Ils mettent de côté dans les années où ils gagnent bien, puis puisent dans cette réserve à la retraite. La seconde raison est la <b>précaution</b>, pour faire face à une perte d’emploi, une maladie ou une grosse réparation.</p>
-<p>En pratique, beaucoup de gens épargnent moins qu’ils ne le souhaitent eux-mêmes. La récompense est lointaine, alors que la dépense se fait tout de suite, et l’esprit humain accorde un poids excessif au présent.</p>
-<p>Les économistes du comportement ont montré que la façon de présenter le choix compte beaucoup. Quand les salariés sont inscrits d’office à un plan d’épargne, tout en gardant la possibilité d’en sortir, la participation augmente fortement. On parle d’<b>inscription automatique</b>. Le programme « Save More Tomorrow » (épargner plus demain), décrit par Richard Thaler et Shlomo Benartzi dans un article de 2004, engage les salariés à épargner une part de leurs futures augmentations de salaire. L’effort d’épargne arrive ainsi en même temps que la hausse, et ils ne voient jamais leur revenu baisser, ce qui ménage leur <a href="#c-aversion-pertes">aversion aux pertes</a>.</p>
+<h3>Peut-on gagner plus sans prendre de risque ?</h3>
+<p>En général, non. Une action peut rapporter beaucoup sur une longue période, mais elle peut aussi perdre une grande partie de sa valeur en quelques mois. Si quelqu’un vous promet un gain élevé, sans risque, et de l’argent disponible à tout moment, méfiez-vous.</p>
+<p>Le bon choix dépend de votre situation. Une personne qui a besoin de son argent l’année prochaine ne peut pas prendre les mêmes risques qu’une personne qui l’utilisera dans trente ans. Cette page explique comment cela fonctionne, mais elle ne vous conseille aucun placement.</p>
 
-<h3>En Suisse, les trois piliers</h3>
-<p>La prévoyance vieillesse suisse repose sur trois piliers. Le premier, l’assurance-vieillesse et survivants (AVS), est obligatoire. Il est financé surtout par les cotisations des actifs, et aussi par la Confédération et la taxe sur la valeur ajoutée (TVA). Le deuxième, la prévoyance professionnelle, est une épargne obligatoire pour la plupart des salariés, gérée par les caisses de pension. Le troisième, enfin, relève de l’épargne individuelle.</p>
-<p>Au sein de ce troisième pilier, l’État encourage le <b>pilier 3a</b>. Les versements se déduisent du revenu imposable, dans la limite d’un plafond (voir la situation <a href="#vq-impots">sur les impôts</a>). Pour un salarié affilié à une caisse de pension, ce plafond est de 7 258 francs par an en 2026 et de 7 373 francs dès 2027. En contrepartie, l’argent est bloqué, en principe jusqu’à cinq ans avant l’âge de la retraite, sauf exceptions comme l’achat d’un logement ou le départ à l’étranger. Ailleurs, des dispositifs comparables existent, comme le plan d’épargne retraite en France ou les comptes 401(k) aux États-Unis.</p>
+<h3>Pourquoi met-on de l’argent de côté ?</h3>
+<p>Épargner demande un effort, puisque vous renoncez à acheter quelque chose aujourd’hui (voir <a href="#c-cout-opportunite">le coût d’opportunité</a>). Il y a deux grandes raisons de le faire.</p>
+<p>La première est de vivre à peu près de la même façon toute sa vie. On épargne pendant les années où l’on gagne bien, et l’on utilise cet argent à la retraite. En 1957, <a href="#eco-friedman">Milton Friedman</a> a expliqué que les ménages règlent leurs dépenses sur ce qu’ils pensent gagner à long terme, et non sur leur salaire du mois.</p>
+<p>La seconde est de se protéger. La voiture tombe en panne, vous perdez votre emploi ou vous tombez malade, et vous avez de quoi tenir.</p>
 
-<h3>Quand tout le monde épargne en même temps</h3>
-<p>Ce qui est sage pour un ménage ne l’est pas forcément pour l’économie entière. <a href="#eco-keynes">John Maynard Keynes</a> a donné toute sa force à une idée plus ancienne, le <a href="#c-paradoxe-epargne">paradoxe de l’épargne</a>. Si tous les ménages se mettent à épargner davantage en même temps, par exemple par crainte d’une crise, ils dépensent moins. Les entreprises vendent donc moins, produisent moins et embauchent moins. Les revenus baissent, et au bout de la chaîne, l’épargne totale peut ne pas augmenter.</p>
-<p>Tous les économistes ne voient pas les choses ainsi. Pour d’autres, une épargne plus forte fait baisser les taux d’intérêt et finance davantage d’investissement. L’effet décrit par Keynes joue surtout en période de crise, quand les taux sont déjà très bas.</p>
-<p>À l’inverse, emprunter revient à consommer aujourd’hui un revenu futur. C’est l’image en miroir de l’épargne, avec des intérêts à payer au lieu d’en recevoir (voir la situation <a href="#vq-credit">sur le crédit</a>).</p>
+<h3>Et pourquoi est-ce si difficile ?</h3>
+<p>Beaucoup de gens aimeraient épargner davantage, mais ils n’y arrivent pas. Le restaurant de ce soir est très concret, alors que la retraite paraît bien lointaine.</p>
+<p>Un simple changement peut pourtant aider. Dans certaines entreprises, les nouveaux salariés sont inscrits automatiquement à un plan d’épargne. Ils peuvent en sortir quand ils veulent, mais la plupart y restent.</p>
+<p>En 2004, Richard Thaler et Shlomo Benartzi ont décrit une autre idée. Les salariés promettent d’épargner une partie de leurs prochaines augmentations. Ils ne voient donc jamais leur salaire baisser. Cela compte beaucoup, parce que nous détestons perdre quelque chose que nous avons déjà (voir <a href="#c-aversion-pertes">l’aversion aux pertes</a>).</p>
+
+<h3>Comment prépare-t-on sa retraite en Suisse ?</h3>
+<p>Le système repose sur trois piliers.</p>
+<ul>
+<li><b>Le premier pilier, l’AVS,</b> est obligatoire. Les personnes qui travaillent aujourd’hui paient surtout les rentes des retraités d’aujourd’hui. La Confédération et la TVA apportent aussi de l’argent.</li>
+<li><b>Le deuxième pilier</b> est obligatoire pour la plupart des salariés. Une caisse de pension gère l’argent que vous et votre employeur versez.</li>
+<li><b>Le troisième pilier</b> est l’épargne que chacun choisit de faire.</li>
+</ul>
+<p>L’État encourage une forme de troisième pilier, le <b>pilier 3a</b>. Vous pouvez déduire vos versements de votre revenu quand vous remplissez vos impôts, jusqu’à une limite (voir <a href="#vq-impots">payer ses impôts</a>). Pour un salarié qui a une caisse de pension, elle est de 7258 francs en 2026 et de 7373 francs dès 2027.</p>
+<p>En échange, votre argent est bloqué. En principe, vous pouvez le reprendre seulement cinq ans avant l’âge de la retraite. Il y a des exceptions, par exemple si vous achetez votre logement ou si vous partez vivre à l’étranger. D’autres pays ont des systèmes semblables, comme le plan d’épargne retraite en France ou les comptes 401(k) aux États-Unis.</p>
+
+<h3>Et si tout le monde épargnait en même temps ?</h3>
+<p>Imaginez que tous vos voisins aient peur d’une crise. Ils ne vont plus au restaurant et repoussent l’achat d’une voiture. Les restaurants et les garages vendent moins, et ils licencient une partie de leur personnel. Des gens gagnent moins d’argent, et ils ne peuvent plus épargner autant.</p>
+<p>À la fin, l’épargne de tout le pays peut très bien ne pas avoir augmenté. <a href="#eco-keynes">John Maynard Keynes</a> a rendu célèbre cette idée, que l’on appelle le <a href="#c-paradoxe-epargne">paradoxe de l’épargne</a>.</p>
+<p>Tous les économistes ne sont pas d’accord. Pour certains, quand on épargne plus, les taux d’intérêt baissent, et les entreprises empruntent davantage pour investir. Le problème décrit par Keynes apparaît surtout pendant une crise, quand les taux sont déjà très bas.</p>
+<p>Et si vous préférez acheter aujourd’hui et payer plus tard ? C’est l’inverse de l’épargne, et cette fois, c’est vous qui payez les intérêts (voir <a href="#vq-credit">le crédit</a>).</p>
 
 <h3>Sources</h3>
 <ul>
@@ -94,12 +111,12 @@ ${table(["", "Versement mensuel", "Durée", "Total versé", "Capital à 65 ans"]
 </ul>
 
 ${retenir([
-  "Avec les intérêts composés, les intérêts produisent eux-mêmes des intérêts. Le temps compte souvent plus que le montant versé.",
-  "Ce qui compte est le rendement réel, à peu près le rendement affiché moins l’inflation.",
-  "Un rendement plus élevé va en général avec plus de risque.",
-  "On épargne pour lisser sa consommation au fil de la vie et par précaution. L’inscription par défaut aide beaucoup de gens à épargner.",
-  "En Suisse, la prévoyance repose sur trois piliers. Le pilier 3a est déductible des impôts mais bloqué en principe jusqu’à cinq ans avant l’âge de la retraite, sauf exceptions.",
-  "Si tout le monde épargne en même temps, la demande baisse. C’est le paradoxe de l’épargne de Keynes."
+  "Les intérêts rapportent à leur tour des intérêts. Commencer tôt compte souvent plus que verser beaucoup.",
+  "Pour savoir ce que vous gagnez vraiment, retirez la hausse des prix du taux affiché.",
+  "Un placement qui rapporte plus est en général plus risqué.",
+  "On épargne pour ses vieux jours et pour les imprévus. Une inscription automatique aide beaucoup de gens à le faire.",
+  "En Suisse, la retraite repose sur trois piliers. L’argent du pilier 3a réduit vos impôts, mais il est bloqué longtemps, sauf exceptions.",
+  "Si tout le monde épargne en même temps, les entreprises vendent moins, et chacun finit par gagner moins."
 ], `les notions <a href="#c-cout-opportunite">coût d’opportunité</a>, <a href="#c-aversion-pertes">aversion aux pertes</a> et <a href="#c-paradoxe-epargne">paradoxe de l’épargne</a>, et les situations <a href="#vq-credit">sur le crédit</a>, <a href="#vq-mon-inflation">sur l’inflation</a> et <a href="#vq-impots">sur les impôts</a>.`)}
 `
   };

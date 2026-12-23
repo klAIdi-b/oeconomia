@@ -24,12 +24,12 @@
       const s = +sl.value / 100, info = ex.value === "1";
       el.querySelector("#vqoS-o").textContent = Math.round(s * 100) + " %";
       let prix, restent, msg;
-      if (info) { prix = "12 000 ou 5 000 fr."; restent = "Oui"; msg = "L’acheteur sait ce qu’il achète. Chaque voiture se vend à son prix, et les bons vendeurs restent sur le marché."; }
+      if (info) { prix = "12 000 ou 5 000 fr."; restent = "Oui"; msg = "Grâce au contrôle, vous savez ce que vous achetez. Chaque voiture se vend à son juste prix, et les bons vendeurs restent."; }
       else {
         const p = s * 5000 + (1 - s) * 12000;
         if (s === 0) { prix = chf(12000); restent = "Oui"; msg = "Sans citron, il n’y a pas de doute sur la qualité. Les bonnes voitures se vendent normalement."; }
-        else if (p >= 10000) { prix = chf(p); restent = "Oui"; msg = `L’acheteur, qui ne sait pas distinguer les voitures, accepte de payer la valeur moyenne, ${chf(p)}. Les vendeurs de bonnes voitures acceptent, même s’ils touchent moins que les 12 000 francs que vaut leur voiture. L’acheteur qui tombe sur un citron, lui, paie bien plus que sa valeur.`; }
-        else { prix = chf(5000); restent = "Non"; msg = `La valeur moyenne (${chf(p)}) est inférieure aux 10 000 francs qu’exigent les vendeurs de bonnes voitures. Ils se retirent, il ne reste que des citrons, et le prix tombe à 5 000 francs. Le marché des bonnes voitures disparaît.`; }
+        else if (p >= 10000) { prix = chf(p); restent = "Oui"; msg = `Vous ne savez pas reconnaître un citron. Vous proposez donc un prix moyen, soit ${Math.round(p).toLocaleString("fr-CH")} francs. Les vendeurs de bonnes voitures acceptent encore. Mais si vous tombez sur un citron, vous le payez bien trop cher.`; }
+        else { prix = chf(5000); restent = "Non"; msg = `Votre prix moyen (${chf(p)}) ne suffit plus aux vendeurs de bonnes voitures, qui veulent au moins 10 000 francs. Ils retirent leurs annonces. Il ne reste que des citrons, et le prix tombe à 5 000 francs.`; }
       }
       el.querySelector("#vqoR1").textContent = prix; el.querySelector("#vqoR2").textContent = restent; el.querySelector("#vqoMsg").textContent = msg;
     };
@@ -44,37 +44,48 @@
     liens: { situations: ["assurance", "credit"] },
     quiz: { theme: "marche", quiz: [
       { q: "Dans le modèle d’Akerlof, pourquoi les vendeurs de bonnes voitures quittent-ils le marché ?", o: ["Parce que la loi leur interdit de vendre entre particuliers", "Parce que le prix moyen proposé est trop bas pour une bonne voiture", "Parce que les acheteurs préfèrent les voitures neuves", "Parce que les garagistes rachètent les bonnes voitures"], c: 1,
-        e: "L’acheteur ne sait pas distinguer une bonne voiture d’un citron. Il n’accepte donc de payer que la valeur moyenne, un prix trop bas pour qui possède une bonne voiture et préfère alors la garder. La qualité moyenne baisse alors, le prix aussi, et le marché peut finir par ne plus échanger que des citrons." },
+        e: "L’acheteur ne sait pas reconnaître un citron. Il propose donc un prix moyen. Ce prix est trop bas pour le propriétaire d’une bonne voiture, qui préfère la garder. Il reste alors plus de citrons, les acheteurs proposent encore moins, et les bonnes voitures finissent par disparaître des annonces." },
       { q: "Quelle solution réduit le plus directement l’asymétrie d’information lors de l’achat d’une voiture d’occasion ?", o: ["Demander au vendeur si la voiture a eu des problèmes", "Comparer le prix avec d’autres annonces", "Faire contrôler la voiture par un expert", "Acheter la voiture la plus chère de l’annonce"], c: 2,
-        e: "Une expertise indépendante donne à l’acheteur une information que seul le vendeur avait. Elle rapproche le prix de la vraie qualité de la voiture. Le vendeur, lui, peut taire un défaut, et comparer les annonces renseigne sur le prix moyen, pas sur cette voiture. Un prix élevé n’est pas une garantie non plus, puisqu’un vendeur de citron peut aussi demander cher." },
+        e: "Un expert indépendant vous apprend ce que seul le vendeur savait. Le vendeur, lui, peut vous cacher un défaut. Les autres annonces vous indiquent le prix moyen, mais rien sur cette voiture. Un prix élevé ne prouve rien non plus, car on peut aussi demander cher pour un citron." },
       { q: "Pourquoi un garage qui vend des voitures d’occasion depuis vingt ans offre-t-il souvent une garantie ?", o: ["Parce que sa réputation compte pour ses ventes futures", "Parce que la loi oblige les garages à garantir dix ans", "Parce que ses clients connaissent mieux que lui l’état des voitures", "Parce qu’une garantie le dispense de faire contrôler les voitures"], c: 0,
-        e: "Un garage revend des voitures toute l’année. S’il trompait ses clients, sa réputation en souffrirait, et ses ventes futures avec elle. C’est la logique des jeux répétés. La garantie est aussi un signal, puisqu’un vendeur qui sait sa voiture en mauvais état aurait du mal à offrir une garantie." },
+        e: "Un garage revend des voitures toute l’année. S’il trompait ses clients, sa réputation en souffrirait, et ses ventes futures avec elle. Les économistes parlent de jeux répétés. La garantie envoie aussi un message. Un vendeur qui sait que sa voiture est en mauvais état n’a pas envie de payer les réparations." },
       { q: "En Suisse, qu’arrive-t-il souvent à la garantie légale lors d’une vente de voiture d’occasion entre particuliers ?", o: ["Elle est automatiquement prolongée à cinq ans", "Elle est reprise par l’assurance du véhicule", "Elle ne peut jamais être modifiée par contrat", "Elle est exclue par une clause « en l’état »"], c: 3,
-        e: "Le Code des obligations prévoit une garantie contre les défauts, mais les parties peuvent l’exclure par contrat. Beaucoup de ventes entre particuliers se font « en l’état », sans garantie. L’exclusion ne protège pas le vendeur qui cache volontairement un défaut qu’il connaît. L’acheteur porte donc davantage le risque, d’où l’intérêt d’une expertise." },
+        e: "Le Code des obligations prévoit une garantie contre les défauts, mais les parties peuvent l’exclure par contrat. Beaucoup de ventes entre particuliers se font « en l’état », sans garantie. Cette clause ne protège pas le vendeur qui cache volontairement un défaut. Pour le reste, l’acheteur prend un risque, et il a intérêt à faire contrôler la voiture." },
       { q: "Quel autre marché souffre du même problème que celui des voitures d’occasion ?", o: ["Les voitures neuves avec garantie d’usine", "L’assurance maladie facultative", "Les fruits et légumes vendus au poids", "Les billets de train à prix fixe"], c: 1,
         e: "Dans une assurance facultative où chacun connaît mieux que l’assureur sa propre santé, les personnes en bonne santé risquent de partir, comme les vendeurs de bonnes voitures. Il ne reste alors que les plus risqués. C’est la sélection adverse, décrite par Akerlof dans le même article de 1970." }
     ] },
     html: `
 <h3>Une affaire trop belle</h3>
-<p>Une annonce en ligne propose une voiture de huit ans, peu de kilomètres, « jamais accidentée », pour un prix nettement sous la moyenne. Bonne affaire ou piège ? L’acheteur ne peut pas savoir si le moteur a été bien entretenu, ni si la boîte de vitesses va lâcher dans six mois. Le vendeur, lui, le sait. Cette situation banale a valu à George Akerlof une part du prix Nobel. Elle explique pourquoi certains marchés fonctionnent mal, et pourquoi les garanties, les expertises et les avis en ligne existent.</p>
+<p>Vous cherchez une voiture d’occasion. Une annonce attire votre attention. La voiture a huit ans, peu de kilomètres, elle n’a « jamais eu d’accident », et elle coûte bien moins cher que les autres. Est-ce une bonne affaire ou un piège ?</p>
+<p>Vous ne pouvez pas savoir si le moteur a été bien entretenu, ni si la boîte de vitesses va casser dans six mois. Le vendeur, lui, le sait probablement. Cette situation très ordinaire a inspiré un article célèbre, qui a valu à George Akerlof une part du prix Nobel d’économie.</p>
 
-<h3>Le marché des citrons</h3>
-<p>En 1970, l’économiste américain George Akerlof publie un article au titre intrigant, « Le marché des citrons ». Aux États-Unis, un « lemon », un citron, désigne une voiture en mauvais état, de celles qui laissent un goût amer à leur acheteur. Le raisonnement d’Akerlof tient en quelques lignes. Sur le marché de l’occasion, le vendeur connaît la qualité de sa voiture, l’acheteur non. Les économistes parlent d’<a href="#c-asymetrie-information">asymétrie d’information</a>.</p>
-<p>Faute de pouvoir distinguer les bonnes voitures des citrons, l’acheteur ne propose que le prix d’une voiture moyenne. Ce prix est trop bas pour le propriétaire d’une bonne voiture, qui préfère la garder. Les bonnes voitures quittent donc le marché, la qualité moyenne baisse, et le prix proposé baisse encore. C’est un cercle vicieux, au bout duquel il peut ne rester que des citrons. Le marché peut ainsi disparaître, alors que des échanges utiles aux deux parties auraient été possibles.</p>
-<p>Un exemple fictif permet de voir où se situe le point de rupture. Une bonne voiture vaut 12 000 francs pour un acheteur, et son propriétaire ne la cède pas à moins de 10 000 francs. Un citron vaut 5 000 francs pour un acheteur et 4 000 francs pour son vendeur.</p>
+<h3>Pourquoi les bonnes voitures disparaissent-elles ?</h3>
+<p>En 1970, Akerlof écrit « Le marché des citrons ». Aux États-Unis, on appelle « citron » une voiture qui a l’air bien, mais qui n’arrête pas de tomber en panne.</p>
+<p>Mettez-vous à la place de l’acheteur. Vous savez qu’il y a des citrons parmi les annonces, mais vous ne pouvez pas les reconnaître. Vous proposez donc un prix moyen, pour ne pas trop perdre si vous tombez mal. Mettez-vous maintenant à la place d’une personne qui vend une très bonne voiture. Votre prix moyen ne lui suffit pas, et elle préfère la garder.</p>
+<p>Il reste alors plus de citrons parmi les annonces. Les acheteurs s’en rendent compte et proposent encore moins. D’autres bons vendeurs s’en vont. À la fin, il peut ne rester que des citrons, alors que beaucoup de gens auraient aimé acheter ou vendre une bonne voiture. Le problème vient de ce que le vendeur en sait plus que l’acheteur. Les économistes parlent d’<a href="#c-asymetrie-information">asymétrie d’information</a>.</p>
+
+<h3>Un exemple avec des chiffres</h3>
+<p>Pour vous, une bonne voiture vaut 12 000 francs. Son propriétaire ne la vend pas à moins de 10 000 francs. Un citron ne vaut que 5000 francs pour vous, et son vendeur accepte 4000 francs.</p>
 ${table(["", "Valeur pour l’acheteur", "Prix minimum du vendeur"], [["Bonne voiture", "12 000 fr.", "10 000 fr."], ["Citron", "5 000 fr.", "4 000 fr."]])}
-<p>Si un cinquième des voitures sont des citrons, un acheteur incapable de les distinguer accepte de payer la moyenne, 0,2 × 5 000 + 0,8 × 12 000, soit 10 600 francs. C’est assez pour que les bons vendeurs restent. Mais chaque point de citrons en plus retire 70 francs à cette moyenne. Il faut donc environ 28,6 points pour la faire passer de 12 000 à 10 000 francs. Si la part des citrons dépasse ce seuil, la moyenne tombe sous 10 000 francs, les bons vendeurs se retirent, et seuls les citrons restent en vente.</p>
+<p>Supposons qu’une voiture sur cinq soit un citron. En moyenne, une voiture vaut pour vous 0,2 × 5000 + 0,8 × 12 000, soit 10 600 francs. Vous acceptez de payer cette somme. Elle suffit aux bons vendeurs, et tout se passe bien.</p>
+<p>S’il y a plus de citrons, la moyenne baisse. Quand ils dépassent environ 28,6 % des annonces, elle tombe sous 10 000 francs. Les bons vendeurs retirent alors leurs voitures, et il ne reste que les citrons. Une petite différence a suffi pour tout changer.</p>
 <div class="vq-calc" data-calc="citrons"><p>Le calculateur demande JavaScript. Prix accepté = part de citrons × 5 000 + part de bonnes voitures × 12 000. Si ce prix est inférieur à 10 000 francs, les bonnes voitures quittent le marché.</p></div>
 
-<h3>Les solutions que le marché invente</h3>
-<p>Dans la réalité, le marché de l’occasion n’a pas disparu, loin de là. Il a inventé trois parades pour réduire l’asymétrie d’information, et le droit vient s’y ajouter.</p>
-<p>La première est l’<b>expertise</b>. Avant l’achat, un garagiste indépendant ou un club automobile peut contrôler la voiture. En Suisse, les véhicules passent en outre un contrôle technique périodique auprès du service cantonal des automobiles, et la date du dernier contrôle renseigne déjà l’acheteur.</p>
-<p>La deuxième est la <b>garantie</b>. Un vendeur qui en offre une montre qu’il croit en sa voiture, ce que celui qui vend un citron aurait du mal à faire. Akerlof citait déjà la garantie parmi les parades. En 1973, Michael Spence a montré, avec l’exemple des diplômes sur le marché du travail, comment de tels <b>signaux</b> permettent aux meilleurs de se distinguer. Il a partagé le prix Nobel 2001 avec Akerlof et <a href="#eco-stiglitz">Joseph Stiglitz</a>, pour leurs travaux sur les marchés où l’information est inégale.</p>
-<p>La troisième est la <b>réputation</b>. Un garage qui vend des voitures depuis vingt ans a beaucoup à perdre s’il trompe ses clients, car ses ventes futures dépendent de sa réputation. C’est la logique des <a href="#c-jeux-repetes">jeux répétés</a>, où la tentation de tricher recule quand on sait qu’on se reverra. Les plateformes en ligne ont repris cette idée avec les notes et les avis.</p>
-<p>Le droit joue aussi un rôle. En Suisse, le Code des obligations protège l’acheteur contre les défauts d’une chose vendue. Entre particuliers, pourtant, beaucoup de ventes se font « en l’état », avec une clause qui exclut cette garantie. Cette clause ne protège pas le vendeur qui aurait volontairement caché un défaut qu’il connaissait. Pour le reste, l’acheteur d’un véhicule « en l’état » porte donc une plus grande part du risque.</p>
+<h3>Comment éviter une mauvaise surprise ?</h3>
+<p>Heureusement, on vend encore beaucoup de bonnes voitures d’occasion. C’est parce que les acheteurs et les vendeurs ont trouvé des solutions.</p>
+<ul>
+<li><b>Le contrôle par un expert.</b> Un garagiste indépendant ou un club automobile peut examiner la voiture avant l’achat. En Suisse, les véhicules passent aussi un contrôle régulier au service cantonal des automobiles. Demandez la date du dernier.</li>
+<li><b>La garantie.</b> Un vendeur qui la propose montre qu’il croit en sa voiture. S’il vendait un citron, elle lui coûterait trop cher. En 1973, Michael Spence a étudié ce genre de <b>signaux</b> avec l’exemple des diplômes. Il a partagé le prix Nobel 2001 avec Akerlof et <a href="#eco-stiglitz">Joseph Stiglitz</a>.</li>
+<li><b>La réputation.</b> Un garage installé depuis vingt ans a besoin que ses clients reviennent et parlent de lui en bien. Il a donc beaucoup à perdre s’il vous trompe (voir <a href="#c-jeux-repetes">les jeux répétés</a>). Les notes et les avis en ligne jouent le même rôle.</li>
+</ul>
 
-<h3>Bien au-delà des voitures</h3>
-<p>Le raisonnement d’Akerlof éclaire bien d’autres marchés. Dans l’assurance, celui qui s’assure connaît mieux que l’assureur son propre risque, ce qui peut faire fuir les bons risques (voir la situation <a href="#vq-assurance">sur l’assurance maladie</a>). Dans le crédit, l’emprunteur connaît mieux que le prêteur ses chances de rembourser (voir la situation <a href="#vq-credit">sur le crédit</a>). Sur le marché du travail, l’employeur connaît mal les compétences réelles d’un candidat, d’où le poids des diplômes et des références. Et une fois le contrat signé, un autre problème peut surgir, l’<a href="#c-alea-moral">aléa moral</a>. L’une des parties change alors de comportement, parce que l’autre ne peut pas la surveiller.</p>
+<h3>Et si la voiture tombe en panne après l’achat ?</h3>
+<p>En Suisse, la loi protège l’acheteur quand la chose achetée a un défaut. Mais entre particuliers, le contrat précise souvent que la voiture est vendue « en l’état ». Cela veut dire qu’il n’y a pas de garantie. Si la voiture tombe en panne le mois suivant, vous payez la réparation.</p>
+<p>Il existe une exception importante. Si le vendeur connaissait le défaut et vous l’a caché volontairement, cette phrase ne le protège pas. Lisez donc le contrat avant de signer, et posez vos questions par écrit.</p>
+
+<h3>Le même problème existe ailleurs</h3>
+<p>Quand vous prenez une assurance, vous connaissez votre santé mieux que l’assureur (voir <a href="#vq-assurance">l’assurance maladie</a>). Quand vous demandez un crédit, vous savez mieux que la banque si vous pourrez le rembourser (voir <a href="#vq-credit">le crédit</a>). Quand vous cherchez un emploi, le patron ne sait pas encore ce que vous valez, et il regarde donc vos diplômes et vos références.</p>
+<p>Un autre problème peut apparaître une fois le contrat signé. Une personne bien assurée fait parfois moins attention, par exemple. Les économistes parlent d’<a href="#c-alea-moral">aléa moral</a>.</p>
 
 <h3>Sources</h3>
 <ul>
@@ -85,11 +96,11 @@ ${table(["", "Valeur pour l’acheteur", "Prix minimum du vendeur"], [["Bonne vo
 </ul>
 
 ${retenir([
-  "Sur le marché de l’occasion, le vendeur connaît mieux que l’acheteur la qualité du bien. C’est une asymétrie d’information.",
-  "Faute de pouvoir distinguer, l’acheteur ne paie que la qualité moyenne. Les bons vendeurs peuvent alors quitter le marché, comme l’a montré Akerlof en 1970.",
-  "L’expertise, la garantie, la réputation et les avis en ligne réduisent l’asymétrie et permettent au marché de fonctionner.",
-  "En Suisse, la garantie légale peut être exclue entre particuliers, ce qui laisse davantage de risque à l’acheteur.",
-  "Le même mécanisme touche l’assurance, le crédit et le marché du travail."
+  "Le vendeur d’une voiture d’occasion en sait plus que l’acheteur. C’est une asymétrie d’information.",
+  "Un acheteur méfiant propose un prix moyen. Les vendeurs de bonnes voitures le trouvent trop bas et s’en vont, comme l’a montré Akerlof en 1970.",
+  "Un contrôle par un expert, une garantie et une bonne réputation aident à retrouver la confiance.",
+  "En Suisse, une voiture vendue « en l’état » entre particuliers n’a en général pas de garantie. Le risque est pour l’acheteur.",
+  "On retrouve le même problème dans l’assurance, le crédit et la recherche d’un emploi."
 ], `les notions <a href="#c-asymetrie-information">asymétrie d’information</a>, <a href="#c-jeux-repetes">jeux répétés</a> et <a href="#c-alea-moral">aléa moral</a>, et les situations <a href="#vq-assurance">sur l’assurance maladie</a> et <a href="#vq-credit">sur le crédit</a>.`)}
 `
   };

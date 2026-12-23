@@ -31,7 +31,7 @@
       q("vqcR1").textContent = chf(M); q("vqcR2").textContent = chf(tot); q("vqcR3").textContent = chf(tot - C);
       q("vqcR4").textContent = (t - inf).toFixed(1).replace(".", ",").replace("-0,0", "0,0") + " %";
       q("vqcMsg").textContent = `Les intérêts représentent ${Math.round((tot - C) / C * 100)} % de la somme empruntée. ` +
-        (t - inf < 0 ? "Le taux réel est négatif. L’inflation prévue réduit la valeur de la dette plus vite que les intérêts ne la font grossir." : "Plus la durée s’allonge, plus la mensualité baisse, mais plus le coût total des intérêts monte.");
+        (t - inf < 0 ? "Le taux réel est négatif. L’inflation prévue réduit la valeur de la dette plus vite que les intérêts ne la font grossir." : "Si vous remboursez plus lentement, vous payez moins chaque mois, mais plus d’intérêts en tout.");
     };
     el.querySelectorAll("input").forEach((x) => x.addEventListener("input", maj));
     maj();
@@ -44,47 +44,53 @@
     liens: { situations: ["epargner", "mon-inflation"] },
     quiz: { theme: "monnaie", quiz: [
       { q: "Pour un même montant et un même taux, que se passe-t-il quand on allonge la durée du crédit ?", o: ["La mensualité et le coût total baissent tous les deux", "La mensualité baisse, mais le coût total des intérêts augmente", "La mensualité augmente, mais le coût total des intérêts baisse", "La mensualité et le coût total restent inchangés"], c: 1,
-        e: "Avec plus de mois pour rembourser, chaque mensualité est plus petite. Mais le capital reste dû plus longtemps, et les intérêts courent pendant tout ce temps. Pour 10 000 francs à 9,5 %, les intérêts passent d’environ 1 500 francs sur trois ans à environ 2 600 francs sur cinq ans." },
+        e: "Avec plus de mois pour rembourser, chaque mensualité est plus petite. Mais vous devez de l’argent plus longtemps, et vous payez des intérêts pendant tout ce temps. Pour 10 000 francs à 9,5 %, les intérêts passent d’environ 1 500 francs sur trois ans à environ 2 600 francs sur cinq ans." },
       { q: "Pourquoi la loi suisse exige-t-elle d’indiquer le taux annuel effectif global plutôt que le seul taux d’intérêt ?", o: ["Parce que le taux effectif exclut les frais, ce qui simplifie la lecture", "Parce qu’il ne dépend pas de la durée du crédit choisi", "Parce qu’il compte aussi les frais, et permet de comparer les offres", "Parce que la Banque nationale fixe ce taux pour toutes les banques"], c: 2,
-        e: "Un prêteur peut afficher un taux bas, puis ajouter des frais de dossier ou d’assurance. Le taux annuel effectif global intègre tous ces coûts dans un seul pourcentage. C’est donc lui qui permet de comparer deux offres, et c’est à lui que s’applique le taux maximal légal." },
+        e: "Un prêteur peut afficher un taux bas, puis ajouter des frais de dossier ou d’assurance. Le taux annuel effectif global réunit tous ces coûts en un seul pourcentage. C’est donc lui qu’il faut regarder pour comparer deux offres. La limite fixée par la loi s’applique aussi à ce taux." },
       { q: "Un ménage emprunte à 4 % alors que les prix montent de 6 % par an. Que vaut à peu près son taux réel ?", o: ["Moins 2 %", "Plus 2 %", "Plus 10 %", "Plus 4 %"], c: 0,
-        e: "Le taux réel est à peu près le taux nominal moins l’inflation, soit 4 − 6 = −2 %. La dette perd de sa valeur plus vite qu’elle ne coûte d’intérêts. C’est ce qui est arrivé, aux dépens des prêteurs, à beaucoup d’emprunteurs pendant l’inflation forte des années 1970." },
+        e: "Le taux réel est à peu près le taux nominal moins l’inflation, soit 4 − 6 = −2 %. L’argent remboursé vaut moins que l’argent emprunté, même avec les intérêts. Beaucoup d’emprunteurs en ont profité dans les années 1970, et leurs prêteurs y ont perdu." },
       { q: "Pourquoi les taux des petits crédits sont-ils bien plus élevés que ceux des prêts hypothécaires ?", o: ["Parce que les petits crédits durent plus longtemps que les hypothèques", "Parce que la Banque nationale fixe un taux plus élevé pour la consommation", "Parce que les petits crédits financent des achats jugés moins utiles", "Parce que le prêteur n’a aucun bien en garantie et connaît mal le risque"], c: 3,
-        e: "Un prêt hypothécaire dure souvent plus longtemps qu’un petit crédit, et la Banque nationale ne fixe qu’un seul taux directeur. La différence vient de la garantie. Un prêt hypothécaire est adossé à un logement que la banque peut saisir, alors qu’un petit crédit ne repose que sur la promesse de l’emprunteur, dont le prêteur connaît mal la situation réelle. Le prêteur facture donc une prime de risque, qui couvre aussi les crédits jamais remboursés." },
+        e: "Un prêt hypothécaire dure souvent plus longtemps qu’un petit crédit, et la Banque nationale ne fixe qu’un seul taux directeur. La différence vient de la garantie. Si une famille ne paie plus son hypothèque, la banque peut faire vendre le logement. Avec un petit crédit, elle n’a que la promesse du client, et elle connaît mal sa situation. Elle demande donc un taux plus élevé, qui couvre aussi les crédits jamais remboursés." },
       { q: "Que vérifie le prêteur lors de l’examen de la capacité de contracter un crédit ?", o: ["Que l’emprunteur a déjà un compte dans cette banque depuis trois ans", "Que le crédit peut être remboursé sans entamer le minimum vital", "Que l’emprunteur n’a jamais changé d’employeur", "Que le montant ne dépasse pas trois mois de salaire"], c: 1,
-        e: "La loi fédérale sur le crédit à la consommation oblige le prêteur à vérifier que l’emprunteur peut rembourser sans entamer la part de son revenu nécessaire pour vivre. Le calcul suppose un remboursement en 36 mois. Le prêteur consulte aussi un registre central des crédits en cours. S’il néglige cet examen, il peut perdre les intérêts, voire le capital." }
+        e: "La loi oblige le prêteur à vérifier que son client pourra rembourser en gardant assez d’argent pour vivre. Le calcul se fait comme si le crédit était remboursé en 36 mois. Le prêteur consulte aussi un registre central des crédits en cours. S’il néglige cet examen, il peut perdre les intérêts, voire le capital." }
     ] },
     html: `
-<h3>Un canapé à 3 000 francs, payable en mensualités</h3>
-<p>Le magasin propose de payer un canapé en 24 mensualités « faciles ». Une banque en ligne promet 10 000 francs sur le compte en quarante-huit heures. Ces deux offres sont des <b>crédits à la consommation</b>, et elles jouent sur le même ressort. L’argent arrive tout de suite, tandis que le coût n’apparaît que plus tard, dilué dans des mensualités. Pour savoir ce que coûte vraiment un crédit, trois chiffres comptent, le taux, la durée et l’inflation.</p>
+<h3>Un canapé à 3000 francs, en 24 fois</h3>
+<p>Vous avez trouvé le canapé de vos rêves, mais il coûte 3000 francs. Le vendeur vous rassure. Vous pouvez payer en 24 mensualités « faciles ». Le même soir, une banque en ligne vous promet 10 000 francs sur votre compte en quarante-huit heures.</p>
+<p>Ces deux offres sont des <b>crédits à la consommation</b>. Elles se ressemblent sur un point. Vous avez l’argent ou le canapé tout de suite, alors que le coût se cache dans de petits montants à payer chaque mois. Pour savoir ce que vous paierez vraiment, il faut regarder trois choses, le taux, la durée et l’inflation.</p>
 
-<h3>Le prix du temps</h3>
-<p>Un intérêt est le prix payé pour disposer de l’argent maintenant plutôt que plus tard. Pendant toute la durée du prêt, le prêteur renonce à utiliser cette somme autrement. C’est son <a href="#c-cout-opportunite">coût d’opportunité</a>. Il court aussi un risque, celui de ne jamais revoir son argent. Le taux d’intérêt rémunère à la fois cette attente et ce risque.</p>
-<p>Le niveau général des taux dépend en partie de la banque centrale. En Suisse, la Banque nationale fixe un taux directeur, qui sert de repère à tous les autres. Les taux auxquels les banques se prêtent entre elles, comme le SARON, le suivent de près (voir la notion de <a href="#c-politique-monetaire">politique monétaire</a>). Quand ce taux baisse, les crédits deviennent moins chers, et quand il monte, ils renchérissent.</p>
+<h3>Pourquoi devez-vous rendre plus que ce que l’on vous prête ?</h3>
+<p>Pendant que vous utilisez cet argent, la banque ne peut rien en faire d’autre. Elle renonce par exemple à le placer ailleurs. C’est son <a href="#c-cout-opportunite">coût d’opportunité</a>. Elle prend aussi un risque, car vous pourriez ne pas la rembourser. L’intérêt paie à la fois cette attente et ce risque (voir <a href="#c-taux-interet">le taux d’intérêt</a>).</p>
+<p>Le taux dépend aussi de la banque centrale. En Suisse, la Banque nationale fixe un taux directeur, qui sert de repère aux autres. Quand elle le baisse, les crédits deviennent en général moins chers. Quand elle l’augmente, ils coûtent davantage (voir <a href="#c-politique-monetaire">la politique monétaire</a>).</p>
 
-<h3>Le taux annuel effectif global</h3>
-<p>Un prêteur peut annoncer un taux bas, puis ajouter des frais de dossier, de gestion ou une assurance obligatoire. Pour déjouer ce piège, la loi fédérale sur le crédit à la consommation impose d’indiquer dans le contrat le <b>taux annuel effectif global</b>. Ce chiffre réunit tous les coûts du crédit en un seul pourcentage annuel, et c’est le seul qui permet de comparer deux offres à armes égales.</p>
-<p>La loi fixe aussi un plafond. Depuis le 1er janvier 2026, le taux annuel effectif global ne peut pas dépasser 10 % pour un prêt en espèces ou un leasing, et 12 % pour un découvert ou une carte de crédit. Ce plafond suit les taux du marché. Il est recalculé chaque année, sans jamais descendre sous ces deux seuils. La sanction est lourde, puisqu’un contrat qui le dépasse est nul et que l’emprunteur ne doit alors rendre que le capital, sans intérêts ni frais.</p>
-<p>D’autres pays procèdent autrement. La France fixe chaque trimestre un « taux d’usure » pour chaque catégorie de prêt, tandis qu’aux États-Unis les taux des cartes de crédit dépassent souvent 20 %.</p>
+<h3>Quel chiffre faut-il regarder dans le contrat ?</h3>
+<p>Une banque peut annoncer un taux bas, puis ajouter des frais de dossier ou une assurance obligatoire. Pour vous éviter ce piège, la loi suisse l’oblige à indiquer le <b>taux annuel effectif global</b>. Ce chiffre réunit tous les coûts du crédit. Si vous hésitez entre deux offres, c’est lui qu’il faut comparer.</p>
+<p>La loi fixe aussi une limite. Depuis le 1er janvier 2026, ce taux ne peut pas dépasser 10 % pour un prêt en espèces ou un leasing, et 12 % pour une carte de crédit ou un compte à découvert. La limite est recalculée chaque année, mais elle ne descend jamais sous ces deux chiffres. Si le contrat la dépasse, il est nul. Vous devez alors rendre seulement la somme empruntée, sans intérêts ni frais.</p>
+<p>En France, l’État publie chaque trimestre un « taux d’usure » pour chaque type de prêt. Aux États-Unis, les cartes de crédit dépassent souvent 20 %.</p>
 
-<h3>Le calcul d’une mensualité</h3>
-<p>La plupart des crédits se remboursent par mensualités constantes. Chaque mois, une partie de la somme versée paie les intérêts dus sur le capital restant, et le reste rembourse le capital. Au début, les intérêts pèsent donc lourd. À la fin, presque toute la mensualité sert à rembourser le capital.</p>
-<p>Revenons au canapé. À 9,5 % par an sur 24 mois, ses 3 000 francs se paient en mensualités d’environ 138 francs. Il revient ainsi à environ 3 300 francs, soit un peu plus de 300 francs d’intérêts, ou environ un dixième de son prix. Prenons maintenant 10 000 francs empruntés au même taux, sans frais, sur 36 mois. La mensualité est d’environ 320 francs, et l’emprunteur rend au total environ 11 500 francs, soit un peu plus de 1 500 francs d’intérêts.</p>
-<p>Au taux de 5 %, la mensualité tomberait à 300 francs, et les intérêts à moins de 800 francs, presque deux fois moins. Le calcul suivant permet de faire varier ces chiffres (la fiche de méthode <a href="#methode-interets">sur les intérêts composés</a> en détaille la logique). Ses deux derniers réglages, l’inflation et le taux réel, sont expliqués dans la section suivante.</p>
+<h3>Combien coûte vraiment le canapé ?</h3>
+<p>Avec un taux de 9,5 % sur 24 mois, vous payez environ 138 francs par mois. À la fin, vous avez versé environ 3300 francs. Le canapé vous a donc coûté un peu plus de 300 francs de plus que son prix.</p>
+<p>Prenons maintenant les 10 000 francs de la banque en ligne, au même taux et sur 36 mois. Vous payez environ 320 francs par mois et vous rendez environ 11 500 francs en tout. Les intérêts dépassent 1500 francs. Avec un taux de 5 %, vous paieriez 300 francs par mois, et moins de 800 francs d’intérêts.</p>
+<p>Chaque mensualité contient deux parties. L’une paie les intérêts, et l’autre rembourse la dette. Au début, vous devez encore beaucoup d’argent, et la part des intérêts est donc importante. Elle diminue ensuite chaque mois. La fiche <a href="#methode-interets">sur les intérêts composés</a> explique le calcul.</p>
 <div class="vq-calc" data-calc="credit"><p>Le calculateur demande JavaScript. La mensualité M d’un capital C, au taux mensuel i sur n mois, vaut C × i / (1 − (1 + i)<sup>−n</sup>).</p></div>
-<p>Le calcul met en lumière un piège classique. Allonger la durée allège la mensualité, ce qui donne l’impression que le crédit coûte moins cher. En réalité, le coût total des intérêts augmente. Les recherches d’économie comportementale, comme celles de Richard Thaler sur la comptabilité mentale, expliquent pourquoi l’illusion fonctionne si bien. On juge souvent une dépense sur le montant mensuel plutôt que sur le total.</p>
 
-<h3>Le taux réel, ou ce que l’inflation change</h3>
-<p>Une dette est une somme fixée en francs. Si les prix montent, ces francs valent moins au moment de rembourser, et la dette pèse moins lourd. L’économiste <a href="#eco-fisher">Irving Fisher</a> a formalisé cette idée dès 1896, puis dans <i>The Theory of Interest</i> en 1930. Le taux réel est à peu près égal au taux affiché, dit nominal, moins l’inflation (voir la fiche <a href="#methode-reel">passer du nominal au réel</a>).</p>
-<p>Avec un crédit à 9,5 % et une inflation de 0,5 %, le taux réel est d’environ 9 %, et l’inflation ne change presque rien. Le tableau était tout autre dans les années 1970. Les prix montaient alors de 8 à 10 % par an dans beaucoup de pays, et des emprunteurs à taux fixe ont vu leur dette fondre en valeur réelle, aux dépens de leurs prêteurs. L’inflation transfère ainsi du pouvoir d’achat des prêteurs (les créanciers) vers les emprunteurs (les débiteurs). C’est pourquoi les prêteurs demandent des taux plus élevés quand ils craignent la hausse des prix.</p>
+<h3>Une petite mensualité peut coûter plus cher</h3>
+<p>Le vendeur vous propose peut-être d’étaler le paiement sur cinq ans plutôt que sur trois. La mensualité devient plus petite, et l’offre paraît plus intéressante. Pourtant, vous devez de l’argent plus longtemps, et vous payez donc plus d’intérêts.</p>
+<p>Nous tombons facilement dans ce piège. L’économiste Richard Thaler a montré que nous rangeons nos dépenses dans des cases, au lieu de regarder le total. Une dépense de 138 francs par mois semble petite. Demandez-vous plutôt si vous achèteriez ce canapé à 3300 francs.</p>
 
-<h3>Pourquoi les petits crédits coûtent cher</h3>
-<p>En Suisse, un prêt hypothécaire à taux fixe se négociait autour de 1,5 à 2 % en 2026, un petit crédit souvent entre 5 et 10 %, soit plusieurs fois plus. La différence tient à deux choses, la garantie et l’information. La banque qui prête pour un logement peut le saisir si l’emprunteur ne paie plus. Celle qui accorde un petit crédit n’a que sa promesse.</p>
-<p>Le prêteur connaît mal, de plus, le risque de chaque client. C’est une <a href="#c-asymetrie-information">asymétrie d’information</a>. <a href="#eco-stiglitz">Joseph Stiglitz</a> et Andrew Weiss ont montré en 1981 qu’un prêteur ne peut pas simplement monter ses taux pour couvrir ce risque. Un taux très élevé fait fuir les emprunteurs prudents et attire ceux qui prennent des risques ou n’ont pas l’intention de rembourser. Plutôt que de faire grimper leurs taux sans fin, les prêteurs préfèrent donc trier les clients et refuser certains crédits. Ce mécanisme rejoint l’<a href="#c-alea-moral">aléa moral</a>, puisqu’un emprunteur qui ne risque pas grand-chose peut être tenté de moins bien gérer sa dette.</p>
+<h3>Que change la hausse des prix ?</h3>
+<p>Vous devez une somme fixée d’avance. Si les prix et votre salaire augmentent, il devient plus facile de la rembourser. L’économiste <a href="#eco-fisher">Irving Fisher</a> l’a expliqué dès 1896. Pour connaître le <b>taux réel</b>, on prend le taux du contrat et l’on retire à peu près l’inflation (voir la fiche <a href="#methode-reel">passer du nominal au réel</a>).</p>
+<p>Avec un crédit à 9,5 % et des prix qui montent de 0,5 %, le taux réel est d’environ 9 %. L’inflation ne vous aide presque pas. Dans les années 1970, la situation était très différente. Dans beaucoup de pays, les prix montaient de 8 à 10 % par an. Les personnes qui avaient emprunté à un taux fixe ont fait une bonne affaire, et leurs prêteurs ont perdu de l’argent. Depuis, les prêteurs demandent un taux plus élevé quand ils craignent une hausse des prix.</p>
 
-<h3>Ce que la loi protège en Suisse</h3>
-<p>Avant d’accorder un crédit, le prêteur doit vérifier la <b>capacité de contracter</b> de l’emprunteur. Concrètement, il calcule si le crédit peut être remboursé en 36 mois sans toucher au minimum vital, et il consulte le registre central des crédits en cours. S’il néglige cet examen, il peut perdre les intérêts, voire le capital prêté. L’emprunteur dispose de son côté de 14 jours pour révoquer le contrat sans justification. Ces règles visent le surendettement, qui touche surtout des ménages aux revenus modestes et irréguliers.</p>
-<p>Cette fiche ne donne pas de conseil. Elle rappelle un principe économique simple. Un crédit avance un achat dans le temps, et ce service a un prix, qu’il faut connaître en francs et pas seulement en mensualités.</p>
+<h3>Pourquoi un petit crédit est-il plus cher qu’une hypothèque ?</h3>
+<p>En Suisse, en 2026, on pouvait emprunter pour un logement à un taux fixe d’environ 1,5 à 2 %. Pour un petit crédit, il fallait souvent payer entre 5 et 10 %.</p>
+<p>Si vous ne payez plus votre hypothèque, la banque peut faire vendre le logement et récupérer son argent. Avec un petit crédit, elle n’a que votre promesse. Elle sait aussi moins de choses que vous sur votre situation. Les économistes parlent d’<a href="#c-asymetrie-information">asymétrie d’information</a>.</p>
+<p>Pourquoi ne pas augmenter encore les taux pour couvrir ce risque ? <a href="#eco-stiglitz">Joseph Stiglitz</a> et Andrew Weiss ont donné la réponse en 1981. À 25 % ou 30 %, les personnes prudentes n’empruntent plus. Il ne reste que celles qui prennent de gros risques ou qui n’ont pas l’intention de rembourser. La banque préfère donc refuser certains clients. Elle craint aussi que des emprunteurs fassent moins attention une fois l’argent reçu (voir <a href="#c-alea-moral">l’aléa moral</a>).</p>
+
+<h3>Quels sont vos droits en Suisse ?</h3>
+<p>Avant de vous prêter de l’argent, la banque doit vérifier que vous pourrez rembourser en 36 mois en gardant assez pour vivre. Elle consulte aussi un registre où sont inscrits vos autres crédits. Si elle ne fait pas ce travail, elle peut perdre les intérêts, et même la somme prêtée.</p>
+<p>Vous avez de votre côté 14 jours pour changer d’avis, sans donner de raison. Ces règles cherchent à éviter que des familles se retrouvent avec des dettes qu’elles ne peuvent plus payer. Cela touche surtout les personnes dont le revenu est faible ou change d’un mois à l’autre.</p>
+<p>Cette page ne vous dit pas s’il faut prendre un crédit. Elle vous invite seulement à calculer son prix total en francs avant de signer.</p>
 
 <h3>Sources</h3>
 <ul>
@@ -98,11 +104,11 @@
 </ul>
 
 ${retenir([
-  "Un intérêt est le prix du temps et du risque. Il rémunère le prêteur qui renonce à son argent et risque de ne pas être remboursé.",
-  "Le taux annuel effectif global réunit tous les coûts d’un crédit. En Suisse, il ne peut pas dépasser 10 % pour un prêt en espèces depuis 2026.",
-  "Allonger la durée allège la mensualité mais augmente le coût total des intérêts.",
-  "Le taux réel est à peu près le taux nominal moins l’inflation. Une inflation forte allège les dettes à taux fixe.",
-  "Les petits crédits coûtent cher parce qu’ils sont sans garantie et que le prêteur connaît mal le risque de chaque emprunteur."
+  "L’intérêt paie le prêteur parce qu’il attend et parce qu’il prend un risque.",
+  "Pour comparer deux crédits, regardez le taux annuel effectif global, qui comprend les frais. En Suisse, il ne peut pas dépasser 10 % pour un prêt en espèces en 2026.",
+  "Si vous remboursez plus lentement, vous payez moins chaque mois, mais plus en tout.",
+  "Quand les prix montent vite, une dette à taux fixe devient plus facile à rembourser.",
+  "Un petit crédit coûte plus cher qu’une hypothèque, car la banque ne peut rien vendre si vous ne payez plus."
 ], `les notions <a href="#c-cout-opportunite">coût d’opportunité</a>, <a href="#c-asymetrie-information">asymétrie d’information</a> et <a href="#c-politique-monetaire">politique monétaire</a>, et les fiches de méthode <a href="#methode-interets">sur les intérêts composés</a> et <a href="#methode-reel">sur le passage du nominal au réel</a>.`)}
 `
   };

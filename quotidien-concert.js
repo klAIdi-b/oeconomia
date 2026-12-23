@@ -25,9 +25,9 @@
       q("#vqkP-o").textContent = chf(p); q("#vqkC-o").textContent = nb(c);
       q("#vqkR1").textContent = nb(d); q("#vqkR2").textContent = nb(Math.max(0, d - c)); q("#vqkR3").textContent = chf(pe);
       q("#vqkMsg").textContent = d > c
-        ? `À ${chf(p)}, ${nb(d)} personnes veulent un billet pour ${nb(c)} places. Les billets partent en quelques minutes, au premier arrivé, premier servi. Un revendeur qui achète au prix officiel et revend vers ${chf(pe)} gagne environ ${chf(pe - p)} par billet.`
+        ? `À ${chf(p)}, ${nb(d)} personnes veulent un billet pour ${nb(c)} places. Les billets partent en quelques minutes. Un revendeur qui achète au prix officiel et revend à ${chf(pe)} gagne environ ${chf(pe - p)} par billet.`
         : d === c
-          ? "À ce prix, il y a autant de personnes prêtes à payer que de places. Le stade se remplit sans file d’attente ni revente."
+          ? "À ce prix, il y a exactement un fan par place. Le stade est plein, et personne n’a intérêt à revendre son billet plus cher."
           : `À ${chf(p)}, seules ${nb(d)} personnes sont prêtes à payer. Il reste ${nb(c - d)} places vides.`;
     };
     [P, C].forEach((x) => x.addEventListener("input", maj));
@@ -41,36 +41,49 @@
     liens: { situations: ["soldes", "pourboire"] },
     quiz: { theme: "marche", quiz: [
       { q: "Pourquoi les billets d’un concert très attendu s’épuisent-ils en quelques minutes ?", o: ["Parce que les organisateurs vendent volontairement moins de billets que de places", "Parce que, au prix fixé, bien plus de personnes veulent un billet qu’il n’y a de places", "Parce que les sites de vente ne peuvent pas vendre plus de mille billets par minute", "Parce que les billets sont réservés d’abord aux habitants de la ville"], c: 1,
-        e: "Le prix est fixé à l’avance, souvent sous le niveau qui équilibrerait l’offre et la demande. À ce prix, la demande dépasse largement le nombre de places. Les billets vont alors aux plus rapides ou aux plus chanceux, pas forcément à ceux qui y tiennent le plus." },
+        e: "L’organisateur fixe le prix à l’avance, et ce prix est souvent assez bas. Beaucoup plus de gens veulent venir qu’il n’y a de places. Les billets vont alors aux plus rapides ou aux plus chanceux, et pas forcément aux plus grands fans." },
       { q: "Dans l’exemple fictif, 50 000 places sont vendues à 80 francs, et le prix qui remplirait juste le stade serait de 120 francs. Combien un revendeur gagne-t-il environ par billet revendu à ce prix ?", o: ["80 francs", "120 francs", "200 francs", "40 francs"], c: 3,
-        e: "Le revendeur achète à 80 francs et revend à 120 francs, soit environ 40 francs par billet, avant ses frais. Cet écart existe parce que le prix officiel reste inférieur au prix que le marché accepterait." },
+        e: "Le revendeur achète le billet 80 francs et le revend 120 francs. Il gagne 40 francs, dont il faut encore retirer ses frais. C’est possible parce que des fans sont prêts à payer plus que le prix officiel." },
       { q: "Selon une étude de Kahneman, Knetsch et Thaler (1986), pourquoi une entreprise peut-elle hésiter à monter ses prix quand la demande explose ?", o: ["Parce que les clients jugent injuste d’en profiter", "Parce que la loi plafonne le prix des billets de concert", "Parce que ses coûts baissent quand la demande augmente fortement", "Parce que ses concurrents baissent alors leurs prix"], c: 0,
         e: "L’étude montrait que beaucoup de gens jugent injuste qu’un vendeur augmente ses prix pour la seule raison que la demande est forte, comme un magasin qui monte le prix des pelles au lendemain d’une tempête de neige. Un artiste qui fait payer trop cher risque de fâcher ses fans, dont il dépend sur la durée." },
       { q: "Que reproche-t-on souvent à la tarification dynamique des billets, qui fait monter le prix en temps réel selon la demande ?", o: ["Elle rend les billets moins chers pour les derniers acheteurs", "Elle supprime le marché de la revente en ligne", "Le prix grimpe pendant que les fans attendent en ligne", "Elle oblige les stades à réduire leur nombre de places assises"], c: 2,
-        e: "En 2024, lors de la vente des billets d’Oasis au Royaume-Uni, une pratique proche a fait scandale. Des fans ont vu le prix plus que doubler pendant leur attente en ligne. Le vendeur ouvrait des catégories de plus en plus chères sans l’avoir annoncé. En 2025, l’autorité britannique de la concurrence a obtenu qu’il prévienne les fans à l’avance. La tarification dynamique capte pour l’organisateur l’argent qui irait sinon aux revendeurs, mais elle choque beaucoup de fans." },
+        e: "En 2024, lors de la vente des billets d’Oasis au Royaume-Uni, une pratique proche a fait scandale. Des fans ont vu le prix plus que doubler pendant leur attente en ligne. Le vendeur ouvrait des catégories de plus en plus chères sans l’avoir annoncé. En 2025, l’autorité britannique de la concurrence a obtenu qu’il prévienne les fans à l’avance. Avec cette méthode, l’argent va à l’organisateur plutôt qu’aux revendeurs, mais beaucoup de fans la trouvent injuste." },
       { q: "Quel mode de vente attribue les billets aux personnes prêtes à payer le plus ?", o: ["Le tirage au sort parmi les inscrits", "La vente au premier arrivé à prix fixe", "La vente réservée aux membres du fan-club", "La vente aux enchères"], c: 3,
-        e: "Dans une enchère, chacun propose un prix, et les places vont aux offres les plus élevées. Le tirage au sort et la file d’attente répartissent les places autrement, par la chance ou par le temps passé. Chaque méthode a ses avantages, et le choix dépend de ce qu’on juge juste." }
+        e: "Dans une enchère, chacun propose un prix, et les places vont aux offres les plus élevées. Avec un tirage au sort, c’est la chance qui décide. Avec une file d’attente, ce sont les plus rapides ou les plus patients qui obtiennent une place. Le choix dépend de ce que l’on trouve juste." }
     ] },
     html: `
 <h3>Épuisé en vingt minutes</h3>
-<p>Une star annonce un concert dans un stade de 50 000 places. Le jour de la mise en vente, des centaines de milliers de personnes se connectent. Après des heures dans une file d’attente virtuelle, la plupart découvrent le mot « épuisé ». Quelques minutes plus tard, des billets réapparaissent sur des sites de revente, deux ou trois fois plus chers. La scène se répète à chaque tournée attendue, et elle pose une question économique toute simple. Qui obtient un bien quand il n’y en a pas assez pour tout le monde ?</p>
+<p>Votre artiste préféré annonce un concert dans un stade de 50 000 places. Le jour de la vente, vous vous connectez à l’heure exacte, comme des centaines de milliers d’autres personnes. Vous patientez longtemps dans une file d’attente en ligne. Puis un mot s’affiche, « épuisé ».</p>
+<p>Quelques minutes plus tard, vous trouvez des billets sur un site de revente, deux ou trois fois plus chers. C’est agaçant, et cela se répète à chaque grande tournée. Comment est-ce possible ?</p>
 
-<h3>Un prix trop bas pour le marché</h3>
-<p>Sur un marché ordinaire, le prix monte ou baisse jusqu’à ce que la quantité demandée égale la quantité offerte. C’est la loi de l’<a href="#c-offre-demande">offre et de la demande</a>. Un concert échappe en partie à cette règle. L’offre y est fixe, puisqu’elle se limite au nombre de places du stade, et le prix est décidé à l’avance par l’organisateur. Si ce prix est inférieur à celui qui équilibrerait le marché, la demande dépasse l’offre, et il faut trouver un autre moyen de choisir qui entre.</p>
-<p>Prenons un exemple fictif, volontairement simple. Le billet est vendu 80 francs. À ce prix, 70 000 personnes en veulent un, pour 50 000 places. Pour remplir juste le stade, sans personne de trop, il faudrait le vendre 120 francs. C’est le prix de marché, celui qui équilibre l’offre et la demande. À 80 francs, les 20 000 fans en trop repartent les mains vides, et rien ne garantit que les heureux élus soient ceux qui y tenaient le plus.</p>
+<h3>Il y a plus de fans que de places</h3>
+<p>Quand un produit a du succès, le vendeur peut en général en fabriquer davantage ou augmenter son prix. Pour un concert, c’est différent. On ne peut pas ajouter 20 000 places dans un stade, et l’organisateur fixe le prix plusieurs mois à l’avance.</p>
+<p>Prenons un exemple imaginaire. Le billet coûte 80 francs. À ce prix, 70 000 personnes veulent venir, mais il n’y a que 50 000 places. Il y aura donc 20 000 déçus. Pour qu’il y ait exactement un fan par place, il faudrait vendre le billet 120 francs. À ce prix, 20 000 personnes renonceraient d’elles-mêmes (voir <a href="#c-offre-demande">l’offre et la demande</a>).</p>
+<p>À 80 francs, il faut choisir autrement. Les billets vont aux plus rapides ou aux plus chanceux. Ce ne sont pas forcément les plus grands fans.</p>
 <div class="vq-calc" data-calc="concert"><p>Le calculateur demande JavaScript. Dans l’exemple, le nombre de personnes prêtes à payer un prix p vaut 110 000 − 500 × p. Le prix qui remplit juste le stade est celui pour lequel ce nombre égale le nombre de places.</p></div>
 
-<h3>Le marché noir et la revente</h3>
-<p>Quand un bien est vendu sous son prix de marché, un écart s’ouvre entre ce que paie l’acheteur et ce que d’autres accepteraient de payer. Cet écart attire les revendeurs, parfois équipés de logiciels qui achètent des centaines de billets en quelques secondes. Dans l’exemple, un billet acheté 80 francs peut se revendre vers 120 francs, soit environ 40 francs de gain. Multipliée par des milliers de billets, cette différence ne va ni à l’artiste ni aux fans, mais aux intermédiaires.</p>
-<p>Pour freiner la revente, les organisateurs émettent des billets nominatifs, limitent le nombre de billets par personne ou ouvrent des plateformes de revente officielles au prix d’achat. Plusieurs pays encadrent aussi la revente. La France, par exemple, punit la revente habituelle de billets sans l’accord de l’organisateur. En Suisse, il n’existe pas d’interdiction générale, et les règles dépendent surtout des conditions de vente de l’organisateur, même si la loi contre la concurrence déloyale s’applique aux plateformes qui trompent les acheteurs.</p>
+<h3>D’où viennent les billets revendus plus cher ?</h3>
+<p>Si un billet coûte 80 francs et que d’autres fans sont prêts à en payer 120, on peut gagner 40 francs en le revendant. Certains en ont fait un métier. Ils utilisent parfois des logiciels qui achètent des centaines de billets en quelques secondes, avant même que votre page soit chargée.</p>
+<p>Avec des milliers de billets, cela représente beaucoup d’argent. L’artiste n’en reçoit rien, et les fans paient plus cher.</p>
+<p>Les organisateurs essaient de se défendre. Ils impriment le nom de l’acheteur sur le billet, limitent le nombre de billets par personne ou ouvrent un site officiel où l’on revend au prix d’achat. En France, il est interdit de revendre régulièrement des billets sans l’accord de l’organisateur. En Suisse, il n’y a pas d’interdiction générale. Tout dépend surtout des conditions de vente, même si la loi interdit aux sites de revente de tromper les acheteurs.</p>
 
-<h3>Pourquoi ne pas vendre plus cher ?</h3>
-<p>Si les fans sont prêts à payer 120 francs, pourquoi l’organisateur se contente-t-il de 80 ? La première raison tient à l’équité. Le psychologue <a href="#eco-kahneman">Daniel Kahneman</a> et les économistes Jack Knetsch et Richard Thaler ont montré en 1986 que beaucoup de gens jugent injuste qu’un vendeur profite d’une forte demande pour monter ses prix. Un artiste qui ferait payer très cher risquerait de fâcher ses fans, dont il dépend sur toute sa carrière. Une salle comble et une longue file d’attente font d’ailleurs aussi partie de son image.</p>
-<p>La seconde raison est commerciale. Un fan qui a payé son billet un prix raisonnable dépense plus volontiers pour les boissons, les t-shirts ou le prochain album. L’économiste Alan Krueger a étudié ces choix dans un livre consacré à l’économie de la musique, paru en 2019.</p>
-<p>Certains organisateurs ont pourtant franchi le pas de la <b>tarification dynamique</b>, où le prix monte en temps réel avec la demande, comme pour les billets d’avion. Elle capte pour l’organisateur l’argent qui irait sinon aux revendeurs. Mais elle choque. En 2024, une pratique proche a fait scandale lors de la vente des billets de la tournée de reformation d’Oasis au Royaume-Uni. Des fans ont vu le prix de certains billets plus que doubler pendant leur attente. Le vendeur ouvrait en effet une catégorie plus chère dès que la précédente était épuisée, sans l’avoir annoncé. L’autorité britannique de la concurrence a enquêté, et en 2025, le vendeur s’est engagé à prévenir les fans à l’avance et à mieux afficher les prix.</p>
+<h3>Pourquoi l’artiste ne demande-t-il pas 120 francs ?</h3>
+<p>Il laisse apparemment de l’argent aux revendeurs. Il a pourtant de bonnes raisons de le faire.</p>
+<p>D’abord, beaucoup de fans trouveraient cela injuste. En 1986, le psychologue <a href="#eco-kahneman">Daniel Kahneman</a> et les économistes Jack Knetsch et Richard Thaler ont posé la question suivante. Un magasin peut-il augmenter le prix de ses pelles le lendemain d’une tempête de neige ? La plupart des gens interrogés répondaient que non. On accepte qu’un prix monte quand les coûts montent, mais beaucoup moins quand le vendeur profite de la situation. Un artiste a besoin de ses fans pendant toute sa carrière, et il ne veut pas les fâcher.</p>
+<p>Ensuite, un stade plein et une longue file d’attente donnent une bonne image. Enfin, un fan qui n’a pas trop dépensé pour son billet achète plus facilement une boisson, un t-shirt ou le prochain album. L’économiste Alan Krueger a étudié ces choix dans un livre sur l’économie de la musique, paru en 2019.</p>
 
-<h3>File d’attente, tirage au sort ou enchères</h3>
-<p>Quand le prix ne fait pas le tri, d’autres méthodes s’en chargent. La <b>file d’attente</b> favorise ceux qui ont du temps ou une bonne connexion. Le <b>tirage au sort</b> parmi les inscrits donne à chacun la même chance. La <b>vente aux enchères</b> attribue les places à ceux qui offrent le plus, et elle maximise les recettes, mais elle réserve les meilleures places aux plus riches (voir la notion <a href="#c-encheres">enchères</a>). Aucune méthode n’est neutre, car chacune répartit autrement le <a href="#c-surplus">surplus</a>, cet écart entre ce que les fans sont prêts à payer et ce qu’ils paient vraiment.</p>
+<h3>Quand le prix monte pendant que vous attendez</h3>
+<p>Certains organisateurs vendent leurs billets comme des billets d’avion. Le prix monte quand la demande est forte. On parle de <b>tarification dynamique</b>. L’argent va alors à l’organisateur plutôt qu’aux revendeurs, mais beaucoup de fans détestent cette méthode.</p>
+<p>En 2024, le groupe Oasis annonce son retour au Royaume-Uni. Après une longue attente en ligne, des fans découvrent que certains billets coûtent plus du double du prix prévu. Dès que les billets les moins chers étaient partis, le vendeur en proposait d’autres, plus chers, sans l’avoir annoncé. L’autorité britannique de la concurrence a ouvert une enquête. En 2025, le vendeur a promis de prévenir les fans à l’avance et de mieux afficher les prix.</p>
+
+<h3>Existe-t-il une meilleure solution ?</h3>
+<p>Quand il n’y a pas assez de places pour tout le monde, il faut bien choisir. Chaque méthode a ses gagnants et ses perdants.</p>
+<ul>
+<li><b>La file d’attente</b> avantage les personnes qui ont du temps et une bonne connexion.</li>
+<li><b>Le tirage au sort</b> donne la même chance à tous, mais un grand fan peut repartir sans rien.</li>
+<li><b>Les enchères</b> rapportent le plus d’argent à l’organisateur, mais elles réservent les meilleures places aux plus riches (voir <a href="#c-encheres">les enchères</a>).</li>
+</ul>
+<p>Prenons une personne qui aurait payé jusqu’à 150 francs et qui obtient un billet à 80 francs. Elle a gagné 70 francs, que les économistes appellent le <a href="#c-surplus">surplus</a>. Selon la méthode choisie, ce gain va aux fans, à l’organisateur ou aux revendeurs. Laquelle vous paraît la plus juste ?</p>
 
 <h3>Sources</h3>
 <ul>
@@ -81,11 +94,11 @@
 </ul>
 
 ${retenir([
-  "Quand le prix d’un billet est fixé sous le prix du marché, la demande dépasse le nombre de places.",
-  "Il faut alors un autre moyen de choisir qui entre, comme la file d’attente, le tirage au sort ou les enchères.",
-  "L’écart entre le prix officiel et le prix de marché attire les revendeurs.",
-  "Les artistes vendent souvent sous le prix de marché, par souci d’équité et pour garder leurs fans.",
-  "La tarification dynamique capte cet écart pour l’organisateur, mais beaucoup de fans la jugent injuste."
+  "Un stade a un nombre de places fixe. Si le billet est bon marché, il y a plus de fans que de places.",
+  "Il faut alors choisir qui pourra venir, avec une file d’attente, un tirage au sort ou des enchères.",
+  "Les revendeurs gagnent de l’argent quand le billet coûte moins que ce que d’autres fans sont prêts à payer.",
+  "Beaucoup d’artistes gardent un prix raisonnable pour ne pas fâcher leurs fans.",
+  "Avec la tarification dynamique, le prix monte quand la demande est forte. L’organisateur gagne plus, mais beaucoup de fans trouvent cela injuste."
 ], `les notions <a href="#c-offre-demande">offre et demande</a>, <a href="#c-surplus">surplus</a> et <a href="#c-encheres">enchères</a>, et les situations <a href="#vq-soldes">sur les soldes</a> et <a href="#vq-pourboire">sur le pourboire</a>.`)}
 `
   };

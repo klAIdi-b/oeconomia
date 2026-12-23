@@ -29,8 +29,8 @@
       const ecart = (p - r * u) * 12;
       q("#vqaR3").textContent = ecart > 0 ? chf(ecart) + " de trop" : chf(-ecart) + " d’économie";
       q("#vqaMsg").textContent = ecart > 0
-        ? (p / v < u ? "Au moment de signer, l’abonnement semblait avantageux. " : "Même avec les visites prévues, l’abonnement revenait déjà plus cher que les entrées à l’unité. ") + `Avec ${r} visite${r > 1 ? "s" : ""} par mois, les entrées à l’unité auraient coûté ${chf(r * u)} par mois au lieu de ${chf(p)}.`
-        : "Avec ce nombre de visites, l’abonnement revient moins cher que les entrées à l’unité.";
+        ? (p / v < u ? "Au moment de signer, l’abonnement semblait être une bonne idée. " : "Même en venant aussi souvent que prévu, vous auriez payé moins cher avec des entrées. ") + `Avec ${r} visite${r > 1 ? "s" : ""} par mois, vous auriez payé ${chf(r * u)} d’entrées au lieu de ${chf(p)} d’abonnement.`
+        : ecart === 0 ? "Avec ce nombre de visites, vous payez la même chose avec l’abonnement ou avec des entrées." : "Avec ce nombre de visites, l’abonnement vous coûte moins cher que des entrées.";
     };
     [P, U, V, R].forEach((x) => x.addEventListener("input", maj));
     maj();
@@ -43,39 +43,49 @@
     liens: { situations: ["epargner", "occasion"] },
     quiz: { theme: "marche", quiz: [
       { q: "Dans l’étude de DellaVigna et Malmendier sur des salles de sport américaines, que payaient en moyenne les abonnés mensuels par visite ?", o: ["Moins, car ils venaient plus souvent que prévu", "À peu près le prix d’une visite avec un carnet de dix entrées", "Plus que le prix d’une visite avec un carnet de dix entrées", "Moins de la moitié du prix d’une visite avec un carnet"], c: 2,
-        e: "Les abonnés payaient plus de 70 dollars par mois et venaient en moyenne un peu plus de quatre fois. Chaque visite leur revenait à plus de 17 dollars, alors qu’un carnet de dix entrées revenait à 10 dollars la visite. Au moment de signer, ils surestimaient leur assiduité future." },
+        e: "Les abonnés payaient plus de 70 dollars par mois et venaient en moyenne un peu plus de quatre fois. Chaque visite leur coûtait plus de 17 dollars, alors qu’elle en coûtait 10 avec un carnet. Au moment de signer, ils pensaient venir plus souvent." },
       { q: "Pourquoi beaucoup d’entreprises proposent-elles un essai gratuit qui se transforme automatiquement en abonnement payant ?", o: ["Parce qu’une partie des clients oublie de résilier à temps", "Parce que la loi leur interdit de vendre sans essai gratuit", "Parce que l’essai gratuit est financé par la publicité diffusée pendant l’essai", "Parce que les clients préfèrent payer plus cher après l’essai"], c: 0,
-        e: "Passer à l’abonnement payant ne demande aucun geste, alors que résilier en demande un. Une partie des clients laisse filer la date, par inattention ou par inertie. L’entreprise compte aussi sur l’attachement qui naît une fois qu’on a pris l’habitude du service." },
+        e: "Pour continuer, vous n’avez rien à faire. Pour arrêter, vous devez y penser et agir. Une partie des clients oublie la date ou remet la démarche à plus tard. D’autres ont pris l’habitude du service et ne veulent plus s’en passer." },
       { q: "Qu’appelle-t-on un coût de changement, ou coût de sortie ?", o: ["Le prix payé pour un abonnement plus haut de gamme", "La taxe que l’État prélève sur chaque abonnement résilié", "La réduction offerte aux nouveaux clients d’un concurrent", "L’effort, le temps ou l’argent nécessaires pour quitter un fournisseur"], c: 3,
-        e: "Chercher le bouton de résiliation, respecter un préavis, transférer ses données ou réapprendre un autre service coûtent du temps et de l’effort. Ces coûts retiennent des clients même quand une meilleure offre existe ailleurs, ce qui affaiblit la concurrence." },
+        e: "Il faut chercher le bouton pour résilier, respecter un délai, transférer ses données et apprendre à utiliser un autre service. Tout cela prend du temps. Des clients restent donc, même quand ils pourraient payer moins cher ailleurs." },
       { q: "Pourquoi un abonnement qu’on n’utilise plus est-il souvent gardé des mois ?", o: ["Parce que la loi impose une durée minimale d’un an", "Parce que la dépense mensuelle est faible et passe inaperçue", "Parce que le prix baisse automatiquement avec le temps", "Parce que la banque refuse d’arrêter un prélèvement automatique"], c: 1,
-        e: "Une petite somme prélevée automatiquement chaque mois attire peu l’attention. Elle ne demande aucune décision, alors que résilier en demande une. La durée et le préavis dépendent du contrat, pas d’une règle générale." },
+        e: "Une petite somme payée automatiquement se remarque à peine. Il n’y a rien à faire pour continuer, alors qu’il faut agir pour arrêter. La durée et le délai de résiliation dépendent du contrat, et non d’une règle générale." },
       { q: "Pourquoi garder un abonnement inutile pour « ne pas perdre » les mois déjà payés est-il une erreur de raisonnement ?", o: ["Parce que les mois déjà payés sont remboursés à la résiliation", "Parce que le prix de l’abonnement baisse avec l’ancienneté", "Parce que l’argent déjà versé est perdu dans tous les cas", "Parce que la résiliation entraîne une pénalité fixée par la loi"], c: 2,
-        e: "C’est un coût irrécupérable. Les mois déjà payés ne reviendront pas, qu’on garde l’abonnement ou non. La seule question utile est de savoir si les prochains mois vaudront leur prix. Ce piège est proche de l’aversion aux pertes, qui fait peser une perte plus lourd qu’un gain de même montant." }
+        e: "L’argent des mois passés ne reviendra pas, que vous gardiez l’abonnement ou non. C’est un coût irrécupérable. Demandez-vous plutôt si les prochains mois valent leur prix. Nous tombons facilement dans ce piège, parce que nous détestons perdre." }
     ] },
     html: `
 <h3>La bonne résolution de janvier</h3>
-<p>En janvier, une salle de sport propose un abonnement à 70 francs par mois, ou des entrées à 15 francs l’unité. Avec dix séances prévues chaque mois, l’abonnement semble une évidence, à 7 francs la séance. En mars, les bonnes résolutions ont fondu, et les séances sont tombées à quatre par mois. Chacune revient désormais à 17,50 francs, plus cher que l’entrée à l’unité. Et pendant ce temps, l’abonnement continue d’être prélevé.</p>
-<p>Cette histoire est si fréquente qu’elle a fait l’objet d’études économiques sérieuses. Elle montre comment les entreprises fixent leurs prix, et pourquoi les consommateurs se trompent de façon prévisible.</p>
+<p>En janvier, vous décidez de vous remettre au sport. La salle du quartier propose un abonnement à 70 francs par mois, ou des entrées à 15 francs. Vous comptez venir dix fois par mois. Le calcul est vite fait. Avec l’abonnement, chaque séance ne coûte que 7 francs.</p>
+<p>En mars, il fait froid, le courage vous manque, et vous n’y allez plus que quatre fois par mois. Chaque séance vous revient maintenant à 17,50 francs. Vous auriez payé moins cher en achetant des entrées. Pourtant, les 70 francs continuent de quitter votre compte tous les mois.</p>
+<p>Cela arrive à tant de monde que des économistes l’ont étudié.</p>
 
 <h3>Payer pour ne pas y aller</h3>
-<p>En 2006, les économistes Stefano DellaVigna et Ulrike Malmendier ont publié une étude au titre parlant, « Payer pour ne pas aller à la salle de sport ». Ils y suivaient des milliers de membres de trois clubs américains. Les abonnés mensuels payaient plus de 70 dollars par mois, mais venaient en moyenne un peu plus de quatre fois. Chaque visite leur revenait donc à plus de 17 dollars, alors qu’un carnet de dix entrées leur aurait coûté 10 dollars la visite. Beaucoup continuaient en outre à payer plusieurs mois après leur dernière visite.</p>
-<p>Le problème ne vient pas d’un manque d’information. Au moment de signer, les clients surestiment leur assiduité future. La personne qui s’abonne en janvier imagine une version d’elle-même plus disciplinée que celle qui, en mars, préfère rester au chaud. Les économistes du comportement parlent d’un <b>biais pour le présent</b>, qui fait peser le plaisir et l’effort d’aujourd’hui plus lourd que ceux de demain. À l’inverse, d’autres clients savent qu’ils risquent de se relâcher et prennent l’abonnement justement pour s’obliger à y aller.</p>
+<p>En 2006, Stefano DellaVigna et Ulrike Malmendier publient une étude sur trois clubs de sport américains. Son titre est déjà tout un programme, « Payer pour ne pas aller à la salle de sport ». Ils ont suivi des milliers de membres.</p>
+<p>Les abonnés payaient plus de 70 dollars par mois et venaient en moyenne un peu plus de quatre fois. Chaque visite leur coûtait donc plus de 17 dollars. Avec un carnet de dix entrées, ils n’auraient payé que 10 dollars par visite. Beaucoup ont même continué à payer pendant plusieurs mois après leur dernière visite.</p>
+<p>Ces gens savaient compter. Ils se sont surtout trompés sur eux-mêmes. En janvier, on s’imagine facilement en train de courir trois fois par semaine. Mais le soir venu, le canapé est plus confortable. Nous donnons beaucoup d’importance à l’effort d’aujourd’hui, et nous croyons toujours que celui de demain sera plus facile. Les économistes appellent cela le <b>biais pour le présent</b>.</p>
+<p>Il existe aussi des personnes qui se connaissent bien. Elles savent qu’elles risquent d’abandonner, et elles prennent un abonnement justement pour s’obliger à venir.</p>
+<p>Et vous, à partir de combien de visites votre abonnement vaut-il la peine ?</p>
 <div class="vq-calc" data-calc="abonnement"><p>Le calculateur demande JavaScript. Prix par visite = abonnement mensuel ÷ nombre de visites. On le compare au prix d’une entrée à l’unité.</p></div>
 
-<h3>Ce que les entreprises ont compris</h3>
-<p>Pour une entreprise, l’abonnement présente plusieurs avantages. Il assure des recettes régulières et prévisibles, et il rapporte aussi grâce aux clients qui paient sans utiliser le service. Plusieurs techniques jouent sur les mêmes ressorts.</p>
+<h3>Comment les entreprises en profitent-elles ?</h3>
+<p>Une entreprise aime les abonnements, parce qu’elle sait à peu près combien elle va encaisser chaque mois. Elle gagne aussi de l’argent avec les clients qui paient sans venir. Plusieurs méthodes l’aident à garder ses clients.</p>
 <ul>
-<li><b>L’essai gratuit</b> qui devient payant sans autre démarche. Continuer ne demande rien, résilier demande un geste, et une partie des clients laisse passer la date.</li>
-<li><b>Le renouvellement automatique</b>, qui transforme une décision unique en paiement sans fin. Une petite somme prélevée chaque mois attire peu l’attention.</li>
-<li><b>La résiliation compliquée</b>, avec un préavis, un formulaire, un appel téléphonique ou un bouton difficile à trouver. Ces <b>coûts de changement</b> retiennent des clients qui partiraient sinon. Ils affaiblissent aussi la concurrence, car une meilleure offre ailleurs attire alors moins de monde. C’est une forme de <a href="#c-concurrence-imparfaite">concurrence imparfaite</a>.</li>
-<li><b>L’offre de retenue</b>, une réduction proposée au moment de partir. Elle montre que le prix normal n’était pas le seul possible.</li>
+<li><b>L’essai gratuit.</b> Le premier mois ne coûte rien, puis vous payez automatiquement. Il faut penser à annuler à temps, et beaucoup de gens oublient.</li>
+<li><b>Le renouvellement automatique.</b> Vous avez dit oui une fois, et vous payez jusqu’à ce que vous disiez non. Une petite somme se remarque à peine sur un relevé de compte.</li>
+<li><b>La résiliation compliquée.</b> Il faut envoyer une lettre, téléphoner ou chercher un bouton bien caché. Certains clients abandonnent en route, même quand ils ont trouvé moins cher ailleurs. Ces efforts s’appellent des <b>coûts de changement</b>. Ils affaiblissent la concurrence (voir <a href="#c-concurrence-imparfaite">la concurrence imparfaite</a>).</li>
+<li><b>Le cadeau de dernière minute.</b> Au moment où vous voulez partir, on vous propose soudain un rabais. Vous découvrez alors que l’entreprise pouvait vous demander moins.</li>
 </ul>
-<p>Garder un abonnement inutile pour ne pas « perdre » l’argent déjà versé est une autre erreur fréquente. Or cet argent est perdu de toute façon, et seules les dépenses à venir devraient compter dans la décision. Les économistes parlent du biais des <b>coûts irrécupérables</b>. Il est proche de l’<a href="#c-aversion-pertes">aversion aux pertes</a>, étudiée par <a href="#eco-kahneman">Daniel Kahneman</a> et Amos Tversky, qui fait peser une perte plus lourd qu’un gain de même montant. Ce qui compte vraiment est le <a href="#c-cout-opportunite">coût d’opportunité</a>, c’est-à-dire ce que les 70 francs mensuels pourraient financer d’autre.</p>
 
-<h3>Ce que dit le droit</h3>
-<p>En Suisse, il n’existe pas de droit général de rétractation pour les achats en ligne. Le Code des obligations ne prévoit un droit de révocation de quatorze jours, appelé rétractation dans l’Union européenne, que pour certains contrats conclus à domicile, dans la rue ou par téléphone. Ce droit sert à revenir sur un contrat tout juste conclu, pas à mettre fin à un abonnement en cours. Pour un abonnement, la durée, le renouvellement et le préavis de résiliation dépendent donc surtout du contrat et de ses conditions générales. La loi contre la concurrence déloyale interdit toutefois les conditions générales qui désavantagent fortement le consommateur de façon contraire à la bonne foi.</p>
-<p>D’autres pays sont allés plus loin. Depuis 2022, l’Allemagne exige un bouton de résiliation sur les sites qui vendent des contrats en ligne, et limite le préavis après la première période. Dans l’Union européenne, une directive de 2023 impose depuis le 19 juin 2026 un bouton de rétractation bien visible pour les contrats conclus en ligne. Ce second bouton n’a pas le même rôle que le premier. Il permet de renoncer au contrat pendant le délai légal de quatorze jours, mais ne sert pas à résilier un abonnement en cours. Plusieurs pays ont d’ailleurs intégré cette directive à leur loi avec retard.</p>
+<h3>« J’ai déjà payé, autant continuer »</h3>
+<p>Vous avez peut-être déjà pensé cela. Vous n’allez plus à la salle, mais vous gardez l’abonnement, car vous ne voulez pas avoir payé pour rien. Or l’argent des mois passés ne reviendra pas, que vous résiliiez ou non. Les économistes parlent de <b>coûts irrécupérables</b>.</p>
+<p>Si nous avons du mal à l’accepter, c’est que nous détestons perdre. <a href="#eco-kahneman">Daniel Kahneman</a> et Amos Tversky ont montré qu’une perte nous touche plus qu’un gain du même montant (voir <a href="#c-aversion-pertes">l’aversion aux pertes</a>).</p>
+<p>Il vaut mieux penser aux mois qui viennent. Que pourriez-vous faire d’autre avec 70 francs par mois ? En un an, cela représente 840 francs. C’est ce que les économistes appellent le <a href="#c-cout-opportunite">coût d’opportunité</a>.</p>
+
+<h3>Pouvez-vous changer d’avis après avoir signé ?</h3>
+<p>En Suisse, beaucoup de gens croient qu’ils ont toujours quatorze jours pour annuler un achat en ligne. C’est faux. La loi donne ce droit seulement pour certains contrats, par exemple ceux que vous signez chez vous, dans la rue ou par téléphone. Il permet d’annuler un contrat que vous venez de signer, et non d’arrêter un abonnement en cours.</p>
+<p>Pour un abonnement, il faut donc lire le contrat. C’est lui qui fixe la durée, le renouvellement et le délai pour résilier. La loi protège tout de même les consommateurs contre les conditions générales très déséquilibrées et contraires à la bonne foi.</p>
+<p>Certains pays aident davantage les clients. Depuis 2022, les sites allemands qui vendent des contrats en ligne doivent afficher un bouton pour résilier. Le délai de résiliation est aussi limité après la première période. Dans l’Union européenne, un autre bouton est obligatoire depuis le 19 juin 2026. Il permet d’annuler un contrat en ligne pendant les quatorze premiers jours, mais pas de résilier un abonnement plus ancien. Plusieurs pays ont adapté leur loi avec du retard.</p>
+<p>Le plus simple reste de noter la date de fin dans votre agenda le jour où vous vous abonnez.</p>
 
 <h3>Sources</h3>
 <ul>
@@ -86,11 +96,11 @@
 </ul>
 
 ${retenir([
-  "Au moment de s’abonner, beaucoup de gens surestiment l’usage qu’ils feront du service.",
-  "L’essai gratuit qui devient payant, le renouvellement automatique et la résiliation compliquée tirent parti de l’inertie des clients.",
-  "Les coûts de changement retiennent les clients et affaiblissent la concurrence.",
-  "L’argent déjà versé est perdu de toute façon. Seules les dépenses à venir devraient compter.",
-  "En Suisse, l’abonnement dépend surtout du contrat. L’Allemagne impose un bouton de résiliation en ligne, et l’Union européenne un bouton de rétractation."
+  "Au moment de nous abonner, nous croyons souvent que nous utiliserons le service plus que nous ne le ferons vraiment.",
+  "L’essai gratuit, le renouvellement automatique et la résiliation compliquée profitent aux entreprises, parce que beaucoup de clients oublient ou renoncent.",
+  "L’argent déjà payé ne reviendra pas. Pour décider, pensez seulement aux mois à venir.",
+  "Quand il est difficile de partir, les entreprises se font moins concurrence.",
+  "En Suisse, il n’y a pas de délai général de quatorze jours pour annuler un achat en ligne. Tout dépend surtout du contrat."
 ], `les notions <a href="#c-cout-opportunite">coût d’opportunité</a>, <a href="#c-aversion-pertes">aversion aux pertes</a> et <a href="#c-concurrence-imparfaite">concurrence imparfaite</a>, et les situations <a href="#vq-epargner">sur l’épargne</a> et <a href="#vq-occasion">sur la voiture d’occasion</a>.`)}
 `
   };
