@@ -30,8 +30,8 @@
       const amort = Math.max(0, h - p * 2 / 3) / 15, cout = h * t + p * 0.01 + p * f * r, revenu = (h * 0.05 + p * 0.01 + amort) * 3;
       q("#vqhR1").textContent = chf(cout / 12); q("#vqhR2").textContent = chf(amort / 12); q("#vqhR3").textContent = chf(revenu);
       q("#vqhMsg").textContent = t >= 0.05
-        ? `Le taux du marché atteint ici le taux théorique de la banque. Le coût réel est d’environ ${chf(cout / 12)} par mois, et la banque demande un revenu d’au moins ${chf(revenu)} par an.`
-        : `Le coût réel est d’environ ${chf(cout / 12)} par mois, à comparer au loyer d’un logement semblable. Mais la banque fait ses calculs comme si le taux était de 5 %, et elle demande un revenu d’au moins ${chf(revenu)} par an.`;
+        ? `Ici, vous payez vraiment le taux que la banque utilise dans ses calculs. Le logement vous coûte environ ${chf(cout / 12)} par mois, et la banque vous demande de gagner au moins ${chf(revenu)} par an.`
+        : `Le logement vous coûte environ ${chf(cout / 12)} par mois. Comparez avec le loyer d’un logement semblable. Mais la banque calcule comme si le taux était de 5 %, et elle vous demande de gagner au moins ${chf(revenu)} par an.`;
     };
     [P, F, T, R].forEach((x) => x.addEventListener("input", maj));
     maj();
@@ -44,42 +44,54 @@
     liens: { questions: ["logement"], situations: ["loyer", "epargner", "impots"] },
     quiz: { theme: "finance", quiz: [
       { q: "Pourquoi les banques suisses calculent-elles la capacité financière avec un taux théorique de 5 % alors que les taux réels sont plus bas ?", o: ["Pour s’assurer que l’acheteur pourra payer si les taux remontent", "Parce que la loi fixe le taux hypothécaire à 5 %", "Pour augmenter le montant que l’acheteur peut emprunter", "Parce que les taux du marché ont été de 5 % en moyenne depuis 2000"], c: 0,
-        e: "Une hypothèque court souvent sur des décennies, et les taux peuvent remonter entre-temps, comme au début des années 1990 ou en 2022. Le taux théorique sert donc de marge de sécurité. Il réduit le risque que des propriétaires ne puissent plus payer, ce qui protège aussi les banques et la stabilité financière." },
+        e: "Une hypothèque dure souvent des dizaines d’années, et les taux peuvent remonter, comme au début des années 1990 ou en 2022. La banque veut être sûre que l’acheteur pourra encore payer. Elle se protège aussi elle-même, et tout le système financier avec elle." },
       { q: "Pourquoi l’amortissement d’une hypothèque n’est-il pas vraiment un coût pour le propriétaire ?", o: ["Parce que la banque le rembourse à la fin du prêt", "Parce qu’il est entièrement déductible des impôts", "Parce qu’il réduit la dette, ce qui revient à épargner", "Parce qu’il remplace les frais d’entretien"], c: 2,
-        e: "Amortir, c’est rembourser une partie de la dette. Le propriétaire paie, mais sa dette baisse d’autant et la part du logement qui lui appartient augmente. C’est une épargne forcée. Les vrais coûts sont les intérêts, l’entretien et le rendement que les fonds propres auraient pu rapporter ailleurs." },
+        e: "Amortir, c’est rembourser une partie de la dette. Le propriétaire paie, mais il doit moins d’argent ensuite, et une plus grande partie du logement lui appartient. C’est une façon d’épargner. Les vrais coûts sont les intérêts, l’entretien et ce que ses fonds propres auraient rapporté ailleurs." },
       { q: "Que représente le « coût d’opportunité » des fonds propres investis dans un logement ?", o: ["Les frais de notaire et du registre foncier", "Ce que cet argent aurait rapporté ailleurs", "La perte de valeur du logement avec le temps", "Les impôts payés sur la fortune immobilière"], c: 1,
-        e: "Les 200 000 francs versés comme fonds propres ne rapportent plus d’intérêts ailleurs. Ce rendement perdu est un coût bien réel, même s’il n’apparaît sur aucune facture. Le locataire qui garde son épargne placée échappe à ce coût, mais il paie un loyer." },
+        e: "Les 200 000 francs mis dans le logement ne rapportent plus rien ailleurs. On ne reçoit pas de facture pour cela, mais c’est bien de l’argent en moins. Un locataire peut laisser son épargne sur un placement, mais il paie un loyer." },
       { q: "Qu’est-ce que la valeur locative en Suisse ?", o: ["Le loyer maximal qu’un bailleur peut demander", "La valeur du logement retenue par la banque pour le prêt", "Le prix moyen des loyers dans la commune du logement", "Un revenu fictif imposé au propriétaire occupant"], c: 3,
         e: "Le propriétaire qui habite son logement ne paie pas de loyer. Le fisc considère qu’il en tire un avantage, et l’impose sur un loyer fictif, la valeur locative. En contrepartie, il peut déduire ses intérêts et ses frais d’entretien. Sa suppression a été acceptée en votation le 28 septembre 2025, avec la fin de la plupart de ces déductions, et entrera en vigueur en 2029." },
       { q: "Pourquoi une baisse des taux d’intérêt fait-elle souvent monter les prix des logements ?", o: ["Parce que les constructeurs paient moins de salaires sur les chantiers", "Parce que les acheteurs peuvent emprunter davantage", "Parce que la baisse des taux réduit le nombre de logements", "Parce que les loyers baissent en même temps que les taux"], c: 1,
-        e: "Avec des taux bas, la même mensualité permet d’emprunter davantage. Les acheteurs peuvent donc offrir plus, et comme l’offre de logements augmente lentement, les prix montent. C’est l’un des canaux par lesquels la politique monétaire touche l’économie réelle." }
+        e: "Quand les taux baissent, on peut emprunter davantage avec la même mensualité. Les acheteurs proposent donc des prix plus élevés. Comme on ne construit pas de nouveaux logements en quelques semaines, les prix montent." }
     ] },
     html: `
-<h3>Le rêve de la propriété</h3>
-<p>Un couple paie 2 800 francs par mois pour un appartement de quatre pièces, et un appartement semblable est à vendre pour un million de francs. Avec les taux d’intérêt actuels, les mensualités d’une hypothèque, le prêt garanti par le logement, paraîtraient à peine différentes du loyer. Alors pourquoi continuer à « payer pour rien » ? La question revient dans beaucoup de ménages, et y répondre oblige à faire le tri entre ce qui coûte vraiment, ce qui est une épargne et ce qui relève du risque.</p>
-<p>La Suisse reste un pays de locataires. Selon l’Office fédéral de la statistique, environ 36 % des logements sont occupés par leur propriétaire (2024), une des parts les plus faibles d’Europe. En Espagne ou en Italie, selon Eurostat, la proportion dépasse 70 %, près du double. Les prix élevés du sol, les règles bancaires et un droit du bail protecteur expliquent en partie cet écart.</p>
+<h3>« Payer un loyer, c’est jeter son argent »</h3>
+<p>Vous payez 2800 francs par mois pour un appartement de quatre pièces. Un logement semblable est à vendre dans le quartier pour un million de francs. Vous faites un rapide calcul. Avec les taux d’intérêt actuels, une hypothèque ne vous coûterait pas beaucoup plus. Alors pourquoi continuer à « payer pour rien » ?</p>
+<p>Beaucoup de gens se posent la question. Pour y répondre, il faut séparer ce qui coûte vraiment, ce qui est une épargne et ce qui est un risque.</p>
+<p>En Suisse, la plupart des gens sont locataires. En 2024, les propriétaires habitaient environ 36 % des logements. C’est l’un des chiffres les plus bas d’Europe. En Espagne ou en Italie, il dépasse 70 %. Chez nous, les terrains sont chers, les banques sont exigeantes, et les locataires sont assez bien protégés.</p>
 
-<h3>Ce que coûte vraiment un logement à soi</h3>
-<p>Le propriétaire ne paie pas de loyer, mais il supporte d’autres coûts, dont certains n’apparaissent sur aucune facture. Reprenons l’appartement à un million, dans un exemple fictif. L’acheteur apporte 20 % de fonds propres, c’est-à-dire de l’argent à lui, et emprunte les 800 000 francs restants à 1,75 %. Ses coûts annuels se décomposent ainsi.</p>
+<h3>Combien coûte vraiment un logement à soi ?</h3>
+<p>Reprenons l’appartement à un million, dans un exemple imaginaire. Vous apportez 200 000 francs, que l’on appelle les <b>fonds propres</b>. La banque vous prête les 800 000 francs restants à 1,75 %.</p>
 ${table(["Poste", "Par an", "Coût ou épargne ?"], [["Intérêts de l’hypothèque (1,75 % de 800 000 fr.)", "14 000 fr.", "coût"], ["Entretien et réparations (environ 1 % du prix)", "10 000 fr.", "coût"], ["Rendement perdu sur les 200 000 fr. de fonds propres (2 %)", "4 000 fr.", "coût"], ["Amortissement (remboursement d’une partie de la dette jusqu’aux deux tiers du prix en 15 ans)", "8 889 fr.", "épargne"]])}
-<p>Le coût réel atteint environ 28 000 francs par an, soit quelque 2 330 francs par mois, près de 500 francs de moins que le loyer. L’amortissement ne figure pas dans ce total, car ce n’est pas un coût. Il rembourse la dette et augmente la part du logement qui appartient au propriétaire, un peu comme un versement sur un compte d’épargne. Le rendement perdu sur les fonds propres, à l’inverse, est un coût invisible, un <a href="#c-cout-opportunite">coût d’opportunité</a>, puisque l’argent placé dans les murs ne rapporte plus d’intérêts ailleurs. À cela s’ajoutent encore les frais d’achat, payés une seule fois, et chaque année les impôts liés au logement.</p>
+<p>Les trois premières lignes sont de vrais coûts. Elles représentent environ 28 000 francs par an, soit 2330 francs par mois. C’est près de 500 francs de moins que votre loyer.</p>
+<p>La troisième ligne vous a peut-être surpris. Vous ne recevrez jamais de facture pour elle. Mais si vous aviez laissé vos 200 000 francs sur un placement, ils vous auraient rapporté quelque chose. En achetant, vous y renoncez (voir <a href="#c-cout-opportunite">le coût d’opportunité</a>).</p>
+<p>La dernière ligne est différente. L’<b>amortissement</b> rembourse votre dette. L’argent quitte votre compte, mais une plus grande partie du logement vous appartient. C’est une façon d’épargner.</p>
+<p>Il faut encore ajouter les frais d’achat, que vous payez une seule fois, et les impôts liés au logement.</p>
 <div class="vq-calc" data-calc="acheterlouer"><p>Le calculateur demande JavaScript. Coût annuel = hypothèque × taux + 1 % du prix + fonds propres × rendement perdu. Revenu exigé = 3 × (hypothèque × 5 % + 1 % du prix + amortissement).</p></div>
 
-<h3>Les règles des banques suisses</h3>
-<p>Avant de prêter, la banque pose deux conditions. La première porte sur les <b>fonds propres</b>, en général au moins 20 % du prix, dont au moins 10 % qui ne viennent pas de la caisse de pension. Le reste peut provenir de l’avoir de prévoyance professionnelle, le 2e pilier, c’est-à-dire l’épargne retraite accumulée dans la caisse de pension de l’employeur, que l’acheteur retire ou met en gage. Pour un appartement à un million, il faut donc réunir 200 000 francs.</p>
-<p>La seconde condition porte sur la <b>capacité financière</b>. La banque calcule les charges comme si le taux d’intérêt était de 5 %, quel que soit le taux effectivement payé, puis y ajoute l’entretien et l’amortissement. Ces charges théoriques ne doivent pas dépasser un tiers du revenu brut. Dans l’exemple, elles atteignent près de 59 000 francs par an, ce qui exige un revenu d’environ 177 000 francs. Beaucoup de ménages capables d’assumer le coût réel n’obtiennent donc pas le prêt.</p>
-<p>Ce taux théorique sert de marge de sécurité. Une hypothèque dure des décennies, et les taux peuvent remonter fortement, comme au début des années 1990, quand une crise immobilière a frappé la Suisse, ou en 2022. La règle protège ainsi les ménages, les banques et, au-delà, la stabilité de l’ensemble du système financier.</p>
+<h3>Pourquoi la banque peut-elle vous dire non ?</h3>
+<p>Elle vous pose deux conditions.</p>
+<p>La première concerne votre épargne. Il vous faut en général au moins 20 % du prix. La moitié de cette somme peut venir de votre 2e pilier, c’est-à-dire de l’argent que votre caisse de pension met de côté pour votre retraite. Le reste, au moins 10 % du prix, doit venir d’ailleurs.</p>
+<p>La seconde concerne votre salaire. La banque ne calcule pas avec le vrai taux de 1,75 %. Elle fait comme si vous deviez payer 5 %. Elle ajoute l’entretien et l’amortissement, et le total ne doit pas dépasser un tiers de votre revenu brut. Pour notre appartement, elle arrive à près de 59 000 francs par an. Il vous faudrait donc gagner environ 177 000 francs par an.</p>
+<p>Cela paraît injuste, puisque vous payez déjà un loyer plus élevé sans problème. Mais une hypothèque dure des dizaines d’années, et les taux peuvent remonter. C’est arrivé en 2022, et aussi au début des années 1990, quand la Suisse a connu une crise immobilière. Avec cette règle, la banque veut être sûre que vous pourrez encore payer. Elle se protège aussi elle-même.</p>
 
-<h3>Le rôle des taux d’intérêt</h3>
-<p>Le prix des logements suit de près les taux d’intérêt. Quand les taux baissent, la même mensualité permet d’emprunter davantage. Les acheteurs peuvent donc offrir plus, et comme on ne construit pas de nouveaux logements du jour au lendemain, les prix montent. C’est l’un des canaux par lesquels la <a href="#c-politique-monetaire">politique monétaire</a> de la Banque nationale suisse touche la vie quotidienne. Les longues années de taux très bas, de 2015 à 2022, ont ainsi accompagné une forte hausse des prix de la propriété.</p>
-<p>Comme pour les loyers, une grande partie de la valeur tient au terrain. Un appartement bien situé vaut cher parce que le sol est rare là où tout le monde veut habiter. Cette part de la valeur, due à la seule rareté du sol, est ce que les économistes appellent une <a href="#c-rente">rente</a>, au sens de <a href="#eco-ricardo">David Ricardo</a> (voir la situation <a href="#vq-loyer">sur le loyer</a>).</p>
+<h3>Pourquoi les logements sont-ils devenus si chers ?</h3>
+<p>Imaginez que les taux baissent. Avec la même mensualité, vous pouvez emprunter davantage. Les autres acheteurs aussi. Tout le monde propose donc un prix plus élevé, alors que le nombre de logements ne change presque pas. Les prix montent.</p>
+<p>C’est ce qui s’est passé entre 2015 et 2022, quand les taux étaient très bas. Les décisions de la Banque nationale ont donc un effet jusque dans votre recherche d’appartement (voir <a href="#c-politique-monetaire">la politique monétaire</a> et <a href="#c-taux-interet">le taux d’intérêt</a>).</p>
+<p>Vous payez aussi l’emplacement. Il y a peu de terrains libres là où tout le monde veut habiter. <a href="#eco-ricardo">David Ricardo</a> appelait <a href="#c-rente">rente</a> ce que rapporte un terrain rare, sans effort de son propriétaire (voir <a href="#vq-loyer">le loyer</a>).</p>
 
-<h3>La valeur locative, une particularité suisse</h3>
-<p>Le propriétaire qui habite son logement ne paie pas de loyer, mais le fisc suisse considère qu’il en tire un avantage. Il l’impose donc sur un loyer fictif, la <b>valeur locative</b>, en général inférieur au loyer du marché. En contrepartie, il peut déduire ses intérêts hypothécaires et ses frais d’entretien. Comme chaque franc d’intérêt payé réduit le revenu imposable, ce système a longtemps poussé à garder une dette élevée plutôt qu’à la rembourser.</p>
-<p>Le 28 septembre 2025, le peuple et les cantons ont tourné la page. Par 57,7 % de oui, ils ont accepté la suppression de la valeur locative pour les résidences principales et secondaires, avec la fin de la plupart des déductions. Les personnes qui achètent un premier logement pourront encore déduire une partie de leurs intérêts pendant quelques années. Le Conseil fédéral a fixé l’entrée en vigueur au 1er janvier 2029, pour laisser aux cantons le temps de s’organiser (voir la situation <a href="#vq-impots">sur les impôts</a>).</p>
+<h3>Qu’est-ce que la valeur locative ?</h3>
+<p>C’est une particularité suisse. Si vous habitez votre propre logement, vous ne payez pas de loyer. Pour les impôts, c’est un avantage. On ajoute donc à votre revenu un loyer que personne ne vous verse, la <b>valeur locative</b>. En échange, vous pouvez déduire vos intérêts et vos frais d’entretien.</p>
+<p>Ce système a eu un effet étrange. Plus vous aviez de dettes, plus vous pouviez déduire d’intérêts. Beaucoup de propriétaires avaient donc peu de raisons de rembourser.</p>
+<p>Il va disparaître. Le 28 septembre 2025, 57,7 % des votants ont accepté de le supprimer, avec la plupart des déductions. Le changement est prévu pour le 1er janvier 2029. Les personnes qui achètent leur premier logement pourront encore déduire une partie de leurs intérêts pendant quelques années (voir <a href="#vq-impots">payer ses impôts</a>).</p>
 
-<h3>Au-delà des chiffres</h3>
-<p>La comparaison ne se résume pas au coût mensuel. Le propriétaire gagne de la sécurité, puisqu’il ne peut pas recevoir de congé, et la liberté d’aménager son logement. En échange, il prend un risque, celui d’une baisse des prix ou d’une hausse des taux, et il perd en mobilité, car vendre prend du temps et coûte cher. Le locataire garde son épargne disponible et diversifiée, mais il dépend de son bailleur. Ce qui est une bonne affaire pour l’un ne l’est pas forcément pour l’autre. Cette fiche décrit des mécanismes et ne remplace pas un calcul personnel.</p>
+<h3>Alors, acheter ou louer ?</h3>
+<p>Le prix par mois ne suffit pas pour décider.</p>
+<ul>
+<li><b>Si vous achetez,</b> personne ne peut vous donner votre congé, et vous pouvez abattre un mur ou changer la cuisine. Mais les prix peuvent baisser, les taux peuvent monter, et il faut du temps et de l’argent pour revendre.</li>
+<li><b>Si vous louez,</b> vous pouvez partir plus facilement, et votre épargne reste disponible. C’est aussi le propriétaire qui paie quand la chaudière lâche. Mais vous dépendez de ses décisions.</li>
+</ul>
+<p>Une famille qui veut rester vingt ans au même endroit et une personne qui changera peut-être de ville dans deux ans ne feront pas le même choix. Cette page vous aide à comprendre les chiffres. Elle ne remplace pas un calcul fait pour vous.</p>
 
 <h3>Sources</h3>
 <ul>
@@ -91,11 +103,11 @@ ${table(["Poste", "Par an", "Coût ou épargne ?"], [["Intérêts de l’hypoth�
 </ul>
 
 ${retenir([
-  "Le coût réel d’un logement à soi comprend les intérêts, l’entretien et le rendement perdu sur les fonds propres. L’amortissement est une épargne.",
-  "En Suisse, il faut en général 20 % de fonds propres, et la banque calcule les charges avec un taux théorique de 5 %.",
-  "Ces règles protègent contre une remontée des taux, mais excluent de la propriété beaucoup de ménages capables de payer le coût réel.",
-  "Les taux bas font monter les prix des logements, car ils augmentent ce que les acheteurs peuvent emprunter.",
-  "La suppression de la valeur locative a été acceptée en 2025, avec la fin de la plupart des déductions."
+  "Un logement à soi coûte des intérêts, de l’entretien et ce que votre épargne aurait rapporté ailleurs. Rembourser sa dette est une épargne.",
+  "En Suisse, il faut en général apporter 20 % du prix. La banque calcule ensuite comme si le taux était de 5 %.",
+  "Cette règle évite des problèmes quand les taux montent. Mais elle empêche d’acheter beaucoup de gens qui pourraient payer aujourd’hui.",
+  "Quand les taux baissent, chacun peut emprunter davantage, et les prix des logements montent.",
+  "La valeur locative doit disparaître en 2029, avec la plupart des déductions."
 ], `les notions <a href="#c-cout-opportunite">coût d’opportunité</a>, <a href="#c-rente">rente</a> et <a href="#c-politique-monetaire">politique monétaire</a>, et les situations <a href="#vq-loyer">sur le loyer</a>, <a href="#vq-epargner">sur l’épargne</a> et <a href="#vq-impots">sur les impôts</a>.`)}
 `
   };

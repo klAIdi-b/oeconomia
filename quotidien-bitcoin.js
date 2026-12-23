@@ -27,8 +27,8 @@
       q("#vqbMsg").textContent = v === 0
         ? "Si le cours ne bouge pas, le prix en bitcoin reste valable toute la journée. Sur plusieurs jours, c’est rarement le cas."
         : v < 0
-          ? `Le cafetier qui a accepté 10 000 satoshis le matin ne détient plus que ${soir.toLocaleString("fr-CH", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} francs le soir. Pour garder un prix de 5 francs, il lui faudrait changer son prix en bitcoin plusieurs fois par jour.`
-          : `Le cafetier y gagne cette fois, ses 10 000 satoshis valent ${soir.toLocaleString("fr-CH", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} francs le soir. Le client, lui, aurait payé le même café avec moins de satoshis le soir. Un prix qui change sans cesse rend le bitcoin peu pratique comme unité de compte.`;
+          ? `Le cafetier a accepté 10 000 satoshis le matin. Le soir, ils ne valent plus que ${soir.toLocaleString("fr-CH", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} francs. S’il veut toujours gagner 5 francs par café, il doit changer son prix en bitcoins plusieurs fois par jour.`
+          : `Cette fois, le cafetier y gagne. Ses 10 000 satoshis valent ${soir.toLocaleString("fr-CH", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} francs le soir. Mais en venant le soir, vous auriez payé le même café avec moins de satoshis. Avec un prix qui change sans arrêt, personne ne s’y retrouve.`;
     };
     V.addEventListener("input", maj);
     maj();
@@ -41,37 +41,50 @@
     liens: { questions: ["monnaie", "finance"], situations: ["epargner", "mon-inflation"] },
     quiz: { theme: "monnaie", quiz: [
       { q: "Parmi les trois fonctions classiques de la monnaie, laquelle le bitcoin remplit-il le plus mal ?", o: ["Servir d’unité de compte pour fixer les prix", "Servir d’intermédiaire dans les échanges", "Servir de réserve de valeur pour plus tard", "Aucune, il les remplit aussi bien que le franc"], c: 0,
-        e: "Une monnaie sert d’intermédiaire des échanges, d’unité de compte et de réserve de valeur. Le cours du bitcoin varie souvent de plusieurs pour cent en un jour. Un commerçant qui afficherait ses prix en bitcoin devrait donc les changer sans cesse. Presque partout, les prix restent ainsi fixés en monnaie officielle, et le bitcoin n’est converti qu’au moment du paiement." },
+        e: "Une monnaie sert à payer, à afficher les prix et à garder de la valeur. Or le prix du bitcoin change souvent de plusieurs pour cent en un jour. Un magasin devrait modifier ses étiquettes sans arrêt. Presque partout, les prix restent donc en monnaie officielle, et l’on fait la conversion au moment de payer." },
       { q: "Pourquoi le nombre de bitcoins ne peut-il pas dépasser 21 millions ?", o: ["Parce que la Banque des règlements internationaux l’a décidé", "Parce que les mineurs ont voté cette limite en 2017", "Parce que cette limite est inscrite dans les règles du logiciel", "Parce qu’il n’existe pas assez d’électricité pour en créer plus"], c: 2,
-        e: "Les règles du logiciel, lancé en janvier 2009 par Satoshi Nakamoto, prévoient que la création de nouveaux bitcoins diminue de moitié environ tous les quatre ans, jusqu’à un total de 21 millions. Aucune banque centrale ne peut en créer davantage. Ses partisans y voient une protection contre l’inflation, ses critiques une source d’instabilité." },
+        e: "Les règles du logiciel, lancé en janvier 2009 par Satoshi Nakamoto, prévoient que la création de nouveaux bitcoins diminue de moitié environ tous les quatre ans, jusqu’à un total de 21 millions. Aucune banque centrale ne peut en créer davantage. Pour ses partisans, cela protège contre l’inflation. Pour ses critiques, cela rend son prix encore plus instable." },
       { q: "Quelle différence principale sépare le bitcoin du franc détenu sur un compte bancaire ?", o: ["Le bitcoin est garanti par la Banque nationale suisse", "Le bitcoin n’a pas d’autorité centrale qui l’émet", "Le franc n’existe que sous forme de billets et de pièces", "Le bitcoin ne peut être échangé qu’entre banques agréées"], c: 1,
         e: "Le franc est émis par la Banque nationale suisse, et l’argent des comptes est créé par les banques quand elles accordent des crédits. Le bitcoin est enregistré dans un registre public, la blockchain, tenu par un réseau d’ordinateurs sans autorité centrale. Personne ne garantit sa valeur." },
       { q: "Selon l’économiste Hyman Minsky, comment se forment souvent les bulles financières ?", o: ["Par une hausse régulière des salaires et des prix", "Par une décision coordonnée des banques centrales", "Par une baisse durable des prix de l’énergie", "Par un excès de confiance pendant la hausse"], c: 3,
-        e: "Pour Minsky, les périodes calmes encouragent la prise de risque. La hausse des prix attire de nouveaux acheteurs, qui empruntent ou parient sur la poursuite de la hausse. Quand la confiance se retourne, les ventes s’enchaînent et les prix chutent. Le bitcoin a connu plusieurs cycles de ce type, dont une baisse d’environ trois quarts entre novembre 2021 et la fin de 2022." },
+        e: "Pour Minsky, on prend plus de risques quand tout va bien. Les prix montent, de nouveaux acheteurs arrivent, et certains empruntent pour acheter. Puis on commence à douter, beaucoup vendent en même temps, et les prix chutent. Le bitcoin a connu plusieurs cycles de ce type, dont une baisse d’environ trois quarts entre novembre 2021 et la fin de 2022." },
       { q: "Que proposait Friedrich Hayek dans son livre de 1976 sur la monnaie ?", o: ["Remplacer toutes les monnaies par l’or", "Mettre des monnaies privées en concurrence", "Créer une monnaie unique mondiale", "Interdire les billets de banque au profit des chèques"], c: 1,
         e: "Dans « Pour une vraie concurrence des monnaies », Hayek proposait de retirer aux États le monopole de la monnaie. Des émetteurs privés se feraient concurrence, et les utilisateurs choisiraient la monnaie la plus stable. Les défenseurs des cryptomonnaies citent souvent ce livre, même si Hayek pensait à des monnaies dont la valeur serait stable, ce que le bitcoin n’est pas." }
     ] },
     html: `
-<h3>Une pizza à 10 000 bitcoins</h3>
-<p>Le 22 mai 2010, un programmeur américain achète deux pizzas pour 10 000 bitcoins. C’est l’un des premiers achats connus avec cette monnaie numérique, qui ne valait alors presque rien. Quinze ans plus tard, ces 10 000 bitcoins ont valu à certains moments plus d’un milliard de dollars, soit plus d’un demi-milliard par pizza. Le bitcoin fait rêver les uns et inquiète les autres. Il pose surtout une question que les économistes se posent depuis Aristote, celle de savoir ce qui fait qu’une chose est une monnaie.</p>
+<h3>Deux pizzas à 10 000 bitcoins</h3>
+<p>Le 22 mai 2010, un programmeur américain a faim. Il achète deux pizzas et les paie 10 000 bitcoins. À ce moment-là, ils ne valent presque rien. Quinze ans plus tard, ces 10 000 bitcoins ont valu par moments plus d’un milliard de dollars.</p>
+<p>Des histoires comme celle-ci font rêver. Vous connaissez peut-être quelqu’un qui a gagné de l’argent avec le bitcoin, et quelqu’un d’autre qui en a perdu. Mais pouvez-vous vraiment vous en servir comme des francs que vous avez dans la poche ?</p>
 
-<h3>Comment fonctionne le bitcoin</h3>
-<p>Le bitcoin a été décrit en 2008 dans un court texte signé d’un pseudonyme, Satoshi Nakamoto, dont l’identité reste inconnue, et il fonctionne depuis janvier 2009. Les bitcoins n’existent que sous forme numérique. Toutes les transactions sont inscrites dans un registre public, la <b>blockchain</b>, que des milliers d’ordinateurs tiennent à jour et vérifient, un peu comme un grand livre de comptes recopié en milliers d’exemplaires. Aucune banque ni aucun État ne le contrôle.</p>
-<p>De nouveaux bitcoins sont créés pour récompenser les « mineurs », qui mettent leurs ordinateurs au service du réseau. Cette récompense diminue de moitié environ tous les quatre ans, et le total ne pourra jamais dépasser 21 millions. Cette règle d’émission, fixée dans le logiciel, est au cœur du projet, et elle marque la grande différence avec le franc. La quantité de francs dépend des décisions de la Banque nationale et des crédits accordés par les banques. L’offre de bitcoins, elle, ne réagit à aucune politique (voir la notion <a href="#c-monnaie-endogene">monnaie endogène</a>).</p>
+<h3>Qu’est-ce qu’un bitcoin ?</h3>
+<p>C’est une monnaie qui existe seulement sur des ordinateurs. Elle a été décrite en 2008 par une personne, ou un groupe, qui signe Satoshi Nakamoto. On ne sait toujours pas de qui il s’agit. Le système fonctionne depuis janvier 2009.</p>
+<p>Quand vous payez avec une carte, votre banque note que vous avez moins d’argent et que le magasin en a plus. Avec le bitcoin, il n’y a pas de banque. Tous les paiements sont écrits dans une sorte de grand cahier public, la <b>blockchain</b>. Des milliers d’ordinateurs en gardent chacun une copie et vérifient que personne ne triche.</p>
+<p>Les personnes qui prêtent leurs ordinateurs au réseau s’appellent des « mineurs ». Elles reçoivent de nouveaux bitcoins en échange. Cette récompense est divisée par deux environ tous les quatre ans, et il n’y aura jamais plus de 21 millions de bitcoins. C’est écrit dans le programme.</p>
+<p>Avec le franc, c’est différent. La Banque nationale et les banques peuvent en créer plus ou moins selon les besoins de l’économie (voir <a href="#c-monnaie-endogene">la monnaie endogène</a>).</p>
 
-<h3>Est-ce une monnaie ?</h3>
-<p>Aristote distinguait déjà plusieurs rôles de la monnaie, et on lui reconnaît aujourd’hui trois <a href="#c-fonctions-monnaie">fonctions</a>. Elle sert d’<b>intermédiaire des échanges</b>, d’<b>unité de compte</b> pour exprimer les prix, et de <b>réserve de valeur</b> pour conserver du pouvoir d’achat. Le bitcoin remplit la première de façon limitée, puisqu’il permet de payer en ligne et que quelques commerces l’acceptent. Il remplit mal la deuxième. Son cours varie souvent de plusieurs pour cent en un jour, si bien que presque personne n’affiche ses prix en bitcoin. Le calculateur ci-dessous montre pourquoi. Il compte en satoshis, un satoshi étant un cent-millionième de bitcoin.</p>
+<h3>Peut-on s’en servir comme d’une monnaie ?</h3>
+<p>Une monnaie doit nous rendre trois services (voir <a href="#c-fonctions-monnaie">les fonctions de la monnaie</a>). Aristote en parlait déjà.</p>
+<p><b>Elle sert à payer.</b> C’est possible avec le bitcoin, en ligne et dans quelques magasins. Mais la plupart des commerces ne l’acceptent pas.</p>
+<p><b>Elle sert à afficher les prix.</b> Là, le bitcoin pose problème. Son prix change souvent de plusieurs pour cent en une journée. Imaginez un café dont le prix ne serait plus le même le matin et le soir. Presque personne n’affiche donc ses prix en bitcoins. Vous pouvez essayer avec ce calculateur. Il compte en satoshis. Il en faut cent millions pour faire un bitcoin.</p>
 <div class="vq-calc" data-calc="bitcoin"><p>Le calculateur demande JavaScript. Un café de 5 francs affiché 10 000 satoshis le matin, à un cours fictif de 50 000 francs le bitcoin (un satoshi est un cent-millionième de bitcoin). Valeur le soir = 5 × (1 + variation du cours).</p></div>
-<p>La troisième fonction fait débat. Ses partisans voient dans le bitcoin un « or numérique », protégé de l’inflation par son offre limitée. Ses critiques rappellent que sa valeur a chuté d’environ trois quarts entre novembre 2021 et la fin de 2022, et qu’un bien aussi instable conserve mal le pouvoir d’achat à court terme. Reste à savoir sur quoi repose cette valeur. Elle ne s’appuie sur aucun revenu, comme les loyers d’un immeuble ou les bénéfices d’une entreprise. Pour ses critiques, elle dépend seulement de ce que d’autres accepteront de payer. Ses partisans l’expliquent plutôt par sa rareté programmée et par l’usage de son réseau.</p>
+<p><b>Elle sert à garder de la valeur pour plus tard.</b> Sur ce point, on n’est pas d’accord. Ses partisans parlent d’« or numérique ». Comme il y en a un nombre limité, personne ne peut en fabriquer trop et lui faire perdre sa valeur. Ses critiques rappellent qu’entre novembre 2021 et la fin de 2022, il a perdu environ trois quarts de sa valeur. Si vous aviez eu besoin de votre argent à ce moment-là, vous en auriez perdu une grande partie.</p>
 
-<h3>Bulles et confiance</h3>
-<p>L’histoire du bitcoin est faite de flambées et d’effondrements. Le cours a dépassé 60 000 dollars en 2021, est retombé vers 16 000 dollars fin 2022, puis a dépassé 100 000 dollars en décembre 2024, plus de six fois son point bas. Ces montagnes russes ressemblent aux cycles que décrivait l’économiste <a href="#eco-minsky">Hyman Minsky</a>. La hausse attire de nouveaux acheteurs, qui parient sur sa poursuite, parfois en empruntant. Quand la confiance se retourne, les ventes s’enchaînent et les prix chutent. C’est l’<a href="#c-instabilite-financiere">instabilité financière</a> qu’il voyait au cœur des marchés.</p>
-<p>Des plateformes d’échange ont aussi fait faillite, comme FTX en 2022, et des clients y ont perdu leurs avoirs. Ces plateformes jouent le rôle de banques sans en avoir les protections. Du côté des autorités, l’Union européenne a adopté en 2023 un règlement sur les crypto-actifs, appelé MiCA. En Suisse, l’Autorité fédérale de surveillance des marchés financiers, la FINMA, encadre les activités liées aux cryptomonnaies, et la région de Zoug s’est fait connaître sous le nom de « Crypto Valley ».</p>
+<h3>Pourquoi vaut-il quelque chose ?</h3>
+<p>Un immeuble rapporte des loyers. Une entreprise fait des bénéfices. Un bitcoin ne rapporte rien tant que vous ne le vendez pas. Pour ses critiques, il vaut donc seulement ce que la prochaine personne voudra bien payer. Ses partisans répondent qu’il est rare et que son réseau est utile.</p>
 
-<h3>Le débat des économistes</h3>
-<p>En 1976, l’économiste autrichien <a href="#eco-hayek">Friedrich Hayek</a> proposait de retirer aux États le monopole de la monnaie et de laisser des émetteurs privés se faire concurrence. Les défenseurs des cryptomonnaies citent souvent ce livre. Hayek pensait pourtant à des monnaies dont la valeur resterait stable, ce que le bitcoin n’est pas.</p>
-<p>D’autres économistes jugent au contraire le bitcoin coûteux et inutile. Son réseau consomme beaucoup d’électricité, entre 140 et 190 térawattheures par an en 2025, davantage que la Suède entière, selon les estimations de l’Université de Cambridge. Le Salvador en a fait une monnaie légale en 2021, mais il a dû rendre son acceptation facultative en 2025, dans le cadre d’un accord avec le Fonds monétaire international.</p>
-<p>Les technologies nées du bitcoin intéressent pourtant les banques centrales. Beaucoup étudient une monnaie numérique de banque centrale, qui garderait la stabilité de la monnaie officielle. D’autres acteurs ont créé des « stablecoins », des jetons dont la valeur est liée au dollar ou à l’euro. Cette fiche décrit des mécanismes et ne donne aucun conseil de placement.</p>
+<h3>Pourquoi son prix monte et descend-il autant ?</h3>
+<p>En 2021, un bitcoin a dépassé 60 000 dollars. À la fin de 2022, il n’en valait plus que 16 000 environ. En décembre 2024, il a dépassé 100 000 dollars.</p>
+<p>L’économiste <a href="#eco-minsky">Hyman Minsky</a> a décrit ce genre de mouvement bien avant le bitcoin. Le prix monte, et tout le monde en parle. De nouvelles personnes achètent, car elles ont peur de rater une occasion. Certaines empruntent même pour le faire. Puis quelqu’un s’inquiète et vend, d’autres le suivent, et le prix s’effondre (voir <a href="#c-instabilite-financiere">l’instabilité financière</a>).</p>
+
+<h3>Que se passe-t-il si la plateforme fait faillite ?</h3>
+<p>Beaucoup de gens achètent leurs bitcoins sur un site spécialisé et les y laissent. Ces sites ressemblent à des banques, mais ils n’offrent pas les mêmes protections. En 2022, la plateforme FTX a fait faillite, et des clients ont perdu leur argent.</p>
+<p>L’Union européenne a adopté en 2023 des règles pour ce secteur, sous le nom de MiCA. En Suisse, l’Autorité fédérale de surveillance des marchés financiers (FINMA) surveille les activités liées aux cryptomonnaies. Beaucoup d’entreprises du domaine se sont installées dans la région de Zoug, que l’on surnomme la « Crypto Valley ».</p>
+
+<h3>Qu’en pensent les économistes ?</h3>
+<p>Ils ne sont pas d’accord. En 1976, <a href="#eco-hayek">Friedrich Hayek</a> proposait que des entreprises privées créent leur propre monnaie. Chacun choisirait la meilleure. Les défenseurs du bitcoin aiment citer ce livre. Mais Hayek pensait à des monnaies stables, ce que le bitcoin n’est pas.</p>
+<p>D’autres le trouvent inutile et trop gourmand en électricité. Selon l’Université de Cambridge, son réseau en a consommé entre 140 et 190 térawattheures en 2025. C’est plus que toute la Suède. Le Salvador en a fait une monnaie officielle en 2021. En 2025, il a dû laisser les commerces libres de le refuser, pour obtenir l’accord du Fonds monétaire international.</p>
+<p>Le bitcoin a tout de même donné des idées. Des banques centrales étudient leur propre monnaie numérique, qui serait aussi stable que la monnaie actuelle. Des entreprises ont créé des « stablecoins », dont la valeur suit celle du dollar ou de l’euro.</p>
+<p>Cette page explique comment fonctionne le bitcoin. Elle ne vous conseille ni d’en acheter, ni de ne pas en acheter.</p>
 
 <h3>Sources</h3>
 <ul>
@@ -83,11 +96,11 @@
 </ul>
 
 ${retenir([
-  "Le bitcoin est une monnaie numérique sans autorité centrale, dont le nombre est limité à 21 millions par les règles du logiciel.",
-  "Il remplit mal la fonction d’unité de compte, car son cours varie beaucoup, même en un jour.",
-  "Sa valeur ne repose sur aucun revenu. Pour ses critiques, elle dépend seulement de ce que d’autres accepteront de payer. Elle a connu plusieurs bulles et effondrements.",
-  "Ses partisans y voient un « or numérique », ses critiques un actif instable et gourmand en énergie.",
-  "Cette fiche décrit des mécanismes et ne donne aucun conseil de placement."
+  "Le bitcoin existe seulement sur des ordinateurs. Aucune banque ne le contrôle, et il n’y en aura jamais plus de 21 millions.",
+  "Son prix change trop vite pour que l’on puisse afficher des prix en bitcoins.",
+  "Il ne rapporte rien tant qu’on ne le vend pas. Pour ses critiques, il vaut seulement ce que quelqu’un d’autre veut bien payer.",
+  "Son prix a déjà connu de très fortes hausses et de très fortes chutes.",
+  "Cette page ne donne aucun conseil de placement."
 ], `les notions <a href="#c-fonctions-monnaie">fonctions de la monnaie</a>, <a href="#c-monnaie-endogene">monnaie endogène</a> et <a href="#c-instabilite-financiere">instabilité financière</a>, et les situations <a href="#vq-epargner">sur l’épargne</a> et <a href="#vq-mon-inflation">sur l’inflation</a>.`)}
 `
   };
