@@ -94,7 +94,7 @@ OEC.concepts = [
     court: "Rapport entre la hausse finale du revenu national et la dépense initiale qui l’a provoquée.",
     texte: "Formalisé par Richard Kahn en 1931 pour l’emploi, repris par Keynes pour le revenu, le multiplicateur repose sur un enchaînement simple. Une dépense publique de 100 devient le revenu d’entreprises et de salariés. Ceux-ci en dépensent une part c, qui devient à son tour le revenu d’autres agents, et ainsi de suite. L’effet total est 100 / (1 − c), soit 500 si chacun dépense 80 % de ce qu’il reçoit. Dans ce calcul, la part non dépensée (1 − c) correspond à l’épargne. Les impôts et les importations sont d’autres « fuites », qui réduisent encore le multiplicateur. Sa valeur fait l’objet de vifs débats empiriques. Il serait plus élevé en récession profonde, quand les taux sont à zéro, qu’en temps normal. En 2013, Olivier Blanchard et Daniel Leigh concluent que les prévisions de 2010 supposaient un multiplicateur d’environ 0,5, alors qu’il se situait plutôt entre 0,9 et 1,7. Les critiques invoquent l’éviction de l’investissement privé et l’équivalence ricardienne.",
     exemple: "Les prévisions qui accompagnaient les plans d’austérité européens de 2010-2012 retenaient un multiplicateur trop faible. Elles ont donc sous-estimé le recul de l’activité qui a accompagné ces plans, notamment en Grèce.",
-    auteurs: ["keynes", "samuelson"], questions: ["crises", "etat"], voir: ["demande-effective", "equivalence-ricardienne"], lab: 1 },
+    auteurs: ["keynes", "samuelson"], questions: ["crises", "etat"], voir: ["dette-publique", "demande-effective", "equivalence-ricardienne"], lab: 1 },
 
   { id: "paradoxe-epargne", nom: "Paradoxe de l’épargne", cat: "macro",
     court: "Si tout le monde épargne davantage en même temps, le revenu baisse et l’épargne totale peut finir par diminuer.",
@@ -191,7 +191,7 @@ OEC.concepts = [
     court: "Ce qu’il faut payer en plus de la somme empruntée, exprimé en pourcentage et le plus souvent par an.",
     texte: "Une personne qui emprunte 10 000 francs pendant un an à 5 % doit rendre 10 500 francs. Le prêteur demande cet intérêt parce qu’il ne peut pas utiliser son argent pendant ce temps, parce qu’il risque de ne pas être remboursé et parce que les prix peuvent augmenter. Plus le risque est grand, plus le taux est élevé. C’est pourquoi un crédit pour des vacances coûte plus cher qu’un crédit pour une maison, que la banque peut faire vendre. Si l’on ne rembourse pas, les intérêts s’ajoutent à la dette et rapportent à leur tour des intérêts. La banque centrale fixe un taux de référence qui influence les autres. Quand elle l’augmente, les ménages et les entreprises empruntent et dépensent moins. Pour savoir ce que l’on gagne vraiment, il faut retirer la hausse des prix. On parle alors de taux réel.",
     exemple: "Un compte rapporte 3 % et les prix augmentent de 5 %. Le taux réel vaut environ −2 %. Il y a plus d’argent sur le compte, mais il permet d’acheter moins de choses qu’avant.",
-    auteurs: ["fisher", "keynes", "hayek", "marx", "summers"], questions: ["monnaie", "dette"], voir: ["politique-monetaire", "inflation", "preference-liquidite", "trappe-liquidite", "cout-opportunite", "stagnation-seculaire"] },
+    auteurs: ["fisher", "keynes", "hayek", "marx", "summers"], questions: ["monnaie", "dette"], voir: ["dette-publique", "politique-monetaire", "inflation", "preference-liquidite", "trappe-liquidite", "cout-opportunite", "stagnation-seculaire"] },
 
   { id: "politique-monetaire", nom: "Politique monétaire", cat: "monnaie",
     court: "L’action de la banque centrale sur le coût de l’argent, d’abord pour garder des prix stables.",
@@ -229,11 +229,17 @@ OEC.concepts = [
     exemple: "En laissant Lehman Brothers faire faillite en septembre 2008, les autorités américaines voulaient éviter l’aléa moral. Mais la panique qui suivit conduisit la Réserve fédérale à sauver l’assureur AIG dès le lendemain.",
     auteurs: ["stiglitz", "minsky", "friedman"], questions: ["crises"], voir: ["preteur-dernier-ressort", "asymetrie-information"] },
 
+  { id: "dette-publique", nom: "Dette publique", cat: "monnaie",
+    court: "Tout l’argent que l’État et les autres administrations ont emprunté et n’ont pas encore remboursé.",
+    texte: "Quand l’État dépense plus qu’il ne reçoit pendant une année, il a un déficit. Il emprunte alors la somme qui manque, et sa dette augmente. Pour savoir si cette dette est lourde, on la compare au PIB, c’est-à-dire à ce que le pays produit en un an. Il faut aussi regarder le taux d’intérêt, la monnaie dans laquelle le pays a emprunté et la confiance des prêteurs. Un État rembourse chaque prêteur à la date prévue, mais il emprunte en général à quelqu’un d’autre pour le faire. Sa dette peut peser moins lourd avec le temps si le PIB augmente plus vite qu’elle. En revanche, si les prêteurs s’inquiètent, ils demandent un taux plus élevé, et la situation peut se dégrader très vite. Les économistes ne sont pas d’accord sur le niveau à ne pas dépasser, ni sur la meilleure façon de réduire la dette.",
+    exemple: "Un État reçoit 100 milliards et en dépense 110. Son déficit est de 10 milliards. S’il devait déjà 200 milliards, sa dette passe à 210 milliards.",
+    auteurs: ["keynes", "ricardo", "kelton", "summers"], questions: ["dette", "etat"], voir: ["taux-interet", "equivalence-ricardienne", "multiplicateur", "inflation", "pib", "choix-public"] },
+
   { id: "equivalence-ricardienne", nom: "Équivalence ricardienne", cat: "monnaie",
     court: "Hypothèse selon laquelle financer une dépense publique par l’emprunt ou par l’impôt a les mêmes effets.",
     texte: "Ricardo l’envisage au sujet du financement des guerres napoléoniennes, avant d’en douter. Robert Barro la formalise en 1974. Si l’État baisse les impôts aujourd’hui en empruntant, des ménages prévoyants comprennent qu’il devra relever les impôts demain pour rembourser. Ils épargnent donc la baisse d’impôt, et la consommation ne bouge pas. Dans ce cas, la relance par le déficit serait inefficace. L’hypothèse repose toutefois sur des conditions fortes, comme un horizon infini des ménages ou leur altruisme envers leurs descendants, un accès parfait au crédit et une information complète. Les études empiriques trouvent en général une équivalence partielle. Elle a nourri le scepticisme envers les relances budgétaires.",
     exemple: "Lors des chèques de relance américains de 2008, une partie importante a été épargnée ou consacrée au remboursement de dettes, mais pas la totalité.",
-    auteurs: ["ricardo", "lucas"], questions: ["etat", "dette"], voir: ["multiplicateur", "anticipations-rationnelles"] },
+    auteurs: ["ricardo", "lucas"], questions: ["etat", "dette"], voir: ["dette-publique", "multiplicateur", "anticipations-rationnelles"] },
 
   /* ---------- Commerce et développement ---------- */
   { id: "avantage-comparatif", nom: "Avantage comparatif", cat: "echange",
@@ -400,5 +406,5 @@ OEC.concepts = [
     court: "Application aux hommes politiques et aux fonctionnaires de l’hypothèse d’intérêt personnel.",
     texte: "James Buchanan et Gordon Tullock publient en 1962 The Calculus of Consent. Ils reprochent à l’économie publique de supposer un État bienveillant qui corrige les défaillances du marché. Or, selon les théoriciens des choix publics, les élus cherchent à être réélus, les administrations à accroître leur budget, les groupes d’intérêt à obtenir des privilèges. Les défaillances de l’État peuvent donc être aussi graves que celles du marché. Les petits groupes très motivés, comme les producteurs d’un secteur protégé, l’emportent souvent sur les grands groupes diffus, comme les consommateurs, ce que Mancur Olson avait analysé en 1965. Buchanan reçoit le Nobel en 1986. Ses critiques jugent la théorie trop cynique, et aveugle au rôle des idées et des valeurs dans la vie publique.",
     exemple: "Dans les pays riches, les subventions agricoles profitent à des exploitants peu nombreux et bien organisés. Elles coûtent un peu à chacun des millions de contribuables et de consommateurs, qui ne s’en aperçoivent guère.",
-    auteurs: ["friedman", "hayek", "mises", "arrow"], questions: ["etat"], voir: ["bien-public"] }
+    auteurs: ["friedman", "hayek", "mises", "arrow"], questions: ["etat"], voir: ["dette-publique", "bien-public"] }
 ];

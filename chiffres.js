@@ -14,7 +14,7 @@
   const COURT = { inflation: "Inflation", croissance: "Croissance", chomage: "Chômage", pibhab: "PIB par habitant", dette: "Dette publique", taux: "Taux directeurs" };
   /* Notions du site liées à chaque série (liens seulement, sans commentaire) */
   const NOTIONS = { inflation: ["inflation", "theorie-quantitative", "stagflation", "politique-monetaire"], croissance: ["pib", "cycles", "modele-solow"],
-    chomage: ["chomage", "courbe-phillips", "hysterese", "taux-naturel"], pibhab: ["pib", "modele-solow", "capabilites"], dette: ["equivalence-ricardienne", "stagnation-seculaire"],
+    chomage: ["chomage", "courbe-phillips", "hysterese", "taux-naturel"], pibhab: ["pib", "modele-solow", "capabilites"], dette: ["dette-publique", "equivalence-ricardienne", "stagnation-seculaire"],
     taux: ["taux-interet", "politique-monetaire", "trappe-liquidite", "preference-liquidite"] };
   /* Repères chronologiques, affichés seulement sur demande */
   const REPERES = [[1914, 1918, "Première Guerre mondiale"], [1929, 1933, "Grande Dépression"], [1939, 1945, "Seconde Guerre mondiale"],

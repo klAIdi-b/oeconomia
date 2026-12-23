@@ -65,6 +65,7 @@
         ["c:demande-effective", "L’intuition de Keynes, pour qui les entreprises produisent ce qu’elles pensent pouvoir vendre."],
         ["c:multiplicateur", "Comment une dépense en entraîne d’autres, et pourquoi l’effet s’épuise."],
         ["lab:1", "Calculez l’effet d’une relance avec le simulateur du multiplicateur."],
+        ["c:dette-publique", "D’où vient l’argent d’une relance, et quand une dette devient dangereuse."],
         ["eco:keynes", "L’économiste qui a changé la politique économique du XXᵉ siècle."],
         ["c:courbe-phillips", "Moins de chômage contre plus d’inflation, le fameux arbitrage des années 1960."],
         ["c:stagflation", "Les années 1970, quand le chômage et l’inflation montent ensemble."],
