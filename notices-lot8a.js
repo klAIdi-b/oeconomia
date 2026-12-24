@@ -137,15 +137,20 @@ ${compte}` },
       ],
       duree: 5,
       html: `
-<h3>Mesurer toute une économie</h3>
-<p>En 1932, en pleine crise, le gouvernement américain ne sait pas à quel point l’économie s’est effondrée. L’économiste Simon Kuznets calcule alors le revenu national, et découvre qu’il a diminué de moitié en trois ans. C’est l’ancêtre du <b>produit intérieur brut</b>, le PIB, qui mesure la valeur de tout ce qu’un pays produit en un an.</p>
-<h3>Trois façons de le calculer</h3>
-<p>On peut additionner ce que chaque entreprise ajoute à ce qu’elle achète, sa valeur ajoutée. Additionner leurs ventes compterait plusieurs fois la même chose, car le blé vendu au meunier se retrouve ensuite dans le prix de la farine, puis dans celui du pain. On peut aussi additionner ce que dépensent ménages, entreprises, État et étrangers, ou encore les revenus distribués. Les trois donnent le même résultat. Quand le PIB, corrigé de la hausse des prix, augmente, on parle de croissance économique.</p>
+<h3>Une crise sans thermomètre</h3>
+<p>En 1932, les États-Unis traversent la plus grave crise économique de leur histoire. Des usines ferment, des files s’allongent devant les soupes populaires, et pourtant personne à Washington n’est capable de dire de combien l’économie a reculé. On connaît le prix des actions, la quantité d’acier produite et le nombre de wagons chargés, mais il n’existe aucun chiffre d’ensemble.</p>
+<p>Le Sénat demande donc qu’on en calcule un, et c’est un jeune économiste, Simon <a href="#c-courbe-kuznets">Kuznets</a>, qui s’en charge. Son résultat fait froid dans le dos : en trois ans, le revenu du pays a diminué de moitié environ. De ce travail naîtra peu après le <b>produit intérieur brut</b>, ou PIB, c’est-à-dire la valeur de tout ce qu’un pays produit en un an.</p>
+<h3>Compter le pain sans compter deux fois le blé</h3>
+<p>À première vue, il suffirait d’additionner tout ce que les entreprises vendent. Essayons avec un pain. Un agriculteur vend son blé 30 francs au meunier. Le meunier en fait de la farine, qu’il vend 50 francs au boulanger. Le boulanger en tire des pains, qu’il vend 100 francs. Au total, cela fait 180 francs de ventes, alors qu’à la fin, il n’y a sur la table que 100 francs de pain. Le blé a été compté trois fois.</p>
+<p>On compte donc seulement ce que chacun ajoute à ce qu’il a acheté, sa <b>valeur ajoutée</b>. L’agriculteur ajoute 30 francs, le meunier 20 et le boulanger 50. Cette fois, on retrouve bien 100 francs.</p>
+<p>On peut aussi arriver au même total par deux autres chemins. Ce qui est produit est forcément acheté par quelqu’un, si bien que l’on peut additionner les dépenses. Et l’argent de ces achats finit toujours dans la poche de quelqu’un, en salaires, en profits ou en impôts, ce qui permet d’additionner les revenus.</p>
 ${trois}
-<h3>Ce qu’il ne dit pas</h3>
-<p>Le PIB ne compte pas le repas cuisiné à la maison, le bénévolat ou la pollution. Un accident de voiture le fait même augmenter, par les réparations. Kuznets lui-même avertissait qu’il ne mesure pas le bien-être d’une nation. En Suisse, on en publie même une version corrigée des recettes des fédérations sportives, comme la FIFA, qui le font varier artificiellement.</p>
+<p>Quand on entend que la <b>croissance</b> atteint 2 %, cela veut dire que le PIB a augmenté de 2 % en un an, une fois retirée la hausse des prix. Sans cette précaution, il suffirait que tout devienne plus cher pour que le pays semble plus riche.</p>
+<h3>Ce que le PIB ne voit pas</h3>
+<p>Un samedi, on prépare un repas pour dix amis, et le PIB ne bouge pas, à part pour les courses. Le même repas au restaurant le fait augmenter. Plus étrange encore, un accident de voiture le fait monter lui aussi, puisqu’il faut payer le garagiste et parfois l’hôpital. En revanche, une forêt qui disparaît ou une rivière polluée n’y laissent aucune trace.</p>
+<p>Faut-il pour autant le jeter ? Kuznets lui-même avertissait déjà qu’on ne peut guère en déduire le bien-être d’un pays. Cependant, dans les pays où le PIB par habitant est élevé, on vit en moyenne plus longtemps et en meilleure santé. Le PIB nous apprend donc quelque chose d’important ; il ne nous apprend pas tout.</p>
 <h3>À retenir</h3>
-<p>Le PIB mesure la production, pas le bonheur.</p>`,
+<p>Le PIB additionne la valeur de ce qu’un pays produit en un an. Il est très utile pour savoir si l’activité avance ou recule, mais il ne dit ni comment les richesses sont partagées, ni si les gens vivent bien.</p>`,
       quiz: [0, 2]
     },
     resumes: {

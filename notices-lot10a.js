@@ -163,13 +163,19 @@ ${echelle}
       ],
       duree: 5,
       html: `
-<h3>Le prix monte : achète-t-on encore ?</h3>
-<p>Quand le prix d’un produit augmente, on en achète moins. Mais de combien ? Pour l’essence ou les cigarettes, presque autant qu’avant. Pour une marque de café parmi d’autres, beaucoup moins, car on passe simplement à une autre marque. L’élasticité mesure cette sensibilité, en comparant la variation de la quantité à celle du prix, en pour cent.</p>
+<h3>Deux hausses, deux réactions</h3>
+<p>Imaginons une semaine où tout augmente. Le lundi, l’essence prend 10 %. On râle à la pompe, on se promet de rouler moins, puis on fait le plein comme d’habitude, car il faut bien aller travailler. Le mercredi, c’est au tour de notre marque de café préférée de prendre 10 %. Là, on hésite à peine : le paquet d’à côté est presque aussi bon et il n’a pas augmenté.</p>
+<p>La hausse est la même, mais la réaction n’a rien à voir. Pour mesurer cette différence, les économistes comparent la variation de la quantité achetée à celle du prix, toutes deux en pour cent. C’est ce qu’on appelle l’<b>élasticité</b>. Le mot est bien trouvé : comme un élastique, certaines demandes réagissent dès qu’on tire dessus, alors que d’autres ne bougent presque pas.</p>
 ${deuxCourbes}
-<h3>Pourquoi c’est utile</h3>
-<p>Si les acheteurs réagissent peu, une hausse de prix rapporte plus au vendeur. C’est pourquoi les taxes sur le tabac rapportent beaucoup aux États, de l’Europe à l’Australie. À l’inverse, quand les acheteurs réagissent beaucoup, la hausse fait fuir les clients. Netflix en a fait l’expérience en 2011, en perdant environ 800 000 abonnés en trois mois après avoir augmenté ses prix d’environ 60 % aux États-Unis.</p>
+<h3>Augmenter ses prix, est-ce gagner plus ?</h3>
+<p>Pour celui qui vend, la question est loin d’être théorique. Prenons une compagnie de bus qui vend 1000 billets par jour à 2 francs, et qui encaisse donc 2000 francs. Elle passe le billet à 2,20 francs, soit 10 % de plus. Si la plupart des passagers n’ont pas d’autre moyen de se déplacer, elle en perd peut-être 30, et les 970 qui restent lui rapportent 2134 francs. La hausse a payé. Mais si la ville est plate et que chacun possède un vélo, elle peut perdre 200 passagers, et il ne lui reste que 1760 francs.</p>
+<p>Les États ont bien compris le principe. S’ils taxent si volontiers le tabac, c’est pour des raisons de santé, mais aussi parce que les fumeurs, qui ont une habitude difficile à perdre et rien pour la remplacer, continuent pour la plupart d’acheter. La taxe rapporte donc beaucoup, de l’Europe à l’Australie.</p>
+<p>Netflix a fait l’expérience inverse aux États-Unis. En 2011, l’entreprise augmente d’environ 60 % l’abonnement qui réunit les DVD et la vidéo en ligne. Or ses clients ont d’autres façons de regarder un film le samedi soir. En trois mois, environ 800 000 d’entre eux s’en vont.</p>
+<h3>Qu’est-ce qui nous rend si sensibles au prix ?</h3>
+<p>Tout dépend d’abord de ce que l’on peut acheter à la place. On quitte facilement une marque de café, beaucoup moins facilement le café lui-même. Il y a aussi les choses dont on ne peut pas se passer, comme un médicament, et celles qui pèsent si peu dans le budget que l’on ne remarque même pas la hausse, comme le sel.</p>
+<p>Enfin, il faut laisser faire le temps. Quand l’essence augmente, on ne change pas de voiture le lendemain. Mais si elle reste chère pendant des années, certains en achètent une plus économe, et d’autres se rapprochent de leur travail.</p>
 <h3>À retenir</h3>
-<p>Une demande est élastique quand il existe des substituts, que le bien n’est pas indispensable ou qu’il pèse lourd dans le budget.</p>`,
+<p>L’élasticité mesure à quel point les acheteurs réagissent quand un prix change. La demande est élastique quand on trouve facilement un produit de remplacement, que l’on peut se passer du produit ou qu’il pèse lourd dans le budget. Dans ce cas, une hausse de prix peut faire perdre de l’argent au vendeur.</p>`,
       quiz: [0, 1]
     },
     resumes: {

@@ -151,15 +151,19 @@ ${fuites}
       duree: 5,
       html: `
 <h3>Une dépense qui fait des petits</h3>
-<p>Quand l’État construit une école pour 100 millions de francs, cet argent devient le salaire des maçons et le chiffre d’affaires des fournisseurs. Ceux-ci en dépensent une partie au restaurant ou dans les magasins, dont les propriétaires dépensent à leur tour, et ainsi de suite. Au bout du compte, le revenu du pays augmente de plus que les 100 millions de départ. C’est le <b>multiplicateur</b>, mis en équation par Richard Kahn en 1931 et popularisé par <a href="#eco-keynes">Keynes</a>.</p>
-<p>De combien, exactement ? Si chacun dépense 80 % de ce qu’il reçoit, le total atteint 100 × 1 / (1 − 0,8), soit 500 millions. En général, le revenu augmente de 1 / (1 − c) fois la dépense de départ, où c est la part de chaque franc reçu qui est dépensée.</p>
+<p>Une ville décide de construire une école. Pendant un an, le chantier donne du travail à des maçons, à des électriciens et à des chauffeurs de camion. Un maçon qui était au chômage retrouve un salaire et, le vendredi soir, il emmène sa famille au restaurant. Comme la salle est de nouveau pleine, la restauratrice engage un serveur, qui s’offre à son tour le vélo dont il rêvait. Le marchand de vélos n’a pas posé une seule brique, et pourtant l’école le fait vivre un peu lui aussi.</p>
+<p>L’argent dépensé une première fois est donc dépensé une deuxième fois, puis une troisième. Au bout du compte, le revenu du pays peut augmenter de plus que le prix de l’école. C’est ce que l’on appelle le <b>multiplicateur</b>, une idée calculée par Richard Kahn en 1931 et rendue célèbre par <a href="#eco-keynes">Keynes</a>.</p>
+<h3>Des vagues de plus en plus petites</h3>
+<p>Reste à savoir où cela s’arrête. Supposons que l’école coûte 100 millions et que chacun dépense 80 % de ce qu’il reçoit, en gardant le reste de côté. Ceux qui travaillent sur le chantier reçoivent 100 millions et en dépensent 80. Les commerçants qui reçoivent ces 80 millions en dépensent 64, et ainsi de suite. Chaque vague est plus petite que la précédente, comme les ronds dans l’eau après un caillou. En les additionnant toutes, on arrive à 500 millions, soit cinq fois la dépense de départ.</p>
 ${vagues}
-<h3>Les fuites</h3>
-<p>Mais à chaque étape, une partie de l’argent sort du circuit. Elle part en impôts, en épargne, ou en achats de produits étrangers. Dans un petit pays très ouvert, comme la Suisse, l’Irlande ou la Belgique, une grande partie de la dépense profite aux pays voisins, et le multiplicateur est faible.</p>
-<h3>Un débat sans fin</h3>
-<p>Combien vaut vraiment le multiplicateur ? La plupart des estimations le situent un peu en dessous de 1 en temps normal. Il est plus fort en période de crise, quand beaucoup de gens et de machines sont inoccupés. En 2012 et 2013, le FMI a reconnu l’avoir sous-estimé pendant l’austérité européenne.</p>
+<h3>Trop beau pour être vrai ?</h3>
+<p>En grande partie, oui. Dans la réalité, l’argent s’échappe à chaque étape. Le maçon paie des impôts, il épargne, et si le vélo a été fabriqué à l’étranger, une partie de l’argent quitte le pays. Ces fuites sont importantes dans une petite économie très ouverte sur le monde, comme la Suisse, l’Irlande ou la Belgique.</p>
+<p>De plus, tout dépend du moment. Quand des maçons sont au chômage et que des machines dorment, le chantier crée vraiment de l’activité. Mais si tous les maçons sont déjà occupés, l’école se fait à la place d’autre chose, et les prix risquent surtout de monter.</p>
+<h3>Alors, combien ?</h3>
+<p>C’est l’une des grandes disputes de l’économie. La plupart des estimations donnent un multiplicateur un peu en dessous de 1 en temps normal : 100 millions dépensés par l’État augmentent le revenu du pays d’un peu moins de 100 millions. Pendant une crise, beaucoup d’études trouvent davantage.</p>
+<p>Se tromper sur ce chiffre peut coûter cher, car le mécanisme fonctionne aussi à l’envers. Quand un État dépense moins, le maçon perd son travail, le restaurant se vide, et le pays s’appauvrit de proche en proche. En 2012 et 2013, le Fonds monétaire international a reconnu qu’il avait sous-estimé cet effet dans les pays européens qui réduisaient fortement leurs dépenses.</p>
 <h3>À retenir</h3>
-<p>La dépense de l’un est le revenu de l’autre.</p>`,
+<p>La dépense de l’un est le revenu de l’autre, et c’est pourquoi une dépense publique peut en entraîner d’autres. Son effet dépend de ce que les gens épargnent, de ce qu’ils achètent à l’étranger, et surtout de la situation du pays.</p>`,
       quiz: [0, 2]
     },
     resumes: {

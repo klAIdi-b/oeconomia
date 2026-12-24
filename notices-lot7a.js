@@ -156,15 +156,21 @@ ${plafond}` },
       ],
       duree: 5,
       html: `
-<h3>Deux lames de ciseaux</h3>
-<p>Le prix d’un bien dépend-il de ce qu’il coûte à produire, ou de l’envie qu’on en a ? En 1890, Alfred <a href="#eco-marshall">Marshall</a> répond que les deux comptent, comme les deux lames d’une paire de ciseaux coupent ensemble. C’est le modèle de l’<b>offre et de la demande</b>.</p>
-<h3>Comment le prix s’ajuste</h3>
-<p>Plus un bien est cher, moins les acheteurs en veulent, et plus les vendeurs en proposent. Si le prix est trop haut, des invendus s’accumulent et les vendeurs baissent leurs prix ; s’il est trop bas, il en manque et les prix montent. Le prix s’établit là où les deux quantités sont égales.</p>
+<h3>Des fraises à la fin du marché</h3>
+<p>Un samedi matin de juin, la barquette de fraises coûte 6 euros au marché, et personne ne songe à discuter. Vers midi et demi, alors que les parasols commencent à se replier, la même vendeuse en propose deux pour le prix d’une. Les fraises n’ont pourtant pas changé depuis le matin. Que s’est-il passé ?</p>
+<p>Rien de bien mystérieux. Il lui reste des barquettes dont personne n’a voulu à 6 euros, elles ne tiendront pas jusqu’à lundi, et elle préfère encore les vendre à petit prix que les jeter. Si la grêle avait détruit la moitié de la récolte, elle n’aurait eu aucune raison de faire un tel cadeau, car tout serait parti avant dix heures.</p>
+<h3>Acheteurs et vendeurs ne tirent pas du même côté</h3>
+<p>Derrière chaque prix, il y a deux groupes de personnes qui ne souhaitent pas la même chose. Les clients aimeraient payer le moins possible, et plus les fraises sont chères, plus ils sont nombreux à se consoler avec des cerises. La quantité qu’ils sont prêts à acheter à chaque prix, c’est la <b>demande</b>. Les producteurs, eux, raisonnent dans l’autre sens. À 2 euros la barquette, la cueillette n’en vaut guère la peine ; à 8 euros, beaucoup se découvrent une passion pour les fraises. La quantité qu’ils sont prêts à vendre à chaque prix, c’est l’<b>offre</b>.</p>
+<p>Personne ne les réunit autour d’une table, et pourtant un prix finit par s’imposer. Quand il est trop haut, les invendus s’accumulent et les vendeurs doivent le baisser. Quand il est trop bas, les étals sont vides à neuf heures, des clients repartent les mains vides, et les vendeurs comprennent qu’ils pourraient demander davantage. À force de corrections, on s’approche du prix pour lequel la quantité proposée est égale à la quantité demandée. C’est le <b>prix d’équilibre</b>.</p>
+<p>Ce prix n’est jamais fixé une fois pour toutes. Il suffit qu’un dessert aux fraises devienne à la mode pour que les clients en veuillent davantage, au même prix qu’avant. Le prix monte alors, et comme il devient plus intéressant d’en cultiver, la quantité vendue augmente elle aussi. C’est ce que montre le graphique, avec des chiffres inventés.</p>
 ${ciseaux}
-<h3>Quand on fixe le prix par la loi</h3>
-<p>Un prix maximum trop bas crée des pénuries et des files d’attente, comme aux stations-service américaines en 1973. Un prix minimum trop haut crée des excédents : la Suisse a longtemps accumulé du beurre et du fromage à cause de prix garantis aux producteurs de lait.</p>
+<p>Au fond, le prix vient-il de ce que la récolte a coûté ou de l’envie qu’on a d’en manger ? Les économistes se sont longtemps disputés à ce sujet, jusqu’à ce qu’Alfred <a href="#eco-marshall">Marshall</a> trouve en 1890 une image restée célèbre. Autant se demander, dit-il, laquelle des deux lames d’une paire de ciseaux coupe le papier.</p>
+<h3>Et quand la loi fixe le prix ?</h3>
+<p>Il arrive qu’un gouvernement juge un prix trop élevé pour les ménages, ou trop bas pour ceux qui en vivent, et qu’il décide de le fixer lui-même. L’intention se comprend, mais les acheteurs et les vendeurs continuent de réagir.</p>
+<p>En 1973, quand le pétrole flambe, le prix de l’essence est plafonné aux États-Unis. Les automobilistes en veulent alors plus que les stations n’en reçoivent, si bien que de longues files se forment devant les pompes. Certains États finissent par n’autoriser le plein qu’un jour sur deux, selon que la plaque se termine par un chiffre pair ou impair. Le prix est contenu, mais encore faut-il trouver de l’essence.</p>
+<p>La Suisse a connu le problème inverse. Pendant des décennies, elle a garanti aux producteurs de lait un prix élevé, pour leur assurer un revenu. Ils ont donc produit bien plus que ce que les gens voulaient acheter, et il a fallu stocker des montagnes de beurre et vendre du fromage à perte à l’étranger.</p>
 <h3>À retenir</h3>
-<p>Le modèle est simple et puissant, mais il suppose une vraie concurrence et une bonne information.</p>`,
+<p>Un prix monte quand un produit manque et baisse quand il y en a trop, jusqu’à ce que l’offre et la demande se rejoignent. Le modèle fonctionne bien lorsque les vendeurs sont nombreux et que les clients peuvent comparer. Il décrit beaucoup moins bien un marché tenu par une seule entreprise.</p>`,
       quiz: [0, 2]
     },
     resumes: {

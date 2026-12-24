@@ -325,15 +325,21 @@ ${plage}
       ],
       duree: 5,
       html: `
-<h3>Quand une entreprise fixe son prix</h3>
-<p>Un producteur de blé parmi des milliers ne choisit pas son prix : s’il le relève, ses clients vont ailleurs. Mais l’unique fabricant d’un médicament, ou deux ou trois grandes enseignes qui dominent un marché, peuvent fixer leurs prix. C’est la <b>concurrence imparfaite</b>, la situation la plus fréquente dans l’économie réelle.</p>
-<h3>Moins vendre, plus cher</h3>
-<p>Une entreprise en monopole a intérêt à vendre moins et plus cher qu’un marché concurrentiel. Pour vendre une unité de plus, elle devrait en effet baisser son prix sur toutes celles qu’elle vend déjà. Quelques concurrents suffisent déjà à faire baisser les prix. Et si les entreprises s’entendent secrètement, elles forment un cartel, interdit par la loi. Adam <a href="#eco-smith">Smith</a> s’en méfiait dès 1776. Un cartel reste pourtant fragile, car chacun de ses membres est tenté de tricher en vendant davantage.</p>
+<h3>La bouteille d’eau de l’aéroport</h3>
+<p>Après le contrôle de sécurité, il a fallu jeter sa bouteille d’eau. On a soif, le vol part dans une heure, et l’unique kiosque du couloir vend la même bouteille 5 euros. Au supermarché, elle en coûte moins d’un. On soupire, et on paie.</p>
+<p>Si le kiosque peut se le permettre, c’est que personne d’autre ne vend à boire dans les environs. Un producteur de blé, à l’inverse, n’a pas ce pouvoir. Ils sont des milliers à vendre la même chose que lui, et s’il augmente son prix, ses clients vont ailleurs. La plupart des entreprises se trouvent quelque part entre les deux. On parle de <b>concurrence imparfaite</b> chaque fois qu’un vendeur a une certaine liberté pour choisir son prix.</p>
+<h3>Pourquoi ne pas vendre davantage ?</h3>
+<p>On pourrait penser que le kiosque aurait intérêt à baisser son prix pour vendre plus. Faisons le calcul. À 5 euros, il vend 10 bouteilles et encaisse 50 euros. Pour convaincre un onzième client, il doit descendre à 4,80 euros, mais il ne peut pas réserver ce prix à lui seul. Les dix autres paient donc moins cher eux aussi, et il encaisse 52,80 euros. Cette bouteille de plus ne lui rapporte que 2,80 euros, et il doit encore l’acheter et la transporter.</p>
+<p>Voilà pourquoi une entreprise seule sur son marché, que l’on appelle un <b>monopole</b>, préfère vendre moins et plus cher. Certains voyageurs, qui auraient volontiers payé 3 euros, garderont leur soif. Il suffit pourtant qu’un second kiosque s’installe en face pour que les prix commencent à baisser, comme le montre l’exemple chiffré du graphique.</p>
 ${structures}
-<h3>Protéger la concurrence</h3>
-<p>Les autorités de la concurrence surveillent les ententes et les abus de position dominante. En Suisse, la COMCO a par exemple condamné BMW à 156 millions de francs d’amende en 2012 pour avoir empêché l’importation de voitures moins chères. Mais les profits récompensent aussi l’innovation, ce qui rend l’équilibre délicat.</p>
+<h3>L’entente, une vieille tentation</h3>
+<p>À moins, bien sûr, que les deux kiosques ne se mettent d’accord pour rester à 5 euros. Adam <a href="#eco-smith">Smith</a> se méfiait déjà de ces arrangements en 1776. Une entente secrète entre concurrents pour fixer les prix ou se partager les clients s’appelle un <b>cartel</b>, et la loi l’interdit dans la plupart des pays.</p>
+<p>Les cartels ont toutefois un point faible, leurs propres membres. Chacun est tenté de baisser discrètement son prix pour prendre les clients de l’autre. C’est exactement le <a href="#c-dilemme-prisonnier">dilemme du prisonnier</a>, sauf qu’ici, la trahison arrange tout le monde, à part les tricheurs.</p>
+<h3>Faut-il punir ceux qui réussissent ?</h3>
+<p>Les autorités de la concurrence surveillent les ententes et les entreprises très puissantes. En 2012, celle de la Suisse a par exemple infligé à BMW une amende de 156 millions de francs, parce que le constructeur empêchait les clients suisses d’acheter leur voiture moins cher à l’étranger.</p>
+<p>La tâche est cependant délicate. Une entreprise peut dominer un marché parce qu’elle écrase ses rivaux, mais aussi parce qu’elle a inventé quelque chose que tout le monde veut. Si on lui retire tous ses profits, qui prendra encore le risque d’inventer ?</p>
 <h3>À retenir</h3>
-<p>Le pouvoir de marché fait monter les prix et réduit les quantités.</p>`,
+<p>Moins une entreprise a de concurrents, plus elle peut vendre cher, quitte à vendre moins. La concurrence protège donc les clients, à condition que les entreprises ne s’entendent pas entre elles.</p>`,
       quiz: [0, 2]
     },
     resumes: {

@@ -158,13 +158,21 @@ ${publicite}
       ],
       duree: 5,
       html: `
-<h3>Un jeu où tout le monde perd</h3>
-<p>Deux suspects sont interrogés séparément. Chacun peut se taire ou dénoncer l’autre. Quoi que fasse l’autre, dénoncer rapporte davantage. On dit que dénoncer est une stratégie dominante. Les deux dénoncent donc, et prennent une peine plus lourde que s’ils s’étaient tus. C’est le dilemme du prisonnier.</p>
+<h3>Deux complices, deux pièces séparées</h3>
+<p>La police arrête Alice et Bruno après un cambriolage. Elle les sait coupables, mais les preuves manquent. Elle les installe donc dans deux pièces séparées et propose à chacun le même marché. Celui qui dénonce l’autre sort libre, pendant que son complice, s’il s’est tu, passe dix ans en prison. Si les deux se dénoncent, ils prennent six ans chacun. Et si aucun ne parle, la police devra se contenter d’un délit mineur, et chacun ne fera qu’un an.</p>
+<p>Vu de l’extérieur, la solution saute aux yeux : il suffit que tous les deux se taisent. Mettons-nous pourtant à la place d’Alice, seule face aux policiers. Si Bruno se tait, elle fait un an en se taisant, et sort libre en le dénonçant. Si Bruno parle, elle fait dix ans en se taisant, et six en le dénonçant. Quoi que fasse Bruno, elle a donc intérêt à parler. On dit que dénoncer est une <b>stratégie dominante</b>.</p>
+<p>Dans la pièce d’à côté, Bruno fait exactement le même calcul. Tous les deux parlent, et ils passent six ans en prison alors qu’ils auraient pu n’en faire qu’un.</p>
 ${prisonniers}
-<h3>Partout autour de nous</h3>
-<p>On retrouve la même logique dans les guerres de prix, la course aux armements, le dopage ou la surpêche. Chaque fois, chacun a intérêt à ne pas coopérer, et tous finissent par y perdre.</p>
+<h3>Et s’ils s’étaient mis d’accord avant ?</h3>
+<p>On pourrait croire que tout vient des deux pièces séparées. Or, même si Alice et Bruno s’étaient juré de se taire la veille, chacun aurait encore intérêt à rompre sa promesse une fois seul. C’est ce qui rend ce <b>dilemme du prisonnier</b> si troublant : personne n’a été bête, chacun a bien raisonné, et le résultat est mauvais pour les deux.</p>
+<h3>Bien loin des commissariats</h3>
+<p>Pensons à un concert où tout le monde est assis. Un spectateur se lève pour mieux voir, ceux de derrière sont obligés de l’imiter, et bientôt toute la salle est debout. Personne ne voit mieux qu’au début, mais tout le monde a mal aux jambes.</p>
+<p>La même histoire se répète dans des situations plus graves. Un coureur cycliste qui se dope prend l’avantage si les autres sont propres, et il évite d’être distancé s’ils ne le sont pas. Si tous raisonnent ainsi, ils abîment leur santé sans que le classement change beaucoup. Il en va de même pour deux pays qui s’arment l’un contre l’autre, ou pour deux marques qui se ruinent en publicité.</p>
+<h3>Comment en sortir ?</h3>
+<p>Puisque les promesses ne suffisent pas, il faut que tricher rapporte moins. Un contrat peut s’en charger, tout comme une sanction, et c’est le but des contrôles antidopage. Le fait de se revoir aide aussi beaucoup, car on hésite à trahir quelqu’un que l’on retrouvera demain (voir <a href="#c-jeux-repetes">jeux répétés</a>).</p>
+<p>Il faut dire enfin que nous valons souvent mieux que ce calcul. Quand on fait jouer ce jeu une seule fois à des inconnus, pour de l’argent, une part importante d’entre eux, souvent entre un tiers et la moitié, choisit malgré tout de coopérer.</p>
 <h3>À retenir</h3>
-<p>Quand chacun gagne à tricher quoi que fassent les autres, la coopération ne va pas de soi. Contrats, sanctions, répétition du jeu et confiance permettent d’en sortir.</p>`,
+<p>Dans un dilemme du prisonnier, chacun gagne à tricher quoi que fassent les autres, et tous finissent par y perdre. Pour que la coopération tienne, il faut des règles, des sanctions, de la confiance ou la certitude de se revoir.</p>`,
       quiz: [0, 1]
     },
     resumes: {
