@@ -171,16 +171,19 @@ ${rg}
       ],
       duree: 6,
       html: `
-<h3>Le chercheur des archives fiscales</h3>
-<p>Thomas Piketty, né en 1971 près de Paris, obtient son doctorat à vingt-deux ans. Après deux ans au MIT, il revient en France, convaincu que l’économie doit s’appuyer davantage sur les faits et l’histoire. Il passe des années dans les archives de l’impôt pour mesurer les inégalités sur plus d’un siècle.</p>
+<h3>Le détective des impôts</h3>
+<p>Thomas Piketty, né en 1971 près de Paris, avait tout pour devenir un pur mathématicien de l’économie. Il obtient son doctorat à vingt-deux ans et part aussitôt enseigner au MIT, l’une des universités les plus réputées des États-Unis. Il en revient deux ans plus tard, déçu : ses collègues aiment beaucoup les modèles, mais un peu moins les faits.</p>
+<p>De retour en France, il s’enferme donc dans les archives de l’impôt. L’endroit ne fait pas rêver, et c’est pourtant une mine d’or, car on y trouve, année après année, ce que les riches ont déclaré. Avec ces vieux papiers, il parvient à mesurer les inégalités sur plus d’un siècle, un travail de patience que peu d’économistes avaient entrepris.</p>
 ${viePiketty}
 <h3>Une courbe en U</h3>
-<p>Ses séries montrent que les inégalités étaient énormes avant 1914, ont fortement baissé avec les guerres, la crise de 1929 et les impôts progressifs, puis sont reparties à la hausse depuis 1980, surtout aux États-Unis. La baisse n’était donc pas automatique. Elle venait de chocs et de choix politiques.</p>
+<p>Les chiffres racontent une drôle d’histoire. Avant 1914, les inégalités sont énormes. Elles diminuent ensuite fortement, avec les guerres, la crise de 1929 et des impôts plus lourds sur les hauts revenus, au point que l’on croit le problème en voie de disparition. Mais depuis 1980 environ, elles repartent à la hausse, surtout aux États-Unis. Sur un graphique, cela dessine un U.</p>
+<p>Piketty en tire une leçon importante. Si les inégalités ont baissé, ce n’est pas parce que l’économie s’en serait chargée toute seule, mais à cause de chocs et de choix politiques. Elles peuvent donc remonter, ou baisser à nouveau, selon ce que l’on décide.</p>
 ${courbeU}
 <h3>r > g</h3>
-<p>Dans Le Capital au XXIe siècle (2013), Piketty explique que le capital rapporte souvent plus que la croissance de l’économie. Les grandes fortunes, souvent héritées, augmentent alors plus vite que les salaires. Il propose un impôt progressif sur le patrimoine, à l’échelle internationale.</p>
+<p>En 2013, il publie Le Capital au XXIe siècle, un livre de près de mille pages qui devient, malgré son épaisseur, un succès mondial. Il y résume son idée en trois signes. La lettre r désigne ce que rapporte le capital, c’est-à-dire les immeubles, les actions ou les entreprises, et g la croissance de l’économie. Quand r dépasse g, une grande fortune grossit plus vite que les salaires, et celui qui hérite prend de l’avance sur celui qui travaille.</p>
+<p>Pour y remédier, Piketty propose un impôt progressif sur le patrimoine, à l’échelle internationale. Ses adversaires le jugent irréaliste ou nuisible, et discutent certaines de ses données. Il a en tout cas largement contribué à remettre le sujet sur la table.</p>
 <h3>À retenir</h3>
-<p>Piketty a remis la question des inégalités au centre de l’économie.</p>`,
+<p>Piketty a remis la question des inégalités au centre de l’économie, en s’appuyant sur plus d’un siècle de données.</p>`,
       quiz: [1, 2]
     },
     resumes: {

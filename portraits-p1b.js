@@ -161,15 +161,17 @@ ${circuits}
       ],
       duree: 6,
       html: `
-<h3>Un exilé au British Museum</h3>
-<p>Karl Marx (1818-1883), né en Allemagne, est philosophe et journaliste. Chassé de plusieurs pays pour ses idées révolutionnaires, il s’installe à Londres en 1849 et y passe le reste de sa vie, souvent dans la pauvreté, aidé par son ami Friedrich Engels. Avec lui, il écrit en 1848 le Manifeste du parti communiste, puis publie en 1867 son grand livre, Le Capital.</p>
+<h3>Un habitué de la salle de lecture</h3>
+<p>Au milieu du XIXe siècle, les employés du British Museum voient revenir presque chaque jour un exilé allemand, penché des heures durant sur des livres d’économie. Le soir, il retrouve à Soho le petit logement où s’entasse sa famille, si pauvre que trois de ses enfants y mourront. Karl Marx (1818-1883) prépare le livre qui doit expliquer le capitalisme, et si possible annoncer sa fin.</p>
+<p>Rien ne le destinait à cette vie. Fils d’un avocat de Trèves, docteur en philosophie, il aurait pu devenir professeur, mais ses idées lui ferment les portes de l’université. Il devient journaliste, son journal est interdit, et il doit quitter un pays après l’autre. À Paris, il se lie avec Friedrich Engels, fils d’un industriel du textile, qui sera son ami, son coauteur et souvent son banquier. Ils publient ensemble le Manifeste du parti communiste en 1848. L’année suivante, Marx s’installe à Londres, qu’il ne quittera plus, et le premier livre du Capital paraît en 1867.</p>
 ${vieMarx}
-<h3>Ses idées</h3>
-<p>Pour Marx, le capitalisme repose sur l’exploitation. Le salarié produit plus de valeur qu’il n’en reçoit en salaire, et la différence, la plus-value, revient au capitaliste. La concurrence pousse à mécaniser, crée du chômage et provoque des crises. Marx pense que ces contradictions conduiront à une société où les travailleurs contrôleraient la production.</p>
-<h3>Un héritage immense et contesté</h3>
-<p>Ses idées ont inspiré les partis socialistes et les révolutions communistes du XXe siècle, avec des résultats souvent tragiques. Plusieurs de ses prédictions se sont révélées fausses, mais ses analyses de la concentration du capital et des crises restent discutées. En Suisse, Genève accueille en 1866 le premier congrès de l’Internationale ouvrière.</p>
+<h3>D’où vient le profit ?</h3>
+<p>C’est la question qui l’obsède. Selon Marx, un ouvrier produit au cours de sa journée plus de valeur qu’il n’en reçoit en salaire. La différence, la <a href="#c-plus-value">plus-value</a>, revient au patron, et c’est cela qu’il appelle l’exploitation. Le patron n’est pas forcément un méchant homme : s’il ne suit pas ses concurrents, il disparaît.</p>
+<p>La concurrence l’oblige donc à acheter toujours plus de machines, qui remplacent des travailleurs et créent du chômage. Or des travailleurs sans emploi n’achètent pas grand-chose, et les crises reviennent. Marx en conclut que le système finira par céder la place à une société où les travailleurs contrôleraient la production.</p>
+<h3>Un héritage encombrant</h3>
+<p>Peu d’auteurs ont eu autant d’influence. Ses idées ont inspiré les partis socialistes, mais aussi les révolutions communistes du XXe siècle, dont les résultats ont souvent été tragiques. L’histoire a démenti plusieurs de ses prédictions, alors que ses analyses des crises et de la concentration du capital sont toujours discutées. La Suisse a sa petite place dans le récit, puisque c’est à Genève que l’Internationale ouvrière tient son premier congrès, en 1866.</p>
 <h3>À retenir</h3>
-<p>Marx a fait du conflit entre capital et travail le cœur de l’économie.</p>`,
+<p>Marx a fait du conflit entre le capital et le travail le moteur de l’économie, et l’on se dispute encore à ce sujet.</p>`,
       quiz: [0, 1]
     },
     resumes: {
@@ -343,16 +345,18 @@ ${etain}
       ],
       duree: 6,
       html: `
-<h3>Un Viennois contre la planification</h3>
-<p>Friedrich Hayek (1899-1992) naît à Vienne, enseigne à Londres, Chicago et en Allemagne, et reçoit le prix Nobel en 1974. Toute sa vie, il défend la liberté économique contre ceux qui veulent diriger l’économie selon un plan. En 1947, il fonde au Mont-Pèlerin, au-dessus de Vevey, une association d’intellectuels libéraux qui existe toujours.</p>
+<h3>Un Viennois à contre-courant</h3>
+<p>En avril 1947, une quarantaine d’intellectuels se retrouvent dans un hôtel du Mont-Pèlerin, au-dessus de Vevey. L’Europe se reconstruit, presque partout les États prennent l’économie en main, et ces invités sont persuadés que l’on fait fausse route. Celui qui les a réunis s’appelle Friedrich Hayek (1899-1992), et l’association qu’ils fondent ce jour-là existe toujours.</p>
+<p>Hayek a l’habitude d’être minoritaire. Né à Vienne, il combat dans l’artillerie à la fin de la Première Guerre mondiale, puis étudie le droit et se convertit au libéralisme. En 1931, il est invité à Londres, où il s’oppose à <a href="#eco-keynes">Keynes</a> sur les causes des crises. Il perd ce débat, du moins aux yeux de l’époque. Sa revanche viendra tard : il reçoit le prix Nobel en 1974, à soixante-quinze ans.</p>
 ${vieHayek}
-<h3>Les prix, un système d’information</h3>
-<p>Son idée la plus célèbre tient en peu de mots. Personne ne peut connaître tout ce qu’il faudrait savoir pour diriger une économie. Les informations sont dispersées entre des millions de personnes. Les prix les transmettent. Quand l’étain devient rare, son prix monte, et chacun l’économise sans même savoir pourquoi. Un planificateur central ne pourrait jamais faire aussi bien.</p>
+<h3>Ce que sait le prix de l’étain</h3>
+<p>Son idée la plus célèbre part d’une question toute simple. Que faudrait-il savoir pour diriger l’économie d’un pays entier ? Il faudrait connaître les besoins de chaque famille, les stocks de chaque atelier, les projets de chacun. Personne ne le peut, car ces informations sont dispersées entre des millions de têtes.</p>
+<p>Il existe pourtant un moyen de les faire circuler, et nous l’utilisons tous les jours : les prix. Supposons qu’une mine d’étain ferme à l’autre bout du monde. L’étain devient rare, son prix monte, et des milliers d’entreprises se mettent à l’économiser ou à le remplacer. Elles ne savent même pas pourquoi il est devenu si cher, et elles n’ont pas besoin de le savoir. Pour Hayek, aucun planificateur ne pourrait faire aussi bien, même avec les meilleures intentions.</p>
 ${etain}
-<h3>Un adversaire de Keynes</h3>
-<p>Dans les années 1930, Hayek débat avec <a href="#eco-keynes">Keynes</a> sur les causes des crises. Keynes l’emporte alors. Mais à partir des années 1970, les idées de Hayek inspirent Margaret Thatcher et le renouveau du libéralisme. Elles restent très discutées, notamment sur la justice sociale et les crises financières.</p>
+<h3>De l’oubli à Margaret Thatcher</h3>
+<p>Pendant les décennies d’après-guerre, on l’écoute assez peu. Mais dans les années 1970, l’économie va mal, et ses livres retrouvent des lecteurs, dont Margaret Thatcher, future Première ministre britannique. Il inspire alors tout un renouveau du libéralisme. Ses adversaires lui reprochent de faire trop confiance aux marchés, qui connaissent eux aussi de graves crises, et de rejeter l’idée même de justice sociale.</p>
 <h3>À retenir</h3>
-<p>Pour Hayek, la société est trop complexe pour être planifiée.</p>`,
+<p>Pour Hayek, une société est bien trop complexe pour que quelqu’un puisse la diriger selon un plan.</p>`,
       quiz: [0, 1]
     },
     resumes: {

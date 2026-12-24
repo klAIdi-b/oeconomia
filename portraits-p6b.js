@@ -366,15 +366,17 @@ ${systemes}
       duree: 6,
       html: `
 <h3>Un psychologue chez les économistes</h3>
-<p>Daniel Kahneman (1934-2024), né à Tel-Aviv et élevé à Paris, survit enfant à l’Occupation. Psychologue, il étudie comment nous prenons nos décisions. Avec son ami Amos Tversky, il montre que nous nous trompons souvent, et de façon prévisible. En 2002, il reçoit le prix Nobel d’économie.</p>
+<p>Daniel Kahneman (1934-2024) aimait raconter un souvenir d’enfance. Dans la France occupée, un soldat SS l’avait un jour pris dans ses bras et lui avait montré la photo de son propre fils, sans se douter que le petit garçon était juif. L’enfant en était revenu persuadé que les gens sont infiniment compliqués, et infiniment intéressants. Il allait passer sa vie à les étudier.</p>
+<p>Né à Tel-Aviv et élevé à Paris, il survit à l’Occupation caché dans le sud de la France, puis devient psychologue à Jérusalem. En 1969, il invite un jeune collègue, Amos Tversky, à parler dans son séminaire. C’est le début d’une collaboration exceptionnelle. Ils découvrent ensemble que nous nous trompons souvent, et surtout de façon prévisible. En 2002, Kahneman reçoit le prix Nobel d’économie, avec un regret : son ami, mort en 1996, n’est plus là pour le partager.</p>
 ${vieKahneman}
-<h3>Nos raccourcis mentaux</h3>
-<p>Pour décider vite, notre cerveau utilise des raccourcis. Nous jugeons un risque plus probable si un exemple nous vient facilement à l’esprit. Nous nous laissons influencer par un chiffre entendu juste avant. Et la même information, présentée autrement, nous fait changer d’avis. Sauver 200 personnes sur 600 ou en laisser mourir 400, c’est pareil, mais nous ne choisissons pas de la même façon.</p>
+<h3>Le cerveau prend des raccourcis</h3>
+<p>Nous n’avons pas le temps de tout calculer, et notre cerveau va donc au plus vite. Après avoir vu un accident d’avion au journal télévisé, on trouve soudain l’avion bien dangereux, parce que l’exemple nous vient facilement à l’esprit. Un chiffre entendu juste avant une estimation suffit de même à l’influencer, alors qu’il n’a parfois aucun rapport.</p>
+<p>La manière de présenter les choses compte aussi. Imaginons une maladie qui menace 600 personnes. Si on nous propose d’en sauver 200, nous sommes plutôt d’accord ; si on nous propose d’en laisser mourir 400, beaucoup moins. C’est pourtant exactement la même chose.</p>
 ${cadrage}
 <h3>Perdre fait plus mal que gagner</h3>
-<p>Kahneman et Tversky montrent aussi que perdre 100 francs nous affecte plus que gagner 100 francs ne nous réjouit. Ces découvertes ont contribué à fonder l’économie comportementale et inspiré les « nudges », des petites incitations utilisées par les gouvernements, comme les options par défaut.</p>
+<p>Trouver un billet de 100 francs fait plaisir. En perdre un gâche la journée. Kahneman et Tversky ont montré que la perte nous touche nettement plus que le gain, et ils ont appelé cela l’<a href="#c-aversion-pertes">aversion aux pertes</a>. Leurs travaux ont contribué à fonder une nouvelle branche, l’économie comportementale. Ils ont aussi inspiré les « nudges », ces petits coups de pouce utilisés notamment par les gouvernements : comme nous changeons rarement l’option choisie d’avance, autant qu’elle soit bonne pour nous.</p>
 <h3>À retenir</h3>
-<p>Nous ne sommes pas les calculateurs parfaits des manuels d’économie.</p>`,
+<p>Nous ne sommes pas les calculateurs parfaits que décrivaient les manuels d’économie.</p>`,
       quiz: [0, 3]
     },
     resumes: {

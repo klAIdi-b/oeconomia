@@ -181,13 +181,15 @@ ${phillipsLT}
       ],
       duree: 6,
       html: `
-<h3>L’homme qui a défié Keynes</h3>
-<p>Milton Friedman (1912-2006), fils d’immigrés pauvres de Brooklyn, devient le chef de file de l’école de Chicago et reçoit le prix Nobel en 1976. Pendant que la plupart des économistes suivent <a href="#eco-keynes">Keynes</a>, il soutient que la monnaie est la clé de l’économie.</p>
+<h3>Le fils de la mercière</h3>
+<p>Milton Friedman (1912-2006) naît à Brooklyn, quatrième enfant d’une famille d’immigrés pauvres. Sa mère tient bientôt une petite mercerie dans le New Jersey, et c’est grâce à une bourse qu’il entre à l’université. En 1932, l’Amérique est en pleine dépression et il hésite entre les mathématiques et l’économie. Il choisit la seconde, qui lui paraît plus utile, et part pour Chicago.</p>
+<p>Il y enseignera pendant trente ans et recevra le prix Nobel en 1976. Mais on ne le croise pas seulement à l’université. Il écrit dans les journaux, conseille des politiciens et présente même une série télévisée. Il adore débattre, et il ne manque pas d’adversaires, car il défend une idée qui n’est pas à la mode : pendant que la plupart de ses collègues suivent <a href="#eco-keynes">Keynes</a>, il répète que la clé de l’économie, c’est la monnaie.</p>
 ${vieFriedman}
-<h3>La monnaie compte</h3>
-<p>Avec Anna Schwartz, il soutient que la Grande Dépression a été aggravée par la banque centrale américaine, qui a laissé la quantité de monnaie baisser d’un tiers. Pour lui, l’inflation vient toujours d’une création de monnaie trop rapide. Il ajoute qu’on ne peut pas réduire durablement le chômage en acceptant plus d’inflation, car les gens finissent par l’anticiper. À long terme, le chômage revient alors à son taux « naturel », quel que soit le niveau de l’inflation. La courbe de Phillips, qui opposait inflation et chômage, devient verticale. La stagflation des années 1970 semble lui donner raison.</p>
-<h3>Un libéral engagé</h3>
-<p>Friedman défend le libre marché, les changes flexibles, la fin du service militaire obligatoire aux États-Unis et des chèques pour choisir son école. Ses idées inspirent Reagan et Thatcher, mais ses liens avec le Chili de Pinochet lui sont vivement reprochés. En Suisse, la BNS adopte dès 1975 une politique monétaire dans son esprit.</p>
+<h3>Tout est affaire de monnaie</h3>
+<p>Avec Anna Schwartz, il reprend l’histoire de la Grande Dépression et désigne un coupable inattendu, la banque centrale américaine. Elle a laissé la quantité de monnaie baisser d’un tiers, et une crise grave est devenue une catastrophe. À l’inverse, si l’on crée de la monnaie plus vite que l’on ne produit, les prix montent. Pour Friedman, l’<a href="#c-inflation">inflation</a> n’a jamais d’autre origine.</p>
+<p>Il s’attaque ensuite à une croyance bien commode, selon laquelle un peu plus d’inflation permettrait d’avoir moins de chômage. Cela marche un moment, admet-il. Puis les gens comprennent que les prix vont monter, demandent de meilleurs salaires, et le chômage revient à son taux « naturel », avec l’inflation en plus. La <a href="#c-courbe-phillips">courbe de Phillips</a>, qui oppose les deux, devient donc verticale à long terme. Dans les années 1970, les prix et le chômage augmentent en même temps, et beaucoup se disent qu’il avait raison.</p>
+<h3>Admiré et contesté</h3>
+<p>Friedman fait confiance au marché en toutes circonstances ou presque. Il défend les changes flexibles, des chèques pour que les parents choisissent l’école de leurs enfants, et la fin du service militaire obligatoire aux États-Unis. Ronald Reagan et Margaret Thatcher s’inspirent de ses idées, et en Suisse, la Banque nationale adopte dès 1975 une politique proche de ses conseils. La même année, il rencontre au Chili le général Pinochet pour lui parler d’inflation, ce qui lui sera vivement reproché.</p>
 <h3>À retenir</h3>
 <p>Friedman a remis la monnaie et la lutte contre l’inflation au centre de la politique économique.</p>`,
       quiz: [1, 2]
@@ -365,16 +367,18 @@ ${innovations}
       ],
       duree: 6,
       html: `
-<h3>Un aristocrate de l’économie</h3>
-<p>Joseph Schumpeter (1883-1950), né en Moravie, a été professeur à Vienne et à Graz, ministre des Finances de l’Autriche, banquier ruiné, puis professeur à Harvard. Né la même année que Keynes, il propose une vision très différente de l’économie. Pour lui, ce qui compte n’est pas la demande, mais l’innovation.</p>
+<h3>Un ministre, une faillite et beaucoup d’idées</h3>
+<p>Joseph Schumpeter (1883-1950) a longtemps semblé réussir tout ce qu’il entreprenait. Né en Moravie, dans l’Empire austro-hongrois, il grandit parmi les jeunes aristocrates de Vienne, publie à vingt-huit ans un livre important et devient ministre des Finances de l’Autriche à trente-six ans. La suite est moins glorieuse. Son gouvernement le renvoie au bout de sept mois, et la banque qu’il préside ensuite fait faillite en 1924, le laissant couvert de dettes. Deux ans plus tard, il perd en quelques semaines sa mère, sa jeune épouse et leur enfant.</p>
+<p>Il finit par trouver refuge à l’université Harvard, en 1932, et n’en partira plus. Né la même année que <a href="#eco-keynes">Keynes</a>, il voit l’économie tout autrement : ce qui la fait avancer, ce n’est pas la demande, c’est l’innovation.</p>
 ${vieSchumpeter}
-<h3>L’entrepreneur et la destruction créatrice</h3>
-<p>Pour Schumpeter, l’économie avance par ruptures. L’entrepreneur n’est pas forcément un inventeur. Il innove, c’est-à-dire qu’il met en œuvre une « nouvelle combinaison », un nouveau produit, une nouvelle méthode ou un nouveau marché, souvent grâce au crédit d’une banque. Il fait des profits, puis d’autres l’imitent, et les anciennes entreprises disparaissent. C’est la destruction créatrice, « le fait essentiel du capitalisme ».</p>
+<h3>Celui qui ose</h3>
+<p>Son héros est l’entrepreneur, qui n’est pas forcément un inventeur. Beaucoup d’inventions dorment dans un tiroir. L’entrepreneur, lui, ose les mettre sur le marché : il lance un nouveau produit, essaie une autre méthode ou trouve des clients auxquels personne n’avait pensé, souvent avec l’argent d’une banque. Schumpeter parle de « nouvelles combinaisons ».</p>
+<p>Si l’idée est bonne, les profits arrivent, et les imitateurs avec eux. Les entreprises qui n’ont rien vu venir perdent leurs clients, puis disparaissent. Ce mouvement, dans lequel on ne construit du neuf qu’en démolissant de l’ancien, s’appelle la <a href="#c-destruction-creatrice">destruction créatrice</a>, et c’est à ses yeux « le fait essentiel du capitalisme ». On y gagne de nouveaux produits, mais cela console rarement ceux qui viennent de perdre leur emploi.</p>
 ${montres}
-<h3>Un exemple suisse</h3>
-<p>Dans les années 1970, la montre à quartz fait disparaître les deux tiers des emplois de l’horlogerie suisse. L’industrie renaît grâce à de nouvelles combinaisons, la Swatch puis le luxe. On y voit souvent une illustration de sa théorie.</p>
+<h3>La montre suisse a failli s’arrêter</h3>
+<p>La Suisse en a fait l’expérience. Dans les années 1970, la montre à quartz bouleverse le marché, et l’horlogerie suisse perd les deux tiers de ses emplois. On la croit condamnée, et elle se relève pourtant grâce à de nouvelles combinaisons, la Swatch d’abord, le luxe ensuite. On y voit souvent une illustration de la théorie de Schumpeter.</p>
 <h3>À retenir</h3>
-<p>Schumpeter est le penseur de l’innovation et du changement.</p>`,
+<p>Pour Schumpeter, le capitalisme ne reste jamais en place : il avance en remplaçant sans cesse l’ancien par le nouveau.</p>`,
       quiz: [0, 4]
     },
     resumes: {

@@ -209,14 +209,16 @@ ${chaine}
       duree: 6,
       html: `
 <h3>Un homme aux mille vies</h3>
-<p>John Maynard Keynes (1883-1946) a été professeur à Cambridge, haut fonctionnaire du Trésor britannique, négociateur à la conférence de paix de 1919 et à Bretton Woods en 1944, investisseur, ami des écrivains et artistes de Bloomsbury, mari d’une danseuse étoile russe. Mais il reste surtout l’économiste qu’on présente comme le fondateur de la macroéconomie moderne.</p>
+<p>On imagine volontiers un économiste seul dans son bureau, entouré de chiffres. John Maynard Keynes (1883-1946) aurait trouvé cela bien ennuyeux. Il enseigne à Cambridge, spécule en bourse, fréquente Virginia Woolf et les artistes de Bloomsbury, et épouse en 1925 une étoile des Ballets russes, Lydia Lopokova.</p>
+<p>Il se fait connaître du monde entier par une démission. En 1919, il participe pour le Trésor britannique à la conférence de paix de Paris. Convaincu que les sommes exigées de l’Allemagne sont impossibles à payer et ruineront l’Europe, il claque la porte et l’écrit dans un livre qui fait grand bruit. Vingt-cinq ans plus tard, en 1944, c’est lui qui conduira la délégation britannique à <a href="#t-bretton-woods">Bretton Woods</a>, où l’on dessine l’économie de l’après-guerre.</p>
 ${vieKeynes}
-<h3>Le problème de son temps</h3>
-<p>Entre les deux guerres, le Royaume-Uni connaît un chômage massif et durable, puis le monde entier plonge dans la Grande Dépression. Beaucoup d’économistes de l’époque, fidèles à ce que Keynes appellera la théorie classique, pensaient qu’il suffisait d’attendre que les salaires baissent pour que tout le monde retrouve un emploi. Keynes se méfiait depuis longtemps de cette patience. Dès 1923, à propos de la monnaie, il écrivait « À long terme, nous serons tous morts », et reprochait aux économistes de ne savoir dire, en pleine tempête, que la mer redeviendrait calme une fois l’orage passé.</p>
-<h3>Son idée centrale</h3>
-<p>Dans sa Théorie générale (1936), il explique que les entreprises produisent ce qu’elles pensent pouvoir vendre. Si les ménages et les entreprises, inquiets, dépensent moins, la production baisse, et le chômage peut durer. Baisser les salaires ne suffit pas, car cela réduit aussi les achats. L’État doit alors soutenir la demande, par des taux d’intérêt bas et des dépenses publiques.</p>
+<h3>« À long terme, nous serons tous morts »</h3>
+<p>Entre les deux guerres, le chômage s’installe au Royaume-Uni, puis la Grande Dépression gagne le monde entier. Beaucoup d’économistes conseillent la patience : il suffit d’attendre que les salaires baissent, et tout le monde retrouvera du travail. Keynes appellera cela la théorie classique, et cette patience l’agace depuis longtemps. « À long terme, nous serons tous morts », écrivait-il en 1923 déjà, à propos de la monnaie. À quoi servent les économistes, demandait-il en substance, s’ils savent seulement nous dire, en pleine tempête, que la mer redeviendra calme une fois l’orage passé ?</p>
+<h3>Quand tout le monde se serre la ceinture</h3>
+<p>Sa réponse paraît en 1936 dans la Théorie générale. Une entreprise ne produit que ce qu’elle pense pouvoir vendre. Si les gens ont peur de l’avenir, ils dépensent moins, les magasins vendent moins, les usines produisent moins et licencient, ce qui n’a rien de rassurant pour les autres. Le <a href="#c-chomage">chômage</a> peut ainsi durer très longtemps. Baisser les salaires n’arrange pas forcément les choses, puisque des employés moins bien payés achètent encore moins.</p>
+<p>Il faut donc que quelqu’un recommence à dépenser, et Keynes pense à l’État. Quand les ménages et les entreprises n’osent plus, c’est à lui de soutenir la demande, avec des taux d’intérêt bas et des dépenses publiques.</p>
 <h3>Son héritage</h3>
-<p>Ses idées ont inspiré les politiques de l’après-guerre, ont été très critiquées dans les années 1970 par Friedman et Lucas, puis sont revenues avec la crise de 2008.</p>`,
+<p>Après la guerre, ses idées inspirent une grande partie des gouvernements. Dans les années 1970, <a href="#eco-friedman">Friedman</a> et <a href="#eco-lucas">Lucas</a> les critiquent vivement, et on les croit dépassées. Puis arrive la crise de 2008, et les États ressortent Keynes de la bibliothèque. Il est souvent présenté comme le fondateur de la macroéconomie moderne, et l’on n’a pas fini de se disputer à son sujet.</p>`,
       quiz: [0, 1]
     },
     resumes: {

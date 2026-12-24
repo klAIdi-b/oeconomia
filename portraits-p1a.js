@@ -170,15 +170,18 @@ ${etat}` },
       ],
       duree: 6,
       html: `
-<h3>Un philosophe écossais</h3>
-<p>Adam Smith (1723-1790) est un professeur de philosophie morale à Glasgow, ami du philosophe David Hume. Il publie d’abord, en 1759, un livre sur la morale, la Théorie des sentiments moraux. Puis vient en 1776, après un voyage en France et à Genève où il rencontre Voltaire, l’ouvrage qui le rend immortel, la Richesse des nations.</p>
+<h3>Un philosophe devenu économiste</h3>
+<p>À quatorze ans, Adam Smith (1723-1790) entre à l’université de Glasgow, où il se passionne pour la philosophie. Il part ensuite étudier six ans à Oxford, et il en gardera un souvenir assez sévère : les professeurs, écrira-t-il, y avaient depuis longtemps renoncé jusqu’à faire semblant d’enseigner. Lui-même prendra ce métier plus au sérieux. De retour en Écosse, il devient professeur de philosophie morale à Glasgow et se lie d’amitié avec le philosophe David Hume.</p>
+<p>Son premier grand livre, en 1759, ne parle d’ailleurs pas d’argent. La Théorie des sentiments moraux cherche à comprendre pourquoi nous nous soucions des autres. Puis un jeune duc a besoin d’un accompagnateur pour visiter l’Europe, et Smith quitte son université. Il découvre la France, rencontre Voltaire à Genève, et rentre avec une généreuse pension qui lui permet de travailler dix ans à un seul livre. La Richesse des nations paraît en 1776, et l’économie ne sera plus jamais la même.</p>
 ${vieSmith}
-<h3>Ses grandes idées</h3>
-<p>Pour Smith, la richesse d’un pays n’est pas son or, mais ce que produit le travail de ses habitants. Elle augmente avec la division du travail, comme dans la manufacture d’épingles, et avec l’échange. Chacun, en poursuivant son intérêt, sert souvent la société sans le vouloir : c’est la fameuse « main invisible », une expression qu’il n’emploie pourtant qu’une seule fois dans ce livre.</p>
-<h3>Plus nuancé qu’on ne le dit</h3>
-<p>Smith n’est pas l’ennemi de l’État, auquel il confie la défense, la justice, les routes et l’éducation du peuple. Il se méfie surtout des marchands qui s’entendent pour faire monter les prix et des privilèges accordés par les gouvernements. Et il fonde la vie sociale sur la sympathie, notre capacité à nous mettre à la place des autres.</p>
+<h3>Pourquoi le boulanger se lève tôt</h3>
+<p>À l’époque, les États croyaient s’enrichir en accumulant de l’or. Smith n’y croit pas : la richesse d’un pays, dit-il, c’est ce que produit le travail de ses habitants. Il prend l’exemple d’une manufacture d’épingles. Un ouvrier qui ferait tout lui-même en fabriquerait à peine vingt par jour, alors que dix ouvriers qui se partagent les tâches en produisent environ 48 000. C’est la <a href="#c-division-travail">division du travail</a>, et elle ne fonctionne que si l’on peut ensuite échanger ce que l’on a produit.</p>
+<p>Encore faut-il que tout ce monde s’entende. Or le boulanger ne se lève pas à l’aube par bonté d’âme, il veut gagner sa vie, et c’est justement ce qui nous permet d’avoir du pain. En poursuivant son intérêt, chacun rend donc souvent service aux autres sans l’avoir voulu. C’est la célèbre « main invisible », dont Smith ne parle pourtant qu’une seule fois dans ce livre.</p>
+<h3>Moins libéral qu’on ne le raconte</h3>
+<p>On en a fait plus tard le champion du laissez-faire, et il en aurait sans doute été surpris. Il confie à l’État la défense, la justice, les routes et l’éducation du peuple. Il se méfie surtout des marchands, qui s’entendent volontiers pour faire monter les prix, et des privilèges que les gouvernements leur accordent. Quant à la vie en société, elle repose selon lui sur la sympathie, c’est-à-dire notre capacité à nous mettre à la place des autres.</p>
+<p>L’histoire se termine par un clin d’œil. En 1778, ce grand critique des droits de douane accepte un nouveau poste : commissaire des douanes. Il l’occupera jusqu’à sa mort.</p>
 <h3>À retenir</h3>
-<p>Smith est le fondateur de l’économie politique, et un penseur bien plus complexe que son image de champion du laissez-faire.</p>`,
+<p>Smith a fondé l’économie politique, et il était bien plus nuancé que l’image que l’on garde de lui.</p>`,
       quiz: [1, 2]
     },
     resumes: {
@@ -346,15 +349,17 @@ ${systeme}
       ],
       duree: 6,
       html: `
-<h3>L’agent de change qui lisait Adam Smith</h3>
-<p>David Ricardo (1772-1823) n’a jamais étudié à l’université. Fils d’une famille juive d’Amsterdam installée à Londres, il travaille à la Bourse dès quatorze ans et fait fortune. En 1799, lors de vacances à Bath, il découvre par hasard la Richesse des nations d’Adam <a href="#eco-smith">Smith</a> et se passionne pour l’économie. Retiré des affaires, il publie en 1817 ses Principes, puis devient député.</p>
+<h3>Des vacances qui changent une vie</h3>
+<p>En 1799, un riche homme d’affaires londonien passe ses vacances dans la ville d’eaux de Bath. Il ouvre un peu par hasard la Richesse des nations d’Adam <a href="#eco-smith">Smith</a>, et le voilà conquis. David Ricardo (1772-1823) n’a pas encore trente ans, il n’a jamais étudié à l’université, et il va devenir l’un des plus grands économistes de l’histoire.</p>
+<p>Il faut dire qu’il connaît l’argent de près. Troisième des dix-sept enfants d’une famille juive venue d’Amsterdam, il entre à quatorze ans dans les affaires de son père, à la Bourse de Londres. À vingt et un ans, il épouse une quakeresse, et sa famille rompt avec lui ; sa mère ne le reverra plus. Il recommence alors presque à zéro, et il fait fortune. Une fois retiré des affaires, il publie ses Principes en 1817, puis entre au Parlement en 1819, après avoir acheté son siège, ce qui se faisait à l’époque.</p>
 ${vieRicardo}
-<h3>Qui reçoit quoi ?</h3>
-<p>Ricardo s’intéresse au partage des richesses entre propriétaires fonciers, capitalistes et travailleurs. Selon lui, quand la population augmente, il faut cultiver des terres moins fertiles. Le blé devient alors plus cher, les propriétaires touchent plus de rente, et les profits des industriels baissent, ce qui freine la croissance. D’où son combat contre les Corn Laws, les lois qui interdisaient d’importer du blé bon marché.</p>
-<h3>Le libre-échange</h3>
-<p>Son idée la plus célèbre est l’avantage comparatif : deux pays gagnent à commercer même si l’un est meilleur dans tout, à condition que chacun se spécialise là où il est relativement le plus fort. Cette idée reste au cœur des débats sur le commerce mondial.</p>
+<h3>Qui profite du blé cher ?</h3>
+<p>Une question l’occupe plus que les autres : comment la richesse se partage-t-elle entre les propriétaires de terres, les patrons et les travailleurs ? Ricardo raisonne ainsi. Quand la population augmente, il faut plus de blé, et l’on finit par cultiver des terres moins fertiles, où il coûte plus cher à produire. Le prix du blé monte donc pour tout le monde. Les propriétaires des bonnes terres touchent une <a href="#c-rente">rente</a> plus élevée sans avoir rien fait de plus, alors que les industriels doivent mieux payer leurs ouvriers, puisque le pain a renchéri. Leurs profits baissent, et la croissance s’essouffle.</p>
+<p>On comprend mieux sa colère contre les Corn Laws, des lois qui empêchaient d’importer du blé étranger bon marché. Il les combat avec énergie, bien qu’il soit lui-même devenu propriétaire d’un grand domaine.</p>
+<h3>Meilleur en tout, et pourtant…</h3>
+<p>Son idée la plus célèbre surprend encore les étudiants. Imaginons un pays qui produit tout mieux que son voisin. A-t-il intérêt à commercer avec lui ? Oui, répond Ricardo, à condition que chacun se concentre sur ce qu’il fait relativement le mieux. Une avocate qui taperait plus vite que son secrétaire aurait malgré tout intérêt à lui confier son courrier, car son temps rapporte davantage au tribunal. C’est l’<a href="#c-avantage-comparatif">avantage comparatif</a>, et l’on en discute toujours dès qu’il est question de commerce mondial.</p>
 <h3>À retenir</h3>
-<p>Ricardo a donné à l’économie sa méthode abstraite et ses grands débats sur la répartition.</p>`,
+<p>Ricardo a appris aux économistes à raisonner par modèles, et il a placé au centre de leurs débats la question du partage des richesses.</p>`,
       quiz: [0, 2]
     },
     resumes: {

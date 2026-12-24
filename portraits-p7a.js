@@ -171,16 +171,18 @@ ${torbel}
       ],
       duree: 6,
       html: `
-<h3>La politologue qui a reçu le Nobel d’économie</h3>
-<p>Elinor Ostrom (1933-2012) grandit modestement à Los Angeles. On lui déconseille l’économie, faute de mathématiques. Elle devient politologue, passe sa carrière à l’université de l’Indiana avec son mari Vincent, et reçoit en 2009 le prix Nobel d’économie, la première femme à l’obtenir.</p>
+<h3>Celle à qui l’on déconseillait l’économie</h3>
+<p>Quand Elinor Ostrom (1933-2012) veut poursuivre ses études, on lui explique que l’économie n’est pas pour elle, faute de bases en mathématiques. On doute même qu’une femme puisse faire carrière à l’université. Elle a grandi à Los Angeles avec sa mère, dans un milieu modeste, et il en faut davantage pour la décourager. Elle devient politologue, et en 2009, elle est la première femme à recevoir le prix Nobel d’économie.</p>
+<p>Entre-temps, elle a passé l’essentiel de sa carrière à l’université de l’Indiana avec son mari Vincent, politologue lui aussi. Au début, on lui avait confié les cours dont ses collègues ne voulaient pas, à cause des horaires.</p>
 ${vieOstrom}
-<h3>Les communs ne sont pas condamnés</h3>
-<p>En 1968, un biologiste soutient que tout pâturage partagé finira détruit, car chacun a intérêt à y mettre une bête de plus. Ostrom montre que ce n’est pas une fatalité. Dans de nombreuses régions du monde, des communautés gèrent depuis des siècles leurs pâturages, leurs forêts, leurs pêcheries ou leur eau, en se donnant leurs propres règles, sans privatiser ni confier la ressource à l’État.</p>
+<h3>Le pré n’est pas condamné</h3>
+<p>En 1968, le biologiste Garrett Hardin raconte une histoire restée célèbre. Des éleveurs partagent un pâturage, chacun a intérêt à y mettre une bête de plus, et le pré finit détruit. Il ne resterait donc que deux solutions, le vendre à des propriétaires ou le confier à l’État.</p>
+<p>L’histoire paraît implacable, mais Ostrom fait ce que peu de gens avaient pris la peine de faire : elle va voir sur place. Dans sa thèse déjà, elle avait étudié des Californiens qui s’étaient organisés pour ne pas épuiser leurs réserves d’eau. Elle rassemble ensuite des centaines de cas à travers le monde, et découvre que des villages gèrent ensemble leurs forêts, leurs pêcheries ou leurs pâturages, parfois depuis des siècles. Dans la réalité, les éleveurs se parlent (voir <a href="#c-biens-communs">les biens communs</a>).</p>
 ${torbel}
-<h3>Les conditions du succès</h3>
-<p>Ces communautés réussissent quand les droits de chacun sont clairs, quand les usagers fixent eux-mêmes les règles, se surveillent et sanctionnent progressivement les tricheurs, et quand les autorités reconnaissent leurs droits. Le village valaisan de Törbel en est un exemple célèbre.</p>
+<h3>Le secret du village</h3>
+<p>Tous n’y parviennent pas, évidemment. Ceux qui réussissent ont plusieurs points communs. On sait clairement qui a droit à quoi, et les règles sont décidées par ceux qui utilisent la ressource. Chacun garde un œil sur les autres, et les tricheurs sont punis, légèrement d’abord, puis plus sévèrement s’ils recommencent. Encore faut-il que les autorités reconnaissent ces droits et laissent faire. L’un des exemples les plus connus d’Ostrom se trouve en Valais, dans les alpages de Törbel.</p>
 <h3>À retenir</h3>
-<p>Entre l’État et le marché, il existe une troisième voie, l’organisation des usagers.</p>`,
+<p>Entre l’État et le marché, il existe une troisième voie : des gens qui s’organisent eux-mêmes.</p>`,
       quiz: [0, 1]
     },
     resumes: {
