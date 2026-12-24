@@ -324,12 +324,15 @@ ${tournoi}
       duree: 5,
       html: `
 <h3>Quand on sait qu’on se reverra</h3>
-<p>Joué une seule fois, le dilemme du prisonnier pousse à trahir. Mais quand les mêmes joueurs se retrouvent souvent, celui qui trahit aujourd’hui risque d’être puni demain. La coopération peut alors tenir sans contrat ni gendarme.</p>
+<p>Dans une rue très touristique, un restaurant peut servir des pâtes trop cuites à un prix exagéré. Le client râle, mais demain il sera reparti, et un autre prendra sa place. Dans un village, le même cuisinier ferait faillite en un mois, car ses clients sont aussi ses voisins, et ils ne reviendraient plus.</p>
+<p>C’est toute la différence entre un jeu que l’on joue une fois et un jeu que l’on recommence. Joué une seule fois, le <a href="#c-dilemme-prisonnier">dilemme du prisonnier</a> pousse à trahir. Mais quand les mêmes joueurs se retrouvent souvent, celui qui trahit aujourd’hui risque d’être puni demain. La coopération peut alors tenir sans contrat ni gendarme.</p>
 ${partie}
-<h3>Les tournois d’Axelrod</h3>
-<p>En 1979 et 1980, le politologue Robert Axelrod fait s’affronter des programmes informatiques au dilemme du prisonnier répété. La victoire revient à la stratégie la plus simple, donnant-donnant. Elle coopère d’abord, rend chaque trahison et pardonne dès que l’autre revient à la coopération.</p>
+<h3>Le tournoi des programmes</h3>
+<p>En 1979 et 1980, le politologue Robert Axelrod organise un curieux championnat. Il demande à des spécialistes de lui envoyer des programmes informatiques, et il les fait s’affronter au dilemme du prisonnier, partie après partie. Certains sont très rusés. Le gagnant est pourtant l’un des plus simples, et il s’appelle donnant-donnant. Il commence par coopérer, puis il copie ce que l’autre vient de faire. Il rend donc chaque trahison, mais il pardonne dès que l’autre se montre de nouveau loyal.</p>
+<h3>Une entente qui peut coûter cher aux autres</h3>
+<p>Coopérer n’est pas toujours une bonne nouvelle pour tout le monde. Deux stations-service qui se font face depuis des années savent que si l’une baisse ses prix, l’autre suivra, et qu’elles y perdront toutes les deux. Elles peuvent ainsi garder des prix élevés sans jamais se parler, et c’est l’automobiliste qui paie.</p>
 <h3>À retenir</h3>
-<p>L’avenir discipline le présent. La coopération tient quand on se reverra et que la fin n’est pas connue. Elle est fragile quand les joueurs sont nombreux, anonymes ou proches de la fin du jeu.</p>`,
+<p>On coopère plus facilement avec quelqu’un que l’on reverra. Cette coopération devient fragile quand les joueurs sont nombreux ou anonymes, ou quand ils savent que la partie touche à sa fin.</p>`,
       quiz: [0, 1]
     },
     resumes: {

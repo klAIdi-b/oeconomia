@@ -157,7 +157,7 @@ ${rand}
 <h3>Les remèdes</h3>
 <p>Pour limiter l’aléa moral, on fait payer une petite partie du risque : les franchises des assurances maladie, par exemple en Suisse ou aux Pays-Bas, le bonus-malus de l’assurance auto, les primes liées aux résultats dans les entreprises. Mais trop d’incitations peut aussi pousser à renoncer à des soins utiles.</p>
 <h3>À retenir</h3>
-<p>Protéger et inciter sont deux objectifs en tension.</p>`,
+<p>Quand on ne paie plus les conséquences de ses actes, on fait souvent un peu moins attention. Une bonne assurance doit donc protéger les gens, tout en leur laissant une raison de rester prudents.</p>`,
       quiz: [0, 2]
     },
     resumes: {
@@ -324,7 +324,7 @@ ${matrice}
 <h3>D’autres solutions</h3>
 <p>L’État n’est pas la seule réponse. En Suisse, la Rega, qui secourt les blessés en hélicoptère, est financée en grande partie par plus de trois millions de donateurs. Les expériences montrent aussi que beaucoup de gens coopèrent volontairement, surtout quand les profiteurs risquent d’être sanctionnés.</p>
 <h3>À retenir</h3>
-<p>Les grands défis d’aujourd’hui, comme le climat, sont des biens publics mondiaux.</p>`,
+<p>Un bien public profite à tout le monde, même à ceux qui ne paient pas, et c’est pourquoi il est si difficile à financer. L’impôt est la solution la plus courante, mais pas la seule. La question se pose aussi à l’échelle de la planète, avec le climat.</p>`,
       quiz: [0, 2]
     },
     resumes: {

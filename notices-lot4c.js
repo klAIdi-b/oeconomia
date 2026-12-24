@@ -152,15 +152,19 @@ ${epargneInv}
       ],
       duree: 5,
       html: `
-<h3>Une reprise qui ne vient pas</h3>
-<p>Après la crise de 2008, les banques centrales ont baissé leurs taux à zéro. Pourtant, la reprise est restée molle pendant des années dans tous les pays riches. En 2013, l’économiste américain Larry <a href="#eco-summers">Summers</a> propose une explication qu’un autre économiste, Alvin Hansen, avait déjà formulée en 1938 : la <b>stagnation séculaire</b>.</p>
-<h3>Trop d’épargne, pas assez d’investissement</h3>
-<p>L’idée est simple. Les ménages veulent épargner beaucoup, parce qu’ils vivent plus longtemps et que les plus riches épargnent davantage. Les entreprises, elles, investissent moins, parce que les machines et les ordinateurs coûtent moins cher et que la population active croît moins vite. Pour que toute cette épargne trouve preneur, le taux d’intérêt doit baisser, parfois en dessous de zéro.</p>
+<h3>Un malade qui ne se remet pas</h3>
+<p>En 2013, cinq ans ont passé depuis la grande crise financière. Les banques sont sauvées, les taux d’intérêt sont à zéro, et les banques centrales ont acheté des montagnes de dettes. Avec un tel traitement, le malade devrait courir partout. Or, dans la plupart des pays riches, il se traîne encore entre le lit et le fauteuil.</p>
+<p>Cette année-là, l’économiste américain Larry <a href="#eco-summers">Summers</a> pose une question dérangeante. Et si ce n’étaient pas les séquelles de la crise, mais une fatigue plus ancienne ? Il reprend pour cela une expression de 1938, la <b>stagnation séculaire</b>. « Séculaire » ne veut pas dire ici que cela dure cent ans, mais que le problème s’installe sur le long terme.</p>
+<h3>Trop d’épargne, pas assez de projets</h3>
+<p>Pour comprendre, prenons deux personnes. Monique a 55 ans et sait qu’elle vivra sans doute jusqu’à 90 ans. Elle met donc de côté tout ce qu’elle peut pour sa retraite. Hugo, lui, crée une entreprise. Son grand-père aurait dû emprunter pour bâtir une usine et la remplir de machines, alors qu’il lui suffit de trois ordinateurs et d’une connexion à internet. Monique a beaucoup d’argent à prêter ; Hugo n’en a presque pas besoin.</p>
+<p>Multiplions cette scène par des millions. Du côté de l’épargne, on vit plus longtemps, et les plus riches, qui mettent beaucoup de côté, sont devenus plus riches encore. Du côté des projets, les machines coûtent moins cher, et comme la population active augmente moins vite, il y a moins de bureaux et de logements à construire. Pour que l’argent de Monique trouve quand même preneur, il faudrait que le taux d’intérêt baisse beaucoup, parfois en dessous de zéro. Or une banque centrale ne peut pas aller très loin dans cette direction (voir <a href="#c-trappe-liquidite">trappe à liquidité</a>).</p>
 ${epargneInv}
-<h3>Le plancher des taux</h3>
-<p>Une banque centrale ne peut pas descendre très en dessous de zéro, sinon les épargnants garderaient leurs billets. La Suisse a pourtant appliqué un taux de −0,75 % de 2015 à 2022. Selon Summers, quand cela ne suffit pas, l’économie reste au ralenti, ou ne se remet qu’en gonflant des bulles. Son remède est donc davantage d’investissement public.</p>
+<p>Une partie de l’argent reste donc inutilisée, et l’économie tourne au ralenti. Ou alors il se précipite sur l’immobilier et sur la bourse, et l’on fabrique une bulle. Pour Summers, le meilleur remède serait que l’État emprunte cette épargne et construise des écoles, des trains ou des réseaux électriques.</p>
+<h3>Une peur déjà démentie une fois</h3>
+<p>Il faut toutefois se méfier des prophéties. Celui qui avait inventé l’expression en 1938, Alvin Hansen, pensait lui aussi que les grandes occasions d’investir appartenaient au passé. Quelques années plus tard commençaient le baby-boom et la plus forte croissance que les pays riches aient connue.</p>
+<p>Depuis 2022, la question est de nouveau ouverte. Les prix ont flambé, les taux sont remontés, et certains y voient la preuve que Summers s’était trompé. D’autres répondent que ce sont justement les grosses dépenses des États et les besoins de la transition énergétique qui ont absorbé l’épargne en trop.</p>
 <h3>À retenir</h3>
-<p>L’idée reste débattue : la remontée de l’inflation et des taux depuis 2022 a relancé la discussion.</p>`,
+<p>Selon cette thèse, une économie peut rester longtemps au ralenti parce que l’on veut y épargner plus que l’on ne veut y investir. Elle éclaire bien les années qui ont suivi 2008, mais rien ne dit qu’elle décrive l’avenir.</p>`,
       quiz: [0, 2]
     },
     resumes: {
@@ -328,7 +332,7 @@ ${spirale}
 <h3>Les solutions</h3>
 <p>Le marché et la société ont inventé des réponses : les garanties et les diplômes, qui servent de signaux, les notes en ligne, qui créent une réputation, les franchises au choix, qui font révéler son profil. Parfois, la loi impose une obligation : en Suisse, l’assurance maladie de base est obligatoire depuis 1996, pour que les personnes en bonne santé ne la quittent pas en laissant les malades payer seuls.</p>
 <h3>À retenir</h3>
-<p>Il existe aussi l’<b>aléa moral</b> : une fois protégé, on peut changer de comportement.</p>`,
+<p>Quand l’un en sait plus que l’autre, la méfiance s’installe, et même les bons vendeurs ont de la peine à vendre. Les garanties, la réputation et certaines lois servent à rétablir la confiance.</p>`,
       quiz: [0, 3]
     },
     resumes: {

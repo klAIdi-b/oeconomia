@@ -144,15 +144,18 @@ ${hysterese}` },
       ],
       duree: 5,
       html: `
-<h3>Il y a toujours des chômeurs</h3>
-<p>Même quand l’économie va très bien, des gens cherchent un emploi : des jeunes qui sortent de l’école, des salariés qui changent de métier, des personnes dont l’entreprise a fermé. Trouver le bon poste prend du temps. Il existe donc un niveau de chômage qu’on ne fait pas disparaître simplement en relançant l’économie. Les économistes l’appellent le <b>taux de chômage naturel</b>.</p>
-<h3>Ce qu’on ne peut pas forcer</h3>
-<p>Pour <a href="#eco-friedman">Milton Friedman</a>, si l’on essaie de faire descendre le chômage en dessous de ce niveau en injectant de l’argent dans l’économie, les entreprises se disputent les travailleurs, les salaires et les prix montent de plus en plus vite. On obtient de l’inflation, pas d’emplois durables. Pour réduire vraiment le chômage, il faut agir sur le marché du travail : formation, rencontre entre chômeurs et entreprises, règles d’embauche, assurance chômage.</p>
-<h3>Quand le chômage s’installe</h3>
-<p>Ce niveau n’est pas fixé une fois pour toutes. Après une longue crise, les chômeurs de longue durée perdent leurs compétences et leurs contacts, et les employeurs hésitent à les embaucher. Le chômage reste alors élevé même quand la croissance revient. C’est ce qu’on appelle l’<b>hystérèse</b>, observée en Europe dans les années 1980.</p>
+<h3>Pourquoi le chômage ne tombe-t-il jamais à zéro ?</h3>
+<p>Imaginons une année exceptionnelle où toutes les entreprises tournent à plein régime. Même cette année-là, Inès vient de terminer sa formation et passe ses premiers entretiens. Karim a quitté son emploi pour suivre sa compagne dans une autre ville. L’usine de Paolo a fermé, et l’on recrute surtout des infirmiers dans sa région. Aucun des trois n’est victime d’une crise, et pourtant ils sont tous les trois au chômage.</p>
+<p>Trouver le bon poste prend du temps, et changer de métier en prend encore davantage. Il reste donc toujours une part de chômage, même quand tout va bien. Milton <a href="#eco-friedman">Friedman</a> l’a appelée le <b>taux de chômage naturel</b>. Le mot n’est pas très heureux, car il fait penser à la pluie ou au beau temps, alors que ce taux dépend beaucoup des lois et des choix d’un pays.</p>
+<h3>Appuyer plus fort sur l’accélérateur</h3>
+<p>Ne pourrait-on pas créer assez d’activité pour que même Inès, Karim et Paolo soient embauchés demain matin ? Friedman répond que l’on peut essayer, mais qu’on le paiera. Si l’État ou la banque centrale stimule l’économie au-delà de ce niveau, les entreprises se disputent les mêmes travailleurs, les salaires grimpent, et les prix suivent de plus en plus vite. À la fin, on se retrouve avec de l’inflation, et Paolo n’a toujours pas appris le métier d’infirmier.</p>
+<p>Pour faire baisser ce chômage-là, il faut s’attaquer à ses causes, par exemple mieux faire connaître les places libres ou aider les gens à se former. C’est ici que les économistes se disputent. Pour Friedman, il faut surtout alléger les règles qui découragent d’embaucher, comme le salaire minimum. D’autres pensent que ces règles protègent les salariés sans détruire beaucoup d’emplois, et ils misent davantage sur la formation.</p>
+<h3>Quand le chômage prend racine</h3>
+<p>Ce taux n’est d’ailleurs pas gravé dans le marbre. Dans les années 1980, le chômage européen a beaucoup augmenté, et il n’est pas redescendu avec la reprise. L’explication est assez triste. Après deux ans sans travail, on perd l’habitude du métier, on n’a plus de nouvelles de ses anciens collègues, et les employeurs se méfient de ce trou dans le CV. Un chômage provoqué par une crise peut ainsi devenir durable, ce que l’on appelle l’<a href="#c-hysterese">hystérèse</a>.</p>
 ${hysterese}
+<p>Heureusement, le mouvement fonctionne aussi dans l’autre sens. Au début des années 1990, le Danemark avait plus de 10 % de chômeurs. Les entreprises y licencient facilement, mais les allocations sont bonnes et, depuis les réformes de 1994, les chômeurs doivent suivre une formation ou un stage. Avant la crise de 2008, il n’en comptait plus qu’environ 4 %. La recette a fait envie à toute l’Europe, mais elle coûte cher et demande beaucoup de confiance, si bien qu’elle se copie difficilement.</p>
 <h3>À retenir</h3>
-<p>La Suisse, avec son système d’apprentissage, ou le Danemark, avec sa « flexicurité », ont un chômage durablement bas. Mais leurs recettes reposent sur des ensembles d’institutions difficiles à copier.</p>`,
+<p>Le taux de chômage naturel est celui qui reste quand l’économie va bien. On ne le réduit pas durablement en faisant tourner l’économie plus vite ; il faut aider les personnes et les emplois à se rencontrer. Personne ne sait toutefois le mesurer avec précision.</p>`,
       quiz: [0, 3]
     },
     resumes: {

@@ -286,15 +286,18 @@ ${phillips}
       ],
       duree: 5,
       html: `
-<h3>Moins de chômage, plus d’inflation ?</h3>
-<p>En 1958, l’économiste A. W. Phillips observe sur un siècle de données britanniques que, quand le chômage est bas, les salaires augmentent vite. Rien d’étonnant. Les entreprises qui peinent à recruter doivent payer davantage, et répercutent ces hausses sur leurs prix. Dans les années 1960, les gouvernements croient pouvoir choisir : un peu plus d’inflation contre un peu moins de chômage.</p>
+<h3>Le restaurant qui ne trouve plus de cuisinier</h3>
+<p>Dans une ville où presque tout le monde a du travail, un restaurant cherche un cuisinier. L’annonce reste affichée pendant des semaines, et le seul candidat sérieux a déjà un emploi. Pour le convaincre, le patron lui propose un meilleur salaire, puis il augmente de deux francs le prix du menu, car il faut bien le payer. Dans la rue d’à côté, le garagiste fait la même chose avec son mécanicien.</p>
+<p>Quand le chômage est très bas, les salaires et les prix ont donc tendance à monter. Quand il est élevé, au contraire, les candidats se bousculent, et personne n’a besoin de les attirer. En 1958, A. W. Phillips, un ingénieur devenu économiste qui avait aussi chassé le crocodile, retrouve cette relation dans près d’un siècle de chiffres britanniques. Moins il y a de chômage, plus les salaires augmentent vite. C’est la <b>courbe de Phillips</b>.</p>
+<h3>Un menu trop alléchant</h3>
+<p>L’idée séduit aussitôt les gouvernements. Dans les années 1960, on se met à lire la courbe comme la carte d’un restaurant : un peu plus d’inflation, s’il vous plaît, et un peu moins de chômage. Les États-Unis s’y essaient, et cela semble réussir. En 1969, le chômage n’y est plus que de 3,5 %, alors que l’inflation dépasse les 5 %.</p>
+<p>Milton <a href="#eco-friedman">Friedman</a> avait pourtant prévenu dès 1967 que l’addition finirait par arriver. Supposons que l’inflation passe de 2 à 4 %. Au début, les salariés ne s’en aperçoivent pas, et les entreprises embauchent, puisqu’elles vendent plus cher sans payer davantage. Mais on ne trompe pas les gens longtemps. Ils finissent par compter sur 4 % de hausse et demandent à être augmentés d’autant. L’avantage disparaît, le chômage revient à son point de départ, et il ne reste que l’inflation.</p>
+<p>Les années 1970 lui donnent raison d’une façon spectaculaire. En 1980, les Américains subissent à la fois 13,5 % d’inflation et 7,1 % de chômage. Ce mélange a reçu un nom peu gracieux, la <a href="#c-stagflation">stagflation</a>.</p>
 ${phillips}
-<h3>Le piège des anticipations</h3>
-<p>En 1967, <a href="#eco-friedman">Milton Friedman</a> prévient que ce choix est une illusion. Si le gouvernement pousse l’inflation de 2 à 4 % pour réduire le chômage, les salariés sont d’abord surpris. Mais ils finissent par s’attendre à 4 % d’inflation et réclament des augmentations en conséquence. Le chômage revient alors à son niveau de départ, et il ne reste que l’inflation. Les années 1970 lui donnent raison : inflation et chômage montent ensemble, c’est la <b>stagflation</b>.</p>
-<h3>Une relation qui change</h3>
-<p>Dans les années 2010, le chômage baisse beaucoup sans faire monter les prix, et l’on se demande si la courbe existe encore. Puis, en 2021-2022, avec un marché du travail très tendu, l’inflation repart brusquement. Beaucoup d’économistes pensent aujourd’hui que la relation est bien plus forte quand l’économie est très tendue, et que la confiance dans la banque centrale compte beaucoup.</p>
+<h3>Une courbe qui dort, puis se réveille</h3>
+<p>Faut-il alors oublier Phillips ? On l’a cru dans les années 2010, quand le chômage baissait d’année en année sans que les prix bougent. Puis tout a changé en 2021 et 2022. Les entreprises américaines cherchaient du personnel partout, avec jusqu’à deux postes à pourvoir pour un chômeur, et l’inflation est repartie brusquement, aidée par les pénuries et la hausse de l’énergie. Beaucoup d’économistes en concluent que la relation existe toujours, mais qu’elle se remarque surtout quand les travailleurs deviennent vraiment rares.</p>
 <h3>À retenir</h3>
-<p>On ne peut pas acheter durablement moins de chômage avec plus d’inflation, mais réduire l’inflation peut coûter des emplois pendant un temps.</p>`,
+<p>Un chômage très bas peut faire monter les salaires et les prix. Un gouvernement ne peut pas pour autant acheter durablement des emplois avec de l’inflation, parce que les gens finissent par s’y habituer. L’inverse est vrai aussi : faire baisser l’inflation peut coûter des emplois pendant un temps.</p>`,
       quiz: [1, 2]
     },
     resumes: {

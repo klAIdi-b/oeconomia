@@ -148,15 +148,19 @@ ${tatonnement}
       ],
       duree: 5,
       html: `
-<h3>Tout est lié</h3>
-<p>Quand le prix du pétrole augmente, l’essence n’est pas seule à coûter plus cher. Les transports, l’électricité, les engrais, les aliments, les plastiques suivent, les revenus des ménages baissent, et la demande de tout le reste change. Étudier un marché isolément ne suffit pas. La théorie de l’<b>équilibre général</b> étudie tous les marchés ensemble.</p>
+<h3>Le pétrole monte, le marchand de vélos sourit</h3>
+<p>Le prix du pétrole vient de bondir. L’automobiliste s’en aperçoit le premier, mais l’histoire ne s’arrête pas à la pompe. Le camion qui livre les tomates coûte plus cher à faire rouler, l’engrais qui les fait pousser aussi, et leur emballage en plastique également. Les familles dépensent davantage pour se déplacer et se nourrir, si bien qu’elles vont moins au cinéma. Pendant ce temps, le marchand de vélos n’a jamais eu autant de clients, et il commence à manquer de selles.</p>
+<p>On peut étudier le marché des tomates tout seul, et c’est souvent bien suffisant. Mais on passe alors à côté du cinéma et des selles de vélo. Regarder tous les marchés en même temps, avec leurs liens et leurs effets en retour, c’est l’objet de la théorie de l’<b>équilibre général</b>.</p>
 ${reseau}
-<h3>Une théorie née à Lausanne</h3>
-<p>Elle est formulée en 1874 par Léon <a href="#eco-walras">Walras</a>, un Français devenu professeur à Lausanne. Il cherche à montrer, avec des équations, qu’il existe des prix pour lesquels l’offre égale la demande sur tous les marchés à la fois : une version mathématique de la « main invisible » d’Adam Smith. Il faudra attendre 1954 pour que Kenneth Arrow et Gérard Debreu le démontrent rigoureusement.</p>
-<h3>Une belle construction, discutée</h3>
-<p>Cette théorie suppose des conditions très idéales, et rien ne garantit que l’économie atteigne vraiment l’équilibre. Ses versions chiffrées servent pourtant à évaluer les accords commerciaux, de l’accord nord-américain de 1994 aux études commandées par la Confédération sur les accords bilatéraux avec l’Union européenne.</p>
+<h3>Une idée folle, née à Lausanne</h3>
+<p>Une question se pose aussitôt. Si chaque prix dépend de tous les autres, est-on sûr qu’il existe des prix qui conviennent partout à la fois ? Après tout, régler le prix des tomates pourrait dérégler celui du blé, qui dérangerait à son tour celui du pain, et ainsi de suite sans fin.</p>
+<p>En 1874, Léon <a href="#eco-walras">Walras</a> décide de s’attaquer au problème avec des équations. La France n’avait pas voulu de cet économiste qui faisait trop de mathématiques, et c’est l’Académie de Lausanne qui lui avait offert un poste. Il imagine une sorte de vente aux enchères géante. Un crieur annonce des prix, écoute ce que chacun voudrait acheter et vendre, puis corrige : un peu plus haut là où il en manque, un peu plus bas là où il en reste. Il recommence jusqu’à ce que tout s’accorde.</p>
+<p>Walras cherchait ainsi à donner une forme mathématique à la « main invisible » d’Adam Smith. Il n’a pourtant pas réussi à prouver que ces prix existent toujours. Il a fallu attendre 1954 pour que Kenneth Arrow et Gérard Debreu y parviennent, et encore, à des conditions très strictes, par exemple qu’aucune entreprise ne soit assez puissante pour fixer elle-même ses prix.</p>
+<h3>À quoi cela sert-il ?</h3>
+<p>Il n’existe pas de crieur dans la vraie vie, et rien ne garantit que l’économie trouve toute seule son équilibre. Cette théorie n’est cependant pas restée dans les tiroirs. Ses versions chiffrées aident les gouvernements à deviner les conséquences d’une taxe ou d’un accord commercial, y compris là où on ne les attend pas.</p>
+<p>Elles se trompent aussi. Avant l’accord de libre-échange nord-américain de 1994, elles avaient bien vu que le Mexique serait le plus touché, mais elles avaient largement sous-estimé l’augmentation du commerce. Une carte aide à trouver son chemin ; elle ne montre pas tous les cailloux.</p>
 <h3>À retenir</h3>
-<p>L’équilibre général est le cadre le plus ambitieux de la théorie économique.</p>`,
+<p>Dans une économie, tous les marchés se tiennent, et un prix qui change en fait bouger beaucoup d’autres. La théorie de l’équilibre général montre qu’il peut exister des prix qui les accordent tous, mais seulement dans un monde plus simple que le nôtre.</p>`,
       quiz: [0, 1]
     },
     resumes: {
@@ -319,15 +323,16 @@ ${frise}` },
       ],
       duree: 5,
       html: `
-<h3>L’eau et le diamant</h3>
-<p>Rien n’est plus utile que l’eau, et pourtant elle ne coûte presque rien. Un diamant ne sert presque à rien, et il vaut une fortune. En 1776, Adam <a href="#eco-smith">Smith</a> en tire une distinction : la <b>valeur d’usage</b>, l’utilité d’une chose, et la valeur d’échange, ce qu’on obtient en la vendant. Les deux peuvent être très différentes.</p>
-<h3>La solution de 1871</h3>
-<p>Un siècle plus tard, trois économistes trouvent l’explication. Pour le prix, ce qui compte n’est pas l’utilité de toute l’eau, mais celle du dernier litre. Comme l’eau est abondante, le dernier litre sert à laver la voiture et vaut peu. Les diamants sont rares, et chacun reste très désiré. Dans le désert, l’eau vaudrait plus que les diamants.</p>
+<h3>Le vieux pull et le tableau</h3>
+<p>Certains objets nous sont précieux et ne valent rien. Un vieux pull que l’on porte chaque hiver depuis dix ans ne trouverait pas d’acheteur à 5 francs. À l’inverse, un tableau enfermé dans un coffre ne sert à personne, et il peut valoir une fortune. Être utile et valoir cher sont donc deux choses différentes.</p>
+<p>En 1776, Adam <a href="#eco-smith">Smith</a> leur donne deux noms. La <b>valeur d’usage</b> est l’utilité d’une chose ; la valeur d’échange est ce que l’on obtient en la vendant. Son exemple est resté célèbre sous le nom de paradoxe de l’eau et du diamant : on ne peut pas vivre sans eau, et elle ne coûte presque rien, alors qu’on se passe fort bien d’un diamant.</p>
+<h3>Tout dépend du dernier litre</h3>
+<p>Il a fallu attendre 1871 et les années suivantes pour que trois économistes expliquent ce paradoxe. Le premier litre d’eau de la journée nous sauve la vie, mais le centième sert à laver la voiture. Comme l’eau est abondante, c’est ce dernier litre qui compte pour le prix, et il ne vaut pas grand-chose. Les diamants, eux, sont rares, et chacun reste très désiré. Au milieu du désert, on échangerait volontiers le diamant contre la gourde (voir <a href="#c-utilite-marginale">utilité marginale</a>).</p>
 ${paradoxe}
 <h3>Ce que les prix ne disent pas</h3>
-<p>Beaucoup de choses très utiles n’ont pas de prix : le travail domestique, les services gratuits sur internet, l’air pur, la pollinisation par les abeilles. Le PIB, qui additionne les prix, les ignore. C’est pourquoi on cherche aujourd’hui d’autres mesures du bien-être.</p>
+<p>Beaucoup de choses très utiles n’ont même pas de prix. Un parent qui prépare le repas, une carte gratuite sur le téléphone, l’air que l’on respire ou les abeilles qui pollinisent les vergers rendent d’immenses services sans envoyer de facture. Le <a href="#c-pib">PIB</a>, qui additionne surtout ce qui se paie, passe à côté. C’est l’une des raisons pour lesquelles on cherche d’autres façons de mesurer le bien-être.</p>
 <h3>À retenir</h3>
-<p>L’utilité et le prix ne se confondent pas.</p>`,
+<p>La valeur d’usage dit à quoi une chose nous sert, et la valeur d’échange ce qu’elle rapporte quand on la vend. Un prix élevé montre surtout qu’une chose est rare et désirée, pas qu’elle est importante.</p>`,
       quiz: [0, 1]
     },
     resumes: {

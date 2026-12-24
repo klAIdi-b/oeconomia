@@ -141,14 +141,14 @@ ${trappe}
       duree: 5,
       html: `
 <h3>Pourquoi garder de l’argent qui ne rapporte rien ?</h3>
-<p>Un billet ne rapporte aucun intérêt. Pourtant, chacun en garde : pour payer ses courses, pour faire face aux imprévus, ou pour attendre une meilleure occasion de placer son argent. Pour <a href="#eco-keynes">Keynes</a>, ce goût pour l’argent disponible, la <b>préférence pour la liquidité</b>, explique le taux d’intérêt : c’est le prix qu’il faut payer pour convaincre quelqu’un de prêter son argent plutôt que de le garder.</p>
+<p>Un billet au fond d’un portefeuille ne rapporte aucun intérêt. Pourtant, chacun en garde un peu, et beaucoup laissent aussi des économies dormir sur leur compte. Il faut bien payer ses courses, faire face à une machine à laver qui tombe en panne, ou attendre une meilleure occasion de placer son argent.</p>
+<p>Avoir son argent sous la main est donc un confort, et l’on n’y renonce pas pour rien. <a href="#eco-keynes">Keynes</a> appelle ce goût la <b>préférence pour la liquidité</b>. C’est elle, selon lui, qui explique le taux d’intérêt : il est le prix à payer pour convaincre quelqu’un de se séparer de son argent pendant un certain temps.</p>
 ${motifs}
-<h3>Quand la peur fige l’argent</h3>
-<p>En temps de crise, tout le monde veut garder de l’argent disponible, au cas où, et les ménages comme les entreprises dépensent et investissent moins. La banque centrale peut baisser ses taux pour encourager le crédit, mais il arrive un moment où ils sont déjà à zéro. Créer davantage de monnaie ne sert alors presque plus à rien : elle reste dans les banques au lieu d’être prêtée ou dépensée. C’est la <b>trappe à liquidité</b>.</p>
-<h3>Le Japon, puis le monde</h3>
-<p>Le Japon a connu cette situation dès la fin des années 1990, puis les États-Unis, l’Europe et la Suisse après 2008. Les banques centrales ont dû inventer d’autres méthodes : acheter massivement des obligations, promettre de garder les taux bas longtemps, et même appliquer des taux négatifs. La Banque nationale suisse a maintenu un taux de −0,75 % de 2015 à 2022.</p>
+<h3>Quand tout le monde veut garder son argent</h3>
+<p>Ce goût change avec l’humeur du moment. Quand l’avenir paraît tranquille, on prête et on investit volontiers. Mais que des rumeurs de faillites se mettent à circuler, et chacun préfère attendre. Les ménages repoussent l’achat de la voiture, les entreprises gardent leur argent au lieu d’embaucher. Pris séparément, chacun est prudent ; ensemble, ils aggravent la crise qu’ils craignaient.</p>
+<p>La banque centrale peut alors créer de la monnaie et baisser ses taux, pour qu’il devienne moins intéressant de garder son argent. Cela suffit souvent. Mais si les taux sont déjà à zéro et que la peur demeure, l’argent créé reste dans les banques au lieu d’être prêté ou dépensé. C’est la <a href="#c-trappe-liquidite">trappe à liquidité</a>, que le Japon a connue dès la fin des années 1990.</p>
 <h3>À retenir</h3>
-<p>Quand la confiance disparaît, la monnaie ne circule plus, et la banque centrale seule ne suffit pas toujours à relancer l’économie.</p>`,
+<p>Nous aimons garder de l’argent disponible, et encore plus quand nous sommes inquiets. Pour Keynes, le taux d’intérêt récompense celui qui accepte de s’en séparer.</p>`,
       quiz: [0, 2]
     },
     resumes: {

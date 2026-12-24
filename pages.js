@@ -920,9 +920,9 @@
     if (level === "decouvrir" && N.decouvrir) {
       const mainFig = ((N.sections.find((s) => s.id === "raisonnement") || { html: "" }).html.match(/<figure class="schema">(?:(?!<figure)[\s\S])*?Acemoglu et Robinson[\s\S]*?<\/figure>/) || [""])[0];
       const versComplet = `<p class="nfull-link"><button type="button" data-set="oec-niveau" data-val="approfondir">${N.portrait ? "Lire le portrait complet : sa vie, ses livres, ses combats, ses héritiers" : "Lire la notice complète : preuves, objections, autres écoles, texte source"} →</button></p>`;
-      /* Version courte d’un portrait : le récit d’abord, l’encadré « L’essentiel » (plus dense) ensuite. */
-      const apres = N.portrait ? essentiel.replace('class="essentiel"', 'class="essentiel apres"') : "";
-      return `${N.portrait ? "" : essentiel}${versComplet}${N.decouvrir.html}${mainFig}${apres}
+      /* Version courte : le récit d’abord, l’encadré « L’essentiel » (plus dense) ensuite. */
+      const apres = essentiel.replace('class="essentiel"', 'class="essentiel apres"');
+      return `${versComplet}${N.decouvrir.html}${mainFig}${apres}
         <h3>Vérifier sa compréhension</h3>${quizHtml(N.decouvrir.questions || N.decouvrir.quiz.map((k) => N.quiz[k]))}
         <div class="nextlevel"><p>${N.portrait ? "Vous voulez suivre sa vie, ses livres, ses combats et ses héritiers en détail ?" : "Vous voulez comprendre les preuves, les études de cas et les objections ?"}</p><button class="btn small" data-set="oec-niveau" data-val="approfondir">${N.portrait ? "Lire le portrait complet →" : "Lire la notice complète →"}</button></div>`;
     }

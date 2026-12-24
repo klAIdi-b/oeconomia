@@ -155,13 +155,19 @@ ${residu}
       ],
       duree: 5,
       html: `
-<h3>Plus de machines, toujours plus riche ?</h3>
-<p>Pour produire davantage, un pays peut construire plus d’usines et de machines. Mais chaque machine supplémentaire rapporte un peu moins que la précédente : un premier ordinateur change tout pour un employé, le troisième presque rien. Cette idée simple est au cœur du modèle que Robert Solow publie en 1956.</p>
-<h3>Le vrai moteur : le progrès technique</h3>
-<p>À force d’accumuler, un pays atteint un plafond où la croissance du revenu par habitant s’arrête. Pour aller plus loin, il faut produire mieux avec les mêmes moyens : de nouvelles techniques, une meilleure organisation, des travailleurs mieux formés. Solow calcule qu’aux États-Unis, de 1909 à 1949, sept huitièmes de la hausse de la production par heure viennent de ce progrès.</p>
+<h3>Le troisième ordinateur</h3>
+<p>Imaginons un petit bureau où une employée tient encore tous ses comptes à la main. On lui installe un ordinateur, et sa vie change : ce qui lui prenait une semaine est fait en une matinée. On lui en donne un deuxième, bien pratique quand le premier est occupé. Puis on lui en apporte un troisième. Elle remercie poliment, et il finit sous une pile de dossiers.</p>
+<p>Ce qui est vrai pour ce bureau l’est aussi pour un pays. Les premières usines, les premières routes et les premières machines rapportent énormément, parce qu’elles servent aux tâches les plus utiles. Les suivantes rapportent encore, mais un peu moins à chaque fois. En 1956, l’économiste américain Robert Solow part de cette idée toute simple pour répondre à une grande question : comment un pays devient-il durablement plus riche ?</p>
+<h3>Le moment où l’on n’avance plus</h3>
+<p>Un pays pauvre qui épargne et qui investit s’enrichit d’abord rapidement, puisqu’il a presque tout à construire. Cependant, les machines s’usent, et plus on en possède, plus il faut en remplacer chaque année. Il arrive donc un moment où toute l’épargne du pays sert à réparer et à remplacer ce qui existe déjà. Le revenu par habitant cesse alors d’augmenter. On travaille, on épargne, et l’on reste au même endroit, un peu comme sur un tapis roulant.</p>
+<p>L’Union soviétique semble avoir connu cette mésaventure. À partir des années 1930, elle a construit des usines à toute vitesse, et sa croissance a impressionné le monde entier. Puis, à partir des années 1970, elle s’est nettement essoufflée.</p>
+<h3>Faire mieux avec la même chose</h3>
+<p>Comment repartir ? Pour Solow, il n’y a qu’un moyen à long terme : produire mieux avec les mêmes moyens. Revenons à notre employée. Un quatrième ordinateur ne lui servirait à rien, alors qu’un meilleur logiciel lui ferait gagner deux heures par jour. Une technique nouvelle, une meilleure organisation ou un savoir-faire de plus repoussent le plafond, et c’est ce que l’on appelle le <b>progrès technique</b>.</p>
+<p>Solow a voulu savoir ce qu’il pesait vraiment. Il a donc étudié les États-Unis de 1909 à 1949, une période où la production par heure de travail a environ doublé. Les machines supplémentaires n’expliquent qu’un huitième de cette hausse. Tout le reste, soit sept huitièmes, vient d’autre chose.</p>
 ${residu}
+<p>Cet « autre chose » est un peu embarrassant, il faut l’avouer. Solow l’attribue au progrès technique, mais son calcul ne dit pas d’où ce progrès vient, ni comment en obtenir davantage. Un autre économiste, Moses Abramovitz, parlait avec humour d’une « mesure de notre ignorance ».</p>
 <h3>À retenir</h3>
-<p>Épargner et investir rend un pays plus riche, mais seul le progrès technique permet une croissance durable.</p>`,
+<p>Épargner et investir rend un pays plus riche, mais seulement jusqu’à un certain point, car chaque machine de plus rapporte un peu moins que la précédente. Pour que le niveau de vie continue d’augmenter, il faut trouver de meilleures façons de produire.</p>`,
       quiz: [0, 2]
     },
     resumes: {

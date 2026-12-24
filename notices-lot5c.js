@@ -322,15 +322,19 @@ ${olson}
       ],
       duree: 5,
       html: `
-<h3>La politique sans illusions</h3>
-<p>On suppose souvent que l’État agit pour l’intérêt général. Mais les élus, les fonctionnaires et les électeurs sont des êtres humains, avec leurs propres intérêts : être réélu, obtenir un budget plus important, défendre sa profession. La <b>théorie des choix publics</b>, fondée par James Buchanan et Gordon Tullock en 1962, étudie la politique avec les outils de l’économie.</p>
-<h3>Les petits groupes l’emportent</h3>
-<p>Une mesure qui rapporte beaucoup à quelques milliers de producteurs et coûte quelques francs à des millions de consommateurs a de bonnes chances d’être adoptée : les premiers s’organisent, les seconds ne bougent pas. C’est la logique de l’action collective de Mancur Olson.</p>
+<h3>La bataille des parapluies</h3>
+<p>Dans un pays imaginaire, 10 000 fabricants de parapluies se plaignent des parapluies étrangers, moins chers que les leurs. Ils demandent au parlement de les taxer. La mesure rapporterait 10 000 francs à chacun d’eux. Pour les cinq millions d’habitants, elle coûterait en revanche 30 francs par personne, car tous les parapluies deviendraient plus chers.</p>
+<p>Au total, le pays y perd, puisque les fabricants gagnent 100 millions et que les autres en paient 150. Et pourtant, la taxe a toutes les chances de passer. Pour 10 000 francs, on écrit à son député, on finance une association et l’on manifeste devant le parlement. Pour 30 francs, qui va sacrifier son samedi ? La plupart des gens n’en entendront même jamais parler.</p>
 ${olson}
-<h3>Des règles plutôt que des sauveurs</h3>
-<p>Plutôt que d’espérer des dirigeants vertueux, Buchanan propose des règles qui limitent les abus : équilibre budgétaire, référendums, décentralisation. La Suisse en offre des exemples, avec le frein à l’endettement accepté par 85 % des votants en 2001 et les référendums financiers des cantons.</p>
+<p>Mancur Olson a expliqué ce mécanisme en 1965. Un petit groupe qui a beaucoup à gagner s’organise bien mieux qu’une foule où chacun a peu à perdre. L’exemple le plus souvent cité est celui du sucre aux États-Unis, protégé depuis des décennies au profit de quelques milliers de producteurs.</p>
+<h3>Des êtres humains comme les autres</h3>
+<p>Quelques années plus tôt, en 1962, James Buchanan et Gordon Tullock avaient posé une question qui fâche. On trouve normal qu’un commerçant pense à son intérêt. Pourquoi deviendrait-il un saint le jour où il est élu ? Un député aimerait bien être réélu, un chef de service préfère un budget qui augmente, et un électeur vote rarement pour une réforme qui lui coûte cher. La théorie des <b>choix publics</b> étudie donc la politique avec les outils de l’économie.</p>
+<p>Cela ne veut pas dire que tous les élus sont malhonnêtes. Buchanan demandait simplement que l’on compare le marché tel qu’il est avec l’État tel qu’il est, et non avec un État idéal qui saurait tout et ne se tromperait jamais.</p>
+<h3>De bonnes règles plutôt que des héros</h3>
+<p>Que faire, alors ? Plutôt que d’attendre des dirigeants parfaits, Buchanan propose d’écrire des règles qui tiennent même avec des dirigeants ordinaires. L’obligation d’équilibrer le budget en est une. En 2001, 85 % des votants suisses ont ainsi accepté un frein à l’endettement, qui empêche la Confédération de dépenser durablement plus qu’elle ne gagne. Ses critiques lui reprochent de retarder des investissements utiles.</p>
+<p>La théorie elle-même est discutée. Si chacun ne pensait qu’à lui, pourquoi irait-on voter, alors qu’une seule voix ne change presque jamais le résultat ? Il faut croire que les convictions et le sens du devoir comptent aussi.</p>
 <h3>À retenir</h3>
-<p>L’État aussi a ses défaillances, qu’il faut comparer à celles du marché.</p>`,
+<p>Les élus, les fonctionnaires et les électeurs ont aussi leurs intérêts, et les petits groupes bien organisés se font mieux entendre que les autres. L’État peut donc se tromper, comme le marché, et il a besoin de bonnes règles.</p>`,
       quiz: [0, 2]
     },
     resumes: {

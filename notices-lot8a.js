@@ -311,14 +311,15 @@ ${durees}
       html: `
 <h3>L’économie avance par vagues</h3>
 <p>En 1862, le Français Clément Juglar fait une observation troublante. Les crises, que beaucoup prennent alors pour des accidents, reviennent tous les sept à onze ans environ. Et si elles faisaient partie de la marche normale de l’économie ?</p>
-<p>Celle-ci, en effet, ne croît pas en ligne droite. Des périodes où la production et l’emploi augmentent, les expansions, alternent avec des périodes où ils reculent, les récessions. C’est ce qu’on appelle les <b>cycles économiques</b>. Dans la presse, on parle souvent de récession quand le PIB, corrigé de la hausse des prix, recule deux trimestres de suite.</p>
+<p>Celle-ci, en effet, ne croît pas en ligne droite. Pendant quelques années, la production et l’emploi augmentent, et l’on parle d’<b>expansion</b>. Puis ils reculent pendant un temps, et c’est la <b>récession</b>. Cette alternance s’appelle un <b>cycle économique</b>. Dans la presse, on parle souvent de récession quand le PIB, corrigé de la hausse des prix, recule deux trimestres de suite.</p>
 ${phases}
-<h3>Pourquoi ces vagues ?</h3>
-<p>Les explications varient. Pour <a href="#eco-keynes">Keynes</a>, l’investissement des entreprises dépend de leur confiance, et ses variations sont amplifiées. D’autres accusent le crédit trop facile, qui gonfle des bulles, ou des chocs comme une flambée du pétrole ou une pandémie. La plupart des économistes pensent qu’un choc au hasard est amplifié par le fonctionnement de l’économie.</p>
-<h3>Des récessions plus courtes</h3>
-<p>Depuis la guerre, les expansions durent en moyenne plusieurs années et les récessions moins d’un an. Des instituts publient chaque mois des indicateurs pour anticiper les retournements, comme les enquêtes auprès des directeurs d’achat aux États-Unis et en Europe, ou le baromètre conjoncturel du KOF en Suisse.</p>
+<h3>Une secousse, puis des vagues</h3>
+<p>D’où viennent ces vagues ? Imaginons que le prix du pétrole flambe ou qu’une pandémie éclate. C’est la secousse, et elle tombe un peu au hasard. Mais l’économie l’amplifie. Un hôtel qui perd des clients renonce à rénover ses chambres. Le menuisier qui comptait sur ce chantier n’engage pas d’apprenti, et la famille du jeune homme reporte ses vacances. L’hôtel perd encore des clients.</p>
+<p>La plupart des économistes acceptent cette image, mais ils n’insistent pas tous sur la même chose. Pour <a href="#eco-keynes">Keynes</a>, ce sont surtout les entreprises qui passent de la confiance à la peur. D’autres accusent le crédit, trop facile quand tout va bien, puis introuvable quand tout va mal.</p>
+<h3>Peut-on les voir venir ?</h3>
+<p>On essaie. Chaque mois, des instituts demandent par exemple aux entreprises si leurs commandes augmentent, ce qui donne une idée des mois suivants. Mais les vagues ne sont pas régulières comme les marées. Depuis la guerre, les expansions durent en moyenne plusieurs années et les récessions moins d’un an, sans que personne sache dire à l’avance quand l’une s’arrêtera et quand l’autre commencera.</p>
 <h3>À retenir</h3>
-<p>Les cycles sont récurrents mais irréguliers, et difficiles à prévoir.</p>`,
+<p>L’économie alterne des périodes de croissance et des périodes de recul. Les crises reviennent, mais jamais à date fixe, et c’est pourquoi elles nous surprennent encore.</p>`,
       quiz: [0, 1]
     },
     resumes: {

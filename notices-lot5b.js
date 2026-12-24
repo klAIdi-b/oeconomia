@@ -148,15 +148,18 @@ ${periodes}
       ],
       duree: 5,
       html: `
-<h3>Le remède qui ne marche plus</h3>
-<p>En temps de crise, la banque centrale baisse ses taux d’intérêt. Emprunter devient moins cher, et l’on investit et consomme davantage. Mais que faire quand les taux sont déjà à zéro et que l’économie ne repart pas ? C’est la situation que <a href="#eco-keynes">Keynes</a> appelait, en 1936, une préférence absolue pour la liquidité, et que l’on nomme la <b>trappe à liquidité</b>.</p>
-<h3>Pourquoi l’argent reste immobile</h3>
-<p>Quand les taux sont nuls, garder de l’argent ne coûte rien, et le placer ne rapporte presque rien. La banque centrale peut créer autant de monnaie qu’elle veut, banques, entreprises et ménages la gardent en réserve, au lieu de la prêter ou de la dépenser. Et les taux ne peuvent pas descendre très en dessous de zéro, sinon chacun garderait ses billets.</p>
+<h3>Un crédit gratuit dont personne ne veut</h3>
+<p>La boulangère reçoit un appel de sa banque. Bonne nouvelle : elle peut emprunter presque gratuitement pour acheter le second four dont elle rêvait autrefois. Elle regarde sa vitrine. Il est cinq heures du soir, la moitié des pains sont encore là, et trois commerces de la rue ont fermé depuis le printemps. Elle remercie son banquier et raccroche. Que ferait-elle d’un second four, alors que le premier ne sert déjà plus à grand-chose ?</p>
+<p>D’habitude, quand l’économie va mal, la banque centrale baisse ses taux d’intérêt. Emprunter coûte moins cher, on achète une voiture, on agrandit son atelier, et l’activité repart. Mais il arrive que les taux soient déjà à zéro et que rien ne se passe. L’économie est alors prise dans une <b>trappe à liquidité</b>. <a href="#eco-keynes">Keynes</a> avait imaginé une situation de ce genre en 1936.</p>
+<h3>Pourquoi l’argent ne bouge plus</h3>
+<p>La banque centrale peut bien créer davantage de monnaie, cela n’y change pas grand-chose. Quand un placement ne rapporte presque rien, autant garder son argent sous la main, puisque l’avenir fait peur. Les ménages le laissent sur leur compte, les entreprises attendent, et les banques le mettent en réserve faute de trouver des clients à qui prêter. On compare souvent cette politique à une ficelle : on peut tirer dessus pour retenir l’économie, mais on ne peut pas la pousser avec.</p>
+<p>Et pourquoi ne pas descendre en dessous de zéro ? C’est possible, mais pas très loin. Si votre banque vous prenait chaque année 5 % de vos économies, vous finiriez par retirer vos billets et par les garder dans un coffre.</p>
+<h3>Le Japon d’abord</h3>
+<p>Pendant longtemps, on a cru que ce problème appartenait aux livres d’histoire. Puis le Japon y est tombé à la fin des années 1990 : ses taux étaient à zéro, et son économie ne repartait pas. Dix ans plus tard, après la crise de 2008, les États-Unis et l’Europe se retrouvaient dans la même situation.</p>
 ${periodes}
-<h3>D’abord le Japon, puis tout le monde</h3>
-<p>Le Japon y est entré à la fin des années 1990, les États-Unis et l’Europe après la crise de 2008. La Banque centrale européenne, la Banque du Japon, la Suède, le Danemark et la Suisse ont même appliqué des taux négatifs. Les banques centrales ont inventé de nouveaux outils, comme les achats massifs d’obligations, et beaucoup d’économistes recommandent alors une relance par la dépense publique.</p>
+<p>Il a donc fallu inventer. Les banques centrales ont acheté des quantités énormes d’obligations, c’est-à-dire de dettes d’États et d’entreprises, afin de faire baisser aussi les taux des crédits à long terme. Certaines ont osé des taux un peu négatifs, comme en Suisse, où l’on est descendu à −0,75 % de 2015 à 2022. Les économistes discutent encore des résultats. Beaucoup d’entre eux, à la suite de Keynes, estiment que dans un tel moment, c’est à l’État de dépenser, parce qu’il est le seul à oser le faire. D’autres s’inquiètent de la dette qu’il laisse derrière lui.</p>
 <h3>À retenir</h3>
-<p>À taux zéro, la politique monétaire classique perd sa force.</p>`,
+<p>Baisser les taux aide ceux qui ont envie d’emprunter. Quand ils sont déjà à zéro et que tout le monde a peur de l’avenir, la banque centrale perd son principal outil, et elle doit en trouver d’autres.</p>`,
       quiz: [0, 1]
     },
     resumes: {
@@ -323,15 +326,20 @@ ${trois}
       ],
       duree: 5,
       html: `
-<h3>On ne trompe pas les gens indéfiniment</h3>
-<p>Imaginez un gouvernement qui crée un peu d’inflation pour relancer l’économie. Au début, les salariés ne s’en rendent pas compte et acceptent leurs salaires, tandis que les entreprises embauchent. Mais combien de temps cela peut-il durer ? Pour Robert <a href="#eco-lucas">Lucas</a> et les tenants des <b>anticipations rationnelles</b>, pas longtemps, car les gens comprennent vite ce qui se passe.</p>
-<h3>Trois façons de prévoir</h3>
-<p>On peut prévoir que demain sera comme hier, ou corriger peu à peu ses erreurs. Dans ces deux cas, on se trompe longtemps dans le même sens. L’hypothèse des anticipations rationnelles, proposée par John Muth en 1961, suppose que les gens utilisent toute l’information disponible. Ils se trompent parfois, mais pas toujours dans le même sens.</p>
+<h3>Le magasin toujours en liquidation</h3>
+<p>« Liquidation totale, derniers jours ! » La première fois que l’affiche apparaît dans la vitrine du marchand de tapis, on se dépêche d’entrer. L’année suivante, elle est de nouveau là, et l’on se dit que c’est tout de même curieux. La cinquième année, plus personne ne tourne la tête. L’affiche n’a pas changé d’un mot, mais les passants ont compris.</p>
+<p>Dans les années 1970, l’Américain Robert <a href="#eco-lucas">Lucas</a> applique à peu près ce raisonnement aux gouvernements. À l’époque, beaucoup pensent qu’il suffit de créer un peu d’inflation pour faire baisser le chômage. Le truc peut marcher une fois, puisque les salariés ne se rendent pas compte que leur salaire vaut moins. Mais pourquoi se laisseraient-ils surprendre chaque année par la même affiche ?</p>
+<h3>Trois façons de deviner l’avenir</h3>
+<p>Nous passons notre temps à faire des prévisions, souvent sans y penser. Si les prix augmentent de 2 % par an depuis longtemps et qu’ils se mettent à augmenter de 6 %, que va-t-on prévoir pour la suite ?</p>
+<p>Le plus simple est de croire que demain ressemblera à hier. On peut aussi corriger son erreur petit à petit, un peu plus chaque année. Dans ces deux cas, on finit par comprendre, mais on se trompe longtemps dans le même sens. La troisième façon consiste à utiliser tout ce que l’on sait, y compris ce que le gouvernement et la banque centrale sont en train de faire. On se trompe encore, bien sûr, car personne ne lit l’avenir ; mais on se trompe tantôt trop haut, tantôt trop bas. C’est ce que l’on appelle les <b>anticipations rationnelles</b>, une idée proposée par John Muth en 1961.</p>
 ${trois}
-<h3>Ce que cela a changé</h3>
-<p>Si l’on ne peut pas surprendre les gens systématiquement, une politique de relance permanente ne fait qu’augmenter l’inflation. D’où l’importance de la crédibilité. Finn Kydland et Edward Prescott montrent en 1977 qu’une politique décidée au coup par coup perd sa crédibilité, et leurs successeurs en tirent l’idée de confier la monnaie à des banques centrales indépendantes. Depuis les années 1990, les banques centrales, comme la BNS, sont indépendantes et annoncent un objectif d’inflation clair, pour que chacun puisse anticiper leur politique.</p>
+<h3>La parole d’une banque centrale</h3>
+<p>Cette idée a changé la manière de conduire la politique monétaire. Si l’on ne peut pas surprendre les gens indéfiniment, mieux vaut être cru. En 1977, Finn Kydland et Edward Prescott montrent qu’un gouvernement qui décide au coup par coup perd sa crédibilité, même avec les meilleures intentions, exactement comme notre marchand de tapis.</p>
+<p>La Nouvelle-Zélande en tire les conséquences la première. En 1989, elle donne à sa banque centrale une mission claire, tenir les prix, et l’inflation visée est annoncée à l’avance. Beaucoup de pays l’ont suivie depuis. Quand chacun est convaincu que les prix augmenteront d’environ 2 %, les salaires et les tarifs s’alignent sur ce chiffre, et une bonne partie du travail est déjà faite.</p>
+<h3>Sommes-nous si bien informés ?</h3>
+<p>Reste une objection que chacun peut vérifier autour de soi. Qui lit les rapports de la banque centrale au petit-déjeuner ? Les enquêtes montrent que les ménages connaissent souvent mal l’inflation, et qu’ils la jugent surtout d’après les prix qu’ils voient tous les jours, comme ceux de l’essence et de la nourriture. Les défenseurs de la théorie répondent qu’elle n’a jamais prétendu décrire chaque personne ; elle rappelle surtout qu’une politique ne peut pas compter sur la naïveté des gens.</p>
 <h3>À retenir</h3>
-<p>L’idée reste discutée : dans la réalité, les ménages prévoient souvent mal l’inflation.</p>`,
+<p>Les gens réagissent à ce qu’ils pensent qu’il va se passer. Une politique qui repose sur la surprise finit donc par perdre son effet, alors qu’une promesse à laquelle on croit agit déjà avant d’être tenue.</p>`,
       quiz: [0, 3]
     },
     resumes: {

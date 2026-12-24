@@ -286,7 +286,7 @@ ${chaine}
 <h3>Pourquoi le bonheur déclaré ne suffit pas</h3>
 <p>Sen remarque aussi que les personnes très démunies apprennent souvent à se contenter de peu. Leur satisfaction déclarée peut être élevée alors que leur situation est mauvaise. Il faut donc regarder leurs possibilités réelles, pas seulement ce qu’elles disent ressentir.</p>
 <h3>À retenir</h3>
-<p>Cette idée a inspiré l’Indice de développement humain des Nations unies, qui classe les pays selon la santé, l’éducation et le revenu, et dont la Suisse occupe l’une des toutes premières places.</p>`,
+<p>Pour savoir si une personne vit bien, il ne suffit pas de regarder son revenu ; il faut se demander ce qu’elle peut réellement faire de sa vie. Cette idée a inspiré l’Indice de développement humain des Nations unies, qui tient compte de la santé et de l’éducation à côté du revenu.</p>`,
       quiz: [0, 2]
     },
     resumes: {
