@@ -49,31 +49,31 @@
         e: "Le 24 novembre 2024, 52,7 % des votants ont refusé l’arrêté fédéral sur l’étape d’aménagement 2023 des routes nationales, qui prévoyait d’élargir plusieurs tronçons. Les opposants mettaient en avant le trafic induit et l’environnement, les partisans la lutte contre les bouchons." }
     ] },
     html: `
-<h3>Tout le monde au même moment</h3>
-<p>Il est 7 h 30, et vous avancez au pas sur l’autoroute, derrière des centaines d’autres voitures. Vous saviez que ce serait bouché, et les autres le savaient aussi. En 2025, il y a eu plus de 68 000 heures de bouchons sur les routes nationales suisses, un record. Mises bout à bout, ces heures feraient presque huit ans. Si tout le monde en souffre, pourquoi est-il si difficile de s’en débarrasser ?</p>
+<h3>Sept heures et demie, au pas</h3>
+<p>Il est 7 h 30, la radio annonce un ralentissement que vous aviez déjà remarqué, et vous avancez de trois mètres. Devant, des centaines de feux rouges. Le plus étrange, c’est que personne n’est surpris : vous saviez que ce serait bouché, et tous les autres aussi. Vous êtes pourtant là, au même endroit et à la même heure.</p>
+<p>En 2025, les routes nationales suisses ont connu plus de 68 000 heures de bouchons, un record. Mises bout à bout, elles dureraient presque huit ans. Voilà un problème que tout le monde déteste, que l’on étudie depuis des décennies, et dont on ne se débarrasse pas. Pourquoi ?</p>
 
-<h3>Une voiture de plus, et tout le monde ralentit</h3>
-<p>Le dimanche à 6 heures du matin, une voiture ne gêne personne. Le lundi à 7 h 30, elle oblige celle de derrière à freiner un peu, puis la suivante, et ainsi de suite. Chacun ne perd que quelques secondes, mais avec des milliers de voitures, cela finit par faire beaucoup de temps.</p>
-<p>Avant de partir, on pense à la durée de son propre trajet, rarement au temps que l’on va faire perdre aux autres. C’est normal, puisque personne ne nous le demande. Les économistes parlent d’<a href="#c-externalite">externalité</a> négative quand nous causons ainsi un coût à d’autres sans le payer. Et comme chacun fait la même chose, il y a trop de voitures aux heures de pointe.</p>
-<p>Tant que la route n’est pas pleine, tout se passe bien. Mais quand elle l’est presque, il suffit de quelques voitures de plus pour que tout se bloque.</p>
+<h3>« Je ne gêne personne »</h3>
+<p>Le dimanche à 6 heures du matin, c’est parfaitement vrai. Le lundi à 7 h 30, ça l’est beaucoup moins. En s’insérant dans la file, une voiture oblige celle de derrière à freiner un peu, puis la suivante, et ainsi de suite. Chacune ne perd que quelques secondes, mais avec des milliers de voitures, ces secondes finissent par faire des heures.</p>
+<p>Avant de partir, nous pensons tous à la durée de notre propre trajet. Bien peu d’entre nous songent au temps que nous allons faire perdre aux autres, et pour cause, puisque personne ne nous le demande. Quand nous causons ainsi un coût à d’autres sans le payer, les économistes parlent d’<a href="#c-externalite">externalité</a> négative. Et comme chacun fait le même raisonnement, il y a trop de voitures au même moment. Tant que la route garde un peu de marge, on ne remarque rien ; mais lorsqu’elle est presque pleine, il suffit de quelques voitures de plus pour que tout se fige.</p>
 <div class="vq-calc" data-calc="bouchons"><p>Le calculateur demande JavaScript. Durée = 20 min × (1 + 0,15 × (voitures ÷ capacité) puissance 4), formule de congestion couramment utilisée par les ingénieurs du trafic.</p></div>
 
 <h3>Le bouchon est une file d’attente</h3>
-<p>Si un magasin donnait son pain gratuitement, il y aurait vite une longue file devant la porte. Avec la route, c’est un peu pareil. La vignette et les impôts sont déjà payés, et rouler à 7 h 30 plutôt qu’à 10 heures ne coûte rien de plus. On ne paie donc pas avec de l’argent, mais avec son temps, et le bouchon n’est rien d’autre que la file d’attente (voir <a href="#c-offre-demande">l’offre et la demande</a>).</p>
-<p>On dit parfois que la route est un bien public. En 1954, <a href="#eco-samuelson">Paul Samuelson</a> a donné un sens précis à ce mot, en désignant un bien dont l’usage par une personne n’enlève rien aux autres. C’est le cas d’une route vide, mais pas d’une route pleine. Celle-ci ressemble plutôt à un pré où chacun amène ses vaches, jusqu’au moment où il n’y a plus assez d’herbe (voir <a href="#c-biens-communs">les biens communs</a>).</p>
+<p>Imaginons un boulanger qui déciderait un matin de donner son pain. Une heure plus tard, la queue ferait le tour du pâté de maisons. Avec la route, c’est un peu la même chose. La vignette et les impôts sont déjà payés, et rouler à 7 h 30 ne coûte rien de plus que de rouler à 10 heures. Faute de payer avec de l’argent, on paie avec son temps, et le bouchon n’est rien d’autre que cette file d’attente, moteur allumé (voir <a href="#c-offre-demande">l’offre et la demande</a>).</p>
+<p>On présente parfois la route comme un bien public. <a href="#eco-samuelson">Paul Samuelson</a> a donné en 1954 un sens précis à cette expression : quand une personne profite d’un bien public, il en reste autant pour les autres. C’est à peu près vrai d’une route déserte, mais certainement pas d’une route saturée. Celle-ci ressemble plutôt à un pré où chaque paysan amènerait une vache de plus, jusqu’au jour où il n’y a plus d’herbe pour aucune (voir <a href="#c-biens-communs">les biens communs</a>).</p>
 
-<h3>Pourquoi une route plus large ne suffit pas</h3>
-<p>C’est la première idée qui vient, et elle marche pendant quelques années. Ensuite, les habitudes changent. Une personne qui prenait le train reprend sa voiture, une famille s’installe plus loin de la ville puisque le trajet est devenu rapide, et l’on fait soi-même des déplacements que l’on évitait avant. Les bouchons finissent alors par revenir.</p>
-<p>En 2011, Gilles Duranton et Matthew Turner ont étudié les villes américaines et constaté que le trafic augmente à peu près autant que les routes. On parle de <b>trafic induit</b>. Ces nouveaux trajets sont souvent utiles à ceux qui les font, mais élargir la route ne suffit pas à faire disparaître les bouchons.</p>
-<p>Les Suisses ont voté sur cette question le 24 novembre 2024, et 52,7 % ont refusé d’élargir plusieurs autoroutes. Les opposants parlaient du trafic induit et de l’environnement, les partisans de la sécurité et du temps perdu.</p>
+<h3>Une voie de plus, et tout recommence</h3>
+<p>La solution paraît évidente : puisque la route est trop étroite, élargissons-la. Les premières années, tout le monde est ravi. Puis les habitudes changent, tout doucement. Quelqu’un qui prenait le train reprend sa voiture, une famille s’installe un peu plus loin parce que le trajet est devenu rapide, et l’on fait soi-même des déplacements que l’on évitait auparavant. Quelques années plus tard, on est de nouveau à l’arrêt, avec une voie de plus.</p>
+<p>Gilles Duranton et Matthew Turner ont mesuré ce phénomène dans les villes américaines. Leur étude, publiée en 2011, montre que le trafic augmente à peu près autant que les routes que l’on ajoute. C’est le <b>trafic induit</b>. Ces nouveaux trajets ne sont pas inutiles pour autant, puisqu’ils rendent service à ceux qui les font, mais il ne faut pas compter sur l’élargissement seul pour faire disparaître les bouchons.</p>
+<p>La question a été posée aux Suisses le 24 novembre 2024, lorsqu’ils ont dû se prononcer sur l’élargissement de plusieurs autoroutes. Ils ont refusé à 52,7 %. Les opposants avaient insisté sur le trafic induit et l’environnement, les partisans sur la sécurité et le temps perdu dans les embouteillages.</p>
 
-<h3>Et si l’on payait pour rouler aux heures de pointe ?</h3>
-<p>Beaucoup d’économistes préfèrent cette solution, à laquelle Arthur Pigou pensait déjà en 1920. Dans les années 1950 et 1960, William Vickrey, qui a reçu plus tard le prix Nobel, a proposé des péages dont le prix change selon l’heure.</p>
-<p>Supposons qu’un trajet coûte 5 francs à 7 h 30 et rien à 9 heures. Certains partiraient plus tard, si leur travail le permet, d’autres prendraient le train ou feraient leurs courses un autre jour. Ceux qui restent sur la route paieraient, mais ils rouleraient mieux.</p>
-<p>Plusieurs villes ont essayé, comme Singapour dès 1975, Londres en 2003, Stockholm en 2007 et New York en janvier 2025. À Stockholm, les habitants étaient d’abord contre, puis ils ont accepté le péage de justesse, après un essai en 2006. Le trafic vers le centre a baissé d’environ 20 %. À Londres, on a d’abord roulé plus vite, mais l’effet s’est affaibli avec les années.</p>
+<h3>Et si l’heure de pointe avait un prix ?</h3>
+<p>C’est la solution que préfèrent beaucoup d’économistes, et c’est aussi la moins populaire. Arthur Pigou y songeait en 1920 déjà, et William Vickrey, futur prix Nobel, a proposé dans les années 1950 et 1960 des péages dont le montant change selon l’heure. Supposons que votre trajet coûte 5 francs à 7 h 30 et rien du tout à 9 heures. Vous partiriez peut-être plus tard, si votre travail le permet. Quelqu’un d’autre prendrait le train, un troisième ferait ses courses un autre jour, et ceux qui restent paieraient, certes, mais ils rouleraient.</p>
+<p>Plusieurs villes ont tenté l’expérience : Singapour dès 1975, Londres en 2003, Stockholm en 2007 et New York en janvier 2025. L’exemple suédois est sans doute le plus parlant. Les habitants de Stockholm étaient d’abord contre ; après un essai en 2006, ils ont fini par accepter le péage, de justesse, et le trafic vers le centre a baissé d’environ 20 %. À Londres, le bilan est plus mitigé, car les voitures ont d’abord circulé plus vite, puis l’effet s’est affaibli avec les années.</p>
 
-<h3>Est-ce juste ?</h3>
-<p>Pour une personne qui gagne bien sa vie, 5 francs ne changent pas grand-chose. Pour une autre, qui commence à 7 heures dans un hôpital mal desservi et qui ne choisit ni son horaire ni son moyen de transport, la dépense est bien plus lourde. C’est pourquoi l’on propose souvent d’utiliser l’argent du péage pour améliorer les bus et les trains, ou de le rendre aux habitants. La Suisse étudie la question et en discute encore. Et vous, à partir de quel prix changeriez-vous l’heure de votre départ ?</p>
+<h3>Oui, mais qui va payer ?</h3>
+<p>Reste l’objection la plus sérieuse. Pour une personne qui gagne bien sa vie, 5 francs ne changent pas grand-chose. Pour une autre, qui prend son service à 7 heures dans un hôpital où aucun bus ne va si tôt, c’est une tout autre affaire : elle ne choisit ni son horaire, ni son moyen de transport. On peut répondre à cela en utilisant l’argent du péage pour améliorer les bus et les trains, ou en le rendant aux habitants, mais le problème ne se règle pas d’un trait de plume.</p>
+<p>En Suisse, l’idée est à l’étude et continue de faire débat. En attendant, le prochain ralentissement laissera à chacun le temps d’y réfléchir, et de se demander à partir de quel prix il aurait changé l’heure de son départ.</p>
 
 <h3>Sources</h3>
 <ul>
@@ -86,10 +86,10 @@
 
 ${retenir([
   "Sur une route chargée, chaque voiture de plus ralentit les autres. Le conducteur ne paie pas pour ce temps perdu.",
-  "Rouler aux heures de pointe ne coûte pas plus cher. Nous payons donc avec notre temps, dans la file d’attente.",
+  "Comme rouler aux heures de pointe ne coûte pas plus cher, nous payons avec notre temps, dans la file d’attente.",
   "Une route plus large attire de nouvelles voitures, et les bouchons reviennent.",
   "Un péage aux heures de pointe a réduit le trafic à Londres, à Stockholm et à Singapour.",
-  "Un péage pèse davantage sur les petits revenus. On peut utiliser l’argent pour améliorer les transports publics."
+  "Un péage pèse davantage sur les petits revenus, mais on peut utiliser l’argent pour améliorer les transports publics."
 ], `les notions <a href="#c-externalite">externalité</a>, <a href="#c-biens-communs">biens communs</a> et <a href="#c-offre-demande">offre et demande</a>, et les situations <a href="#vq-essence">sur le prix de l’essence</a> et <a href="#vq-leasing">sur le leasing</a>.`)}
 `
   };
