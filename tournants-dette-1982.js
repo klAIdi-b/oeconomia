@@ -105,6 +105,25 @@
       { q: "Pourquoi parle-t-on de « décennie perdue » pour l’Amérique latine ?", o: ["Parce que la région n’a pas connu d’élections pendant dix ans", "Parce que le revenu par habitant était plus bas en 1990 qu’en 1980", "Parce que le plan Brady a annulé toute la dette de la région", "Parce que les exportations de la région ont cessé"], c: 1,
         e: "Pour payer les intérêts, les pays doivent réduire leurs importations, leurs investissements et leurs dépenses publiques. Le revenu moyen par habitant de la région recule et ne retrouve qu’au milieu des années 1990 son niveau de 1980. La pauvreté augmente et l’inflation explose dans plusieurs pays." }
     ]},
+    decouvrir: { crise: "dette82", quiz: [0, 1, 3], html: `
+<h3>Un coup de téléphone</h3>
+<p>Le 12 août 1982, le ministre mexicain des Finances appelle Washington. Son pays doit environ 80 milliards de dollars à l’étranger, et il n’a plus de quoi payer ce qu’il devra la semaine suivante. Au bout du fil, l’heure est grave. Le Mexique est un grand producteur de pétrole, et les banques le considéraient quelques mois plus tôt comme l’un de leurs meilleurs clients. S’il ne peut plus payer, qui le pourra ?</p>
+<h3>L’argent du pétrole cherche preneur</h3>
+<p>Il faut remonter à 1973. Le prix du pétrole bondit, et les pays qui en exportent gagnent soudain plus qu’ils ne peuvent dépenser. Ils placent ces dollars dans les grandes banques de New York et de Londres. Un banquier qui reçoit de l’argent doit bien le prêter à quelqu’un. Or, dans les pays riches, l’économie va mal, et l’on emprunte peu.</p>
+<p>L’Amérique latine, au contraire, veut des usines, des barrages et des routes. L’affaire semble bonne pour tout le monde. Emprunter ne coûte presque rien, car les prix montent aussi vite que les intérêts, et l’on se dit qu’un pays, contrairement à une entreprise, ne fait jamais faillite. La dette de la région passe d’environ 29 milliards de dollars en 1970 à 327 milliards en 1982. Une partie construit réellement quelque chose. Une autre repart aussitôt vers Miami ou la Suisse, dans les comptes des plus riches.</p>
+<h3>Le piège se referme</h3>
+<p>Deux détails du contrat vont tout changer. Les prêts sont en dollars, et leur taux est révisé tous les six mois. C’est un peu comme si l’on achetait sa maison dans la monnaie d’un autre pays, avec une mensualité que ce pays peut augmenter sans nous demander notre avis.</p>
+<p>À partir de 1979, les États-Unis relèvent fortement leurs taux pour vaincre leur propre inflation. Celui des prêts à l’Amérique latine passe d’environ 6 % en 1977 à près de 17 % en 1981. Sans avoir emprunté un dollar de plus, un pays paie alors plus du double d’intérêts. Au même moment, le cuivre, le café et le sucre se vendent moins cher, et les dollars rentrent au compte-gouttes.</p>
+${figTaux}
+<h3>Sept ans à gagner du temps</h3>
+<p>Après l’appel du Mexique, les banques cessent de prêter à toute la région. Elles ont de quoi avoir peur, car les plus grandes banques américaines avaient tant prêté qu’elles risquent elles-mêmes la faillite. On repousse donc les échéances. Le Fonds monétaire international, le FMI, avance de l’argent, mais il exige en échange de sévères économies.</p>
+<p>Pour trouver des dollars, les pays achètent moins à l’étranger, renoncent à construire et réduisent leurs dépenses publiques. En 1990, le revenu moyen par habitant est inférieur de près de 10 % à celui de 1980, et presque un Latino-Américain sur deux vit dans la pauvreté. On parle de « décennie perdue ».</p>
+<p>En 1989, le ministre américain Nicholas Brady finit par dire tout haut ce que chacun savait : la dette ne sera pas remboursée en entier. Les banques acceptent d’en perdre une partie, et ce qui reste leur est garanti.</p>
+<h3>À qui la faute ?</h3>
+<p>Les uns accusent les banques, qui ont prêté trop vite. D’autres accusent les gouvernements, qui ont gaspillé une partie de l’argent ou l’ont laissé fuir. D’autres encore rappellent que les taux avaient été décidés à Washington. Paul <a href="#eco-krugman">Krugman</a> et Jeffrey Sachs en ont tiré une idée surprenante. Quand une dette est trop lourde, le pays n’a plus de raison de faire des efforts, et le prêteur peut lui-même gagner à en effacer une partie.</p>
+<h3>À retenir</h3>
+<p>Un pays qui emprunte dans la monnaie d’un autre, à un taux qui peut changer, dépend de décisions qu’il ne prend pas. Et quand une dette est devenue impossible à payer, repousser l’échéance ne la fait pas disparaître.</p>
+` },
     html: `
 ${essentiel([
   "Dans les années 1970, les grandes banques occidentales prêtent massivement aux pays d’Amérique latine. Elles recyclent les pétrodollars des pays exportateurs de pétrole, et les taux d’intérêt réels sont alors très bas.",
@@ -247,7 +266,7 @@ ${retenir([
   "Le 12 août 1982, le Mexique annonce qu’il ne peut plus payer. Les banques cessent de prêter à toute la région, et leurs propres fonds propres sont menacés.",
   "Pendant sept ans, on rééchelonne et on impose l’austérité sans réduire la dette. Il faut attendre le plan Brady de 1989 pour qu’une partie de la dette soit enfin réduite.",
   "La « décennie perdue » laisse un revenu par habitant plus bas qu’en 1980 et une pauvreté plus forte. Elle ouvre la voie aux réformes libérales des années 1990."
-], `les notions <a href="#c-taux-de-change">taux de change</a>, <a href="#c-alea-moral">aléa moral</a>, <a href="#c-preteur-dernier-ressort">prêteur en dernier ressort</a>, <a href="#c-instabilite-financiere">instabilité financière</a> et <a href="#c-asymetrie-information">asymétrie d’information</a>, la crise <a href="#crise-dette82">de la dette de 1982</a>, et les grands tournants <a href="#t-thatcher-reagan">sur Thatcher et Reagan</a> et <a href="#t-consensus-washington">sur le consensus de Washington</a>.`)}
+], `les notions <a href="#c-taux-de-change">taux de change</a>, <a href="#c-alea-moral">aléa moral</a>, <a href="#c-preteur-dernier-ressort">prêteur en dernier ressort</a>, <a href="#c-instabilite-financiere">instabilité financière</a> et <a href="#c-asymetrie-information">asymétrie d’information</a>, et les grands tournants <a href="#t-thatcher-reagan">sur Thatcher et Reagan</a> et <a href="#t-consensus-washington">sur le consensus de Washington</a>.`)}
 `
   };
 })();

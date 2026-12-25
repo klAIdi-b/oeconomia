@@ -122,6 +122,25 @@
       { q: "Pourquoi la BNS a-t-elle fixé un cours plancher de 1,20 franc pour un euro en septembre 2011 ?", o: ["Pour aider la Grèce à rembourser sa dette", "Pour freiner l’envol du franc, devenu valeur refuge pendant la crise de l’euro", "Pour préparer l’entrée de la Suisse dans la zone euro", "Pour faire monter l’inflation au-dessus de 10 %"], c: 1,
         e: "Pendant la crise de la dette, les investisseurs se réfugient dans le franc, qui atteint presque la parité avec l’euro en août 2011. Les exportateurs et le tourisme suisses souffrent, et les prix commencent à baisser. Le 6 septembre 2011, la BNS s’engage à acheter autant d’euros qu’il le faudra pour que l’euro ne descende pas sous 1,20 franc. Elle abandonne ce cours le 15 janvier 2015." }
     ]},
+    decouvrir: { crise: "euro2010", quiz: [0, 1, 2], html: `
+<h3>Un chiffre qui ne tient pas</h3>
+<p>En octobre 2009, un nouveau gouvernement arrive au pouvoir à Athènes et ouvre les livres de comptes. Au printemps, la Grèce avait annoncé un déficit de 3,7 % de sa production annuelle. Il dépasse en réalité 12 %, et les statisticiens européens l’estimeront finalement à 15,4 %. Les chiffres étaient faux depuis des années. Ceux qui prêtaient à la Grèce se demandent aussitôt ce qu’on leur a caché d’autre, et ils ne veulent plus lui prêter qu’à un prix exorbitant.</p>
+<h3>Dix ans d’argent facile</h3>
+<p>Quand l’euro est né en 1999, prêter à la Grèce ou à l’Espagne a semblé soudain presque aussi sûr que prêter à l’Allemagne. C’est un peu comme un jeune locataire dont on supposerait que les parents paieront le loyer en cas de problème, sans jamais leur avoir posé la question.</p>
+<p>L’argent a donc coulé du Nord vers le Sud, prêté surtout par des banques allemandes, françaises et néerlandaises. En Espagne et en Irlande, il a gonflé le prix des maisons. En Grèce et au Portugal, il a payé la consommation et les déficits de l’État. Puis la <a href="#dc-subprimes-2008">crise de 2008</a> est passée par là, et tout le monde s’est mis à regarder les comptes de près.</p>
+<h3>Une peur qui se nourrit toute seule</h3>
+<p>Tous les pays n’avaient pas commis les mêmes erreurs. L’Irlande, par exemple, avait un budget en excédent. Mais en 2008, elle a promis de couvrir les dettes de ses banques, qui avaient trop prêté pour l’immobilier. Quand les pertes sont apparues, c’est l’État qui a dû payer.</p>
+<p>Ces pays avaient en revanche un point commun : ils empruntaient dans une monnaie qu’ils ne pouvaient pas créer eux-mêmes. Un investisseur inquiet demande un taux plus élevé. Ce taux rend la dette plus lourde, ce qui inquiète d’autres investisseurs, et ainsi de suite. À la fin de 2011, même l’Italie doit payer plus de 7 %.</p>
+<h3>Une aide au prix fort</h3>
+<p>Les autres pays européens et le Fonds monétaire international prêtent finalement de l’argent, près de 300 milliards d’euros en tout pour la Grèce. En échange, ils exigent des économies sévères. Les salaires publics et les retraites baissent, et les impôts augmentent.</p>
+${figPib}
+<p>La Grèce perd environ un quart de sa production. Le chômage dépasse 25 % en Grèce et en Espagne, et des centaines de milliers de jeunes partent chercher du travail ailleurs. Fallait-il aller si loin ? Pour Joseph <a href="#eco-stiglitz">Stiglitz</a> et Paul <a href="#eco-krugman">Krugman</a>, l’austérité a aggravé le mal. D’autres, nombreux en Allemagne, répondent que ces pays vivaient au-dessus de leurs moyens et que personne d’autre ne voulait leur prêter.</p>
+<h3>Quelques mots suffisent</h3>
+<p>Le 26 juillet 2012, Mario Draghi, le président de la Banque centrale européenne, déclare qu’il fera « tout ce qu’il faudra » pour préserver l’euro. Peu après, sa banque se dit prête à acheter sans limite la dette d’un pays en difficulté, s’il accepte un programme d’aide. Les taux italiens et espagnols reculent aussitôt. Le plus étonnant, c’est qu’elle n’a jamais eu à se servir de cet instrument. La promesse a suffi, parce qu’on y a cru.</p>
+<p>La Suisse n’a pas l’euro, mais elle a senti la secousse. Les capitaux inquiets se sont réfugiés dans le franc, au point que la Banque nationale a dû freiner sa hausse de 2011 à 2015 pour protéger les exportateurs.</p>
+<h3>À retenir</h3>
+<p>Un pays qui partage sa monnaie avec d’autres ne peut ni la dévaluer ni en créer quand il est en difficulté. La panique a pris fin quand la Banque centrale européenne a promis d’intervenir, mais la Grèce et l’Espagne ont payé la crise pendant des années.</p>
+` },
     html: `
 ${essentiel([
   `De 2010 à 2015, plusieurs pays de la zone euro ne peuvent plus emprunter sur les marchés. La Grèce, l’Irlande, le Portugal, l’Espagne et Chypre doivent demander l’aide de leurs partenaires et du FMI. L’Italie, troisième économie de la zone, frôle le même sort.`,

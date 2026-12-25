@@ -100,6 +100,24 @@
       { q: "Quelle leçon les pays d’Asie ont-ils tirée de la crise ?", o: ["Lier plus étroitement leur monnaie au dollar", "Accumuler de grandes réserves de change", "Adopter l’euro dès sa création en 1999", "Fermer leurs frontières aux capitaux étrangers"], c: 1,
         e: "Après 1998, la plupart des pays d’Asie dégagent des excédents commerciaux et accumulent des réserves de dollars, pour pouvoir défendre seuls leur monnaie en cas de panique. Ils adoptent aussi des changes plus flexibles et surveillent mieux leurs banques. Certains économistes y voient l’une des causes des déséquilibres mondiaux des années 2000." }
     ]},
+    decouvrir: { crise: "asie97", quiz: [0, 1, 4], html: `
+<h3>Des tours vides à Bangkok</h3>
+<p>Au milieu des années 1990, les grues sont partout à Bangkok. Les tours de bureaux poussent les unes après les autres, alors que beaucoup restent vides. On continue pourtant de construire, car tout semble réussir à la région. La Thaïlande, la Corée du Sud, la Malaisie et l’Indonésie croissent de 6 à 10 % par an, et la Banque mondiale parle elle-même de miracle.</p>
+<p>L’argent vient souvent de l’étranger. Une entreprise thaïlandaise emprunte plus facilement en dollars, puisque les intérêts y sont plus bas que dans sa monnaie, le baht. Et pourquoi se méfier ? Depuis des années, un dollar vaut environ 25 bahts.</p>
+<h3>Un prêt à rendre demain</h3>
+<p>Il y a tout de même un problème. Cet argent est prêté pour quelques mois seulement, alors qu’il sert à bâtir des immeubles qui mettront des années à rapporter. Tant que les prêteurs renouvellent leurs prêts, tout va bien. S’ils veulent tous être remboursés en même temps, la Thaïlande n’aura jamais assez de dollars. Elle ressemble à une banque solide dont tous les clients viendraient vider leur compte le même jour.</p>
+<p>En 1996, les exportations thaïlandaises cessent de progresser, et le doute s’installe. Des spéculateurs parient que le baht va baisser et le vendent en masse. Pour le défendre, la banque centrale achète des bahts avec ses dollars, jusqu’au moment où il ne lui en reste presque plus.</p>
+<h3>Le 2 juillet 1997</h3>
+<p>Ce jour-là, la Thaïlande renonce et laisse filer sa monnaie. En janvier 1998, il faut plus de 50 bahts pour un dollar. D’habitude, une monnaie qui baisse aide un pays, parce que ses produits deviennent moins chers à l’étranger. Mais prenons une entreprise qui doit un million de dollars. Elle devait 25 millions de bahts, et elle en doit maintenant 50, alors que ses clients la paient toujours en bahts. Elles sont des milliers dans cette situation, et beaucoup font faillite.</p>
+${figMonnaies}
+<p>Les investisseurs regardent alors les pays voisins, y trouvent les mêmes dettes et s’enfuient aussi. La panique gagne l’Indonésie, la Malaisie, les Philippines, puis la Corée du Sud, où plus de trois millions de personnes donnent leurs bijoux en or pour aider le pays à rembourser. En Indonésie, la production recule d’environ 13 % en 1998, et le président Suharto, au pouvoir depuis plus de trente ans, doit démissionner.</p>
+<h3>Un remède contesté</h3>
+<p>Le Fonds monétaire international, le FMI, prête des sommes record. En échange, il demande des taux d’intérêt élevés, pour retenir les capitaux, et des économies budgétaires. Pour Joseph <a href="#eco-stiglitz">Stiglitz</a>, c’était étouffer des entreprises qui manquaient déjà d’air. Les défenseurs du FMI répondent que, sans cela, les monnaies seraient tombées encore plus bas. La Malaisie, elle, refuse son aide et empêche les capitaux étrangers de sortir pendant un an. Elle se redresse à peu près au même rythme que ses voisins, ce qui n’a pas mis les économistes d’accord.</p>
+<h3>Plus jamais ça</h3>
+<p>Les pays d’Asie en ont tiré leur propre leçon. Ils ont mis de côté d’énormes réserves de dollars, afin de pouvoir défendre leur monnaie sans demander d’aide. La Corée du Sud, qui avait moins de 10 milliards de dollars disponibles à la fin de 1997, en possède aujourd’hui plusieurs centaines de milliards. La plupart laissent aussi leur monnaie bouger davantage, ce qui rappelle chaque jour aux entreprises qu’emprunter en dollars comporte un risque.</p>
+<h3>À retenir</h3>
+<p>L’argent prêté à court terme peut repartir aussi vite qu’il est venu. Quand il a été emprunté dans une monnaie étrangère, une simple baisse de la monnaie du pays suffit à ruiner des entreprises qui se portaient bien.</p>
+` },
     html: `
 ${essentiel([
   "Dans les années 1990, la Thaïlande, la Corée du Sud, l’Indonésie et la Malaisie sont des modèles de croissance. Les capitaux étrangers y affluent, souvent prêtés en dollars et à court terme.",
@@ -162,7 +180,7 @@ ${figPib}
 
 <h3>Les leçons de la crise</h3>
 <p><b>Des réserves comme assurance.</b> Les pays d’Asie en ont tiré une leçon claire : ne plus jamais dépendre du FMI. Ils dégagent des excédents commerciaux et accumulent d’énormes réserves de change, surtout en dollars. La Corée du Sud, qui avait moins de 10 milliards de dollars de réserves disponibles fin 1997, en détient aujourd’hui plusieurs centaines de milliards.</p>
-<p>Ce trésor de guerre a peut-être eu un revers. En 2005, Ben Bernanke, futur président de la Réserve fédérale, a vu dans cette épargne asiatique une des causes des taux d’intérêt bas et du déficit extérieur américain. Ces déséquilibres ont précédé la crise de 2008 (voir la crise <a href="#crise-subprimes">des subprimes</a>).</p>
+<p>Ce trésor de guerre a peut-être eu un revers. En 2005, Ben Bernanke, futur président de la Réserve fédérale, a vu dans cette épargne asiatique une des causes des taux d’intérêt bas et du déficit extérieur américain. Ces déséquilibres ont précédé la crise de 2008 (voir la crise <a href="#dc-subprimes-2008">des subprimes</a>).</p>
 <p><b>Des changes plus souples.</b> La plupart des pays touchés ont abandonné les liens fixes au dollar et laissent davantage flotter leur monnaie, ce qui décourage les emprunts en devises non couverts. Quand le cours bouge un peu chaque jour, personne ne peut plus croire que le risque de change n’existe pas, et une entreprise qui emprunte en dollars sait qu’elle doit se protéger. Le lien fixe donnait au contraire une fausse impression de sécurité.</p>
 <p><b>Une coopération régionale.</b> En 2000, les pays d’Asie du Sud-Est, la Chine, le Japon et la Corée lancent l’initiative de Chiang Mai, un réseau d’accords pour se prêter des devises en cas de crise, sans passer uniquement par le FMI.</p>
 <p><b>Un FMI plus prudent.</b> Le FMI a reconnu plusieurs erreurs, notamment la fermeture brutale de banques en Indonésie et une austérité budgétaire inadaptée à des pays dont les finances publiques étaient saines. En 2012, il est allé jusqu’à admettre que les contrôles des capitaux pouvaient être utiles dans certaines circonstances.</p>
@@ -234,7 +252,7 @@ ${retenir([
   "Les dettes en dollars deviennent écrasantes. Banques et entreprises font faillite, et la région plonge dans une récession brutale en 1998, surtout l’Indonésie.",
   "Le FMI prête des sommes record mais impose des conditions sévères, vivement critiquées. La Malaisie choisit le contrôle des capitaux.",
   "Depuis, les pays d’Asie accumulent d’énormes réserves de change, et les économistes se méfient de la libéralisation rapide des capitaux à court terme."
-], `les notions <a href="#c-taux-de-change">taux de change</a>, <a href="#c-instabilite-financiere">instabilité financière</a>, <a href="#c-preteur-dernier-ressort">prêteur en dernier ressort</a>, <a href="#c-alea-moral">aléa moral</a> et <a href="#c-asymetrie-information">asymétrie d’information</a>, la crise <a href="#crise-asie97">asiatique de 1997</a>, et les grands tournants <a href="#t-consensus-washington">sur le consensus de Washington</a>, <a href="#t-dette-1982">sur la crise de la dette de 1982</a> et <a href="#t-euro">sur l’euro</a>.`)}
+], `les notions <a href="#c-taux-de-change">taux de change</a>, <a href="#c-instabilite-financiere">instabilité financière</a>, <a href="#c-preteur-dernier-ressort">prêteur en dernier ressort</a>, <a href="#c-alea-moral">aléa moral</a> et <a href="#c-asymetrie-information">asymétrie d’information</a>, et les grands tournants <a href="#t-consensus-washington">sur le consensus de Washington</a>, <a href="#t-dette-1982">sur la crise de la dette de 1982</a> et <a href="#t-euro">sur l’euro</a>.`)}
 `
   };
 })();

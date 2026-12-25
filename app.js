@@ -121,7 +121,8 @@
       const e = ECO[ev.who];
       acts.appendChild(el("a", { class: "btn small", href: "#eco-" + ev.who }, `<img loading="lazy" src="${portrait(ev.who)}" alt="" width="22" height="22"> ${e.nom}`));
     }
-    if (ev.crisis) acts.appendChild(el("a", { class: "btn small", href: "#crises", "data-crisis": ev.crisis }, "Anatomie de la crise →"));
+    const cr = ev.crisis && OEC.crises.find((c) => c.id === ev.crisis);
+    if (cr) acts.appendChild(cr.page ? el("a", { class: "btn small", href: "#" + cr.page }, "Lire la page de cette crise →") : el("a", { class: "btn small", href: "#crises", "data-crisis": ev.crisis }, "Anatomie de la crise →"));
     if (ev.tournant) { const tt = ((OEC.lazy && OEC.lazy.tournants) || []).find((x) => x.id === ev.tournant); acts.appendChild(el("a", { class: "btn small", href: "#t-" + ev.tournant }, `Grand tournant : ${tt ? tt.court : "lire le sujet"} →`)); }
     d.appendChild(acts);
     const ep = $("#tlEra");
@@ -481,11 +482,15 @@
   }
 
   /* ---------- Crises ---------- */
-  let crisis = OEC.crises[2], phase = 0, markerLen = 0, markerAnim = 0;
+  /* La liste montre toutes les crises. La courbe ne compare que les bulles : celles qui ont un récit en cinq phases (« phases »), ou cinq repères (« temps ») quand leur récit est dans un dossier (« page ») */
+  const BULLES = OEC.crises.filter((c) => c.phases || c.temps);
+  let crisis = BULLES[0], phase = 0, markerLen = 0, markerAnim = 0;
   const PHASE_AT = [0.07, 0.3, 0.5, 0.64, 0.84];
   function crises() {
+    const MIN = (c) => { const t = c.page && ((OEC.lazy && OEC.lazy.tournants) || []).find((x) => x.id === c.page.slice(c.page.indexOf("-") + 1)); return t ? `3 ou ${t.min} min` : "2 min"; };
+    $("#crisesListe").innerHTML = OEC.crises.map((c) => `<a class="qcard dc-card" ${c.page ? `href="#${c.page}"` : `href="#crise-${c.id}" data-crisis="${c.id}"`}><span class="k">${c.annee} · ${MIN(c)}</span><b>${c.nom}</b><p>${c.resume}</p><span class="dc-go">${c.page ? "Lire l’histoire" : "Suivre la bulle"} →</span></a>`).join("");
     const tabs = $("#crisisTabs");
-    OEC.crises.forEach((c) => tabs.appendChild(el("button", { class: "chip", "data-c": c.id, onclick: () => { showCrisis(c.id); if (window.OECAPP.sousAdresse) window.OECAPP.sousAdresse("crise-" + c.id); } }, `${c.nom} <span class="mono" style="opacity:.7">${c.annee}</span>`)));
+    BULLES.forEach((c) => tabs.appendChild(el("button", { class: "chip", "data-c": c.id, onclick: () => { showCrisis(c.id); if (window.OECAPP.sousAdresse) window.OECAPP.sousAdresse(c.page ? "crises" : "crise-" + c.id); } }, `${c.nom} <span class="mono" style="opacity:.7">${c.annee}</span>`)));
     const svg = $("#bubbleSvg");
     svg.innerHTML = `
       <defs><linearGradient id="bgr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--serial)" stop-opacity=".28"/><stop offset="1" stop-color="var(--serial)" stop-opacity="0"/></linearGradient></defs>
@@ -510,14 +515,16 @@
     showCrisis(crisis.id);
   }
   function showCrisis(id) {
-    crisis = OEC.crises.find((c) => c.id === id);
+    const demandee = BULLES.find((c) => c.id === id); if (!demandee) return;
+    crisis = demandee;
     $$("#crisisTabs .chip").forEach((b) => b.classList.toggle("on", b.dataset.c === id));
     $("#crisisMeta").textContent = `${crisis.lieu} · ${crisis.annee}`;
     $("#crisisName").textContent = crisis.nom;
     $("#crisisNum").textContent = crisis.chiffre;
     $("#crisisNumLbl").textContent = crisis.chiffreLabel;
     const th = ECO[crisis.theorie];
-    $("#crisisLesson").innerHTML = `<b>La leçon.</b> ${crisis.lecon} <br><br><button class="btn small ghost" id="crisisEco"><img loading="lazy" src="${portrait(th.id)}" alt="" width="22" height="22"> Lire ${th.nom}</button>${crisis.dossier ? ` <a class="btn small" href="#dc-${crisis.dossier}">Lire le grand dossier →</a>` : crisis.tournant ? ` <a class="btn small" href="#t-${crisis.tournant}">Lire le sujet complet</a>` : ""}`;
+    const eco = `<button class="btn small ghost" id="crisisEco"><img loading="lazy" src="${portrait(th.id)}" alt="" width="22" height="22"> Lire ${th.nom}</button>`;
+    $("#crisisLesson").innerHTML = crisis.page ? `${crisis.resume}<br><br><a class="btn small" href="#${crisis.page}">Lire toute l’histoire →</a> ${eco}` : `<b>La leçon.</b> ${crisis.lecon} <br><br>${eco}`;
     $("#crisisEco").onclick = () => openEco(th.id);
     setPhase(0, true);
   }
@@ -526,13 +533,13 @@
     $$("#phaseBtns button").forEach((b, k) => b.classList.toggle("on", k === i));
     const txt = $("#phaseText");
     const last = i === OEC.phaseNames.length - 1;
-    const others = OEC.crises.filter((c) => c.id !== crisis.id);
-    txt.innerHTML = `<span class="pill bad">Phase ${i + 1} sur ${OEC.phaseNames.length} · ${OEC.phaseNames[i]}</span><br><br>${crisis.phases[i]}` +
+    const others = BULLES.filter((c) => c.id !== crisis.id);
+    txt.innerHTML = `<span class="pill bad">Phase ${i + 1} sur ${OEC.phaseNames.length} · ${OEC.phaseNames[i]}</span><br><br>${(crisis.phases || crisis.temps)[i]}` +
       `<span class="phase-nav">${last
-        ? `<span class="muted" style="font-size:13px">${crisis.tournant || crisis.dossier ? "Fin de la crise" : "Fin de la bulle"}. Comparez avec :</span>${others.map((c) => `<button class="chip" data-cmp="${c.id}">${c.nom}</button>`).join("")}`
-        : `<button class="btn small" data-next>Phase suivante : ${OEC.phaseNames[i + 1]} →</button>${i === 0 ? "" : `<button class="chip" data-same>Même phase dans une autre crise</button>`}`}</span>`;
+        ? `<span class="muted" style="font-size:13px">Fin de la bulle. Comparez avec :</span>${others.map((c) => `<button class="chip" data-cmp="${c.id}">${c.nom}</button>`).join("")}`
+        : `<button class="btn small" data-next>Phase suivante : ${OEC.phaseNames[i + 1]} →</button>${i === 0 ? "" : `<button class="chip" data-same>Même phase dans une autre bulle</button>`}`}</span>`;
     const nx = txt.querySelector("[data-next]"); if (nx) nx.onclick = () => setPhase(i + 1);
-    const sm = txt.querySelector("[data-same]"); if (sm) sm.onclick = () => { const k = OEC.crises.indexOf(crisis), c = OEC.crises[(k + 1) % OEC.crises.length]; showCrisis(c.id); setPhase(i, true); };
+    const sm = txt.querySelector("[data-same]"); if (sm) sm.onclick = () => { const k = BULLES.indexOf(crisis), c = BULLES[(k + 1) % BULLES.length]; showCrisis(c.id); setPhase(i, true); };
     txt.querySelectorAll("[data-cmp]").forEach((b) => (b.onclick = () => showCrisis(b.dataset.cmp)));
     const path = $("#bPath"), total = path.getTotalLength(), target = PHASE_AT[i] * total;
     const start = markerLen, t0 = performance.now(), dur = instant || reduced ? 1 : 900;

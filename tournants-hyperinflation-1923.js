@@ -117,6 +117,25 @@
       { q: "Qui a été le grand perdant de l’hyperinflation allemande ?", o: ["Les industriels endettés auprès des banques", "Les épargnants qui détenaient des obligations", "L’État, dont la dette intérieure a augmenté", "Les propriétaires de terres agricoles hypothéquées"], c: 1,
         e: "L’inflation efface la valeur de tout ce qui est fixé en marks. Les épargnants, les retraités et les rentiers perdent tout, tandis que les débiteurs, dont l’État et beaucoup d’industriels, remboursent leurs dettes avec une monnaie qui ne vaut plus rien." }
     ]},
+    decouvrir: { crise: "weimar", quiz: [2, 3, 4], html: `
+<h3>Courir plus vite que les prix</h3>
+<p>Berlin, octobre 1923. Un ouvrier reçoit sa paie à midi et ne prend pas le temps de manger. Il court au magasin, car le pain coûtera plus cher ce soir. Dans certaines entreprises, on verse le salaire deux fois par jour. S’il attendait une semaine avant de faire ses courses, son argent aurait perdu près des trois quarts de sa valeur.</p>
+<p>Au plus fort de la crise, les prix doublent en moins de quatre jours. En 1914, un dollar valait 4,2 marks ; en novembre 1923, il en vaut 4 200 milliards. C’est ce que l’on appelle une <b>hyperinflation</b>. Les prix montent si vite que plus personne ne veut de la monnaie.</p>
+${figMark}
+<h3>Une guerre à crédit</h3>
+<p>Tout commence en 1914. Pour payer la guerre, l’Allemagne emprunte et imprime des billets au lieu d’augmenter beaucoup les impôts. Elle compte sur la victoire pour présenter la facture aux vaincus. Or, le vaincu, c’est elle. Il lui faut désormais verser des pensions aux veuves et aux invalides, et payer des réparations à la France et à la Belgique. Comme les impôts n’y suffisent pas, l’État continue d’emprunter à la banque centrale, qui fabrique la monnaie dont il a besoin.</p>
+<p>Au début, beaucoup s’en accommodent. Les produits allemands se vendent bien à l’étranger, puisqu’ils y sont bon marché, et le travail ne manque pas. Puis, en juin 1922, le ministre Walther Rathenau est assassiné, et la confiance se brise. Chacun cherche à échanger ses marks contre des dollars.</p>
+<h3>La machine s’emballe</h3>
+<p>En janvier 1923, la France et la Belgique occupent la Ruhr, la région du charbon et de l’acier, pour se payer directement. À l’appel du gouvernement, les ouvriers cessent le travail, et l’État continue de verser leur salaire. Avec quel argent ? Avec des billets neufs. Plus de cent imprimeries tournent jour et nuit.</p>
+<p>À partir de là, la peur fait le reste. Comme personne ne veut garder ses marks, tout le monde les dépense aussitôt, et les prix montent encore plus vite. L’État est pris à son propre piège. Les impôts lui arrivent avec des semaines de retard et ne valent presque plus rien, si bien qu’il doit imprimer davantage.</p>
+<h3>Ceux qui ont tout perdu</h3>
+<p>Les plus durement touchés sont ceux qui avaient été prudents. Une famille qui avait économisé toute sa vie, ou prêté son argent à l’État pendant la guerre, se retrouve sans rien. Celle qui avait acheté une ferme à crédit rembourse au contraire sa dette avec quelques billets sans valeur. L’État lui-même voit disparaître ce qu’il devait à ses citoyens.</p>
+<h3>Un arrêt presque soudain</h3>
+<p>Le 15 novembre 1923, l’Allemagne met en circulation une nouvelle monnaie, le rentenmark, en quantité strictement limitée. La banque centrale cesse de financer l’État, qui supprime des postes et relève les impôts. En quelques semaines, les prix se calment. Le remède fait mal, puisque le chômage reste élevé tout l’hiver, mais il agit.</p>
+<p>Pour Milton <a href="#eco-friedman">Friedman</a>, cette histoire montre que l’inflation vient de la création de monnaie. D’autres économistes rappellent que la production de la Ruhr s’était effondrée, et qu’il y avait donc moins de choses à acheter. On entend aussi que l’hyperinflation a porté Hitler au pouvoir. Le chemin a été plus long. En 1928, les nazis n’obtiennent encore qu’environ 3 % des voix, et leur percée vient surtout avec la <a href="#dc-krach-1929">crise de 1929</a>.</p>
+<h3>À retenir</h3>
+<p>Une hyperinflation naît quand un État paie ses dépenses en créant de la monnaie et que la population n’a plus confiance en elle. Elle ruine d’abord ceux qui avaient épargné, et elle s’arrête quand la monnaie redevient rare et crédible.</p>
+` },
     html: `
 ${essentiel([
   "Un dollar valait 4,2 marks en 1914 ; en novembre 1923, il en vaut 4 200 milliards. Au plus fort de la crise, en octobre 1923, les prix allemands doublent tous les quatre jours environ. C’est l’<dfn data-g=\"hyperinflation\">hyperinflation</dfn> la plus célèbre de l’histoire.",
@@ -261,7 +280,7 @@ ${retenir([
   "Elle s’emballe pour deux raisons : la fuite devant la monnaie, qui fait exploser la vitesse de circulation, et l’effet Olivera-Tanzi, qui détruit la valeur des impôts.",
   "Elle s’arrête vite avec une monnaie nouvelle en quantité limitée, la fin du financement monétaire de l’État et un budget équilibré, comme en novembre 1923.",
   "Elle ruine les épargnants ; elle efface les dettes. En Allemagne, elle a laissé une méfiance durable envers l’inflation, qui a marqué la Bundesbank, puis la Banque centrale européenne."
-], `les notions <a href="#c-theorie-quantitative">théorie quantitative</a>, <a href="#c-fonctions-monnaie">fonctions de la monnaie</a>, <a href="#c-anticipations-rationnelles">anticipations rationnelles</a> et <a href="#c-politique-monetaire">politique monétaire</a>, la grande question <a href="#q-monnaie">sur la monnaie</a>, les portraits de <a href="#eco-friedman">Friedman</a>, de <a href="#eco-keynes">Keynes</a>, de <a href="#eco-kelton">Kelton</a> et de <a href="#eco-fisher">Fisher</a>, la fiche de crise <a href="#crise-weimar">sur l’hyperinflation allemande</a>, le <a href="#simulateur-planche-a-billets">simulateur de la planche à billets</a>, <a href="#chiffres">Les chiffres</a> et la <a href="#histoire">frise de l’histoire</a>.`)}
+], `les notions <a href="#c-theorie-quantitative">théorie quantitative</a>, <a href="#c-fonctions-monnaie">fonctions de la monnaie</a>, <a href="#c-anticipations-rationnelles">anticipations rationnelles</a> et <a href="#c-politique-monetaire">politique monétaire</a>, la grande question <a href="#q-monnaie">sur la monnaie</a>, les portraits de <a href="#eco-friedman">Friedman</a>, de <a href="#eco-keynes">Keynes</a>, de <a href="#eco-kelton">Kelton</a> et de <a href="#eco-fisher">Fisher</a>, le <a href="#simulateur-planche-a-billets">simulateur de la planche à billets</a>, <a href="#chiffres">Les chiffres</a> et la <a href="#histoire">frise de l’histoire</a>.`)}
 `
   };
 })();

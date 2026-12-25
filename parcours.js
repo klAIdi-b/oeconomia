@@ -164,7 +164,7 @@
     if (t === "q") { const q = (OEC.questions || []).find((x) => x.id === id); href = "#q-" + id; titre = q ? q.titre : id; type = "Grande question"; fait = lu.has("q-" + id); }
     if (t === "eco") { href = "#eco-" + id; titre = (ECO()[id] || { nom: id }).nom; type = "Portrait"; fait = lu.has("eco-" + id); }
     if (t === "lab") { href = "#labo"; attr = `data-lab="${id}"`; titre = (OEC.labNames || [])[+id] || "Simulateur"; type = "Simulateur"; }
-    if (t === "crise") { const c = (OEC.crises || []).find((x) => x.id === id); href = "#crises"; attr = `data-crisis="${id}"`; titre = c ? c.nom : id; type = c ? `Crise · ${c.annee}` : "Crise"; }
+    if (t === "crise") { const c = (OEC.crises || []).find((x) => x.id === id); if (c && c.page) { href = "#" + c.page; fait = lu.has("t-" + c.page.slice(c.page.indexOf("-") + 1)); } else { href = "#crises"; attr = `data-crisis="${id}"`; } titre = c ? c.nom : id; type = c ? `Crise · ${c.annee}` : "Crise"; }
     if (t === "debat") { const d = (OEC.debates || []).find((x) => x.id === id); href = "#controverses"; attr = `data-debat="${id}"`; titre = d ? `${nomCourt(d.a)} contre ${nomCourt(d.b)} : ${d.titre}` : id; type = "Controverse"; }
     if (t === "vq") { const x = ((OEC.lazy && OEC.lazy.tournants) || []).find((y) => y.id === id); href = "#vq-" + id; titre = x ? x.titre : id; type = "Situation du quotidien"; fait = lu.has("t-" + id); }
     if (t === "m") { const m = (OEC.methode || []).find((x) => x.id === id); href = "#methode-" + id; titre = m ? m.titre : id; type = "Fiche de méthode"; }

@@ -172,7 +172,7 @@ ${figLaffer}
 
 <h3>Ce qui est resté</h3>
 <p>Le tournant libéral survit à ses fondateurs, et ce sont parfois leurs adversaires qui le prolongent. Au Royaume-Uni, le travailliste Tony Blair, au pouvoir de 1997 à 2007, garde la plus grande partie des privatisations et des lois syndicales, et rend la Banque d’Angleterre indépendante dès 1997. Aux États-Unis, le démocrate Bill Clinton déclare en 1996 que « l’ère du gouvernement omniprésent est terminée ». Dans le reste du monde, les années 1980 et 1990 voient se multiplier les privatisations, l’ouverture des marchés de capitaux et l’indépendance des banques centrales, en Europe, en Amérique latine et dans les anciens pays communistes.</p>
-<p>La crise financière de 2008 a relancé le débat. Pour certains, la déréglementation financière commencée dans les années 1980 a préparé la crise (voir la crise <a href="#crise-subprimes">des subprimes</a>). D’autres répondent que les crises financières existaient bien avant 1980, et que les règles en vigueur en 2008 étaient nombreuses mais mal conçues.</p>
+<p>La crise financière de 2008 a relancé le débat. Pour certains, la déréglementation financière commencée dans les années 1980 a préparé la crise (voir la crise <a href="#dc-subprimes-2008">des subprimes</a>). D’autres répondent que les crises financières existaient bien avant 1980, et que les règles en vigueur en 2008 étaient nombreuses mais mal conçues.</p>
 <p>Les taux d’impôt les plus élevés, eux, ne sont jamais revenus aux niveaux des années 1970. En 2026, ils s’établissent à 37 % pour l’impôt fédéral américain et à 45 % au Royaume-Uni, loin des 70 % et 83 % de la fin des années 1970.</p>
 
 <h3>Ce qu’en disent les économistes aujourd’hui</h3>

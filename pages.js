@@ -62,6 +62,9 @@
     if (h === "carte" || h.startsWith("carte-")) return { v: "carte", noeud: h.slice(6) || null };
     /* un duel, une crise ou un simulateur précis : la rubrique, avec l’élément choisi */
     if (h.startsWith("controverse-") && OEC.debates.some((d) => d.id === h.slice(12))) return { v: "controverses", debat: h.slice(12) };
+    /* crise qui a sa propre page (champ « page » de OEC.crises) : l’ancienne adresse y mène */
+    const fusion = h.startsWith("crise-") && OEC.crises.find((c) => c.id === h.slice(6) && c.page);
+    if (fusion) return parse("#" + fusion.page);
     if (h.startsWith("crise-") && OEC.crises.some((c) => c.id === h.slice(6))) return { v: "crises", crise: h.slice(6) };
     if (h.startsWith("simulateur-") && (OEC.labIds || []).includes(h.slice(11))) return { v: "labo", lab: OEC.labIds.indexOf(h.slice(11)) };
     const [base, ...sub] = h.split("/");
@@ -109,6 +112,8 @@
   }
   function route() {
     routeN++;
+    const seule = OEC.crises.find((c) => c.page && location.hash === "#crise-" + c.id);
+    if (seule) try { history.replaceState(history.state, "", "#" + seule.page); } catch (e) {}
     const r = parse(location.hash);
     /* notice ou portrait complet pas encore chargé : on le charge, puis on affiche */
     const wait = !retrying && OEC.lazy && OEC.lazy.ready(r);
@@ -396,6 +401,8 @@
     if (!a) return;
     const d = a.dataset;
     let fn = null;
+    const seule = d.crisis && OEC.crises.find((c) => c.id === d.crisis && c.page);
+    if (seule) { e.preventDefault(); if ($("#searchDlg").open) $("#searchDlg").close(); location.hash = seule.page; return; }
     /* Après la sélection, on amène l’élément choisi sous l’en-tête s’il est hors de vue (sur téléphone, il est souvent deux écrans plus bas) */
     const vers = (sel) => { const t = document.querySelector(sel); if (!t || !t.offsetParent) return; const top = t.getBoundingClientRect().top; if (top < A.headH() || top > window.innerHeight * 0.6) window.scrollTo({ top: top + window.scrollY - A.headH() - 8, behavior: "instant" }); };
     if (d.lab != null) fn = () => { if (window.OECLABS) window.OECLABS.show(+d.lab); vers("#labTabs"); };
@@ -431,7 +438,7 @@
     ? `<div class="cchips">${ids.filter((id) => CONCEPT[id]).map((id) => `<a href="#c-${id}">${CONCEPT[id].nom}</a>`).join("")}</div>` : "";
   const debateCard = (d) => `<a class="next-card" href="#controverse-${d.id}" data-debat="${d.id}"><span class="suite-tetes">${OEC.tete(d.a)}${OEC.tete(d.b)}</span><span><small>Controverse · ${d.annee}</small>${debateTitle(d)} : ${d.titre}</span></a>`;
   const labCard = (i) => `<a class="next-card" href="#simulateur-${OEC.labIds[i]}" data-lab="${i}"><span class="ico">${ICONE("simulateurs")}</span><span><small>Simulateur</small>${OEC.labNames[i]}</span></a>`;
-  const crisisCard = (c) => `<a class="next-card" href="#crise-${c.id}" data-crisis="${c.id}"><span class="ico" style="background:color-mix(in srgb, var(--serial) 14%, transparent); color:var(--serial)">${ICONE("crises")}</span><span><small>Crise · ${c.annee}</small>${c.nom}</span></a>`;
+  const crisisCard = (c) => `<a class="next-card" ${c.page ? `href="#${c.page}"` : `href="#crise-${c.id}" data-crisis="${c.id}"`}><span class="ico" style="background:color-mix(in srgb, var(--serial) 14%, transparent); color:var(--serial)">${ICONE("crises")}</span><span><small>Crise · ${c.annee}</small>${c.nom}</span></a>`;
   /* Dossiers liés à une série de la page « Les chiffres » */
   const CHIFFRES_Q = { monnaie: ["inflation", "L’inflation"], croissance: ["croissance", "La croissance du PIB"], chomage: ["chomage", "Le chômage"], dette: ["dette", "La dette publique"], "ia-emploi": ["chomage", "Le chômage"] };
   const chiffresCard = (c) => `<a class="next-card" href="#chiffres-${c[0]}"><span class="ico">${ICONE("chiffres")}</span><span><small>Les chiffres</small>${c[1]} dans dix économies, sur longue période</span></a>`;
@@ -644,13 +651,22 @@
     { nom: "La mondialisation et ses crises", per: "Depuis 1989", txt: "Fin du communisme, réformes libérales, euro et crises financières dans les pays émergents.", col: "var(--note)", fin: Infinity }
   ];
   const premPhrase = (s) => { const i = s.indexOf(". "); return i > 0 ? s.slice(0, i + 1) : s; };
-  const tItem = (t, col) => `<li class="tc-item"><a href="#t-${t.id}" style="--tc:${col}"><span class="tc-year">${t.debut}</span><b>${t.court}</b><span class="k">${t.periode} · ${t.min} min ${readPill("t-" + t.id)}</span><p>${premPhrase(t.chapo)}</p></a></li>`;
+  const tItem = (t, col) => `<li class="tc-item"><a href="#t-${t.id}" style="--tc:${col}"><span class="tc-year">${t.debut}</span><b>${t.court}</b><span class="k">${t.periode} · ${OEC.crises.some((c) => c.page === "t-" + t.id) ? "3 ou " : ""}${t.min} min ${readPill("t-" + t.id)}</span><p>${premPhrase(t.chapo)}</p></a></li>`;
   function renderTournants() {
     const z = $("#tIndex"); if (!z) return;
     const L = TOURNANTS().filter((t) => !t.rubrique).sort((a, b) => a.debut - b.debut);
     let debut = -Infinity;
     z.innerHTML = T_ERAS.map((e) => { const items = L.filter((t) => t.debut >= debut && t.debut < e.fin); debut = e.fin; return items.length ? `<section class="tc-era-bloc"><div class="tc-era"><h2>${e.nom}</h2><p>${e.per}. ${e.txt}</p></div><ol class="tc-list">${items.map((t) => tItem(t, e.col)).join("")}</ol></section>` : ""; }).join("");
   }
+  /* Courbe type d’une bulle : cinq repères numérotés, puis ce qui s’est passé à chaque étape */
+  const REPERES = [[69, 259], [201, 219], [297, 126], [382, 48], [453, 159]];
+  const courbeBulle = (c) => `<figure class="schema bulle"><svg viewBox="0 0 600 300" role="img" aria-label="Courbe type d’une bulle : les cours montent lentement, s’envolent, puis s’effondrent.">
+      <line x1="30" y1="280" x2="580" y2="280" style="stroke:var(--line); stroke-width:1.5"/>
+      <path d="M30,262 C120,258 170,240 230,200 S330,60 380,48 C410,42 430,90 450,150 S520,270 575,262 L575,280 L30,280 Z" style="fill:var(--serial); opacity:.09"/>
+      <path d="M30,262 C120,258 170,240 230,200 S330,60 380,48 C410,42 430,90 450,150 S520,270 575,262" style="fill:none; stroke:var(--serial); stroke-width:3; stroke-linecap:round"/>
+      ${REPERES.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="17" style="fill:var(--card); stroke:var(--serial); stroke-width:2.5"/><text x="${x}" y="${y + 6.5}" text-anchor="middle" style="fill:var(--serial); font:700 19px Geist, sans-serif">${i + 1}</text>`).join("")}
+    </svg><ol class="bulle-temps">${c.temps.map((p, i) => `<li><b>${OEC.phaseNames[i]}.</b> ${p}</li>`).join("")}</ol>
+    <figcaption>Forme simplifiée d’une bulle, d’après l’historien Charles Kindleberger. <a href="#crise-tulipes">Comparer avec les autres bulles</a></figcaption></figure>`;
   function renderTournant(id) {
     const rubT = TOURNANT(id).rubrique || "", dc = rubT === "crises", vq = rubT === "quotidien", ad = rubT === "actualite";
     const list = TOURNANTS().filter((t) => (t.rubrique || "") === rubT).sort((a, b) => a.debut - b.debut), i = list.findIndex((t) => t.id === id), t = list[i];
@@ -660,7 +676,7 @@
     const L = T.liens || {}, more = [];
     (L.questions || []).forEach((q) => { const x = OEC.questions.find((y) => y.id === q); if (x) more.push(questionCard(x)); });
     (L.debats || []).forEach((d) => { const x = OEC.debates.find((y) => y.id === d); if (x) more.push(debateCard(x)); });
-    (L.crises || []).forEach((c) => { const x = OEC.crises.find((y) => y.id === c); if (x) more.push(crisisCard(x)); });
+    (L.crises || []).forEach((c) => { const x = OEC.crises.find((y) => y.id === c); if (x && x.page !== tHref(t).slice(1)) more.push(crisisCard(x)); });
     if (L.lab != null) more.push(labCard(L.lab));
     (L.tournants || []).forEach((v) => { const x = TOURNANT(v); if (x) more.push(`<a class="next-card" href="${tHref(x)}"><span class="ico">${ICONE(estDC(x) ? "crises" : estVQ(x) ? "quotidien" : "tournants")}</span><span><small>${estDC(x) ? "Dossier de crise" : estVQ(x) ? "Situation du quotidien" : "Grand tournant"}</small>${x.court}</span></a>`); });
     (L.situations || []).forEach((v) => { const x = TOURNANT(v); if (x) more.push(vqCard(x)); });
@@ -670,34 +686,41 @@
     const parId = (src, ids, f) => (ids || []).map((v) => src.find((y) => y.id === v)).filter(Boolean).map((x) => f(x));
     const suite = choisirSuite([...parId(OEC.questions, L.questions, SUITE.question), ...parId(OEC.debates, L.debats, SUITE.debat), ...parId(TOURNANTS(), [...(L.tournants || []), ...(L.situations || [])], SUITE.sujet), ...(next ? [SUITE.sujet(next)] : []), ...parId(OEC.concepts, keys, SUITE.notion)]);
     const inner = $("#tpageInner");
-    const Q = T.quiz;
+    /* Deux niveaux de lecture quand le sujet a une version courte (champ « decouvrir »), comme pour les notions */
+    const V = T.decouvrir, court = !!V && pref("oec-niveau", "decouvrir") === "decouvrir";
+    const Q = court && T.quiz ? Object.assign({}, T.quiz, { quiz: V.quiz.map((k) => T.quiz.quiz[k]) }) : T.quiz;
     const quiz = Q ? `<h3>Vérifier sa compréhension</h3><div class="quizbox">${Q.quiz.map((x, k) => `
         <div class="quizq" data-c="${x.c}"><p class="qq"><b>${k + 1}.</b> ${x.q}</p>
           <div class="qopts">${ordreReponses(x).map((j) => `<button class="qopt" data-j="${j}">${x.o[j]}</button>`).join("")}</div>
           <p class="qexpl" hidden>${x.e}</p></div>`).join("")}
         <p class="qscore" hidden></p></div>
         ${Q.theme ? `<p class="dq-train"><a class="btn small" href="#ex-${Q.theme}-1">S’entraîner sur ce thème →</a></p>` : ""}` : "";
-    const blocs = pref("oec-blocs", "continu") === "blocs";
-    const corps = blocs ? dossierBlocs(T.html) : sourcesRepliees(T.html);
+    const blocs = !court && pref("oec-blocs", "continu") === "blocs";
+    const longueur = minutes(words(T.html.split("<h3>S’exercer")[0].replace(/<figure[\s\S]*?<\/figure>/g, "")));
+    const niveaux = V ? levelControls({ decouvrir: V }, court ? "decouvrir" : "approfondir", blocs, minutes(words(V.html)), longueur) : "";
+    const corps = court ? `<p class="nfull-link"><button type="button" data-set="oec-niveau" data-val="approfondir">Lire le dossier complet : causes, conséquences, débats, exercices →</button></p>${V.html.replace("<!--courbe-->", () => courbeBulle(OEC.crises.find((c) => c.id === V.crise)))}` : blocs ? dossierBlocs(T.html) : sourcesRepliees(T.html);
     inner.innerHTML = `
-      <header class="article-head"><p class="eyebrow">${genre} · ${t.periode} · ${minutes(words(T.html.split("<h3>S’exercer")[0].replace(/<figure[\s\S]*?<\/figure>/g, "")))} min de lecture, puis ${vq || ad ? "quiz" : "exercices"} ${readPill("t-" + id)}</p><h1>${t.titre}</h1><p class="chapo">${t.chapo}</p>${ad && t.redige && Date.now() - new Date(t.redige) > 365 * 864e5 ? `<p class="ad-vieille">Cette fiche a plus d’un an. Les faits décrits ont pu évoluer depuis.</p>` : ""}</header>
+      <header class="article-head"><p class="eyebrow">${genre} · ${t.periode}${V ? "" : " · "}${V ? "" : `${longueur} min de lecture, puis ${vq || ad ? "quiz" : "exercices"} `}${readPill("t-" + id)}</p><h1>${t.titre}</h1><p class="chapo">${t.chapo}</p>${ad && t.redige && Date.now() - new Date(t.redige) > 365 * 864e5 ? `<p class="ad-vieille">Cette fiche a plus d’un an. Les faits décrits ont pu évoluer depuis.</p>` : ""}</header>
+      ${niveaux}
       <div class="article-layout">
-        <article class="prose">${corps}${quiz}${suiteHTML(suite)}</article>
+        <article class="prose">${corps}${quiz}${court ? `<div class="nextlevel"><p>Vous voulez suivre la crise pas à pas, avec les chiffres, ${dc ? "la Suisse" : "un exemple calculé"} et le débat des économistes ?</p><button class="btn small" data-set="oec-niveau" data-val="approfondir">Lire le dossier complet →</button></div>` : ""}${suiteHTML(suite)}</article>
         <aside class="aside" id="tAside"></aside>
       </div>
       <nav class="pager">
         ${prev ? `<a href="${tHref(prev)}"><small>← ${dc ? "Dossier précédent" : vq ? "Situation précédente" : ad ? "Fiche précédente" : "Tournant précédent"}</small><b>${prev.titre}</b></a>` : ad ? `<a href="#actualite"><small>← Retour</small><b>Toute l’actualité décodée</b></a>` : vq ? `<a href="#quotidien"><small>← Retour</small><b>Toutes les situations</b></a>` : dc ? `<a href="#crises"><small>← Retour</small><b>Toutes les crises</b></a>` : `<a href="#tournants"><small>← Retour</small><b>Tous les grands tournants</b></a>`}
-        ${next ? `<a href="${tHref(next)}"><small>${dc ? "Dossier suivant" : vq ? "Situation suivante" : ad ? "Fiche suivante" : "Tournant suivant"} →</small><b>${next.titre}</b></a>` : ad ? `<a href="#actualite"><small>Et maintenant →</small><b>Toute l’actualité décodée</b></a>` : vq ? `<a href="#quotidien"><small>Et maintenant →</small><b>Toutes les situations</b></a>` : dc ? `<a href="#crises"><small>Et maintenant →</small><b>Les crises, phase par phase</b></a>` : `<a href="#histoire"><small>Et maintenant →</small><b>La frise de l’histoire</b></a>`}
+        ${next ? `<a href="${tHref(next)}"><small>${dc ? "Dossier suivant" : vq ? "Situation suivante" : ad ? "Fiche suivante" : "Tournant suivant"} →</small><b>${next.titre}</b></a>` : ad ? `<a href="#actualite"><small>Et maintenant →</small><b>Toute l’actualité décodée</b></a>` : vq ? `<a href="#quotidien"><small>Et maintenant →</small><b>Toutes les situations</b></a>` : dc ? `<a href="#crises"><small>Et maintenant →</small><b>Toutes les crises</b></a>` : `<a href="#histoire"><small>Et maintenant →</small><b>La frise de l’histoire</b></a>`}
       </nav>`;
     more.push(carteCard(tHref(t).slice(1)));
+    /* une crise et son dossier mènent à la même page : une seule carte */
+    const vues = new Set(), cartes = more.filter((h) => { const a = (h.match(/href="([^"]+)"/) || [])[1]; if (a && vues.has(a)) return false; vues.add(a); return true; });
     inner._rendre = () => renderTournant(id);
-    $("#tAside").innerHTML = `${blocs ? "" : toc($(".prose", inner), "t", true)}
+    $("#tAside").innerHTML = `${blocs ? "" : toc($(".prose", inner), "t", !court)}
       ${(T.auteurs || []).length ? `<div><h4>Les économistes</h4>${faceList(T.auteurs)}</div>` : ""}
       ${keys.length ? `<div><h4>Notions clés</h4>${conceptChips(keys)}</div>` : ""}
-      ${more.length ? `<div><h4>Pour continuer</h4>${pileCartes(more, suite)}</div>` : ""}`;
+      ${cartes.length ? `<div><h4>Pour continuer</h4>${pileCartes(cartes, suite)}</div>` : ""}`;
     tocMobile(inner); spy();
     $$("dfn", inner).forEach((d) => (d.tabIndex = 0));
-    if (Q) wireQuiz(inner);
+    if (V) wireControls(inner, () => renderTournant(id)); else if (Q) wireQuiz(inner);
     /* petits calculs interactifs : <div class="vq-calc" data-calc="nom"></div>, construits par OEC.calculs[nom] (fichier du sujet) */
     $$("[data-calc]", inner).forEach((el) => { const f = (OEC.calculs || {})[el.dataset.calc]; if (f) try { f(el); } catch (e) { console.warn("Calcul", el.dataset.calc, e); } });
   }
@@ -1000,7 +1023,7 @@
     OEC.questions.forEach((q) => INDEX.push({ t: "Grandes questions", label: q.titre, sub: q.chapo, href: "#q-" + q.id, txt: norm(q.titre + " " + q.chapo + " " + q.html) }));
     OEC.debates.forEach((d) => INDEX.push({ t: "Controverses", label: `${debateTitle(d)} : ${d.titre}`, sub: d.contexte, href: "#controverse-" + d.id, attr: `data-debat="${d.id}"`, txt: norm(debateTitle(d) + " " + d.titre + " " + d.contexte + " " + d.rounds.map((r) => r[1]).join(" ")) }));
     TOURNANTS().forEach((t) => { const T = (OEC.tournants || {})[t.id]; INDEX.push({ t: estDC(t) ? "Crises" : estVQ(t) ? "Économie du quotidien" : estAD(t) ? "Actualité décodée" : "Grands tournants", label: t.titre, sub: t.chapo, href: tHref(t), txt: norm(t.titre + " " + t.chapo + " " + (T ? T.html : "")) }); });
-    OEC.crises.forEach((c) => INDEX.push({ t: "Crises", label: c.nom, sub: `${c.lieu} · ${c.annee}`, href: "#crise-" + c.id, attr: `data-crisis="${c.id}"`, txt: norm(c.nom + " " + c.phases.join(" ") + " " + c.lecon) }));
+    OEC.crises.filter((c) => !c.page).forEach((c) => INDEX.push({ t: "Crises", label: c.nom, sub: `${c.lieu} · ${c.annee}`, href: "#crise-" + c.id, attr: `data-crisis="${c.id}"`, txt: norm(c.nom + " " + c.phases.join(" ") + " " + c.lecon) }));
     OEC.timeline.forEach((ev, i) => INDEX.push({ t: "Frise", label: `${ev.y < 0 ? "−" + Math.abs(ev.y) : ev.y} · ${ev.t}`, sub: ev.d, href: "#histoire", attr: `data-tl="${i}"`, txt: norm(ev.y + " " + ev.t + " " + ev.d) }));
     INDEX.push({ t: "Pages", label: "Les familles de pensée", sub: "Orthodoxes et hétérodoxes : comment se situent les économistes", href: "#familles", txt: norm("familles de pensée orthodoxie hétérodoxie hétérodoxe courant dominant post-keynésiens institutionnalistes régulation féministe école autrichienne marxisme néoclassiques") });
     ((OEC.parcours && OEC.parcours.list) || []).forEach((p) => INDEX.push({ t: "Parcours guidés", label: p.titre, sub: p.accroche, href: "#parcours-" + p.id, txt: norm(p.titre + " " + p.accroche + " " + p.intro) }));

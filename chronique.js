@@ -93,6 +93,7 @@ OEC.roundtable = [
 
 OEC.crises = [
   { id: "tulipes", nom: "La tulipomanie", lieu: "Provinces-Unies", annee: "1634–1637",
+    resume: "En Hollande, au XVIIe siècle, un bulbe de tulipe finit par se vendre au prix d’une maison. Puis, un matin, plus personne n’en veut.",
     chiffre: "Février 1637", chiffreLabel: "les ventes de Haarlem ne trouvent plus d’acheteurs",
     phases: [
       "Introduites depuis l’Empire ottoman à la fin du XVIe siècle, les tulipes deviennent un marqueur de distinction dans la riche République néerlandaise. Les variétés « brisées », aux pétales striés, sont les plus recherchées. On ignore alors que ces flammes si prisées sont l’œuvre d’un virus qui affaiblit le bulbe.",
@@ -102,6 +103,7 @@ OEC.crises = [
       "Les contrats ne sont pas exécutés, et les tribunaux refusent de les faire appliquer. On finit par transiger à une fraction du prix convenu. L’historienne Anne Goldgar a montré que les pertes touchèrent un cercle restreint et que la légende de la ruine générale doit beaucoup aux pamphlets moralisateurs de l’époque."
     ], theorie: "minsky", lecon: "La tulipomanie en dit surtout long sur la manière dont se forme le récit d’une bulle. L’épisode illustre l’achat dans le seul espoir de revendre plus cher, mais son ampleur a été grossie par une littérature moraliste, puis par Charles Mackay en 1841." },
   { id: "law", nom: "Le Système de Law", lieu: "France", annee: "1716–1720",
+    resume: "Un Écossais convainc la France de remplacer l’or par du papier. Pendant quelques mois, on croit la fortune à portée de main.",
     chiffre: "≈ × 20", chiffreLabel: "l’action de la Compagnie passe d’environ 500 à près de 10 000 livres en 1719",
     phases: [
       "Louis XIV laisse derrière lui un État écrasé de dettes. L’Écossais John Law convainc le Régent que le papier-monnaie, gagé sur l’activité plutôt que sur le métal, peut ranimer le commerce. Il fonde en 1716 la Banque générale, qui devient Banque royale en 1718.",
@@ -111,42 +113,24 @@ OEC.crises = [
       "Au fil de l’année 1720, l’action et le billet s’effondrent, et Law quitte la France en décembre. La dépréciation a bien allégé la dette publique, mais la défiance envers la banque et le papier-monnaie freinera pour longtemps le développement financier français."
     ], theorie: "friedman", lecon: "Le Système de Law est l’une des premières expériences européennes de papier-monnaie à grande échelle. Il montre qu’une monnaie émise pour soutenir le prix d’un actif financier finit par partager le sort de cet actif." },
   { id: "weimar", nom: "L’hyperinflation allemande", lieu: "Allemagne", annee: "1914–1923", tournant: "hyperinflation-1923",
+    resume: "En Allemagne, les prix doublent en moins de quatre jours. On reçoit sa paie à midi, et l’on court la dépenser.",
     chiffre: "× 1 000 milliards", chiffreLabel: "cours du dollar en marks, de 4,2 en juillet 1914 à 4 200 milliards le 20 novembre 1923",
-    phases: [
-      "Pour payer la guerre de 1914-1918, l’Allemagne suspend la convertibilité du mark en or et emprunte massivement à sa banque centrale, la Reichsbank, qui imprime des billets. Le gouvernement parie qu’après la victoire, les vaincus paieront.",
-      "La défaite et le traité de Versailles laissent un État ruiné, chargé de pensions de guerre et de réparations fixées en 1921 à 132 milliards de marks-or. Le déficit continue d’être comblé par la planche à billets. Dans un premier temps, le mark faible dope les exportations et l’emploi.",
-      "Après l’assassinat du ministre Walther Rathenau, en juin 1922, la confiance se brise. Ceux qui le peuvent échangent leurs marks contre des dollars, des francs suisses ou des biens durables. Des industriels comme Hugo Stinnes s’endettent pour racheter usines et mines, sachant qu’ils rembourseront en monnaie dépréciée.",
-      "Le 11 janvier 1923, la France et la Belgique occupent la Ruhr pour se payer en nature. Berlin finance par la planche à billets la résistance passive des ouvriers et des fonctionnaires. La production s’effondre, et les recettes fiscales avec elle.",
-      "En octobre 1923, les prix doublent en moins de quatre jours. Le 15 novembre, le rentenmark, émis en quantité limitée, entre en circulation, et la Reichsbank cesse d’escompter les bons du Trésor, c’est-à-dire de financer l’État. Le 20, le cours est fixé à 1 rentenmark pour 1 000 milliards de marks. Les prix se stabilisent en quelques semaines, mais les épargnants, eux, sont ruinés."
-    ], theorie: "friedman", lecon: "Une hyperinflation naît quand un État fait financer ses dépenses par sa banque centrale et que la population cesse de faire confiance à la monnaie. Elle peut s’arrêter en quelques semaines quand ce financement cesse, que le budget est remis en ordre et qu’une monnaie nouvelle, émise en quantité limitée, rétablit la confiance. Friedman y voit la preuve que l’inflation est un phénomène monétaire. À l’époque, la Reichsbank accusait plutôt les réparations, qui faisaient chuter le mark, et d’autres soulignent l’effondrement de la production dans la Ruhr." },
+    page: "t-hyperinflation-1923", theorie: "friedman" },
   { id: "krach29", nom: "Le krach de 1929", lieu: "États-Unis puis le monde", annee: "1924–1933", dossier: "krach-1929",
+    resume: "On achetait des actions avec l’argent des autres. Le krach a duré quelques jours, la dépression des années.",
     chiffre: "−89 %", chiffreLabel: "Dow Jones, du 3 sept. 1929 (381 pts) au 8 juill. 1932 (41 pts)",
-    phases: [
-      "Avec l’électricité, l’automobile, la radio et la production à la chaîne, les années 1920 connaissent de forts gains de productivité et voient naître un nouveau mode de consommation, à crédit.",
-      "On achète des actions à crédit, souvent avec 10 à 20 % d’apport seulement. Les prêts aux courtiers gonflent, et des fonds d’investissement s’empilent les uns sur les autres.",
-      "Le Dow Jones est multiplié par quatre environ entre 1924 et septembre 1929. Quelques jours avant le krach, l’économiste Irving Fisher déclare que les cours ont atteint « ce qui ressemble à un plateau durablement élevé ».",
-      "Le jeudi 24 octobre puis le mardi 29 octobre, les ventes forcées des acheteurs à crédit, incapables de couvrir leurs pertes, déclenchent une avalanche d’ordres de vente.",
-      "Au krach succède la dépression. Environ 9 000 banques font faillite entre 1930 et 1933, la masse monétaire recule d’un tiers, les prix chutent et le chômage atteint 25 %. Le tarif douanier Smoot-Hawley (1930), puis les représailles des partenaires, contribuent au recul du commerce mondial."
-    ], theorie: "keynes", lecon: "Keynes y voit l’effondrement de la demande effective, Irving Fisher une spirale de dette et de déflation, Friedman et Schwartz une contraction monétaire que la Réserve fédérale aurait pu empêcher, et Barry Eichengreen l’étalon-or, qui a propagé la crise d’un pays à l’autre. En 2008, Ben Bernanke, spécialiste de la Grande Dépression, s’est efforcé d’en tirer ces leçons." },
+    page: "dc-krach-1929", theorie: "keynes",
+    temps: ["L’automobile, la radio et l’électricité font croire à une ère nouvelle.", "On achète des actions à crédit, et les cours montent d’année en année.", "Tout le monde parle de la Bourse, et les cours s’envolent.", "L’indice culmine à 381 points en septembre 1929, puis il glisse. Les courtiers réclament leur argent.", "Tout le monde vend en même temps. L’indice tombe à 41 points en juillet 1932."] },
   { id: "dette82", nom: "La crise de la dette latino-américaine", lieu: "Mexique puis l’Amérique latine", annee: "1974–1989", tournant: "dette-1982",
+    resume: "Les banques prêtaient sans compter à l’Amérique latine, persuadées qu’un pays ne fait jamais faillite.",
     chiffre: "× 11", chiffreLabel: "dette extérieure de l’Amérique latine, d’environ 29 milliards de dollars en 1970 à 327 milliards en 1982",
-    phases: [
-      "Après le choc pétrolier de 1973, les pays exportateurs de pétrole déposent leurs excédents dans les grandes banques occidentales. Reste à prêter cet argent, alors que dans les pays riches la demande de crédit est faible.",
-      "Les banques prêtent massivement au Mexique, au Brésil, à l’Argentine et au Venezuela, en dollars et à taux variable. Avec l’inflation mondiale, les taux réels frôlent zéro, et les matières premières que la région exporte se vendent cher. S’endetter coûte alors très peu.",
-      "Les banquiers se rassurent en répétant qu’un pays ne fait jamais faillite, et la dette de la région est multipliée par plus de cinq entre 1970 et 1978. Une partie des sommes empruntées ressort aussitôt vers Miami ou la Suisse.",
-      "Le retournement vient de Washington. À partir d’octobre 1979, la Réserve fédérale de Paul Volcker relève fortement ses taux pour casser l’inflation. Le taux de référence des prêts variables, qui était d’environ 6 % en 1977, atteint près de 17 % en 1981, le dollar monte et le prix des matières premières s’effondre. Pour régler leurs intérêts, les pays en sont réduits à emprunter encore.",
-      "Le 12 août 1982, le Mexique annonce qu’il ne peut plus payer. Les banques cessent de prêter à toute la région, et les plus grandes d’entre elles sont menacées. Suivent sept années de rééchelonnements et d’austérité, jusqu’au plan Brady de 1989, qui réduit enfin une partie de la dette."
-    ], theorie: "krugman", lecon: "Une dette en monnaie étrangère et à taux variable rend un pays vulnérable à des décisions prises ailleurs, ici la hausse des taux américains. Pour Jeffrey Sachs et d’autres, on a d’abord traité un problème de solvabilité comme un simple manque de liquidité, ce qui a prolongé la « décennie perdue ». Avec Paul Krugman, il a fait valoir qu’une dette trop lourde décourage l’investissement, si bien que l’alléger peut profiter aussi aux créanciers." },
+    page: "t-dette-1982", theorie: "krugman" },
   { id: "asie97", nom: "La crise asiatique", lieu: "Thaïlande puis l’Asie de l’Est", annee: "1993–1998", tournant: "crise-asiatique",
+    resume: "La Thaïlande laisse filer sa monnaie, et la panique gagne toute la région en quelques mois.",
     chiffre: "−13 %", chiffreLabel: "PIB réel de l’Indonésie en 1998, après des années de croissance de 7 à 8 %",
-    phases: [
-      "Au début des années 1990, la Thaïlande, la Corée du Sud, l’Indonésie et la Malaisie libéralisent leur finance et ouvrent leurs frontières aux capitaux étrangers. Leurs monnaies sont liées au dollar, et leur croissance de 6 à 10 % par an fait parler de miracle asiatique.",
-      "Les capitaux étrangers affluent, souvent prêtés en dollars et à court terme. Les banques locales empruntent à l’étranger pour prêter chez elles, sans se protéger contre une dévaluation que presque personne n’attend.",
-      "À Bangkok, les tours de bureaux continuent de pousser, alors même que beaucoup restent vides. En Corée, les grands conglomérats s’endettent pour s’étendre partout. Dans plusieurs pays, la dette extérieure à court terme dépasse les réserves de change. Si les prêteurs réclament leur argent en même temps, les réserves de la banque centrale ne suffiront pas à les rembourser.",
-      "Depuis 1995, le dollar monte, et avec lui les monnaies qui y sont liées. En 1996, les exportations ralentissent. Au début de 1997, des fonds spéculatifs parient contre le baht. Pour le défendre, la banque centrale thaïlandaise vend ses dollars, jusqu’à épuiser ses réserves.",
-      "Le 2 juillet 1997, la Thaïlande laisse flotter le baht. En quelques mois, la panique gagne l’Indonésie, la Malaisie, les Philippines puis la Corée. Les monnaies s’effondrent, les dettes en dollars deviennent écrasantes, et la région plonge en récession malgré des plans du FMI d’une ampleur record."
-    ], theorie: "stiglitz", lecon: "Des capitaux à court terme en monnaie étrangère peuvent repartir aussi vite qu’ils sont venus. Et quand les prêteurs paniquent, même des pays aux finances publiques saines peuvent s’effondrer. Stiglitz reproche au FMI d’avoir aggravé la crise par des hausses de taux et l’austérité, d’autres y voient la sanction de banques mal surveillées. Depuis, les pays d’Asie accumulent d’énormes réserves de change, pour pouvoir défendre seuls leur monnaie en cas de panique." },
+    page: "t-crise-asiatique", theorie: "stiglitz" },
   { id: "dotcom", nom: "La bulle Internet", lieu: "Monde", annee: "1995–2002",
+    resume: "À la fin des années 1990, il suffit parfois d’ajouter « .com » à son nom pour faire monter ses actions.",
     chiffre: "−78 %", chiffreLabel: "Nasdaq, du 10 mars 2000 (5 048 pts) à octobre 2002",
     phases: [
       "L’introduction en Bourse du navigateur Netscape, en août 1995, marque l’arrivée du Web grand public. Le réseau promet de bouleverser le commerce, les médias et la communication.",
@@ -156,21 +140,12 @@ OEC.crises = [
       "Des centaines de jeunes entreprises disparaissent, tandis que des fraudes comptables, comme celles d’Enron et de WorldCom, éclatent au grand jour. Quelques survivantes, dont Amazon, deviendront parmi les plus grandes entreprises du monde."
     ], theorie: "schumpeter", lecon: "Une bulle peut accompagner une révolution technologique bien réelle, comme celle des chemins de fer britanniques dans les années 1840. L’erreur ne portait pas sur la technologie, mais sur le prix payé pour elle et sur le rythme auquel elle produirait des profits." },
   { id: "subprimes", nom: "La crise des subprimes", lieu: "États-Unis puis le monde", annee: "2003–2009", dossier: "subprimes-2008",
+    resume: "Des maisons vendues à des familles qui ne pouvaient pas les payer font vaciller la finance mondiale.",
     chiffre: "−57 %", chiffreLabel: "S&P 500, d’octobre 2007 (1 565 pts) à mars 2009 (677 pts)",
-    phases: [
-      "Après 2001, les taux d’intérêt sont bas. Au même moment, l’essor de la titrisation permet aux prêteurs de revendre leurs crédits immobiliers sous forme de titres, que les agences de notation jugent sûrs.",
-      "Les crédits aux ménages peu solvables, dits « subprime », se multiplient, souvent à taux variable et sans vérification des revenus. Pour détenir ces titres, les banques s’endettent fortement, ce qui démultiplie leurs gains comme leurs pertes.",
-      "Les prix de l’immobilier américain montent sans interruption jusqu’en 2006. Les modèles de risque partent du principe qu’ils ne peuvent pas baisser en même temps dans tout le pays.",
-      "Les défauts de paiement augmentent en 2007. Les titres adossés aux crédits deviennent impossibles à évaluer, et les banques cessent de se prêter entre elles.",
-      "Lehman Brothers fait faillite le 15 septembre 2008. Le crédit se bloque dans le monde entier, et le commerce international chute. Pour éviter le pire, les États sauvent leurs banques, tandis que les banques centrales abaissent leurs taux vers zéro et achètent massivement des titres."
-    ], theorie: "minsky", lecon: "Beaucoup y voient le « moment Minsky » par excellence. Après une longue période de calme, l’endettement passe du financement couvert au financement spéculatif, puis au financement de type Ponzi, jusqu’à ce que la baisse des prix des actifs rende la dette intenable. D’autres accusent surtout les taux trop bas de la Réserve fédérale, la titrisation et les agences de notation, ou, comme Ben Bernanke, l’afflux d’une épargne mondiale abondante." },
+    page: "dc-subprimes-2008", theorie: "minsky",
+    temps: ["Les taux d’intérêt sont très bas, et emprunter ne coûte presque rien.", "Les prêteurs accordent des crédits à presque tout le monde, puis les revendent.", "On croit que le prix des maisons ne peut que monter.", "Les prix commencent à baisser en 2006, et les familles ne peuvent plus payer ni revendre.", "Lehman Brothers fait faillite en septembre 2008. D’octobre 2007 à mars 2009, la Bourse américaine perd 57 %."] },
   { id: "euro2010", nom: "La crise de la dette en zone euro", lieu: "Grèce puis le Sud de l’Europe", annee: "1999–2015", dossier: "zone-euro-2010",
+    resume: "La Grèce avoue que ses comptes étaient faux, et c’est toute la monnaie européenne qui tremble.",
     chiffre: "−26 %", chiffreLabel: "PIB réel de la Grèce entre 2008 et 2013, une chute comparable à celle des États-Unis de 1929 à 1933",
-    phases: [
-      "En 1999, l’euro supprime le risque de change entre ses membres. Les investisseurs font comme si prêter à la Grèce, au Portugal ou à l’Espagne était devenu aussi sûr que prêter à l’Allemagne, puisque ces pays partagent désormais sa monnaie.",
-      "L’argent afflue du Nord vers le Sud, prêté surtout par les banques allemandes, françaises et néerlandaises. En Espagne et en Irlande, il nourrit des bulles immobilières. En Grèce et au Portugal, il finance la consommation et les déficits publics. Les salaires montent plus vite que la productivité.",
-      "Les taux grecs sont presque égaux aux taux allemands. La construction emploie une part énorme de la population active en Espagne et en Irlande, et la Grèce falsifie ses statistiques sans que personne ne vérifie vraiment. On parle de convergence réussie.",
-      "La crise financière de 2008 fait éclater les bulles et creuse les déficits. L’Irlande garantit les dettes de ses banques. En octobre 2009, la Grèce révèle que son déficit dépasse 12 % du PIB, au lieu des 3,7 % annoncés. Les investisseurs prennent peur.",
-      "De 2010 à 2012, la Grèce, l’Irlande, le Portugal, l’Espagne puis Chypre doivent être aidés, et les taux italiens dépassent 7 %. Les plans d’aide imposent une austérité sévère, et le chômage dépasse 25 % en Grèce et en Espagne. La panique ne cesse qu’en juillet 2012, quand Mario Draghi promet que la BCE fera « tout ce qu’il faudra » pour sauver l’euro."
-    ], theorie: "stiglitz", lecon: "Un pays qui emprunte dans une monnaie qu’il ne contrôle pas peut être victime d’une panique, comme s’il était endetté en devises étrangères. Paul De Grauwe a montré que la zone euro était fragile faute de prêteur en dernier ressort pour les États, jusqu’à la promesse de la BCE en 2012. Stiglitz et Krugman reprochent aux plans d’aide une austérité qui a aggravé la récession, tandis que les défenseurs de la discipline, nombreux en Allemagne, y voient la sanction de pays qui avaient vécu au-dessus de leurs moyens." }
+    page: "dc-zone-euro-2010", theorie: "stiglitz" }
 ];
