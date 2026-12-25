@@ -1,0 +1,28 @@
+{
+  "id": "./",
+  "name": "Œconomia",
+  "short_name": "Œconomia",
+  "description": "L’histoire des idées économiques à vivre : frise, débats entre économistes, simulateurs, exercices corrigés et grandes crises.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "./#accueil",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#F5F2EC",
+  "theme_color": "#1E5A43",
+  "categories": ["education", "books"],
+  "icons": [
+    { "src": "images/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "images/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "images/icone-masquable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "images/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Révision du jour", "short_name": "Révision", "url": "./#revision", "icons": [{ "src": "images/icone-192.png", "sizes": "192x192" }] },
+    { "name": "Exercices corrigés", "short_name": "Exercices", "url": "./#entrainement", "icons": [{ "src": "images/icone-192.png", "sizes": "192x192" }] },
+    { "name": "Simulateurs", "url": "./#labo", "icons": [{ "src": "images/icone-192.png", "sizes": "192x192" }] },
+    { "name": "Les économistes", "short_name": "Économistes", "url": "./#pantheon", "icons": [{ "src": "images/icone-192.png", "sizes": "192x192" }] }
+  ]
+}
