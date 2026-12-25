@@ -105,7 +105,6 @@
     root.querySelector("#posVoir").closest(".pos-go").hidden = true;
     res.querySelector("#posAppl").addEventListener("click", (ev) => {
       set("oec-niveau", N.niveau); set("oec-profil", N.profil);
-      document.querySelectorAll(".profils [data-profil]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.profil === N.profil)));
       ev.target.textContent = "Réglage enregistré ✓"; ev.target.disabled = true;
     });
     res.querySelector("#posRefaire").addEventListener("click", () => { render(); root.scrollIntoView({ block: "start", behavior: "smooth" }); });

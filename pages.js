@@ -200,36 +200,6 @@
     const oublies = OEC.economists.filter((e) => !connues.has(e.famille));
     if (oublies.length) console.warn("Familles de pensée : auteurs sans famille", oublies.map((e) => e.id));
   }
-  /* Trois portes de profil dans le héros : elles fixent le niveau de lecture par défaut et orientent */
-  function profils() {
-    const btns = $$(".profils [data-profil]"), box = $("#profilBox"); if (!btns.length || !box) return;
-    const marquer = (p) => btns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.profil === p)));
-    marquer(pref("oec-profil", ""));
-    const T = () => OEC.totaux ? OEC.totaux() : {};
-    const BOX = {
-      decouvre: () => `<p><b>Bienvenue !</b> Les notions s’ouvriront dans leur version courte. Pour commencer :</p><ul>
-        <li><a href="#parcours">Suivre un parcours guidé</a>, étape par étape, sans prérequis</li>
-        <li><a href="#boussole">Faire le test « Quel économiste êtes-vous ? »</a></li>
-        <li><a href="#ex-marche-1">S’entraîner au niveau Découverte</a></li></ul>`,
-      connais: () => `<p><b>Pour aller plus loin.</b> Les notions s’ouvriront dans leur version complète, avec preuves, objections et textes sources. À explorer :</p><ul>
-        <li><a href="#familles">Les familles de pensée</a>, orthodoxes et hétérodoxes</li>
-        <li><a href="#controverses">Les ${T().debats || ""} controverses</a> entre économistes, et ce qu’en disent les faits</li>
-        <li><a href="#questions">Les ${T().questions || ""} dossiers des grandes questions</a></li>
-        <li><a href="#genealogie">La généalogie des idées</a> et les <a href="#pantheon">portraits complets</a></li>
-        <li><a href="#ex-marche-3">Les exercices de niveau Avancé</a> et la <a href="#methode">boîte à outils</a></li></ul>`,
-      enseigne: () => `<p><b>Pour la classe.</b> Trois séances prêtes à l’emploi avec leurs fiches élève, un tableau des ressources par thème et le mode d’emploi des exercices.</p><ul>
-        <li><a href="#enseigner">Enseigner avec Œconomia</a></li>
-        <li><a href="#parcours">Les parcours guidés</a>, à donner en travail autonome</li></ul>`
-    };
-    btns.forEach((b) => b.addEventListener("click", () => {
-      const p = b.dataset.profil;
-      setPref("oec-profil", p);
-      if (p === "decouvre") setPref("oec-niveau", "decouvrir");
-      if (p === "connais") setPref("oec-niveau", "approfondir");
-      marquer(p);
-      box.innerHTML = BOX[p](); box.hidden = false;
-    }));
-  }
   /* ---------- Fil d’Ariane : entrée › rubrique › contenu (le thème et le niveau des exercices sont des filtres, pas des étages) ---------- */
   const ENTREES = { decouvrir: ["Découvrir", "decouvrir"], comprendre: ["Comprendre", "comprendre"], economistes: ["Économistes", "pantheon"], debattre: ["Débattre", "debattre"], "s-entrainer": ["S’entraîner", "s-entrainer"] };
   const RUBRIQUE = { carte: "Carte des idées", quotidien: "L’économie du quotidien", parcours: "Parcours guidés", actualite: "L’actualité décodée", positionnement: "Test de niveau", genealogie: "Généalogie des idées", concepts: "Notions", questions: "Grandes questions", histoire: "Histoire", crises: "Crises", chiffres: "Les chiffres", familles: "Familles de pensée", controverses: "Controverses", tutorat: "ŒconoChat", entrainement: "Exercices", labo: "Simulateurs", methode: "Méthode", examens: "Examens blancs", revision: "Révision du jour", progression: "Ma progression", genealogie: "Généalogie des idées", boussole: "Quel économiste êtes-vous ?", tournants: "Grands tournants" };
@@ -548,37 +518,23 @@
   window.addEventListener("scroll", () => { if (!spyRaf) spyRaf = requestAnimationFrame(spy); }, { passive: true });
 
   /* ---------- Accueil ---------- */
-  /* Les cinq portes de l’accueil, tirées du méga-menu : titre, ligne, icône et trois accès directs */
-  function portes() {
-    const g = $("#portesG"); if (!g) return;
-    g.innerHTML = ["decouvrir", "comprendre", "economistes", "debattre", "s-entrainer"].map((id) => {
-      const mm = $("#mm-" + id), bt = $(`[data-mm="${id}"]`); if (!mm || !bt) return "";
-      const ey = $(".mm-rub .eyebrow", mm), ligne = ey ? ey.textContent.split("·").slice(1).join("·").trim() : "";
-      const ic = $(".mm-list .mm-ic", mm), acces = $$(".mm-side ul a", mm).slice(0, 3);
-      return `<article class="porte"><a class="porte-lien" href="#${id}">${ic ? ic.outerHTML : ""}<b>${bt.textContent.trim()}</b><small>${ligne}</small></a>
-        <ul class="porte-acces" aria-label="Accès directs">${acces.map((a) => `<li><a href="${a.getAttribute("href")}">${(a.firstChild && a.firstChild.nodeType === 3 ? a.firstChild.textContent : a.textContent).trim()}</a></li>`).join("")}</ul></article>`;
-    }).join("");
-  }
   /* La controverse du moment : une par semaine, à tour de rôle */
   function duelDuMoment() {
     const z = $("#homeDuel"); if (!z || !OEC.debates.length) return;
     const d = OEC.debates[Math.floor(Date.now() / 6048e5) % OEC.debates.length];
-    z.innerHTML = `<a class="duel-home" href="#controverse-${d.id}"><span class="eyebrow">Controverse du moment</span>${OEC.sceneDuel(d.a, d.b)}<b>${debateTitle(d)}</b><p>${d.titre}. ${String(d.contexte).replace(/<[^>]+>/g, "")}</p><span class="go">Voir le duel →</span></a>`;
+    z.innerHTML = `<a class="duel-home" href="#controverse-${d.id}"><span class="eyebrow">Controverse du moment</span>${OEC.sceneDuel(d.a, d.b)}<b>${debateTitle(d)}</b><p>${d.titre}${/[?!.]$/.test(d.titre) ? "" : "."} ${String(d.contexte).replace(/<[^>]+>/g, "")}</p><span class="go">Voir le duel →</span></a>`;
   }
   /* Des questions de tous les jours pour commencer ; en dessous, la notion que la page fait découvrir */
   const DEPART = [
     ["Pourquoi mon loyer augmente-t-il ?", "#vq-loyer", "L’offre et la demande"],
     ["Pourquoi tant d’applis sont-elles gratuites ?", "#vq-applis-gratuites", "Les effets de réseau"],
     ["L’intelligence artificielle va-t-elle détruire des emplois ?", "#q-ia-emploi", "La destruction créatrice"],
-    ["Pourquoi y a-t-il encore des bouchons ?", "#vq-embouteillages", "Les externalités"],
     ["Pourquoi les crises reviennent-elles ?", "#q-crises", "L’instabilité financière"],
     ["Le bitcoin est-il une monnaie ?", "#vq-bitcoin", "Les fonctions de la monnaie"],
-    ["Pourquoi y a-t-il du chômage ?", "#q-chomage", "La demande effective"],
     ["Pourquoi les billets de concert partent-ils si vite ?", "#vq-concert", "Le surplus et les enchères"]
   ];
   function home() {
-    portes(); duelDuMoment();
-    const tf = $("#tutoFaces"); if (tf) tf.innerHTML = ["keynes", "smith", "hayek", "ostrom", "marx"].map((id) => `<img loading="lazy" src="${A.portrait(id)}" alt="" width="42" height="42">`).join("");
+    duelDuMoment();
     $("#qIndex").innerHTML = OEC.questions.map(qCardBig).join("");
     const hc = $("#homeConcepts");
     if (hc) hc.innerHTML = DEPART.map(([q, href, notion]) => `<a class="depart" href="${href}"><b>${q.replace(/\S+-(?:t-)?(?:il|elle)s?(?=\s)/g, `<span class="insec">$&</span>`)}</b><small>${notion}</small></a>`).join("");
@@ -1142,8 +1098,7 @@
   window.OECPAGES = {
     init() {
       try { history.scrollRestoration = "manual"; } catch (e) {}
-      epochs(); home(); conceptsIndex(); glossary(); searchUI(); familles(); profils();
-      if (OEC.remplirTotaux) OEC.remplirTotaux();
+      epochs(); home(); conceptsIndex(); glossary(); searchUI(); familles();       if (OEC.remplirTotaux) OEC.remplirTotaux();
       document.addEventListener("oec-theme", () => {
         home(); renderConceptGrid(); INDEX = [];
         const r = parse(location.hash);
