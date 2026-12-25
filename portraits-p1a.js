@@ -268,7 +268,7 @@ ${systeme}
 <h4>7. La méthode abstraite</h4>
 <p><b>La question.</b> Peut-on raisonner sur l’économie avec des cas simplifiés ?</p>
 <p><b>Son raisonnement.</b> Ricardo isole quelques variables, suppose les autres constantes, et en tire des conclusions tranchées. Schumpeter parlera du « vice ricardien », qui consiste à appliquer directement à la politique des conclusions tirées de modèles très simplifiés. C’est pourtant cette méthode qui a fait de Ricardo le modèle de l’économiste théoricien.</p>
-<p><b>Un exemple.</b> Face à Malthus, qui part des faits du moment, Ricardo répond par des cas imaginaires chiffrés. Leur correspondance, de 1811 à sa mort en 1823, est l’un des grands débats de méthode de l’histoire de l’économie. La rubrique Controverses en reconstitue l’essentiel.</p>` },
+<p><b>Un exemple.</b> Face à Malthus, qui part des faits du moment, Ricardo répond par des cas imaginaires chiffrés. Leur correspondance, de 1811 à sa mort en 1823, est l’un des grands débats de méthode de l’histoire de l’économie. La rubrique « Les débats » en reconstitue l’essentiel.</p>` },
       { id: "livres", titre: "Les livres qui comptent", html: `
 <p><b>Le Haut Prix du lingot, preuve de la dépréciation des billets de banque (1810).</b> Son premier ouvrage, qui fait de lui une figure du débat monétaire et pose les bases d’une théorie quantitative de la monnaie (<a href="#c-theorie-quantitative">voir théorie quantitative</a>).</p>
 <p><b>Essai sur l’influence d’un bas prix du blé sur les profits du capital (1815).</b> Une brochure écrite contre les Corn Laws, qui présente déjà la théorie de la rente et de la baisse des profits.</p>

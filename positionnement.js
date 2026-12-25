@@ -43,8 +43,8 @@
       texte: "Vous appliquez déjà les notions de base. Le niveau Intermédiaire vous fera raisonner avec un modèle, enchaîner plusieurs étapes de calcul et lire des graphiques et des données, comme en fin d’études secondaires exigeantes ou en début d’études universitaires. Les notions complètes, avec leurs preuves et leurs objections, sont à votre portée.",
       liens: [["#concepts", "Lire les notions en version complète"], ["#questions", "Explorer les grandes questions"], ["#ex-marche-2", "S’entraîner au niveau Intermédiaire"]] },
     { min: 10, nom: "Avancé", niveau: "approfondir", profil: "connais", ex: 3, tout3: true,
-      texte: "Vous maniez déjà des modèles. Le niveau Avancé vise les cours d’introduction à la microéconomie et à la macroéconomie des premières années d’université, avec des modèles formalisés (optimisation, équilibre, actualisation, théorie des jeux), des données réelles et des rédactions qui comparent plusieurs écoles. Les controverses et les familles de pensée en sont le prolongement naturel.",
-      liens: [["#controverses", "Les controverses entre économistes"], ["#familles", "Les familles de pensée"], ["#ex-marche-3", "S’entraîner au niveau Avancé"]] }
+      texte: "Vous maniez déjà des modèles. Le niveau Avancé vise les cours d’introduction à la microéconomie et à la macroéconomie des premières années d’université, avec des modèles formalisés (optimisation, équilibre, actualisation, théorie des jeux), des données réelles et des rédactions qui comparent plusieurs écoles. Les débats et les courants de pensée en sont le prolongement naturel.",
+      liens: [["#controverses", "Les débats entre économistes"], ["#familles", "Les courants de pensée"], ["#ex-marche-3", "S’entraîner au niveau Avancé"]] }
   ];
   const get = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
   const set = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };

@@ -7,7 +7,7 @@
   const VIEWS = ["quotidien", "accueil", "histoire", "questions", "concepts", "controverses", "pantheon", "labo", "crises", "tutorat", "actualite", "entrainement", "methode", "sources", "progression", "parcours", "enseigner", "apropos", "familles", "revision", "positionnement", "chiffres", "examens", "decouvrir", "comprendre", "debattre", "s-entrainer", "genealogie", "boussole", "tournants", "carte"];
   const LEGACY = { frise: "histoire", ring: "controverses", top: "accueil" };
   /* Entrée de l’en-tête (méga-menu) à laquelle appartient chaque rubrique */
-  const ENTREE = { carte: "comprendre", quotidien: "decouvrir", parcours: "decouvrir", actualite: "decouvrir", histoire: "comprendre", questions: "comprendre", concepts: "comprendre", crises: "comprendre", chiffres: "comprendre", pantheon: "economistes", controverses: "debattre", tutorat: "debattre", labo: "s-entrainer", entrainement: "s-entrainer", methode: "s-entrainer", progression: "s-entrainer", decouvrir: "decouvrir", comprendre: "comprendre", debattre: "debattre", "s-entrainer": "s-entrainer", genealogie: "economistes", boussole: "decouvrir", tournants: "comprendre" };
+  const ENTREE = { carte: "comprendre", quotidien: "decouvrir", parcours: "decouvrir", actualite: "decouvrir", histoire: "comprendre", questions: "comprendre", concepts: "comprendre", crises: "comprendre", chiffres: "comprendre", pantheon: "economistes", controverses: "economistes", tutorat: "economistes", labo: "s-entrainer", entrainement: "s-entrainer", methode: "s-entrainer", progression: "s-entrainer", decouvrir: "decouvrir", comprendre: "comprendre", debattre: "economistes", "s-entrainer": "s-entrainer", genealogie: "economistes", boussole: "decouvrir", tournants: "comprendre" };
   const NAV_OF = { tournant: "tournants", question: "questions", eco: "pantheon", concept: "concepts", familles: "pantheon", revision: "entrainement", positionnement: "entrainement", examens: "entrainement" };
   const CONCEPT = {}; (OEC.concepts || []).forEach((c) => (CONCEPT[c.id] = c));
   /* Icône du jeu du site (symboles #i-… dans index.html) */
@@ -131,8 +131,9 @@
     if (r.v === "carte" && window.OECCARTE) window.OECCARTE.montrer(r.noeud);
     if (r.v === "chiffres" && OEC.chiffres) OEC.chiffres.page($("#chiffresZone"), r.sub);
     const navKey = r.dc ? "crises" : r.vq ? "quotidien" : r.ad ? "actualite" : NAV_OF[r.v] || r.v;
-    $$("[data-nav]").forEach((a) => { const on = a.dataset.nav === navKey; a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
-    const entree = r.v === "positionnement" ? "decouvrir" : ENTREE[navKey];
+    const lienNav = $(`.mm [data-nav="${r.v}"]`) ? r.v : navKey; /* la page elle-même si elle est au menu, sinon sa rubrique */
+    $$("[data-nav]").forEach((a) => { const on = a.dataset.nav === lienNav; a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    const entree = ENTREE[navKey];
     $$("[data-mm]").forEach((b) => b.classList.toggle("on", b.dataset.mm === entree));
     if (A.navMenu) A.navMenu(false);
     if (navKey === "tutorat") { try { localStorage.setItem("oec-chat-vu", "1"); } catch (e) {} }
@@ -201,12 +202,12 @@
     if (oublies.length) console.warn("Familles de pensée : auteurs sans famille", oublies.map((e) => e.id));
   }
   /* ---------- Fil d’Ariane : entrée › rubrique › contenu (le thème et le niveau des exercices sont des filtres, pas des étages) ---------- */
-  const ENTREES = { decouvrir: ["Découvrir", "decouvrir"], comprendre: ["Comprendre", "comprendre"], economistes: ["Économistes", "pantheon"], debattre: ["Débattre", "debattre"], "s-entrainer": ["S’entraîner", "s-entrainer"] };
-  const RUBRIQUE = { carte: "Carte des idées", quotidien: "L’économie du quotidien", parcours: "Parcours guidés", actualite: "L’actualité décodée", positionnement: "Test de niveau", genealogie: "Généalogie des idées", concepts: "Notions", questions: "Grandes questions", histoire: "Histoire", crises: "Crises", chiffres: "Les chiffres", familles: "Familles de pensée", controverses: "Controverses", tutorat: "ŒconoChat", entrainement: "Exercices", labo: "Simulateurs", methode: "Méthode", examens: "Examens blancs", revision: "Révision du jour", progression: "Ma progression", genealogie: "Généalogie des idées", boussole: "Quel économiste êtes-vous ?", tournants: "Grands tournants" };
+  const ENTREES = { decouvrir: ["Découvrir", "decouvrir"], comprendre: ["Comprendre", "comprendre"], economistes: ["Économistes", "pantheon"], "s-entrainer": ["S’entraîner", "s-entrainer"] };
+  const RUBRIQUE = { carte: "Carte des idées", quotidien: "L’économie du quotidien", parcours: "Parcours guidés", actualite: "L’actualité décodée", positionnement: "Test de niveau", concepts: "Les mots de l’économie", questions: "Les grandes questions", histoire: "L’histoire des idées", crises: "Les crises", chiffres: "Les chiffres", familles: "Les courants de pensée", controverses: "Les débats", tutorat: "Interroger un économiste", entrainement: "Exercices", labo: "Simulateurs", methode: "Fiches de méthode", examens: "Examens blancs", revision: "Révision du jour", progression: "Ma progression", genealogie: "Généalogie des idées", boussole: "Quel économiste êtes-vous ?", tournants: "Les grands moments" };
   const RUB_DE = { tournant: "tournants", question: "questions", concept: "concepts", eco: "pantheon" };
   function filAriane(r) {
     const bar = $("#filBar"), ol = $("#filOl"); if (!bar || !ol) return;
-    const rub = r.dc ? "crises" : r.vq ? "quotidien" : r.ad ? "actualite" : RUB_DE[r.v] || r.v, ent = r.v === "positionnement" ? "decouvrir" : ENTREE[NAV_OF[rub] || rub];
+    const rub = r.dc ? "crises" : r.vq ? "quotidien" : r.ad ? "actualite" : RUB_DE[r.v] || r.v, ent = ENTREE[NAV_OF[rub] || rub];
     const items = [];
     if (ENTREES[ent] && ENTREES[ent][1] !== r.v) items.push([ENTREES[ent][0], ENTREES[ent][1]]);
     if (RUBRIQUE[rub]) items.push([RUBRIQUE[rub], rub]);
@@ -265,9 +266,9 @@
     if (r.v === "eco") return `${ECO[r.id].nom} · Œconomia`;
     if (r.v === "question") return `${OEC.questions.find((q) => q.id === r.id).court} · Œconomia`;
     if (r.v === "tournant") return `${TOURNANT(r.id).court} · Œconomia`;
-    if (r.v === "tournants") return "Grands tournants · Œconomia";
+    if (r.v === "tournants") return "Les grands moments · Œconomia";
     if (r.v === "concept") return `${CONCEPT[r.id].nom} · Œconomia`;
-    const names = { carte: "Carte des idées", quotidien: "L’économie du quotidien", decouvrir: "Découvrir", comprendre: "Comprendre", debattre: "Débattre", "s-entrainer": "S’entraîner", histoire: "Histoire", questions: "Grandes questions", concepts: "Notions", controverses: "Controverses", pantheon: "Économistes", labo: "Simulateurs", crises: "Crises", boussole: "Quel économiste êtes-vous ?", tutorat: "ŒconoChat", actualite: "L’actualité décodée", entrainement: "Exercices", methode: "Méthode", sources: "Sources et méthode", progression: "Ma progression", parcours: "Parcours guidés", enseigner: "Enseigner avec Œconomia", apropos: "À propos", familles: "Les familles de pensée", revision: "Révision du jour", positionnement: "Test de niveau", genealogie: "Généalogie des idées", chiffres: "Les chiffres", examens: "Examens blancs" };
+    const names = { carte: "Carte des idées", quotidien: "L’économie du quotidien", decouvrir: "Découvrir", comprendre: "Comprendre", debattre: "Débattre", "s-entrainer": "S’entraîner", histoire: "L’histoire des idées", questions: "Les grandes questions", concepts: "Les mots de l’économie", controverses: "Les débats", pantheon: "Économistes", labo: "Simulateurs", crises: "Les crises", boussole: "Quel économiste êtes-vous ?", tutorat: "Interroger un économiste", actualite: "L’actualité décodée", entrainement: "Exercices", methode: "Fiches de méthode", sources: "Sources et méthode", progression: "Ma progression", parcours: "Parcours guidés", enseigner: "Enseigner avec Œconomia", apropos: "À propos", familles: "Les courants de pensée", revision: "Révision du jour", positionnement: "Test de niveau", genealogie: "Généalogie des idées", chiffres: "Les chiffres", examens: "Examens blancs" };
     return names[r.v] ? `${names[r.v]} · Œconomia` : "Œconomia";
   }
   function go(hash, fn) {
@@ -424,7 +425,7 @@
       return { href: "#controverse-" + d.id, attr: ` data-debat="${d.id}"`, genre: "Controverse", titre: autre ? `Et si ${ECO[autre].nom} avait raison ?` : d.titre,
         txt: autre ? `${d.titre} Les deux points de vue, face à face. À vous de vous faire un avis.` : `${ECO[d.a].nom} et ${ECO[d.b].nom} ne sont pas d’accord. Leurs arguments, face à face.`, img: autre ? visages(autre) : visages(d.a, d.b) }; },
     question: (q) => ({ href: "#q-" + q.id, cle: "q-" + q.id, genre: "Grande question", titre: q.titre, txt: premPhrase(q.chapo) }),
-    sujet: (t) => ({ href: tHref(t), cle: "t-" + t.id, genre: `${estDC(t) ? "Dossier de crise" : estVQ(t) ? "Situation du quotidien" : estAD(t) ? "Dans l’actualité" : "Grand tournant"} · ${t.min} min`, titre: t.titre, txt: premPhrase(t.chapo) }),
+    sujet: (t) => ({ href: tHref(t), cle: "t-" + t.id, genre: `${estDC(t) ? "Dossier de crise" : estVQ(t) ? "Situation du quotidien" : estAD(t) ? "Dans l’actualité" : "Grand moment"} · ${t.min} min`, titre: t.titre, txt: premPhrase(t.chapo) }),
     notion: (c) => ({ href: "#c-" + c.id, cle: "c-" + c.id, genre: "Notion", titre: c.nom, txt: c.court }),
     auteur: (e) => ({ href: "#eco-" + e.id, cle: "eco-" + e.id, genre: "Économiste", titre: e.nom, txt: e.devise, img: visages(e.id) })
   };
@@ -626,7 +627,7 @@
   function renderTournant(id) {
     const rubT = TOURNANT(id).rubrique || "", dc = rubT === "crises", vq = rubT === "quotidien", ad = rubT === "actualite";
     const list = TOURNANTS().filter((t) => (t.rubrique || "") === rubT).sort((a, b) => a.debut - b.debut), i = list.findIndex((t) => t.id === id), t = list[i];
-    const genre = dc ? "Dossier de crise" : vq ? "L’économie du quotidien" : ad ? "L’actualité décodée" : "Grand tournant";
+    const genre = dc ? "Dossier de crise" : vq ? "L’économie du quotidien" : ad ? "L’actualité décodée" : "Grand moment";
     const prev = list[i - 1], next = list[i + 1], T = Object.assign({}, (OEC.tournants || {})[id] || { html: `<p>${t.chapo}</p>`, auteurs: [] });
     if (ad) { T.auteurs = T.auteurs || t.auteurs || []; T.liens = T.liens || t.liens || {}; }
     const L = T.liens || {}, more = [];
@@ -634,7 +635,7 @@
     (L.debats || []).forEach((d) => { const x = OEC.debates.find((y) => y.id === d); if (x) more.push(debateCard(x)); });
     (L.crises || []).forEach((c) => { const x = OEC.crises.find((y) => y.id === c); if (x && x.page !== tHref(t).slice(1)) more.push(crisisCard(x)); });
     if (L.lab != null) more.push(labCard(L.lab));
-    (L.tournants || []).forEach((v) => { const x = TOURNANT(v); if (x) more.push(`<a class="next-card" href="${tHref(x)}"><span class="ico">${ICONE(estDC(x) ? "crises" : estVQ(x) ? "quotidien" : "tournants")}</span><span><small>${estDC(x) ? "Dossier de crise" : estVQ(x) ? "Situation du quotidien" : "Grand tournant"}</small>${x.court}</span></a>`); });
+    (L.tournants || []).forEach((v) => { const x = TOURNANT(v); if (x) more.push(`<a class="next-card" href="${tHref(x)}"><span class="ico">${ICONE(estDC(x) ? "crises" : estVQ(x) ? "quotidien" : "tournants")}</span><span><small>${estDC(x) ? "Dossier de crise" : estVQ(x) ? "Situation du quotidien" : "Grand moment"}</small>${x.court}</span></a>`); });
     (L.situations || []).forEach((v) => { const x = TOURNANT(v); if (x) more.push(vqCard(x)); });
     if (!ad) more.push(...adCards((x) => [...((x.liens || {}).situations || []), ...((x.liens || {}).tournants || [])].includes(id)));
     if (dc) list.filter((x) => x.id !== id).forEach((x) => more.push(`<a class="next-card" href="${tHref(x)}"><span class="ico">${ICONE("crises")}</span><span><small>Dossier de crise</small>${x.court}</span></a>`));
@@ -663,8 +664,8 @@
         <aside class="aside" id="tAside"></aside>
       </div>
       <nav class="pager">
-        ${prev ? `<a href="${tHref(prev)}"><small>← ${dc ? "Dossier précédent" : vq ? "Situation précédente" : ad ? "Fiche précédente" : "Tournant précédent"}</small><b>${prev.titre}</b></a>` : ad ? `<a href="#actualite"><small>← Retour</small><b>Toute l’actualité décodée</b></a>` : vq ? `<a href="#quotidien"><small>← Retour</small><b>Toutes les situations</b></a>` : dc ? `<a href="#crises"><small>← Retour</small><b>Toutes les crises</b></a>` : `<a href="#tournants"><small>← Retour</small><b>Tous les grands tournants</b></a>`}
-        ${next ? `<a href="${tHref(next)}"><small>${dc ? "Dossier suivant" : vq ? "Situation suivante" : ad ? "Fiche suivante" : "Tournant suivant"} →</small><b>${next.titre}</b></a>` : ad ? `<a href="#actualite"><small>Et maintenant →</small><b>Toute l’actualité décodée</b></a>` : vq ? `<a href="#quotidien"><small>Et maintenant →</small><b>Toutes les situations</b></a>` : dc ? `<a href="#crises"><small>Et maintenant →</small><b>Toutes les crises</b></a>` : `<a href="#histoire"><small>Et maintenant →</small><b>La frise de l’histoire</b></a>`}
+        ${prev ? `<a href="${tHref(prev)}"><small>← ${dc ? "Dossier précédent" : vq ? "Situation précédente" : ad ? "Fiche précédente" : "Moment précédent"}</small><b>${prev.titre}</b></a>` : ad ? `<a href="#actualite"><small>← Retour</small><b>Toute l’actualité décodée</b></a>` : vq ? `<a href="#quotidien"><small>← Retour</small><b>Toutes les situations</b></a>` : dc ? `<a href="#crises"><small>← Retour</small><b>Toutes les crises</b></a>` : `<a href="#tournants"><small>← Retour</small><b>Tous les grands moments</b></a>`}
+        ${next ? `<a href="${tHref(next)}"><small>${dc ? "Dossier suivant" : vq ? "Situation suivante" : ad ? "Fiche suivante" : "Moment suivant"} →</small><b>${next.titre}</b></a>` : ad ? `<a href="#actualite"><small>Et maintenant →</small><b>Toute l’actualité décodée</b></a>` : vq ? `<a href="#quotidien"><small>Et maintenant →</small><b>Toutes les situations</b></a>` : dc ? `<a href="#crises"><small>Et maintenant →</small><b>Toutes les crises</b></a>` : `<a href="#histoire"><small>Et maintenant →</small><b>La frise de l’histoire</b></a>`}
       </nav>`;
     more.push(carteCard(tHref(t).slice(1)));
     /* une crise et son dossier mènent à la même page : une seule carte */
@@ -977,28 +978,31 @@
     OEC.economists.forEach((e) => INDEX.push({ t: "Économistes", label: e.nom, sub: e.devise, href: "#eco-" + e.id, txt: norm(e.nom + " " + e.devise + " " + e.idees.join(" ") + " " + e.oeuvre[0]), img: e.id }));
     OEC.concepts.forEach((c) => INDEX.push({ t: "Notions", label: c.nom, sub: c.court, href: "#c-" + c.id, txt: norm(c.nom + " " + c.court + " " + c.texte) }));
     OEC.questions.forEach((q) => INDEX.push({ t: "Grandes questions", label: q.titre, sub: q.chapo, href: "#q-" + q.id, txt: norm(q.titre + " " + q.chapo + " " + q.html) }));
-    OEC.debates.forEach((d) => INDEX.push({ t: "Controverses", label: `${debateTitle(d)} : ${d.titre}`, sub: d.contexte, href: "#controverse-" + d.id, attr: `data-debat="${d.id}"`, txt: norm(debateTitle(d) + " " + d.titre + " " + d.contexte + " " + d.rounds.map((r) => r[1]).join(" ")) }));
-    TOURNANTS().forEach((t) => { const T = (OEC.tournants || {})[t.id]; INDEX.push({ t: estDC(t) ? "Crises" : estVQ(t) ? "Économie du quotidien" : estAD(t) ? "Actualité décodée" : "Grands tournants", label: t.titre, sub: t.chapo, href: tHref(t), txt: norm(t.titre + " " + t.chapo + " " + (T ? T.html : "")) }); });
+    OEC.debates.forEach((d) => INDEX.push({ t: "Débats", label: `${debateTitle(d)} : ${d.titre}`, sub: d.contexte, href: "#controverse-" + d.id, attr: `data-debat="${d.id}"`, txt: norm(debateTitle(d) + " " + d.titre + " " + d.contexte + " " + d.rounds.map((r) => r[1]).join(" ")) }));
+    TOURNANTS().forEach((t) => { const T = (OEC.tournants || {})[t.id]; INDEX.push({ t: estDC(t) ? "Crises" : estVQ(t) ? "Économie du quotidien" : estAD(t) ? "Actualité décodée" : "Grands moments", label: t.titre, sub: t.chapo, href: tHref(t), txt: norm(t.titre + " " + t.chapo + " " + (T ? T.html : "")) }); });
     OEC.crises.filter((c) => !c.page).forEach((c) => INDEX.push({ t: "Crises", label: c.nom, sub: `${c.lieu} · ${c.annee}`, href: "#crise-" + c.id, attr: `data-crisis="${c.id}"`, txt: norm(c.nom + " " + c.phases.join(" ") + " " + c.lecon) }));
     OEC.timeline.forEach((ev, i) => INDEX.push({ t: "Frise", label: `${ev.y < 0 ? "−" + Math.abs(ev.y) : ev.y} · ${ev.t}`, sub: ev.d, href: "#histoire", attr: `data-tl="${i}"`, txt: norm(ev.y + " " + ev.t + " " + ev.d) }));
-    INDEX.push({ t: "Pages", label: "Les familles de pensée", sub: "Orthodoxes et hétérodoxes : comment se situent les économistes", href: "#familles", txt: norm("familles de pensée orthodoxie hétérodoxie hétérodoxe courant dominant post-keynésiens institutionnalistes régulation féministe école autrichienne marxisme néoclassiques") });
+    INDEX.push({ t: "Pages", label: "Les courants de pensée", sub: "Orthodoxes et hétérodoxes : comment se situent les économistes", href: "#familles", txt: norm("courants familles de pensée orthodoxie hétérodoxie hétérodoxe courant dominant post-keynésiens institutionnalistes régulation féministe école autrichienne marxisme néoclassiques") });
     ((OEC.parcours && OEC.parcours.list) || []).forEach((p) => INDEX.push({ t: "Parcours guidés", label: p.titre, sub: p.accroche, href: "#parcours-" + p.id, txt: norm(p.titre + " " + p.accroche + " " + p.intro) }));
     (OEC.recits || []).forEach((r) => INDEX.push({ t: "Époques", label: `${r.era} : ${r.titre}`, sub: r.periode, href: "#" + A.eraSlug(r.era), txt: norm(r.era + " " + r.titre + " " + r.texte.join(" ")) }));
     /* Rubriques et pages d’entrée, d’après le méga-menu (titre, ligne d’explication) */
-    const vues = new Set(); $$(".mm .mm-list a, .mm-tout").forEach((a) => { const h = a.getAttribute("href"); if (vues.has(h)) return; vues.add(h); const b = a.querySelector("b"), s = a.querySelector("small"); if (!b) return; INDEX.push({ t: "Pages", label: b.textContent, sub: s ? s.textContent : "", href: h, txt: norm(b.textContent + " " + (s ? s.textContent : "")) }); });
-    [["#decouvrir", "Découvrir", "Économie du quotidien, parcours guidés, test, actualité"], ["#comprendre", "Comprendre", "Notions, grandes questions, histoire, crises, chiffres"], ["#debattre", "Débattre", "Controverses et ŒconoChat"], ["#s-entrainer", "S’entraîner", "Exercices, simulateurs, méthode, examens"], ["#enseigner", "Enseigner avec Œconomia", "Séquences, jeux en classe, fiches élèves Word"], ["#apropos", "À propos", "Qui fait ce site"], ["#sources", "Sources et méthode", "Comment ce site est construit"]].forEach(([h, l, s]) => INDEX.push({ t: "Pages", label: l, sub: s, href: h, txt: norm(l + " " + s) }));
+    /* Anciens noms des rubriques, pour qu’une recherche avec ces mots les trouve encore */
+    const AUTRES = { "#concepts": "notions dictionnaire", "#histoire": "histoire frise époques", "#tournants": "grands tournants", "#controverses": "controverses débattre", "#methode": "méthode boîte à outils", "#pantheon": "économistes auteurs", "#tutorat": "tutorat" };
+    const vues = new Set(["#familles"]); $$(".mm .mm-list a").forEach((a) => { const h = a.getAttribute("href"); if (vues.has(h)) return; vues.add(h); const b = a.querySelector("b"), s = a.querySelector("small"); if (!b) return; INDEX.push({ t: "Pages", label: b.textContent, sub: s ? s.textContent : "", href: h, txt: norm(b.textContent + " " + (s ? s.textContent : "") + " " + (AUTRES[h] || "")) }); });
+    [["#decouvrir", "Découvrir", "Économie du quotidien, actualité, parcours guidés"], ["#comprendre", "Comprendre", "Mots de l’économie, grandes questions, histoire, crises, chiffres"], ["#s-entrainer", "S’entraîner", "Exercices, simulateurs, méthode, examens"], ["#enseigner", "Enseigner avec Œconomia", "Séquences, jeux en classe, fiches élèves Word"], ["#apropos", "À propos", "Qui fait ce site"], ["#sources", "Sources et méthode", "Comment ce site est construit"]].forEach(([h, l, s]) => INDEX.push({ t: "Pages", label: l, sub: s, href: h, txt: norm(l + " " + s) }));
     (OEC.labNames || []).forEach((l, i) => INDEX.push({ t: "Simulateurs", label: l, sub: "Simulateur", href: "#simulateur-" + OEC.labIds[i], attr: `data-lab="${i}"`, txt: norm(l + " simulateur") }));
     (OEC.methode || []).forEach((m) => INDEX.push({ t: "Méthode", label: m.titre, sub: m.court || "Fiche de méthode", href: "#methode-" + m.id, txt: norm(m.titre + " " + (m.court || "")) }));
-    Object.values(OEC.schools || {}).forEach((s) => INDEX.push({ t: "Familles de pensée", label: s.label, sub: "École de pensée", href: "#familles", txt: norm(s.label) }));
+    Object.values(OEC.schools || {}).forEach((s) => INDEX.push({ t: "Courants de pensée", label: s.label, sub: "École de pensée", href: "#familles", txt: norm(s.label) }));
     ((OEC.lazy && OEC.lazy.examens) || []).forEach((x) => x.titre && INDEX.push({ t: "Examens", label: `Épreuve ${x.num || ""} : ${x.titre}`, sub: x.themes || "Examen blanc", href: "#examens-" + x.id, txt: norm(x.titre + " " + (x.themes || "") + " examen blanc") }));
     INDEX.push({ t: "Pages", label: "Carte des idées", sub: "Toutes les pages du site, reliées entre elles", href: "#carte", txt: norm("carte des idées réseau liens graphe") });
+    INDEX.push({ t: "Pages", label: "Révision du jour", sub: "Quelques exercices déjà faits, à revoir", href: "#revision", txt: norm("révision du jour réviser exercices") });
     INDEX.push({ t: "Pages", label: "Généalogie des idées", sub: "Qui a influencé qui, d’un auteur à l’autre", href: "#genealogie", txt: norm("généalogie des idées influence carte") });
     INDEX.forEach((it) => { it.l = plat(it.label); it.txt = plat(it.label + " " + it.txt); });
   }
   /* Même forme pour la question et les titres : sans accents, apostrophes ni ponctuation */
   const plat = (s) => norm(s).replace(/&nbsp;/g, " ").replace(/œ/g, "oe").replace(/[^a-z0-9$€%]+/g, " ").trim();
   const VIDES = new Set("a au aux avec c ce ces cela comment d de des du elle en est et il ils je l la le les leur ma mes mon n ne nos notre on ou par pas plus pour pourquoi qu que quel quelle quelles quels qui quoi s sa se ses son sont sur t un une vos votre y".split(" "));
-  const SECOND = new Set(["Frise", "Époques", "Examens", "Méthode", "Familles de pensée"]);
+  const SECOND = new Set(["Frise", "Époques", "Examens", "Méthode", "Courants de pensée"]);
   /* vrai si a et b diffèrent d’une lettre au plus (ajout, retrait ou remplacement) */
   function unEcart(a, b) {
     if (a === b) return true; if (Math.abs(a.length - b.length) > 1) return false;
@@ -1039,7 +1043,7 @@
     scored.filter((x) => !tete.includes(x)).forEach(({ it, s }) => { (groups[it.t] = groups[it.t] || []).push(it); meilleur[it.t] = Math.max(meilleur[it.t] || 0, s); });
     /* Ordre des groupes : d’abord ceux dont un titre contient le mot cherché, puis les autres ; dans chaque cas,
        notions, économistes, dossiers et parcours avant les controverses, la frise et le reste */
-    const RANG = ["Pages", "Notions", "Économie du quotidien", "Actualité décodée", "Économistes", "Grandes questions", "Grands tournants", "Parcours guidés", "Controverses", "Crises", "Simulateurs", "Méthode", "Examens", "Familles de pensée"];
+    const RANG = ["Pages", "Notions", "Économie du quotidien", "Actualité décodée", "Économistes", "Grandes questions", "Grands moments", "Parcours guidés", "Débats", "Crises", "Simulateurs", "Méthode", "Examens", "Courants de pensée"];
     const rang = (t) => (meilleur[t] >= 25 ? 0 : 1) * 100 + (RANG.includes(t) ? RANG.indexOf(t) : RANG.length);
     out.innerHTML = (tete.length ? `<div class="sgroup"><h4>Le plus proche</h4>${tete.map(({ it }) => lien(Object.assign({}, it, { sub: it.t + (it.sub ? " · " + it.sub : "") }))).join("")}</div>` : "")
       + Object.entries(groups).sort((a, b) => rang(a[0]) - rang(b[0])).map(([t, items]) => `<div class="sgroup"><h4>${t}</h4>${items.slice(0, 6).map(lien).join("")}</div>`).join("");

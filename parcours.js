@@ -168,7 +168,7 @@
     if (t === "debat") { const d = (OEC.debates || []).find((x) => x.id === id); href = "#controverses"; attr = `data-debat="${id}"`; titre = d ? `${nomCourt(d.a)} contre ${nomCourt(d.b)} : ${d.titre}` : id; type = "Controverse"; }
     if (t === "vq") { const x = ((OEC.lazy && OEC.lazy.tournants) || []).find((y) => y.id === id); href = "#vq-" + id; titre = x ? x.titre : id; type = "Situation du quotidien"; fait = lu.has("t-" + id); }
     if (t === "m") { const m = (OEC.methode || []).find((x) => x.id === id); href = "#methode-" + id; titre = m ? m.titre : id; type = "Fiche de méthode"; }
-    if (t === "page") { const PAGES = { familles: "Les familles de pensée : orthodoxes et hétérodoxes" }; href = "#" + id; titre = PAGES[id] || id; type = "Page"; }
+    if (t === "page") { const PAGES = { familles: "Les courants de pensée : orthodoxes et hétérodoxes" }; href = "#" + id; titre = PAGES[id] || id; type = "Page"; }
     if (t === "ex") {
       const [th, n] = id.split("-"), T = ((OEC.lazy && OEC.lazy.exercises) || []).find((x) => x.id === th);
       href = "#ex-" + id; titre = `${T ? T.nom : th}, niveau ${NIV[n] || n}`; type = "Exercices";

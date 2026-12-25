@@ -90,7 +90,7 @@ p{margin:0}
 .mnav-start small{font-size:13px; opacity:.85}
 .mnav-fam{margin-bottom:18px}
 .mnav-fam .eyebrow{margin:0 0 6px}
-.mnav-fam a{display:flex; flex-direction:column; gap:1px; padding:10px 12px; border-radius:10px; text-decoration:none; color:var(--ink); border-bottom:1px solid var(--line)}
+.mnav-fam a{display:flex; flex-direction:column; justify-content:center; gap:1px; min-height:44px; padding:8px 12px; border-radius:10px; text-decoration:none; color:var(--ink); border-bottom:1px solid var(--line)}
 .mnav-fam a:last-child{border-bottom:0}
 .mnav-fam a b{font-size:16px}
 .mnav-fam a small{font-size:13px; color:var(--ink-soft)}
@@ -104,7 +104,7 @@ html.mnav-open{overflow:hidden}
 @media (hover:hover) and (pointer:fine){ .chat-btn:hover{filter:brightness(1.1); transform:translateY(-1px)} }
 .chat-btn.on{box-shadow:0 0 0 2px var(--paper), 0 0 0 4px var(--note)}
 /* Version hébergée : ŒconoChat n’y répond pas, le bouton passe en secondaire */
-/* Hors de claude.ai, ŒconoChat ne peut pas répondre : le bouton quitte l’en-tête (la page reste dans le menu Débattre) */
+/* Hors de claude.ai, ŒconoChat ne peut pas répondre : le bouton quitte l’en-tête (la page reste dans le menu Économistes) */
 .hors-claude .chat-btn{display:none!important}
 .fam-intro{display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap:14px; margin:0 0 8px}
 .fam-intro > div{background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:16px 18px}
@@ -1217,12 +1217,11 @@ a.xm-carte:focus-visible{border-color:var(--note)} @media (hover:hover) and (poi
 .search-btn span, .search-btn kbd{display:none}
 .mm{position:absolute; left:0; right:0; top:100%; z-index:var(--z-menu); background:var(--card); border-bottom:1px solid var(--line); box-shadow:var(--ombre-flottant)}
 .mm[hidden]{display:none}
-.mm-in{display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:var(--gut); max-width:var(--maxw); margin:0 auto; padding:22px max(16px, env(safe-area-inset-right,0px)) 26px max(16px, env(safe-area-inset-left,0px))}
-.mm .eyebrow{margin:0 0 10px}
-.mm-list{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:4px 16px}
+.mm-in{max-width:var(--maxw); margin:0 auto; padding:22px max(16px, env(safe-area-inset-right,0px)) 26px max(16px, env(safe-area-inset-left,0px))}
+.mm-list{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:4px 16px} .mm-4 .mm-list{grid-template-columns:repeat(4, minmax(0,1fr))} .mm-6 .mm-list{grid-template-columns:repeat(3, minmax(0,1fr))}
 .mm-list a{display:flex; gap:12px; align-items:flex-start; padding:10px 12px; border-radius:10px; text-decoration:none; color:var(--ink)}
 .mm-ic{display:grid; place-items:center; width:36px; height:36px; border-radius:9px; background:var(--note-soft); color:var(--note); flex:none}
-.mm-list b{display:block; font-size:15px; line-height:1.3} .mm-list small{display:block; font-size:13px; line-height:1.4; color:var(--ink-soft); margin-top:2px}
+.mm-list b{display:block; font-size:16px; line-height:1.3} .mm-list small{display:block; font-size:13px; line-height:1.4; color:var(--ink-soft); margin-top:2px}
 .mm-list a.on{background:var(--note-soft); box-shadow:inset 3px 0 0 var(--note)} .mm-list a.on b{font-weight:800}
 .mm-side{border-left:1px solid var(--line); padding-left:var(--gut)}
 .mm-side ul{list-style:none; margin:0 0 14px; padding:0}
@@ -1346,7 +1345,7 @@ html.sans-racc .pager kbd.racc{display:none}
 .pied-plan li{margin:6px 0}
 .pied-plan a{color:var(--ink); text-decoration:none; font-size:14px}
 @media (pointer:coarse){ .pied-plan li{margin:0} .pied-plan a{display:inline-flex; align-items:center; min-height:44px} }
-@media (min-width:1024px){ .pied-plan{grid-template-columns:repeat(6, minmax(0,1fr))} }
+@media (min-width:1024px){ .pied-plan{grid-template-columns:repeat(5, minmax(0,1fr))} }
 @media (hover:hover) and (pointer:fine){ .pied-plan a:hover{color:var(--note)} .haut-btn:hover{background:var(--note-soft)} }
 footer{padding-bottom:56px}
 @media print{ .haut-btn, .fil-bar, .pied-plan{display:none!important} }
@@ -1686,7 +1685,6 @@ html.oec-invite footer{padding-bottom:188px}
       <button type="button" class="nav-drop" data-mm="decouvrir" aria-expanded="false" aria-controls="mm-decouvrir">Découvrir<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5L5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button type="button" class="nav-drop" data-mm="comprendre" aria-expanded="false" aria-controls="mm-comprendre">Comprendre<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5L5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button type="button" class="nav-drop" data-mm="economistes" aria-expanded="false" aria-controls="mm-economistes">Économistes<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5L5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <button type="button" class="nav-drop" data-mm="debattre" aria-expanded="false" aria-controls="mm-debattre">Débattre<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5L5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button type="button" class="nav-drop" data-mm="s-entrainer" aria-expanded="false" aria-controls="mm-s-entrainer">S’entraîner<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5L5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <a href="#enseigner" data-nav="enseigner">Enseigner</a>
     </nav>
@@ -1707,85 +1705,46 @@ html.oec-invite footer{padding-bottom:188px}
     <button type="button" class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4h11M2.5 8h11M2.5 12h11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Menu</span></button>
   </div>
   <div class="mm" id="mm-decouvrir" hidden>
-    <div class="mm-in">
-      <div class="mm-rub"><p class="eyebrow">Découvrir · Commencer sans savoir par où</p>
-        <div class="mm-list">
-          <a href="#quotidien" data-nav="quotidien"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-quotidien"/></svg></span><span><b>L’économie du quotidien</b><small>Le crédit, le loyer, l’assurance, les impôts, expliqués par des cas concrets</small></span></a>
-          <a href="#parcours" data-nav="parcours"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-parcours"/></svg></span><span><b>Parcours guidés</b><small>Un sujet, étape par étape, sans prérequis</small></span></a>
-          <a href="#boussole"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-jeux"/></svg></span><span><b>Quel économiste êtes-vous ?</b><small>Dix situations, environ cinq minutes</small></span></a>
-          <a href="#positionnement"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-examens"/></svg></span><span><b>Test de niveau</b><small>Trois minutes pour savoir par où commencer</small></span></a>
-          <a href="#actualite" data-nav="actualite"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-actualite"/></svg></span><span><b>L’actualité décodée</b><small>Un fait récent expliqué tous les quinze jours</small></span></a>
-        </div>
-      </div>
-      <div class="mm-side"><p class="eyebrow">Accès direct</p>
-        <ul><li><a href="#parcours-inflation">Comprendre l’inflation<small>parcours</small></a></li><li><a href="#parcours-crises">Pourquoi les crises reviennent<small>parcours</small></a></li><li><a href="#parcours-marche">Comment se forment les prix<small>parcours</small></a></li></ul>
-        <a class="mm-tout" href="#parcours">Tous les parcours →</a>
+    <div class="mm-in mm-4">
+      <div class="mm-list">
+        <a href="#quotidien" data-nav="quotidien"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-quotidien"/></svg></span><span><b>L’économie du quotidien</b><small>Le loyer, le crédit, les impôts : des situations de tous les jours</small></span></a>
+        <a href="#actualite" data-nav="actualite"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-actualite"/></svg></span><span><b>L’actualité décodée</b><small>Un fait récent, raconté et expliqué</small></span></a>
+        <a href="#parcours" data-nav="parcours"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-parcours"/></svg></span><span><b>Parcours guidés</b><small>Un sujet pas à pas, sans rien connaître au départ</small></span></a>
+        <a href="#boussole" data-nav="boussole"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-jeux"/></svg></span><span><b>Quel économiste êtes-vous ?</b><small>Dix situations, environ cinq minutes</small></span></a>
       </div>
     </div>
   </div>
   <div class="mm" id="mm-comprendre" hidden>
-    <div class="mm-in">
-      <div class="mm-rub"><p class="eyebrow">Comprendre · Apprendre une idée, un fait</p>
-        <div class="mm-list">
-          <a href="#concepts" data-nav="concepts"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-notions"/></svg></span><span><b>Notions</b><small><span data-total="notions">56</span> notions, en lecture courte ou complète</small></span></a>
-          <a href="#questions" data-nav="questions"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-questions"/></svg></span><span><b>Grandes questions</b><small><span data-total="questions:L">Neuf</span> énigmes qui divisent depuis des siècles</small></span></a>
-          <a href="#histoire" data-nav="histoire"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-histoire"/></svg></span><span><b>Histoire</b><small>Onze époques et une frise de vingt-quatre siècles</small></span></a>
-          <a href="#tournants" data-nav="tournants"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-tournants"/></svg></span><span><b>Grands tournants</b><small>De Bretton Woods à l’euro, les moments qui ont changé l’économie mondiale</small></span></a>
-          <a href="#crises" data-nav="crises"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-crises"/></svg></span><span><b>Crises</b><small>Des tulipes à l’euro, <span data-total="krachs:l">neuf</span> crises racontées</small></span></a>
-          <a href="#chiffres" data-nav="chiffres"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chiffres"/></svg></span><span><b>Les chiffres</b><small>Inflation, chômage, croissance et dette de dix économies</small></span></a>
-          <a href="#carte" data-nav="carte"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-histoire"/></svg></span><span><b>Carte des idées</b><small>Toutes les pages du site, reliées entre elles</small></span></a>
-        </div>
-      </div>
-      <div class="mm-side"><p class="eyebrow">Accès direct</p>
-        <ul><li><a href="#parcours-inflation">L’inflation<small>parcours</small></a></li><li><a href="#c-pib">Le PIB et ses limites<small>notion</small></a></li><li><a href="#c-multiplicateur">Le multiplicateur<small>notion</small></a></li></ul>
-        <a class="mm-tout" href="#concepts">Toutes les notions →</a>
+    <div class="mm-in mm-6">
+      <div class="mm-list">
+        <a href="#concepts" data-nav="concepts"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-notions"/></svg></span><span><b>Les mots de l’économie</b><small><span data-total="notions">66</span> notions, de l’inflation au PIB</small></span></a>
+        <a href="#questions" data-nav="questions"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-questions"/></svg></span><span><b>Les grandes questions</b><small>Pourquoi le logement coûte si cher, d’où vient la croissance</small></span></a>
+        <a href="#chiffres" data-nav="chiffres"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chiffres"/></svg></span><span><b>Les chiffres</b><small>Prix, chômage, croissance et dette de dix économies</small></span></a>
+        <a href="#histoire" data-nav="histoire"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-histoire"/></svg></span><span><b>L’histoire des idées</b><small>De la cité grecque à nos jours</small></span></a>
+        <a href="#tournants" data-nav="tournants"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-tournants"/></svg></span><span><b>Les grands moments</b><small>De Bretton Woods à l’euro</small></span></a>
+        <a href="#crises" data-nav="crises"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-crises"/></svg></span><span><b>Les crises</b><small>Des tulipes à l’euro, <span data-total="krachs:l">neuf</span> crises racontées</small></span></a>
       </div>
     </div>
   </div>
   <div class="mm" id="mm-economistes" hidden>
-    <div class="mm-in">
-      <div class="mm-rub"><p class="eyebrow">Économistes · Connaître les auteurs</p>
-        <div class="mm-list">
-          <a href="#pantheon" data-nav="pantheon"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-economistes"/></svg></span><span><b>Portraits</b><small><span data-total="economistes">39</span> auteurs, d’Aristote à Stephanie Kelton</small></span></a>
-          <a href="#familles"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-questions"/></svg></span><span><b>Familles de pensée</b><small>Orthodoxes et hétérodoxes</small></span></a>
-          <a href="#genealogie"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-histoire"/></svg></span><span><b>Généalogie des idées</b><small>Qui a influencé qui, d’un auteur à l’autre</small></span></a>
-        </div>
-      </div>
-      <div class="mm-side"><p class="eyebrow">Accès direct</p>
-        <ul><li><a href="#eco-keynes">John Maynard Keynes<small>1883-1946</small></a></li><li><a href="#eco-smith">Adam Smith<small>1723-1790</small></a></li><li><a href="#eco-ostrom">Elinor Ostrom<small>1933-2012</small></a></li></ul>
-        <a class="mm-tout" href="#pantheon">Tous les économistes →</a>
-      </div>
-    </div>
-  </div>
-  <div class="mm" id="mm-debattre" hidden>
-    <div class="mm-in">
-      <div class="mm-rub"><p class="eyebrow">Débattre · Confronter les thèses</p>
-        <div class="mm-list">
-          <a href="#controverses" data-nav="controverses"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-controverses"/></svg></span><span><b>Controverses</b><small>Des duels entre économistes, réplique par réplique</small></span></a>
-          <a href="#tutorat" data-nav="tutorat"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-oeconochat"/></svg></span><span><b>ŒconoChat</b><small>Interroger un économiste (compte Claude requis)</small></span></a>
-        </div>
-      </div>
-      <div class="mm-side"><p class="eyebrow">Accès direct</p>
-        <ul><li><a href="#controverses">Keynes contre Hayek<small>duel</small></a></li><li><a href="#boussole">Quel économiste êtes-vous ?<small>test</small></a></li><li><a href="#actualite">L’actualité décodée<small>tous les quinze jours</small></a></li></ul>
-        <a class="mm-tout" href="#controverses">Toutes les controverses →</a>
+    <div class="mm-in mm-4">
+      <div class="mm-list">
+        <a href="#pantheon" data-nav="pantheon"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-economistes"/></svg></span><span><b>Les portraits</b><small><span data-total="economistes">44</span> économistes, d’Aristote à aujourd’hui</small></span></a>
+        <a href="#controverses" data-nav="controverses"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-controverses"/></svg></span><span><b>Les débats</b><small>Keynes contre Hayek, et d’autres duels réplique par réplique</small></span></a>
+        <a href="#familles" data-nav="familles"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-questions"/></svg></span><span><b>Les courants de pensée</b><small>Ce qui rapproche les économistes, et ce qui les oppose</small></span></a>
+        <a href="#tutorat" data-nav="tutorat"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-oeconochat"/></svg></span><span><b>Interroger un économiste</b><small>ŒconoChat, avec un compte Claude</small></span></a>
       </div>
     </div>
   </div>
   <div class="mm" id="mm-s-entrainer" hidden>
-    <div class="mm-in">
-      <div class="mm-rub"><p class="eyebrow">S’entraîner · Vérifier ce qu’on a compris</p>
-        <div class="mm-list">
-          <a href="#entrainement" data-nav="entrainement"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-exercices"/></svg></span><span><b>Exercices</b><small><span data-total="exercices">360</span> exercices corrigés, sur trois niveaux</small></span></a>
-          <a href="#labo" data-nav="labo"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-simulateurs"/></svg></span><span><b>Simulateurs</b><small><span data-total="simulateurs:L">Huit</span> modèles à manipuler</small></span></a>
-          <a href="#methode" data-nav="methode"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-methode"/></svg></span><span><b>Méthode</b><small><span data-total="fiches:L">Douze</span> fiches pour calculer et argumenter</small></span></a>
-          <a href="#examens"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-examens"/></svg></span><span><b>Examens blancs</b><small>Une épreuve complète, avec barème et minuteur</small></span></a>
-          <a href="#revision"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-jeux"/></svg></span><span><b>Révision du jour</b><small>Quelques exercices déjà faits, à revoir</small></span></a>
-          <a href="#progression" data-nav="progression"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-parcours"/></svg></span><span><b>Ma progression</b><small>Le chemin parcouru, ce qui reste</small></span></a>
-        </div>
-      </div>
-      <div class="mm-side"><p class="eyebrow">Accès direct</p>
-        <ul><li><a href="#positionnement">Test de niveau<small>3 min</small></a></li><li><a href="#methode-graphiques">Lire un graphique<small>méthode</small></a></li><li><a href="#methode-multiplicateur">Calculer un multiplicateur<small>méthode</small></a></li></ul>
-        <a class="mm-tout" href="#entrainement">Tous les exercices →</a>
+    <div class="mm-in mm-6">
+      <div class="mm-list">
+        <a href="#entrainement" data-nav="entrainement"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-exercices"/></svg></span><span><b>Exercices</b><small><span data-total="exercices">366</span> exercices corrigés, sur trois niveaux</small></span></a>
+        <a href="#labo" data-nav="labo"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-simulateurs"/></svg></span><span><b>Simulateurs</b><small>Changer un prix ou un taux, et voir ce qui se passe</small></span></a>
+        <a href="#methode" data-nav="methode"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-methode"/></svg></span><span><b>Fiches de méthode</b><small>Lire un graphique, calculer, argumenter</small></span></a>
+        <a href="#examens" data-nav="examens"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-examens"/></svg></span><span><b>Examens blancs</b><small>Une épreuve complète, avec barème et minuteur</small></span></a>
+        <a href="#positionnement" data-nav="positionnement"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-examens"/></svg></span><span><b>Test de niveau</b><small>Trois minutes pour savoir par où commencer</small></span></a>
+        <a href="#progression" data-nav="progression"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-parcours"/></svg></span><span><b>Ma progression</b><small>Le chemin parcouru et ce qu’il reste à revoir</small></span></a>
       </div>
     </div>
   </div>
@@ -1794,40 +1753,35 @@ html.oec-invite footer{padding-bottom:188px}
 <div class="mnav" id="mnav" hidden role="dialog" aria-modal="true" aria-label="Menu du site">
   <div class="mnav-top"><span class="brand" role="img" aria-label="Œconomia"><span class="logo-mot" aria-hidden="true">Œconomia</span></span><button type="button" class="mnav-x" id="mnavClose" aria-label="Fermer le menu">×</button></div>
   <div class="mnav-fam"><p class="eyebrow">Découvrir</p>
-    <a href="#quotidien" data-nav="quotidien"><b>L’économie du quotidien</b><small>Des situations concrètes, expliquées</small></a>
-    <a href="#parcours" data-nav="parcours"><b>Parcours guidés</b><small>Un sujet, étape par étape</small></a>
-    <a href="#boussole"><b>Quel économiste êtes-vous ?</b><small>Dix situations, environ cinq minutes</small></a>
-    <a href="#positionnement" data-nav="positionnement"><b>Test de niveau</b><small>Trois minutes pour savoir par où commencer</small></a>
-    <a href="#actualite" data-nav="actualite"><b>L’actualité décodée</b><small>Un fait récent expliqué</small></a>
+    <a href="#quotidien" data-nav="quotidien"><b>L’économie du quotidien</b></a>
+    <a href="#actualite" data-nav="actualite"><b>L’actualité décodée</b></a>
+    <a href="#parcours" data-nav="parcours"><b>Parcours guidés</b></a>
+    <a href="#boussole" data-nav="boussole"><b>Quel économiste êtes-vous ?</b></a>
   </div>
   <div class="mnav-fam"><p class="eyebrow">Comprendre</p>
-    <a href="#concepts" data-nav="concepts"><b>Notions</b><small><span data-total="notions">56</span> notions expliquées simplement</small></a>
-    <a href="#questions" data-nav="questions"><b>Grandes questions</b><small><span data-total="questions:L">Neuf</span> énigmes qui divisent depuis des siècles</small></a>
-    <a href="#histoire" data-nav="histoire"><b>Histoire</b><small>De la cité grecque à nos jours</small></a>
-    <a href="#tournants" data-nav="tournants"><b>Grands tournants</b><small>Les moments qui ont changé l’économie mondiale</small></a>
-    <a href="#crises" data-nav="crises"><b>Crises</b><small>Des tulipes à l’euro, <span data-total="krachs:l">neuf</span> crises racontées</small></a>
-    <a href="#chiffres" data-nav="chiffres"><b>Les chiffres</b><small>Données réelles de dix économies</small></a>
-    <a href="#carte" data-nav="carte"><b>Carte des idées</b><small>Toutes les pages du site, reliées entre elles</small></a>
+    <a href="#concepts" data-nav="concepts"><b>Les mots de l’économie</b></a>
+    <a href="#questions" data-nav="questions"><b>Les grandes questions</b></a>
+    <a href="#chiffres" data-nav="chiffres"><b>Les chiffres</b></a>
+    <a href="#histoire" data-nav="histoire"><b>L’histoire des idées</b></a>
+    <a href="#tournants" data-nav="tournants"><b>Les grands moments</b></a>
+    <a href="#crises" data-nav="crises"><b>Les crises</b></a>
   </div>
   <div class="mnav-fam"><p class="eyebrow">Économistes</p>
-    <a href="#pantheon" data-nav="pantheon"><b>Portraits</b><small><span data-total="economistes">39</span> portraits, d’Aristote à aujourd’hui</small></a>
-    <a href="#familles" data-nav="familles"><b>Familles de pensée</b><small>Orthodoxes et hétérodoxes</small></a>
-    <a href="#genealogie"><b>Généalogie des idées</b><small>Qui a influencé qui</small></a>
-  </div>
-  <div class="mnav-fam"><p class="eyebrow">Débattre</p>
-    <a href="#controverses" data-nav="controverses"><b>Controverses</b><small>Des duels réplique par réplique</small></a>
-    <a href="#tutorat" data-nav="tutorat"><b>ŒconoChat</b><small>Posez votre question à Keynes (compte Claude requis)</small></a>
+    <a href="#pantheon" data-nav="pantheon"><b>Les portraits</b></a>
+    <a href="#controverses" data-nav="controverses"><b>Les débats</b></a>
+    <a href="#familles" data-nav="familles"><b>Les courants de pensée</b></a>
+    <a href="#tutorat" data-nav="tutorat"><b>Interroger un économiste</b><small>ŒconoChat, avec un compte Claude</small></a>
   </div>
   <div class="mnav-fam"><p class="eyebrow">S’entraîner</p>
-    <a href="#entrainement" data-nav="entrainement"><b>Exercices</b><small><span data-total="exercices">360</span> exercices corrigés</small></a>
-    <a href="#labo" data-nav="labo"><b>Simulateurs</b><small><span data-total="simulateurs:L">Huit</span> modèles à manipuler</small></a>
-    <a href="#methode" data-nav="methode"><b>Méthode</b><small><span data-total="fiches:L">Douze</span> fiches pour calculer et argumenter</small></a>
-    <a href="#examens" data-nav="examens"><b>Examens blancs</b><small>Une épreuve complète, barème et minuteur</small></a>
-    <a href="#revision" data-nav="revision"><b>Révision du jour</b><small>Quelques exercices à revoir</small></a>
-    <a href="#progression" data-nav="progression"><b>Ma progression</b><small>Le chemin parcouru</small></a>
+    <a href="#entrainement" data-nav="entrainement"><b>Exercices</b></a>
+    <a href="#labo" data-nav="labo"><b>Simulateurs</b></a>
+    <a href="#methode" data-nav="methode"><b>Fiches de méthode</b></a>
+    <a href="#examens" data-nav="examens"><b>Examens blancs</b></a>
+    <a href="#positionnement" data-nav="positionnement"><b>Test de niveau</b></a>
+    <a href="#progression" data-nav="progression"><b>Ma progression</b></a>
   </div>
   <div class="mnav-fam"><p class="eyebrow">Enseigner</p>
-    <a href="#enseigner" data-nav="enseigner"><b>Enseigner avec Œconomia</b><small>Séquences, jeux en classe, fiches Word</small></a>
+    <a href="#enseigner" data-nav="enseigner"><b>Enseigner avec Œconomia</b></a>
   </div>
   <div class="mnav-tools"><button type="button" class="btn small ghost" data-click="sizeBtn">Taille du texte</button><button type="button" class="btn small ghost" data-click="themeBtn">Thème clair ou sombre</button></div>
   <p class="mnav-foot"><a href="#apropos">À propos</a><a href="#sources">Sources et méthode</a></p>
@@ -1873,7 +1827,7 @@ html.oec-invite footer{padding-bottom:188px}
   <section class="block" data-view="questions" id="questionsIndex">
     <div class="wrap">
       <div class="sec-head">
-        <div><p class="eyebrow">Grandes questions <span id="qReadCount" class="muted"></span></p><h1><span data-total="questions:L">Neuf</span> énigmes qui divisent depuis des siècles</h1></div>
+        <div><p class="eyebrow">Les grandes questions <span id="qReadCount" class="muted"></span></p><h1><span data-total="questions:L">Neuf</span> énigmes qui divisent depuis des siècles</h1></div>
         <p>D’où vient la valeur des choses ? Pourquoi les crises reviennent-elles ? Chaque dossier suit une question d’Aristote à aujourd’hui et montre comment les réponses ont changé. Les mots soulignés en pointillés s’expliquent au survol.</p>
       </div>
       <div class="defi-slot" data-defi="questions"></div>
@@ -1885,7 +1839,7 @@ html.oec-invite footer{padding-bottom:188px}
   <section class="block" data-view="tournants" id="tournantsIndex">
     <div class="wrap">
       <div class="sec-head">
-        <div><p class="eyebrow">Grands tournants</p><h1>Les moments qui ont changé l’économie mondiale</h1></div>
+        <div><p class="eyebrow">Les grands moments</p><h1>Les moments qui ont changé l’économie mondiale</h1></div>
         <p>Une conférence, un plan, une crise, une décision. Chaque sujet raconte un tournant de l’histoire économique depuis la fin du XIXe siècle. Le contexte, les acteurs, les mécanismes pas à pas, les conséquences et ce qu’en pensent les économistes aujourd’hui, puis un quiz et des exercices corrigés.</p>
       </div>
       <div class="tchrono" id="tIndex"></div>
@@ -1910,15 +1864,14 @@ html.oec-invite footer{padding-bottom:188px}
     <div class="wrap">
       <div class="sec-head">
         <div><p class="eyebrow">Découvrir</p><h1>Commencer sans savoir par où</h1></div>
-        <p>Pas besoin de savoir par où commencer. Partez d’une situation de la vie courante, suivez un parcours guidé, faites le test, ou partez d’un fait d’actualité.</p>
+        <p>Pas besoin de savoir par où commencer. Partez d’une situation de la vie courante, suivez un parcours guidé, ou partez d’un fait d’actualité.</p>
       </div>
       <div class="entree-g">
         <div class="mm-list">
-          <a href="#quotidien" data-nav="quotidien"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-quotidien"/></svg></span><span><b>L’économie du quotidien</b><small>Le crédit, le loyer, l’assurance, les impôts, expliqués par des cas concrets</small></span></a>
-          <a href="#parcours" data-nav="parcours"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-parcours"/></svg></span><span><b>Parcours guidés</b><small>Un sujet, étape par étape, sans prérequis</small></span></a>
-          <a href="#boussole"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-jeux"/></svg></span><span><b>Quel économiste êtes-vous ?</b><small>Dix situations, environ cinq minutes</small></span></a>
-          <a href="#positionnement"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-examens"/></svg></span><span><b>Test de niveau</b><small>Trois minutes pour savoir par où commencer</small></span></a>
-          <a href="#actualite" data-nav="actualite"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-actualite"/></svg></span><span><b>L’actualité décodée</b><small>Un fait récent expliqué tous les quinze jours</small></span></a>
+          <a href="#quotidien" data-nav="quotidien"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-quotidien"/></svg></span><span><b>L’économie du quotidien</b><small>Le loyer, le crédit, les impôts : des situations de tous les jours</small></span></a>
+          <a href="#actualite" data-nav="actualite"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-actualite"/></svg></span><span><b>L’actualité décodée</b><small>Un fait récent, raconté et expliqué</small></span></a>
+          <a href="#parcours" data-nav="parcours"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-parcours"/></svg></span><span><b>Parcours guidés</b><small>Un sujet pas à pas, sans rien connaître au départ</small></span></a>
+          <a href="#boussole" data-nav="boussole"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-jeux"/></svg></span><span><b>Quel économiste êtes-vous ?</b><small>Dix situations, environ cinq minutes</small></span></a>
         </div>
         <div class="mm-side"><p class="eyebrow">Accès direct</p>
         <ul><li><a href="#parcours-inflation">Comprendre l’inflation<small>parcours</small></a></li><li><a href="#parcours-crises">Pourquoi les crises reviennent<small>parcours</small></a></li><li><a href="#parcours-marche">Comment se forment les prix<small>parcours</small></a></li></ul>
@@ -1933,16 +1886,16 @@ html.oec-invite footer{padding-bottom:188px}
     <div class="wrap">
       <div class="sec-head">
         <div><p class="eyebrow">Comprendre</p><h1>Apprendre une idée, un fait</h1></div>
-        <p>Les notions, les grandes questions, l’histoire des idées, les grands tournants, les crises et les chiffres réels : de quoi comprendre une idée ou un fait, à son rythme.</p>
+        <p>Les mots de l’économie, les grandes questions, l’histoire des idées, les grands moments, les crises et les chiffres réels : de quoi comprendre une idée ou un fait, à son rythme.</p>
       </div>
       <div class="entree-g">
         <div class="mm-list">
-          <a href="#concepts" data-nav="concepts"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-notions"/></svg></span><span><b>Notions</b><small><span data-total="notions">56</span> notions, en lecture courte ou complète</small></span></a>
-          <a href="#questions" data-nav="questions"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-questions"/></svg></span><span><b>Grandes questions</b><small><span data-total="questions:L">Neuf</span> énigmes qui divisent depuis des siècles</small></span></a>
-          <a href="#histoire" data-nav="histoire"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-histoire"/></svg></span><span><b>Histoire</b><small>Onze époques et une frise de vingt-quatre siècles</small></span></a>
-          <a href="#tournants" data-nav="tournants"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-tournants"/></svg></span><span><b>Grands tournants</b><small>De Bretton Woods à l’euro, les moments qui ont changé l’économie mondiale</small></span></a>
-          <a href="#crises" data-nav="crises"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-crises"/></svg></span><span><b>Crises</b><small>Des tulipes à l’euro, <span data-total="krachs:l">neuf</span> crises racontées</small></span></a>
-          <a href="#chiffres" data-nav="chiffres"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chiffres"/></svg></span><span><b>Les chiffres</b><small>Inflation, chômage, croissance et dette de dix économies</small></span></a>
+          <a href="#concepts" data-nav="concepts"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-notions"/></svg></span><span><b>Les mots de l’économie</b><small><span data-total="notions">66</span> notions, de l’inflation au PIB</small></span></a>
+          <a href="#questions" data-nav="questions"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-questions"/></svg></span><span><b>Les grandes questions</b><small>Pourquoi le logement coûte si cher, d’où vient la croissance</small></span></a>
+          <a href="#chiffres" data-nav="chiffres"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chiffres"/></svg></span><span><b>Les chiffres</b><small>Prix, chômage, croissance et dette de dix économies</small></span></a>
+          <a href="#histoire" data-nav="histoire"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-histoire"/></svg></span><span><b>L’histoire des idées</b><small>De la cité grecque à nos jours</small></span></a>
+          <a href="#tournants" data-nav="tournants"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-tournants"/></svg></span><span><b>Les grands moments</b><small>De Bretton Woods à l’euro</small></span></a>
+          <a href="#crises" data-nav="crises"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-crises"/></svg></span><span><b>Les crises</b><small>Des tulipes à l’euro, <span data-total="krachs:l">neuf</span> crises racontées</small></span></a>
           <a href="#carte" data-nav="carte"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-histoire"/></svg></span><span><b>Carte des idées</b><small>Toutes les pages du site, reliées entre elles</small></span></a>
         </div>
         <div class="mm-side"><p class="eyebrow">Accès direct</p>
@@ -1962,12 +1915,12 @@ html.oec-invite footer{padding-bottom:188px}
       </div>
       <div class="entree-g">
         <div class="mm-list">
-          <a href="#controverses" data-nav="controverses"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-controverses"/></svg></span><span><b>Controverses</b><small>Des duels entre économistes, réplique par réplique</small></span></a>
-          <a href="#tutorat" data-nav="tutorat"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-oeconochat"/></svg></span><span><b>ŒconoChat</b><small>Interroger un économiste (compte Claude requis)</small></span></a>
+          <a href="#controverses" data-nav="controverses"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-controverses"/></svg></span><span><b>Les débats</b><small>Keynes contre Hayek, et d’autres duels réplique par réplique</small></span></a>
+          <a href="#tutorat" data-nav="tutorat"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-oeconochat"/></svg></span><span><b>Interroger un économiste</b><small>ŒconoChat, avec un compte Claude</small></span></a>
         </div>
         <div class="mm-side"><p class="eyebrow">Accès direct</p>
         <ul><li><a href="#controverses">Keynes contre Hayek<small>duel</small></a></li><li><a href="#boussole">Quel économiste êtes-vous ?<small>test</small></a></li><li><a href="#actualite">L’actualité décodée<small>tous les quinze jours</small></a></li></ul>
-        <a class="mm-tout" href="#controverses">Toutes les controverses →</a>
+        <a class="mm-tout" href="#controverses">Tous les débats →</a>
       </div>
       </div>
     </div>
@@ -1982,15 +1935,16 @@ html.oec-invite footer{padding-bottom:188px}
       </div>
       <div class="entree-g">
         <div class="mm-list">
-          <a href="#entrainement" data-nav="entrainement"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-exercices"/></svg></span><span><b>Exercices</b><small><span data-total="exercices">360</span> exercices corrigés, sur trois niveaux</small></span></a>
-          <a href="#labo" data-nav="labo"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-simulateurs"/></svg></span><span><b>Simulateurs</b><small><span data-total="simulateurs:L">Huit</span> modèles à manipuler</small></span></a>
-          <a href="#methode" data-nav="methode"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-methode"/></svg></span><span><b>Méthode</b><small><span data-total="fiches:L">Douze</span> fiches pour calculer et argumenter</small></span></a>
-          <a href="#examens"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-examens"/></svg></span><span><b>Examens blancs</b><small>Une épreuve complète, avec barème et minuteur</small></span></a>
-          <a href="#revision"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-jeux"/></svg></span><span><b>Révision du jour</b><small>Quelques exercices déjà faits, à revoir</small></span></a>
-          <a href="#progression" data-nav="progression"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-parcours"/></svg></span><span><b>Ma progression</b><small>Le chemin parcouru, ce qui reste</small></span></a>
+          <a href="#entrainement" data-nav="entrainement"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-exercices"/></svg></span><span><b>Exercices</b><small><span data-total="exercices">366</span> exercices corrigés, sur trois niveaux</small></span></a>
+          <a href="#labo" data-nav="labo"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-simulateurs"/></svg></span><span><b>Simulateurs</b><small>Changer un prix ou un taux, et voir ce qui se passe</small></span></a>
+          <a href="#methode" data-nav="methode"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-methode"/></svg></span><span><b>Fiches de méthode</b><small>Lire un graphique, calculer, argumenter</small></span></a>
+          <a href="#examens" data-nav="examens"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-examens"/></svg></span><span><b>Examens blancs</b><small>Une épreuve complète, avec barème et minuteur</small></span></a>
+          <a href="#positionnement" data-nav="positionnement"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-examens"/></svg></span><span><b>Test de niveau</b><small>Trois minutes pour savoir par où commencer</small></span></a>
+          <a href="#progression" data-nav="progression"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-parcours"/></svg></span><span><b>Ma progression</b><small>Le chemin parcouru et ce qu’il reste à revoir</small></span></a>
+          <a href="#revision" data-nav="revision"><span class="mm-ic"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-jeux"/></svg></span><span><b>Révision du jour</b><small>Quelques exercices déjà faits, à revoir</small></span></a>
         </div>
         <div class="mm-side"><p class="eyebrow">Accès direct</p>
-        <ul><li><a href="#positionnement">Test de niveau<small>3 min</small></a></li><li><a href="#methode-graphiques">Lire un graphique<small>méthode</small></a></li><li><a href="#methode-multiplicateur">Calculer un multiplicateur<small>méthode</small></a></li></ul>
+        <ul><li><a href="#methode-graphiques">Lire un graphique<small>méthode</small></a></li><li><a href="#methode-multiplicateur">Calculer un multiplicateur<small>méthode</small></a></li></ul>
         <a class="mm-tout" href="#entrainement">Tous les exercices →</a>
       </div>
       </div>
@@ -2001,7 +1955,7 @@ html.oec-invite footer{padding-bottom:188px}
   <section class="block" data-view="concepts" id="conceptsIndex">
     <div class="wrap">
       <div class="sec-head">
-        <div><p class="eyebrow">Notions <span id="cReadCount" class="muted"></span></p><h1>Les mots de l’économie, enfin clairs</h1></div>
+        <div><p class="eyebrow">Comprendre <span id="cReadCount" class="muted"></span></p><h1>Les mots de l’économie, enfin clairs</h1></div>
         <p>Inflation, externalité, trappe à liquidité : chaque notion avec une définition simple, un exemple concret, son histoire et ses débats. Lisez la version courte, ou allez plus loin. Les mots soulignés en pointillés dans les dossiers renvoient ici.</p>
       </div>
       <div class="defi-slot" data-defi="concepts"></div>
@@ -2073,7 +2027,7 @@ html.oec-invite footer{padding-bottom:188px}
   <section class="block" data-view="histoire" id="frise">
     <div class="wrap">
       <div class="sec-head">
-        <div><p class="eyebrow">Frise chronologique</p><h1>Vingt-quatre siècles d’idées économiques</h1></div>
+        <div><p class="eyebrow">L’histoire des idées</p><h1>Vingt-quatre siècles d’idées économiques</h1></div>
         <p>Chaque grande théorie est née d’un bouleversement : l’or des Amériques, la révolution industrielle, la Grande Dépression. Remontez le temps et regardez les idées naître. Les losanges rouges signalent les crises qui ont forcé l’économie à se réinventer.</p>
       </div>
       <div class="map-howto">
@@ -2122,7 +2076,7 @@ html.oec-invite footer{padding-bottom:188px}
   <section class="block" data-view="controverses" id="ring">
     <div class="wrap">
       <div class="sec-head">
-        <div><p class="eyebrow">Controverses</p><h1>Ils ne sont pas d’accord. Jugez vous-même.</h1></div>
+        <div><p class="eyebrow">Les débats</p><h1>Ils ne sont pas d’accord. Jugez vous-même.</h1></div>
         <p>Choisissez une affiche et lancez le duel. Chaque réplique vient de leurs livres, articles ou lettres, source à l’appui. Cliquez sur « Convaincant » quand un argument vous touche, puis comparez votre verdict à celui de l’histoire.</p>
       </div>
       <div class="defi-slot" data-defi="controverses"></div>
@@ -2175,7 +2129,7 @@ html.oec-invite footer{padding-bottom:188px}
     <div class="wrap">
       <div class="sec-head">
         <div><p class="eyebrow">Comprendre</p><h1>Carte des idées</h1></div>
-        <p>Les notions, les économistes, les grandes questions, les controverses, les grands tournants et les situations du quotidien, reliés comme dans le site. <span id="ctCompte"></span></p>
+        <p>Les notions, les économistes, les grandes questions, les débats, les grands moments et les situations du quotidien, reliés comme dans le site. <span id="ctCompte"></span></p>
       </div>
       <div class="ct-barre ct-barre-f" id="ctFiltres" role="group" aria-label="Types de pages affichés"></div>
       <div class="ct-barre"><div class="ct-cherche" role="search"><label class="sr-only" for="ctQ">Chercher une page sur la carte</label><input type="search" id="ctQ" placeholder="Chercher sur la carte (Keynes, inflation…)" autocomplete="off"><ul class="ct-res" id="ctRes" hidden></ul></div></div>
@@ -2256,7 +2210,7 @@ html.oec-invite footer{padding-bottom:188px}
   <section class="block" data-view="positionnement" id="positionnement">
     <div class="wrap">
       <div class="sec-head">
-        <div><p class="eyebrow">Découvrir</p><h1>Le test de niveau</h1></div>
+        <div><p class="eyebrow">S’entraîner</p><h1>Le test de niveau</h1></div>
         <p>Six questions de difficulté croissante, deux pour chacun des trois niveaux des exercices. À la fin, Œconomia vous suggère un point de départ, avec la version courte ou complète des notions et le niveau des exercices. Ce n’est qu’une indication, que vous êtes libre de suivre ou non.</p>
       </div>
       <div id="posRoot"></div>
@@ -2299,7 +2253,7 @@ html.oec-invite footer{padding-bottom:188px}
   <section class="block" data-view="methode" id="methode">
     <div class="wrap">
       <div class="sec-head">
-        <div><p class="eyebrow">Méthode</p><h1>Les savoir-faire de l’économiste</h1></div>
+        <div><p class="eyebrow">Fiches de méthode</p><h1>Les savoir-faire de l’économiste</h1></div>
         <p>Calculer un pourcentage sans se tromper, lire un graphique, construire un argument : <span data-total="fiches:l">douze</span> fiches courtes, avec la méthode pas à pas, un exemple résolu, les pièges à éviter et deux questions pour vérifier. Les exercices renvoient à la fiche utile, et les <a href="#examens">examens blancs</a> permettent de tout mettre en pratique sur une épreuve complète. D’où viennent les chiffres du site ? Voir <a href="#sources">Sources et méthode</a>.</p>
       </div>
       <div class="defi-slot" data-defi="methode"></div>
@@ -2466,7 +2420,7 @@ html.oec-invite footer{padding-bottom:188px}
         <h3>Pourquoi ce site</h3>
         <p>L’économie est partout : dans le prix du loyer, le taux d’un prêt, le débat sur les retraites ou sur le climat. Pourtant, on l’apprend souvent comme une suite de formules, sans savoir d’où viennent les idées ni pourquoi les spécialistes ne sont pas d’accord entre eux. Œconomia part de l’idée inverse : on comprend mieux une théorie quand on connaît le problème qu’elle voulait résoudre, la personne qui l’a formulée et ceux qui l’ont contestée.</p>
         <p>À l’heure où l’on s’écharpe sur à peu près tous les sujets, son auteur considère qu’il est d’utilité publique de faire connaître au plus grand nombre les théories économiques et l’histoire des idées qui les portent. Comprendre pourquoi des économistes sérieux arrivent à des conclusions opposées aide à nuancer ses jugements et à mieux débattre.</p>
-        <p>Le site s’adresse d’abord à toute personne curieuse, sans connaissance préalable. Il présente les grands courants sans prendre parti : chaque thèse est exposée avec ses meilleurs arguments et ses critiques les plus sérieuses. Il fait place aussi bien au courant dominant qu’aux écoles hétérodoxes : la page <a href="#familles">Les familles de pensée</a> les situe les unes par rapport aux autres.</p>
+        <p>Le site s’adresse d’abord à toute personne curieuse, sans connaissance préalable. Il présente les grands courants sans prendre parti : chaque thèse est exposée avec ses meilleurs arguments et ses critiques les plus sérieuses. Il fait place aussi bien au courant dominant qu’aux écoles hétérodoxes : la page <a href="#familles">Les courants de pensée</a> les situe les unes par rapport aux autres.</p>
         <p>Il s’adresse aussi à celles et ceux qui veulent progresser. La page <a href="#entrainement">Entraînement</a> propose des exercices de trois niveaux, du niveau débutant jusqu’à celui des premières années d’université en économie, chacun avec son corrigé détaillé.</p>
 
         <h3>L’auteur</h3>
@@ -2513,7 +2467,7 @@ html.oec-invite footer{padding-bottom:188px}
   <section class="block" data-view="familles" id="familles">
     <div class="wrap">
       <div class="sec-head">
-        <div><p class="eyebrow">Les familles de pensée</p><h1>Orthodoxes, hétérodoxes : toutes les visions de l’économie</h1></div>
+        <div><p class="eyebrow">Les courants de pensée</p><h1>Orthodoxes, hétérodoxes : toutes les visions de l’économie</h1></div>
         <p>Il n’y a pas une économie, mais des écoles qui ne posent pas les mêmes questions et ne font pas les mêmes hypothèses. Voici comment se situent les <span data-total="economistes">39</span> auteurs du site, du courant dominant enseigné dans la plupart des universités aux courants dits hétérodoxes.</p>
       </div>
       <div class="defi-slot" data-defi="familles"></div>
@@ -2572,11 +2526,10 @@ html.oec-invite footer{padding-bottom:188px}
 
 <footer>
   <nav class="pied-plan" aria-label="Plan du site">
-    <div><p class="pied-t">Découvrir</p><ul><li><a href="#quotidien">L’économie du quotidien</a></li><li><a href="#parcours">Parcours guidés</a></li><li><a href="#boussole">Quel économiste êtes-vous ?</a></li><li><a href="#positionnement">Test de niveau</a></li><li><a href="#actualite">L’actualité décodée</a></li></ul></div>
-    <div><p class="pied-t">Comprendre</p><ul><li><a href="#concepts">Notions</a></li><li><a href="#questions">Grandes questions</a></li><li><a href="#histoire">Histoire</a></li><li><a href="#tournants">Grands tournants</a></li><li><a href="#crises">Crises</a></li><li><a href="#chiffres">Les chiffres</a></li><li><a href="#carte">Carte des idées</a></li></ul></div>
-    <div><p class="pied-t">Économistes</p><ul><li><a href="#pantheon">Portraits</a></li><li><a href="#familles">Familles de pensée</a></li><li><a href="#genealogie">Généalogie des idées</a></li></ul></div>
-    <div><p class="pied-t">Débattre</p><ul><li><a href="#controverses">Controverses</a></li><li><a href="#tutorat">ŒconoChat</a></li></ul></div>
-    <div><p class="pied-t">S’entraîner</p><ul><li><a href="#entrainement">Exercices</a></li><li><a href="#labo">Simulateurs</a></li><li><a href="#methode">Méthode</a></li><li><a href="#examens">Examens blancs</a></li><li><a href="#revision">Révision du jour</a></li><li><a href="#progression">Ma progression</a></li></ul></div>
+    <div><p class="pied-t">Découvrir</p><ul><li><a href="#quotidien">L’économie du quotidien</a></li><li><a href="#actualite">L’actualité décodée</a></li><li><a href="#parcours">Parcours guidés</a></li><li><a href="#boussole">Quel économiste êtes-vous ?</a></li></ul></div>
+    <div><p class="pied-t">Comprendre</p><ul><li><a href="#concepts">Les mots de l’économie</a></li><li><a href="#questions">Les grandes questions</a></li><li><a href="#chiffres">Les chiffres</a></li><li><a href="#histoire">L’histoire des idées</a></li><li><a href="#tournants">Les grands moments</a></li><li><a href="#crises">Les crises</a></li><li><a href="#carte">Carte des idées</a></li></ul></div>
+    <div><p class="pied-t">Économistes</p><ul><li><a href="#pantheon">Les portraits</a></li><li><a href="#controverses">Les débats</a></li><li><a href="#familles">Les courants de pensée</a></li><li><a href="#tutorat">Interroger un économiste</a></li><li><a href="#genealogie">Généalogie des idées</a></li></ul></div>
+    <div><p class="pied-t">S’entraîner</p><ul><li><a href="#entrainement">Exercices</a></li><li><a href="#labo">Simulateurs</a></li><li><a href="#methode">Fiches de méthode</a></li><li><a href="#examens">Examens blancs</a></li><li><a href="#positionnement">Test de niveau</a></li><li><a href="#progression">Ma progression</a></li><li><a href="#revision">Révision du jour</a></li></ul></div>
     <div><p class="pied-t">Enseigner</p><ul><li><a href="#enseigner">Enseigner avec Œconomia</a></li><li><a href="#apropos">À propos</a></li><li><a href="#sources">Sources et méthode</a></li></ul></div>
   </nav>
   <div class="wrap">

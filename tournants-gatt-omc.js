@@ -129,7 +129,7 @@ ${essentiel([
 
 <h3>1947, la naissance du GATT</h3>
 <h4>L’organisation qui n’a pas vu le jour</h4>
-<p>À Bretton Woods, en 1944, les Alliés créent le FMI et la Banque mondiale (voir le grand tournant <a href="#t-bretton-woods">sur Bretton Woods</a>). Ils prévoient une troisième institution, l’Organisation internationale du commerce, dont la charte est signée à La Havane en 1948. Mais le Congrès américain, qui la juge trop ambitieuse, ne la ratifie pas, et en 1950, le président Truman renonce à la lui soumettre de nouveau. L’organisation ne verra jamais le jour.</p>
+<p>À Bretton Woods, en 1944, les Alliés créent le FMI et la Banque mondiale (voir la page <a href="#t-bretton-woods">sur Bretton Woods</a>). Ils prévoient une troisième institution, l’Organisation internationale du commerce, dont la charte est signée à La Havane en 1948. Mais le Congrès américain, qui la juge trop ambitieuse, ne la ratifie pas, et en 1950, le président Truman renonce à la lui soumettre de nouveau. L’organisation ne verra jamais le jour.</p>
 <h4>Un accord provisoire qui dure quarante-sept ans</h4>
 <p>Que reste-t-il alors ? Un accord d’attente. Vingt-trois pays avaient en effet négocié à Genève une série de baisses de droits de douane, inscrites dans un accord signé le 30 octobre 1947 et entré en vigueur le 1er janvier 1948, l’Accord général sur les tarifs douaniers et le commerce, en anglais <i>General Agreement on Tariffs and Trade</i>, le GATT. Conçu comme provisoire, il va pourtant servir de règle du commerce mondial jusqu’en 1994, avec un petit secrétariat installé à Genève.</p>
 <h4>Les règles du jeu, pas à pas</h4>
@@ -247,7 +247,7 @@ ${retenir([
   "En huit cycles, de 1947 à 1994, les droits de douane industriels des pays riches tombent à quelques pour cent, et le commerce mondial croît plus vite que la production.",
   "L’OMC, créée en 1995, étend les règles à l’agriculture, aux services et à la propriété intellectuelle, avec un tribunal contraignant. La Chine y entre en 2001.",
   "Depuis 2008, le système est en panne : Doha a échoué, l’Organe d’appel est bloqué depuis 2019, et les droits de douane remontent. Les gains du commerce sont réels ; leur partage, lui, reste inégal."
-], `les notions <a href="#c-avantage-comparatif">avantage comparatif</a>, <a href="#c-rendements-croissants">rendements croissants</a>, <a href="#c-dilemme-prisonnier">dilemme du prisonnier</a>, <a href="#c-surplus">surplus</a> et <a href="#c-jeux-repetes">jeux répétés</a>, et les grands tournants <a href="#t-bretton-woods">sur Bretton Woods</a>, <a href="#t-consensus-washington">sur le consensus de Washington</a> et <a href="#t-decolonisation">sur la décolonisation</a>.`)}
+], `les notions <a href="#c-avantage-comparatif">avantage comparatif</a>, <a href="#c-rendements-croissants">rendements croissants</a>, <a href="#c-dilemme-prisonnier">dilemme du prisonnier</a>, <a href="#c-surplus">surplus</a> et <a href="#c-jeux-repetes">jeux répétés</a>, et les pages <a href="#t-bretton-woods">sur Bretton Woods</a>, <a href="#t-consensus-washington">sur le consensus de Washington</a> et <a href="#t-decolonisation">sur la décolonisation</a>.`)}
 `
   };
 })();

@@ -4,7 +4,7 @@
 (function () {
   "use strict";
   const D = OEC.carte;
-  const TYPES = [["Notions", "Notion"], ["Économistes", "Économiste"], ["Questions et controverses", "Question ou controverse"], ["Histoire", "Grand tournant ou crise"], ["Quotidien", "Situation du quotidien"], ["Actualité", "Fiche d’actualité décodée"]];
+  const TYPES = [["Notions", "Notion"], ["Économistes", "Économiste"], ["Questions et controverses", "Question ou controverse"], ["Histoire", "Grand moment ou crise"], ["Quotidien", "Situation du quotidien"], ["Actualité", "Fiche d’actualité décodée"]];
   const FIL_MAX = 5, PAR_GROUPE = 6;
 
   /* ---------- Logique, sans document ---------- */
