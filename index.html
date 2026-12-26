@@ -1348,6 +1348,15 @@ html.sans-racc .pager kbd.racc{display:none}
 @media (min-width:1024px){ .pied-plan{grid-template-columns:repeat(5, minmax(0,1fr))} }
 @media (hover:hover) and (pointer:fine){ .pied-plan a:hover{color:var(--note)} .haut-btn:hover{background:var(--note-soft)} }
 footer{padding-bottom:56px}
+.famille{max-width:var(--maxw); margin:0 auto; padding:32px 16px 0}
+.famille a{display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:24px; align-items:center; background:var(--card); border:1px solid var(--line-fort); border-radius:var(--r); padding:22px 24px; color:var(--ink); text-decoration:none}
+.famille i{display:grid; place-items:center; width:84px; height:84px; border-radius:16px; background:#24366B; color:#F4F2ED; font:400 46px/1 var(--f-display)}
+.famille b{display:block; font:500 24px/1.2 var(--f-display); margin-bottom:6px}
+.famille p{margin:0; max-width:62ch; font-size:16px; line-height:1.5; color:var(--ink-2)}
+.famille span{font-weight:600; color:var(--note); text-decoration:underline; text-underline-offset:4px; white-space:nowrap}
+.famille a:hover{border-color:var(--note)} .famille a:focus-visible{outline:3px solid var(--note); outline-offset:3px}
+@media (max-width:640px){ .famille a{grid-template-columns:56px minmax(0,1fr); gap:14px 16px; padding:18px} .famille i{width:56px; height:56px; font-size:32px} .famille div{display:contents} .famille b{font-size:22px; margin:0; align-self:center} .famille p, .famille span{grid-column:1/-1} }
+@media print{ .famille{display:none!important} }
 @media print{ .haut-btn, .fil-bar, .pied-plan{display:none!important} }
 /* ---------- Grand écran, lot 3 : notice et portrait ---------- */
 .theme-nav{display:none}
@@ -2532,6 +2541,7 @@ html.oec-invite footer{padding-bottom:188px}
     <div><p class="pied-t">S’entraîner</p><ul><li><a href="#entrainement">Exercices</a></li><li><a href="#labo">Simulateurs</a></li><li><a href="#methode">Fiches de méthode</a></li><li><a href="#examens">Examens blancs</a></li><li><a href="#positionnement">Test de niveau</a></li><li><a href="#progression">Ma progression</a></li><li><a href="#revision">Révision du jour</a></li></ul></div>
     <div><p class="pied-t">Enseigner</p><ul><li><a href="#enseigner">Enseigner avec Œconomia</a></li><li><a href="#apropos">À propos</a></li><li><a href="#sources">Sources et méthode</a></li></ul></div>
   </nav>
+  <aside class="famille" aria-label="Un site de la même famille"><a href="https://klaidi-b.github.io/philosophia/" target="_blank" rel="noopener"><i aria-hidden="true">Φ</i><div><b>Et le bonheur, dans tout ça ?</b><p>Philosophia pose d’autres questions, avec des philosophes cette fois. Peut-on mentir ? Est-on vraiment libre ? Faut-il avoir peur de la mort ? Le site est encore en construction, et il se visite déjà.</p></div><span>Visiter Philosophia</span></a></aside>
   <div class="wrap">
     <div><a class="brand" href="#accueil" aria-label="Œconomia, accueil"><span class="logo-mot" aria-hidden="true">Œconomia</span></a></div>
     <div><p>Les citations sont traduites en français et parfois abrégées. Les débats sont des dialogues reconstitués à partir des écrits et des positions connues de chaque auteur ; ils ne reproduisent pas des échanges mot pour mot. Les simulateurs sont des modèles pédagogiques simplifiés.</p><p class="foot-lic">© 2026 klAIdi-b · Textes et code sous licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener license">CC BY-SA 4.0</a> · <a href="https://github.com/klAIdi-b/oeconomia" target="_blank" rel="noopener">Code source</a></p></div>
