@@ -7,7 +7,7 @@
    La liste FICHIERS est générée par outils/maj-application.py : relancer ce script après avoir ajouté un fichier au site. */
 "use strict";
 
-const CACHE = "oeconomia-v3";
+const CACHE = "oeconomia-v4";
 
 /* Fichiers nécessaires à l’ouverture de l’application, enregistrés dès l’installation. */
 const COEUR = [
